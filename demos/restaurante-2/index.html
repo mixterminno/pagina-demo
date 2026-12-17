@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Maruxa — Taberna en el Casco Vello, Vigo</title><meta name="description" content="Taberna gallega en el Casco Vello de Vigo. Pulpo, zorza, menú del día y vino de la casa en taza.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#2b2118;font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;
+background:#f3e9d2;background-image:radial-gradient(#e7d8b8 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit}img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:#f7efdb;border-bottom:3px double #7a1f24}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.7rem 1rem}
+.logo{font-family:Rye,serif;font-size:1.5rem;color:#7a1f24;line-height:1}.logo small{display:block;font-family:"Special Elite",monospace;font-size:.62rem;letter-spacing:.14em;color:#5c4a33;margin-top:.25rem}
+.links{margin-left:auto;display:none;gap:1.1rem;font-weight:700}.links a{text-decoration:none}
+.btn{display:inline-block;background:#7a1f24;color:#f7efdb;text-decoration:none;font-weight:800;padding:.8rem 1.15rem;border-radius:4px;border:2px solid #7a1f24;cursor:pointer;box-shadow:3px 3px 0 #2b2118}
+.btn.paper{background:#f7efdb;color:#7a1f24}
+.wrap{max-width:1080px;margin:auto;padding:0 1rem}
+.hero{text-align:center;padding:2.6rem 0 2rem}
+.stamp{display:inline-block;border:2px solid #7a1f24;color:#7a1f24;font-family:"Special Elite",monospace;padding:.3rem .8rem;transform:rotate(-2deg);letter-spacing:.08em}
+h1{font-family:Rye,serif;font-weight:400;font-size:clamp(2.6rem,9vw,5rem);line-height:1.02;margin:1rem 0 .6rem;color:#7a1f24}
+h2{font-family:Rye,serif;font-weight:400;font-size:clamp(1.7rem,5vw,2.5rem);color:#7a1f24;margin:.3rem 0 1rem}
+.rule{border:0;border-top:3px double #7a1f24;max-width:340px;margin:1.2rem auto}
+.lead{max-width:38rem;margin:auto;font-size:1.08rem}
+.heroimg{margin:1.8rem auto 0;max-width:880px;border:10px solid #fffaf0;box-shadow:0 14px 34px rgba(43,33,24,.28);transform:rotate(-.6deg)}
+.heroimg img{width:100%;height:340px;object-fit:cover}.heroimg figcaption{font-family:"Special Elite",monospace;font-size:.82rem;padding:.6rem;background:#fffaf0}
+section{padding:2.4rem 0}.grid{display:grid;gap:1rem}
+.menu{background:#fffaf0;border:2px solid #2b2118;box-shadow:6px 6px 0 #7a1f24;padding:1.5rem}
+.menu h3{font-family:"Special Elite",monospace;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #c9b48a;padding-bottom:.4rem;margin:1.3rem 0 .7rem}
+.dish{display:flex;align-items:baseline;gap:.6rem;padding:.38rem 0}.dish b{font-weight:700}.dish .dots{flex:1;border-bottom:2px dotted #b39b6d;transform:translateY(-4px)}.dish .p{font-weight:800;color:#7a1f24;white-space:nowrap}
+.dish small{display:block;color:#6d5a40;font-weight:400}
+.day{background:#2e4034;color:#f3e9d2;border-radius:6px;padding:1.6rem;box-shadow:6px 6px 0 #7a1f24}
+.day h2{color:#f3e9d2}.bigprice{font-family:Rye,serif;font-size:3rem;line-height:1}
+.card{background:#fffaf0;border:1.5px solid #d8c69c;padding:1.25rem}.stars{color:#b07d1e;letter-spacing:.1em}
+.small{font-size:.9rem;color:#6d5a40}.day .small{color:#cfd8c8}
+details{background:#fffaf0;border:1.5px solid #d8c69c;padding:1rem 1.1rem;margin:.6rem 0}summary{font-weight:800;cursor:pointer}
+form{display:grid;gap:.8rem;background:#fffaf0;border:2px solid #2b2118;box-shadow:6px 6px 0 #2e4034;padding:1.4rem}
+label{font-weight:700;font-size:.92rem}input,select,textarea{width:100%;padding:.8rem;border:1.5px solid #b39b6d;border-radius:4px;font:inherit;background:#fff;margin-top:.3rem}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px dotted #b39b6d;padding:.45rem 0}
+footer{background:#2b2118;color:#e8dbc0;padding:2rem 0 6rem;margin-top:2rem}
+.wa{position:fixed;right:1rem;bottom:1rem;z-index:30;background:#25d366;color:#08351b;font-weight:900;text-decoration:none;padding:.85rem 1.05rem;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;transform:translate(-50%,150%);bottom:5.2rem;z-index:40;background:#7a1f24;color:#fff;padding:1rem 1.2rem;border-radius:8px;max-width:92vw;transition:.35s;box-shadow:0 12px 30px rgba(0,0,0,.3)}.toast.show{transform:translate(-50%,0)}
+.comercial{background:#fff3d6;border-top:3px double #7a1f24;padding:1.4rem 0}.comercial .wrap{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(min-width:820px){.links{display:flex}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr 1fr}.heroimg img{height:430px}}
+</style></head><body>
+<header><div class="nav"><div class="logo">Casa Maruxa<small>Taberna · Casco Vello, Vigo</small></div>
+<nav class="links"><a href="#carta">La carta</a><a href="#menu">Menú del día</a><a href="#opiniones">Opiniones</a><a href="#reserva">Reservar</a></nav>
+<a class="btn" style="margin-left:auto" href="#reserva">Reservar mesa</a></div></header>
+
+<main class="wrap">
+<div class="hero"><span class="stamp">Cocina de la abuela Maruxa</span>
+<h1>Aquí se come<br>como en casa.</h1><hr class="rule">
+<p class="lead">Soy Rosa, la nieta. La abuela Maruxa abrió esto cuando el Casco Vello aún olía a pescado y a vino, y seguimos haciendo lo mismo: pulpo como manda, zorza con patatas, caldo cuando aprieta el frío y el vino de la casa en taza, que en copa sabe a otra cosa.</p>
+<p style="margin-top:1.4rem"><a class="btn" href="#carta">Ver la carta</a> <a class="btn paper" href="https://wa.me/34678026291?text=Hola%20Rosa%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Casa%20Maruxa">Reservar por WhatsApp</a></p>
+<figure class="heroimg"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1400&q=80" alt="Sartén al fuego en una cocina casera"><figcaption>La cocina, a media mañana. Sin prisa, que el pulpo no la tiene.</figcaption></figure>
+</div>
+
+<section id="menu"><div class="day"><p style="font-family:'Special Elite',monospace;letter-spacing:.12em;margin:0">DE LUNES A VIERNES, AL MEDIODÍA</p>
+<h2>Menú del día</h2><div class="grid grid2"><div>
+<p><strong>Primero:</strong> caldo gallego, ensaladilla de la casa o sopa de pescado (según lo que haya en la plaza).</p>
+<p><strong>Segundo:</strong> zorza con patatas, merluza a la gallega o lacón con grelos en temporada.</p>
+<p><strong>Postre:</strong> tarta de queso de Rosa, fruta o café. Pan y vino de la casa incluidos.</p></div>
+<div><p class="bigprice">13,50 €</p><p>Sin menú infantil de colores: a los niños les ponemos media ración y tan contentos.</p>
+<p class="small">Los viernes el caldo vuela. Si venís más de seis, llamad antes y os guardamos la mesa del fondo, que es la buena.</p></div></div></div></section>
+
+<section id="carta"><h2>La carta, como la de la pared</h2>
+<p class="small">Precios con IVA. Raciones pensadas para compartir entre dos, o para uno con mucha hambre y poca vergüenza.</p>
+<div class="menu">
+<h3>Para empezar y picar</h3>
+<div class="dish"><span><b>Pulpo á feira</b><small>Con cachelos, pimentón de la Vera y aceite del bueno</small></span><span class="dots"></span><span class="p">18 €</span></div>
+<div class="dish"><span><b>Zorza con patatas</b><small>La de siempre. Si pica un poco, es que está bien</small></span><span class="dots"></span><span class="p">11 €</span></div>
+<div class="dish"><span><b>Empanada del día</b><small>De zamburiñas, atún o carne, según el mercado</small></span><span class="dots"></span><span class="p">7 €</span></div>
+<div class="dish"><span><b>Caldo gallego</b><small>En invierno, imprescindible. En verano, también</small></span><span class="dots"></span><span class="p">6,50 €</span></div>
+<div class="dish"><span><b>Queso de Arzúa con membrillo</b></span><span class="dots"></span><span class="p">9 €</span></div>
+<h3>De la ría y del campo</h3>
+<div class="dish"><span><b>Merluza a la gallega</b><small>Con su ajada y patatas cocidas</small></span><span class="dots"></span><span class="p">17 €</span></div>
+<div class="dish"><span><b>Bacalao a la portuguesa</b><small>Receta de la abuela, no se toca</small></span><span class="dots"></span><span class="p">18 €</span></div>
+<div class="dish"><span><b>Lacón con grelos</b><small>Solo en temporada, que fuera de ella no sabe igual</small></span><span class="dots"></span><span class="p">15 €</span></div>
+<div class="dish"><span><b>Ternera asada con patatas</b></span><span class="dots"></span><span class="p">16 €</span></div>
+<h3>Para terminar</h3>
+<div class="dish"><span><b>Tarta de queso de Rosa</b></span><span class="dots"></span><span class="p">5,50 €</span></div>
+<div class="dish"><span><b>Fillooas con miel</b></span><span class="dots"></span><span class="p">5 €</span></div>
+<div class="dish"><span><b>Vino de la casa en taza</b><small>Tinto o blanco. La taza es de barro, como debe ser</small></span><span class="dots"></span><span class="p">2 €</span></div>
+<div class="dish"><span><b>Licor café casero</b><small>Chupito de la casa si habéis comido bien</small></span><span class="dots"></span><span class="p">3 €</span></div>
+<p class="small" style="margin-top:1.2rem"><strong>Alérgenos:</strong> pregunta sin miedo, que te decimos qué lleva cada plato. Tenemos pan sin gluten si avisas al reservar. En la cocina se trabaja con huevo, lácteos, pescado, marisco y frutos secos, así que si tu alergia es seria, dínoslo antes de sentarte y lo vemos con calma.</p>
+</div></section>
+
+<section id="opiniones"><h2>Lo que dice la gente</h2><div class="grid grid3">
+<article class="card"><p class="stars">★★★★★</p><p>«El pulpo como el de las fiestas del pueblo. Y la taza de vino, que ya casi nadie la pone.»</p><p class="small"><strong>Manolo G.</strong> · O Berbés</p></article>
+<article class="card"><p class="stars">★★★★☆</p><p>«El sábado hay que esperar un poco, porque es pequeño. Pero la zorza merece la espera y Rosa te avisa sin venderte humo.»</p><p class="small"><strong>Nerea F.</strong> · Bouzas</p></article>
+<article class="card"><p class="stars">★★★★★</p><p>«Menú de 13,50 con caldo de verdad. Vengo dos veces por semana desde que trabajo cerca del puerto.»</p><p class="small"><strong>Andrés L.</strong> · Teis</p></article>
+</div></section>
+
+<section><div class="grid grid2"><div><h2>Horario</h2><div class="hours">
+<div><span>Martes a viernes</span><strong>12:30–16:00 · 20:00–23:00</strong></div>
+<div><span>Sábado</span><strong>12:30–16:30 · 20:00–23:30</strong></div>
+<div><span>Domingo</span><strong>12:30–16:30</strong></div>
+<div><span>Lunes</span><strong>Cerrado por descanso</strong></div></div>
+<p class="small">La cocina cierra media hora antes. Si llegas justo, pregunta: alguna vez hemos hecho una excepción, pero no la prometemos.</p></div>
+<div><h2>Preguntas</h2>
+<details><summary>¿Hay que reservar?</summary><p>Entre semana al mediodía solemos tener sitio. Viernes noche y sábado, reserva o ven pronto: somos ocho mesas y una barra que se llena de vecinos.</p></details>
+<details><summary>¿Aceptáis grupos?</summary><p>Hasta 14 personas en la mesa larga del fondo. Para más, hablamos y hacemos menú cerrado, sin inventar precios raros.</p></details>
+<details><summary>¿Hay opciones sin gluten o vegetarianas?</summary><p>Sí: caldo sin… bueno, el caldo lleva carne. Pero hay ensalada, queso, empanada de verduras algunos días y pan sin gluten avisando. Pregunta y te decimos la verdad de ese día.</p></details>
+<details><summary>¿Se puede pagar con tarjeta?</summary><p>Claro, y con Bizum también. La taza de vino no se paga con puntos, eso no.</p></details>
+</div></div></section>
+
+<section id="reserva"><h2>Reserva tu mesa</h2><p class="small">Demo: al enviar verás la confirmación en pantalla y no se manda nada a ningún sitio.</p>
+<form id="form-reserva"><div class="grid grid2">
+<label>Nombre<input required name="nombre" placeholder="Ej.: Brais"></label>
+<label>Teléfono<input required type="tel" placeholder="6XX XXX XXX"></label>
+<label>Día<input required type="date"></label>
+<label>Hora<select><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>20:30</option><option>21:00</option><option>21:30</option></select></label>
+<label>Personas<select><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Más de 6 (os llamamos)</option></select></label>
+<label>Algo que debamos saber<input placeholder="Ej.: trona, sin gluten, cumpleaños…"></label></div>
+<button class="btn" type="submit">Reservar</button></form></section>
+</main>
+
+<div class="comercial"><div class="wrap"><p style="margin:0;max-width:42rem"><strong>¿Te gusta esta web para tu negocio?</strong> Precio fundador para los 10 primeros: Esencial 15 €/mes + IVA · Pro 20 €/mes + IVA, sin permanencia. Escríbeme WEB</p>
+<a class="btn" href="https://wa.me/34678026291?text=WEB">Escríbeme WEB</a></div></div>
+<footer><div class="wrap"><strong style="font-family:Rye,serif;font-size:1.4rem">Casa Maruxa</strong><p>Taberna en el Casco Vello de Vigo. Cocina de la abuela, trato de barrio.<br>Si pasas y huele a pulpo, es que es la hora.</p></div></footer>
+<a class="wa" href="https://wa.me/34678026291?text=Hola%2C%20quer%C3%ADa%20reservar%20mesa%20en%20Casa%20Maruxa">WhatsApp</a>
+<div class="toast" id="toast" role="status"></div>
+<script>
+document.getElementById('form-reserva').addEventListener('submit',function(e){e.preventDefault();
+var n=new FormData(e.target).get('nombre')||'';
+var t=document.getElementById('toast');
+t.textContent='Mesa apuntada'+(n?', '+n:'')+'. En la web real, Rosa te confirmaría por teléfono. (Demo: no se ha enviado nada.)';
+t.classList.add('show');e.target.reset();
+setTimeout(function(){t.classList.remove('show')},6000);});
+</script></body></html>

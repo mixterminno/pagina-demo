@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller Outeiro — Teis, Vigo</title><meta name="description" content="Taller familiar en Teis, Vigo, desde 1998. Revisiones, frenos, pre-ITV y presupuesto por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6efe2;color:#22312a;font-family:"Public Sans",system-ui,sans-serif;line-height:1.55}
+a{color:inherit}img{max-width:100%;display:block}
+.top{background:#174434;color:#f6efe2;font-size:.86rem;padding:.45rem 1rem;text-align:center}
+header{position:sticky;top:0;z-index:20;background:rgba(246,239,226,.94);backdrop-filter:blur(8px);border-bottom:2px solid #174434}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.8rem 1rem}
+.logo{font-family:Fraunces,serif;font-size:1.45rem;font-weight:800;line-height:1}.logo small{display:block;font-family:"Public Sans";font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6a2f;margin-top:.2rem}
+.links{margin-left:auto;display:none;gap:1.2rem;font-weight:600;font-size:.95rem}.links a{text-decoration:none}
+.btn{display:inline-block;background:#174434;color:#fff;text-decoration:none;font-weight:800;padding:.8rem 1.15rem;border-radius:999px;border:0;cursor:pointer}
+.btn.alt{background:#d9a441;color:#22312a}.btn.ghost{background:transparent;color:#174434;border:2px solid #174434}
+.wrap{max-width:1120px;margin:auto;padding:0 1rem}
+.hero{display:grid;gap:1.6rem;padding:2.2rem 0 2.8rem;align-items:center}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:800;color:#8a6a2f}
+h1,h2{font-family:Fraunces,serif;line-height:1.05;margin:.4rem 0 .8rem}h1{font-size:clamp(2.3rem,7vw,4.2rem)}h2{font-size:clamp(1.8rem,5vw,2.7rem)}
+.lead{font-size:1.08rem;max-width:34rem}.heroimg{border-radius:28px 28px 28px 6px;overflow:hidden;border:3px solid #174434;box-shadow:10px 10px 0 #d9a441}.heroimg img{height:100%;min-height:300px;object-fit:cover;width:100%}
+.note{background:#fff8ea;border:1px dashed #8a6a2f;border-radius:14px;padding:.9rem 1rem;margin-top:1.2rem;max-width:34rem}
+section{padding:2.6rem 0}.grid{display:grid;gap:1rem}
+.card{background:#fffaf0;border:1px solid #e2d5ba;border-radius:18px;padding:1.25rem}.card h3{margin:.2rem 0 .5rem;font-family:Fraunces,serif;font-size:1.3rem}
+.price{font-weight:800;color:#174434;font-size:1.1rem}.small{font-size:.9rem;color:#5b6a60}
+.band{background:#174434;color:#f6efe2;border-radius:28px;padding:1.6rem}.band .small{color:#d8e2d5}
+ul.ticks{padding-left:1.1rem}li{margin:.35rem 0}
+.brands{display:flex;flex-wrap:wrap;gap:.5rem}.brands span{border:1.5px solid #174434;border-radius:999px;padding:.35rem .8rem;font-weight:700;background:#fffaf0}
+.stars{color:#c98a1b;letter-spacing:.1em}
+details{background:#fffaf0;border:1px solid #e2d5ba;border-radius:14px;padding:1rem 1.1rem;margin:.6rem 0}summary{font-weight:800;cursor:pointer}
+form{display:grid;gap:.8rem;background:#fffaf0;border:1px solid #e2d5ba;border-radius:20px;padding:1.3rem}
+label{font-weight:700;font-size:.92rem}input,select,textarea{width:100%;padding:.8rem;border:1.5px solid #cbbd9c;border-radius:10px;font:inherit;background:#fff;margin-top:.3rem}
+.hours{display:grid;gap:.4rem}.hours div{display:flex;justify-content:space-between;border-bottom:1px dotted #b7a67f;padding:.45rem 0}
+footer{background:#122e24;color:#e9e0ca;padding:2rem 0 6rem;margin-top:2rem}
+.wa{position:fixed;right:1rem;bottom:1rem;z-index:30;background:#25d366;color:#08351b;font-weight:900;text-decoration:none;padding:.85rem 1.05rem;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;transform:translate(-50%,150%);bottom:5.2rem;z-index:40;background:#174434;color:#fff;padding:1rem 1.2rem;border-radius:14px;max-width:92vw;transition:.35s;box-shadow:0 12px 30px rgba(0,0,0,.3)}.toast.show{transform:translate(-50%,0)}
+.comercial{background:#fff3d6;border-top:3px solid #d9a441;padding:1.4rem 0}.comercial .wrap{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(min-width:820px){.links{display:flex}.hero{grid-template-columns:1.05fr .95fr;padding-top:3.5rem}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="top">Teis, Vigo · Lunes a viernes 8:30–13:30 y 15:30–19:00 · Sábados solo con cita</div>
+<header><div class="nav"><div class="logo">Taller Outeiro<small>Desde 1998 · Teis</small></div>
+<nav class="links"><a href="#servicios">Servicios</a><a href="#itv">Pre-ITV</a><a href="#opiniones">Opiniones</a><a href="#cita">Pedir cita</a></nav>
+<a class="btn" style="margin-left:auto" href="#cita">Pedir cita</a></div></header>
+
+<main class="wrap">
+<div class="hero"><div>
+<p class="eyebrow">Taller familiar de barrio</p>
+<h1>Somos Manolo y su hijo Diego.</h1>
+<p class="lead">Llevamos desde 1998 arreglando los coches de Teis y de media Vigo. Sin recepcionista ni música de espera: nos llamas, te decimos si podemos hoy o mañana, y si algo no merece la pena arreglarlo, también te lo decimos.</p>
+<p><a class="btn alt" href="https://wa.me/34678026291?text=Hola%2C%20tengo%20una%20duda%20con%20el%20coche%20y%20os%20mando%20una%20foto">Presupuesto por WhatsApp</a> <a class="btn ghost" href="#servicios">Ver precios</a></p>
+<div class="note"><strong>Un detalle, para que no haya sorpresa:</strong> nuestro coche de cortesía es un Ibiza del 2007. Viejo, sí. Pero arranca siempre, tiene el depósito medio lleno y te lleva a trabajar mientras te arreglamos el tuyo.</div>
+</div><div class="heroimg"><img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1400&q=80" alt="Manos de un mecánico trabajando en un motor"></div></div>
+
+<section id="servicios"><p class="eyebrow">Lo que hacemos cada semana</p><h2>Servicios y precios, sin letra pequeña</h2>
+<p class="small">Precios orientativos con IVA para coches normales. Si al abrir vemos otra cosa, te llamamos antes de tocar nada. Como debe ser.</p>
+<div class="grid grid3">
+<article class="card"><h3>Revisión completa</h3><p>Aceite, filtro, niveles, frenos, luces y un vistazo general con la lista en papel para que la guardes.</p><p class="price">desde 89 €</p></article>
+<article class="card"><h3>Frenos</h3><p>Pastillas delanteras montadas. Si los discos aguantan, no te los cambiamos por vender.</p><p class="price">desde 75 €</p></article>
+<article class="card"><h3>Embrague</h3><p>Kit completo y mano de obra. Normalmente lo dejamos listo en el día si nos llega la pieza por la mañana.</p><p class="price">desde 420 €</p></article>
+<article class="card"><h3>Correa de distribución</h3><p>Con bomba de agua incluida, que ya que abrimos…</p><p class="price">desde 340 €</p></article>
+<article class="card"><h3>Aire acondicionado</h3><p>Carga y revisión de fugas. En agosto hay cola, avisamos.</p><p class="price">desde 55 €</p></article>
+<article class="card"><h3>Diagnosis electrónica</h3><p>Testigo encendido, tirones, cosas raras. Te decimos qué es antes de presupuestar.</p><p class="price">35 €</p><p class="small">Se descuenta si reparas aquí.</p></article>
+</div></section>
+
+<section id="itv"><div class="band"><p class="eyebrow" style="color:#d9a441">Antes de ir a Porriño</p><h2>Pre-ITV: que no te tiren por una tontería</h2>
+<div class="grid grid2"><div><p>La ITV la pasamos normalmente en Porriño, que suele ir más rápido. Antes revisamos lo que más tumba coches:</p>
+<ul class="ticks"><li>Luces, intermitentes y claxon</li><li>Frenada y freno de mano</li><li>Holguras de dirección y suspensión</li><li>Neumáticos y emisiones</li><li>Cinturones, limpiaparabrisas y matrícula</li></ul></div>
+<div><p class="price" style="color:#fff;font-size:1.6rem">Pre-ITV 29 €</p><p>Si quieres, llevamos nosotros el coche y te lo devolvemos con la pegatina puesta. Eso son 20 € más, más la tasa de la estación.</p>
+<p class="small">Y si sale desfavorable, no entres en pánico: la mayoría de cosas se arreglan en una mañana.</p></div></div></div>
+<h3 style="font-family:Fraunces,serif;margin-top:2rem">Marcas que vemos a diario</h3>
+<div class="brands"><span>Seat</span><span>Volkswagen</span><span>Renault</span><span>Peugeot</span><span>Citroën</span><span>Ford</span><span>Opel</span><span>Toyota</span><span>Hyundai</span><span>Kia</span><span>Fiat</span><span>Dacia</span></div>
+<p class="small">¿La tuya no está? Pregunta igual. En 27 años hemos visto de todo, hasta un Lada que aún anda por Chapela.</p></section>
+
+<section id="opiniones"><p class="eyebrow">Vecinos que repiten</p><h2>Opiniones de gente del barrio</h2><div class="grid grid3">
+<article class="card"><p class="stars">★★★★★</p><p>«Me dijeron que la correa aguantaba 10.000 km más y no me la cambiaron. Otro taller me la habría cobrado ese mismo día.»</p><p class="small"><strong>Carmen R.</strong> · Teis · Seat León</p></article>
+<article class="card"><p class="stars">★★★★☆</p><p>«El coche de cortesía es viejito, no voy a mentir, pero me salvó dos días de trabajo. El arreglo, perfecto y a la hora que dijeron.»</p><p class="small"><strong>Iván P.</strong> · Chapela · Renault Clio</p></article>
+<article class="card"><p class="stars">★★★★★</p><p>«Les mandé por WhatsApp la foto del testigo y un vídeo del ruido. Al día siguiente ya sabía cuánto era, sin ir hasta allí.»</p><p class="small"><strong>Lucía M.</strong> · Travesía de Vigo · Peugeot 208</p></article>
+</div></section>
+
+<section><div class="grid grid2"><div><h2>Horario</h2><div class="hours">
+<div><span>Lunes a viernes</span><strong>8:30–13:30 · 15:30–19:00</strong></div>
+<div><span>Sábado</span><strong>9:00–13:00, solo con cita</strong></div>
+<div><span>Domingo</span><strong>Cerrado (a descansar)</strong></div></div>
+<p class="small">En agosto cerramos la semana de la Asunción. Lo avisamos aquí y en la puerta, con un cartel de los de toda la vida.</p></div>
+<div><h2>Preguntas de siempre</h2>
+<details><summary>¿Puedo pedir presupuesto sin llevar el coche?</summary><p>Sí. Mándanos por WhatsApp una foto de lo que sea —el testigo, la rueda, el golpe— y la matrícula. Te damos un precio cerrado o te decimos si hay que verlo.</p></details>
+<details><summary>¿La revisión vale para no perder la garantía?</summary><p>Sí, trabajamos con piezas y aceite según el fabricante y te sellamos el libro. Guarda la factura, que es lo que vale.</p></details>
+<details><summary>¿Cuánto tardáis en una revisión normal?</summary><p>Si lo dejas a las 8:30, a mediodía lo tienes. Si surge algo más, te llamamos antes de seguir.</p></details>
+<details><summary>¿Puedo pagar con tarjeta o Bizum?</summary><p>Las dos cosas. Y si la reparación es gorda, hablamos y lo partimos en dos sin intereses ni bancos de por medio.</p></details>
+</div></div></section>
+
+<section id="cita"><h2>Pide cita en un minuto</h2><p class="small">Esto es una demo: al enviar verás la confirmación aquí mismo y no se manda nada a ningún sitio.</p>
+<form id="reserva"><div class="grid grid2">
+<label>Tu nombre<input required name="nombre" placeholder="Ej.: Sabela"></label>
+<label>Teléfono<input required name="telefono" type="tel" placeholder="6XX XXX XXX"></label>
+<label>Coche<input name="coche" placeholder="Ej.: Citroën C3, 2016"></label>
+<label>Qué necesita<select name="servicio"><option>Revisión</option><option>Pre-ITV</option><option>Frenos</option><option>Ruido raro / testigo</option><option>Otra cosa</option></select></label></div>
+<label>Cuéntanoslo en una frase<textarea rows="3" placeholder="Ej.: Hace un clac al girar a la izquierda"></textarea></label>
+<button class="btn" type="submit">Enviar y que me llamen</button></form></section>
+</main>
+
+<div class="comercial"><div class="wrap"><p style="margin:0;max-width:42rem"><strong>¿Te gusta esta web para tu negocio?</strong> Precio fundador para los 10 primeros: Esencial 15 €/mes + IVA · Pro 20 €/mes + IVA, sin permanencia. Escríbeme WEB</p>
+<a class="btn alt" href="https://wa.me/34678026291?text=WEB">Escríbeme WEB</a></div></div>
+<footer><div class="wrap"><strong style="font-family:Fraunces,serif;font-size:1.3rem">Taller Outeiro</strong><p>Zona de Teis, Vigo · Manolo y Diego, desde 1998.<br>Si el coche te deja tirado cerca, llama y vemos cómo lo traemos.</p></div></footer>
+<a class="wa" href="https://wa.me/34678026291?text=Hola%2C%20soy%20vecino%20de%20Teis%20y%20quer%C3%ADa%20preguntar%20por%20una%20reparaci%C3%B3n">WhatsApp</a>
+<div class="toast" id="toast" role="status"></div>
+<script>
+document.getElementById('reserva').addEventListener('submit',function(e){e.preventDefault();
+var n=new FormData(e.target).get('nombre')||'vecino';
+var t=document.getElementById('toast');
+t.textContent='Recibido, '+n+'. En la web real, Manolo te llamaría en horario de taller para confirmar el día. (Demo: no se ha enviado nada.)';
+t.classList.add('show');e.target.reset();
+setTimeout(function(){t.classList.remove('show')},6000);});
+</script></body></html>

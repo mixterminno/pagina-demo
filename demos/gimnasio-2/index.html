@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NORTE Entrenamiento — Vigo</title><meta name="description" content="Entrenamiento personal y grupos reducidos en Vigo. Máximo 6 personas por sesión. Primera semana de prueba.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Archivo+Expanded:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:#0a0a0a;font-family:Archivo,Helvetica,Arial,sans-serif;line-height:1.45}
+a{color:inherit}img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid #0a0a0a}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.9rem 1rem}
+.logo{font-weight:900;font-size:1.35rem;letter-spacing:-.02em}.logo span{background:#f5e900;padding:0 .25rem}
+.links{margin-left:auto;display:none;gap:1.4rem;font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em}.links a{text-decoration:none}
+.btn{display:inline-block;background:#0a0a0a;color:#fff;text-decoration:none;font-weight:800;padding:.9rem 1.3rem;border:2px solid #0a0a0a;cursor:pointer;text-transform:uppercase;font-size:.85rem;letter-spacing:.05em}
+.btn.y{background:#f5e900;color:#0a0a0a}.btn.w{background:#fff;color:#0a0a0a}
+.wrap{max-width:1200px;margin:auto;padding:0 1rem}
+.hero{border-bottom:2px solid #0a0a0a;padding:2.6rem 0 0}
+.kicker{display:flex;justify-content:space-between;border-top:1px solid #0a0a0a;padding-top:.6rem;text-transform:uppercase;font-size:.78rem;font-weight:700;letter-spacing:.08em}
+h1{font-size:clamp(3rem,11vw,7.5rem);line-height:.92;letter-spacing:-.04em;font-weight:900;margin:1.2rem 0;text-transform:uppercase}
+h1 .hl{background:#f5e900;padding:0 .12em}
+h2{font-size:clamp(2rem,6vw,3.4rem);line-height:1;letter-spacing:-.03em;font-weight:900;text-transform:uppercase;margin:.4rem 0 1rem}
+.num{font-size:.85rem;font-weight:900}.num::after{content:" —"}
+.lead{font-size:1.15rem;max-width:36rem}
+.heroimg{margin-top:2rem;border-top:2px solid #0a0a0a}.heroimg img{width:100%;height:380px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid #0a0a0a}
+.stats div{padding:1.2rem 1rem;border-left:1px solid #0a0a0a}.stats div:first-child{border-left:0}
+.stats b{font-size:clamp(2rem,7vw,3.6rem);font-weight:900;line-height:1;display:block}.stats span{text-transform:uppercase;font-size:.75rem;font-weight:700;letter-spacing:.06em}
+section{padding:3rem 0;border-bottom:1px solid #ddd}
+.grid{display:grid;gap:0}
+.cell{border:1px solid #0a0a0a;padding:1.4rem;margin:-.5px}.cell h3{text-transform:uppercase;font-size:1.25rem;margin:.4rem 0}
+.price{font-size:2rem;font-weight:900}.price small{font-size:.9rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border:1px solid #0a0a0a;padding:.7rem;text-align:left}th{background:#0a0a0a;color:#fff;text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
+td.y{background:#f5e900;font-weight:800}
+.scroll{overflow-x:auto}
+.stars{letter-spacing:.15em;font-weight:900}
+details{border:1px solid #0a0a0a;padding:1rem 1.1rem;margin:-.5px}summary{font-weight:800;cursor:pointer;text-transform:uppercase;font-size:.92rem}
+form{display:grid;gap:.9rem;border:2px solid #0a0a0a;padding:1.4rem}
+label{font-weight:700;text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
+input,select,textarea{width:100%;padding:.85rem;border:1.5px solid #0a0a0a;font:inherit;margin-top:.35rem;background:#fff;border-radius:0}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px solid #0a0a0a;padding:.6rem 0;font-weight:700}
+.small{font-size:.92rem;color:#444}
+footer{background:#0a0a0a;color:#fff;padding:2.4rem 0 6rem}footer .big{font-size:clamp(2.4rem,9vw,5rem);font-weight:900;text-transform:uppercase;line-height:.95}
+.wa{position:fixed;right:1rem;bottom:1rem;z-index:30;background:#25d366;color:#08351b;font-weight:900;text-decoration:none;padding:.85rem 1.05rem;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;transform:translate(-50%,150%);bottom:5.2rem;z-index:40;background:#0a0a0a;color:#f5e900;padding:1rem 1.2rem;max-width:92vw;transition:.35s;font-weight:700}.toast.show{transform:translate(-50%,0)}
+.comercial{background:#f5e900;padding:1.4rem 0;border-top:2px solid #0a0a0a}.comercial .wrap{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(min-width:860px){.links{display:flex}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr 1fr}.heroimg img{height:520px}}
+</style></head><body>
+<header><div class="nav"><div class="logo">NORTE<span>.</span></div>
+<nav class="links"><a href="#entrena">Entrena</a><a href="#horario-clases">Horario</a><a href="#cuotas">Cuotas</a><a href="#opiniones">Opiniones</a></nav>
+<a class="btn y" style="margin-left:auto" href="#prueba">Semana de prueba</a></div></header>
+
+<main class="wrap">
+<div class="hero"><div class="kicker"><span>Entrenamiento personal</span><span>Vigo</span><span>Grupos de 6</span></div>
+<h1>Fuerza.<br>Sin ruido.<br><span class="hl">Sin espejos</span><br>para posar.</h1>
+<p class="lead">Soy Iago. Entreno a gente normal que quiere estar fuerte y no lesionarse: oficinistas con la espalda cargada, madres que vuelven después del parto, algún opositor. Aquí no hay máquinas en fila ni nadie grabándose. Hay barras, una pizarra con el trabajo del día y seis personas como máximo.</p>
+<p style="margin:1.6rem 0 2rem"><a class="btn" href="#prueba">Primera semana de prueba</a> <a class="btn w" href="#cuotas">Ver cuotas</a></p>
+<div class="heroimg"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=80" alt="Persona entrenando con mancuernas en un gimnasio luminoso"></div></div>
+<div class="stats"><div><b>6</b><span>personas máx. por sesión</span></div><div><b>45′</b><span>por entrenamiento</span></div><div><b>0</b><span>permanencia</span></div></div>
+
+<section id="entrena"><p class="num">01</p><h2>Cómo se entrena aquí</h2>
+<div class="grid grid3">
+<article class="cell"><h3>Grupo reducido</h3><p>Seis personas, un entrenador que te mira de verdad. Fuerza básica, bien hecha, y progresión apuntada en tu ficha.</p><p class="price">49 €<small>/mes</small></p><p class="small">2 sesiones por semana.</p></article>
+<article class="cell"><h3>Personal 1 a 1</h3><p>Para volver de una lesión, preparar unas pruebas físicas o simplemente porque prefieres entrenar solo.</p><p class="price">160 €<small>/mes</small></p><p class="small">4 sesiones al mes. Sesión suelta: 45 €.</p></article>
+<article class="cell"><h3>Semana de prueba</h3><p>Dos sesiones de grupo y una valoración inicial. Si no te encaja, no pasa nada y no te llamamos diez veces.</p><p class="price">10 €</p><p class="small">Se descuenta si te apuntas ese mes.</p></article>
+</div>
+<p class="small" style="margin-top:1rem">Sin matrícula en septiembre ni en enero. El precio es el mismo todo el año, que ya somos mayorcitos.</p></section>
+
+<section id="horario-clases"><p class="num">02</p><h2>Horario de clases</h2>
+<div class="scroll"><table><thead><tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr></thead><tbody>
+<tr><td><strong>7:00</strong></td><td class="y">Fuerza</td><td>—</td><td class="y">Fuerza</td><td>—</td><td class="y">Fuerza</td></tr>
+<tr><td><strong>9:30</strong></td><td>—</td><td class="y">Suave / movilidad</td><td>—</td><td class="y">Suave / movilidad</td><td>—</td></tr>
+<tr><td><strong>13:30</strong></td><td class="y">Exprés 30′</td><td>—</td><td class="y">Exprés 30′</td><td>—</td><td>—</td></tr>
+<tr><td><strong>18:00</strong></td><td class="y">Fuerza</td><td class="y">Fuerza</td><td class="y">Fuerza</td><td class="y">Fuerza</td><td>—</td></tr>
+<tr><td><strong>19:15</strong></td><td class="y">Fuerza</td><td>—</td><td class="y">Fuerza</td><td>—</td><td class="y">Fuerza + cardio</td></tr>
+<tr><td><strong>20:30</strong></td><td>—</td><td class="y">Fuerza</td><td>—</td><td class="y">Fuerza</td><td>—</td></tr>
+</tbody></table></div>
+<p class="small">El grupo de las 18:00 suele llenarse. El de las 7:00, curiosamente, es el que menos falta. Cada uno reserva su plaza en la app y si un día no puedes, recuperas en otro grupo esa semana.</p></section>
+
+<section id="cuotas"><p class="num">03</p><h2>Cuotas, comparadas</h2>
+<div class="scroll"><table><thead><tr><th></th><th>Grupo 2×/semana</th><th>Grupo ilimitado</th><th>Personal</th></tr></thead><tbody>
+<tr><td><strong>Precio</strong></td><td class="y">49 €/mes</td><td>69 €/mes</td><td>160 €/mes</td></tr>
+<tr><td>Sesiones</td><td>8 al mes</td><td>Todas las que quieras</td><td>4 al mes, 1 a 1</td></tr>
+<tr><td>Personas por sesión</td><td>Máx. 6</td><td>Máx. 6</td><td>Solo tú</td></tr>
+<tr><td>Plan y ficha de progreso</td><td>Sí</td><td>Sí</td><td>Sí, a medida</td></tr>
+<tr><td>Permanencia</td><td>Ninguna</td><td>Ninguna</td><td>Ninguna</td></tr>
+<tr><td>Pausa en vacaciones</td><td>1 mes/año</td><td>1 mes/año</td><td>A convenir</td></tr>
+</tbody></table></div>
+<p class="small">La mayoría empieza con 2×/semana y le sobra. Si en dos meses ves que quieres más, cambias y listo.</p></section>
+
+<section id="opiniones"><p class="num">04</p><h2>Gente que entrena</h2><div class="grid grid3">
+<article class="cell"><p class="stars">★★★★★</p><p>«Llevo ocho meses y la espalda ya no me despierta por la noche. Eso, para mí, vale más que cualquier marca.»</p><p class="small"><strong>Uxía V.</strong> · O Calvario · grupo 7:00</p></article>
+<article class="cell"><p class="stars">★★★★☆</p><p>«El sitio es pequeño y a las 18:00 a veces cuesta aparcar cerca. El entrenamiento, en cambio, es justo lo que buscaba: corto y serio.»</p><p class="small"><strong>Rubén C.</strong> · Coia · grupo 18:00</p></article>
+<article class="cell"><p class="stars">★★★★★</p><p>«Volví tras el parto con miedo a hacerme daño. Iago me adaptó todo sin tratarme como si fuera de cristal.»</p><p class="small"><strong>Antía M.</strong> · Balaídos · personal</p></article>
+</div></section>
+
+<section><div class="grid grid2"><div style="padding-right:1rem"><p class="num">05</p><h2>Horario</h2><div class="hours">
+<div><span>Lunes a viernes</span><span>7:00–21:30</span></div>
+<div><span>Sábado</span><span>10:00–13:00, grupo abierto</span></div>
+<div><span>Domingo</span><span>Cerrado</span></div></div>
+<p class="small">Zona de O Calvario, Vigo. Ven en bus o andando si puedes: aparcar a las seis es deporte de riesgo.</p></div>
+<div><p class="num">06</p><h2>Preguntas</h2>
+<details><summary>¿Tengo que estar en forma para empezar?</summary><p>No. La mitad de la gente empieza de cero. La valoración inicial sirve justo para eso: saber desde dónde partimos.</p></details>
+<details><summary>¿Qué pasa si falto una semana?</summary><p>Recuperas las sesiones en otro grupo dentro del mismo mes. Si es por enfermedad larga, pausamos la cuota hablando, sin papeleo.</p></details>
+<details><summary>¿Hay duchas?</summary><p>Hay una ducha y vestuario pequeño. No es un spa: es para salir presentable a trabajar.</p></details>
+<details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí, avisando antes de que acabe el mes. Sin permanencia y sin llamada de retención con guion.</p></details>
+</div></div></section>
+
+<section id="prueba"><p class="num">07</p><h2>Semana de prueba</h2>
+<p class="small">Demo: al enviar verás la confirmación en pantalla y no se manda nada a ningún sitio.</p>
+<form id="form-prueba"><div class="grid grid2" style="gap:.9rem">
+<label>Nombre<input required name="nombre" placeholder="Ej.: Xabi"></label>
+<label>Teléfono<input required type="tel" placeholder="6XX XXX XXX"></label>
+<label>Objetivo<select><option>Estar fuerte en general</option><option>Espalda / molestias</option><option>Volver tras lesión o parto</option><option>Pruebas físicas</option><option>Otro</option></select></label>
+<label>Hora que te encaja<select><option>7:00</option><option>9:30</option><option>13:30</option><option>18:00</option><option>19:15</option><option>20:30</option></select></label></div>
+<label>Algo que deba saber<textarea rows="3" placeholder="Ej.: Rodilla operada en 2023, trabajo sentado todo el día"></textarea></label>
+<button class="btn y" type="submit">Quiero probar una semana</button></form></section>
+</main>
+
+<div class="comercial"><div class="wrap"><p style="margin:0;max-width:42rem"><strong>¿Te gusta esta web para tu negocio?</strong> Precio fundador para los 10 primeros: Esencial 15 €/mes + IVA · Pro 20 €/mes + IVA, sin permanencia. Escríbeme WEB</p>
+<a class="btn" href="https://wa.me/34678026291?text=WEB">Escríbeme WEB</a></div></div>
+<footer><div class="wrap"><p class="big">NORTE.</p><p>Entrenamiento personal y grupos reducidos · Zona de O Calvario, Vigo.<br>Entrena fuerte. Duerme bien. Repite.</p></div></footer>
+<a class="wa" href="https://wa.me/34678026291?text=Hola%20Iago%2C%20quiero%20probar%20una%20semana%20en%20NORTE">WhatsApp</a>
+<div class="toast" id="toast" role="status"></div>
+<script>
+document.getElementById('form-prueba').addEventListener('submit',function(e){e.preventDefault();
+var n=new FormData(e.target).get('nombre')||'';
+var t=document.getElementById('toast');
+t.textContent='Apuntado'+(n?', '+n:'')+'. En la web real, Iago te escribiría para cerrar tu primera sesión. (Demo: no se ha enviado nada.)';
+t.classList.add('show');e.target.reset();
+setTimeout(function(){t.classList.remove('show')},6000);});
+</script></body></html>

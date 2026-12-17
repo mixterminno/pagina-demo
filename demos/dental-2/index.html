@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clínica Dental Atlántico — Vigo</title>
+<meta name="description" content="Clínica dental privada en Vigo. Implantes, ortodoncia invisible y odontopediatría, con financiación sin intereses.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#07131f;color:#d7e4e6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-weight:300}
+img{max-width:100%;display:block}.wrap{width:min(1140px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(7,19,31,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(151,220,203,.16)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;color:#f2f7f6;text-decoration:none;letter-spacing:.01em}
+.logo small{display:block;font-family:Inter,system-ui,sans-serif;font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:#7fd8c3}
+nav{display:none;gap:28px;font-size:.92rem}nav a{color:#a9bfc4;text-decoration:none}nav a:hover{color:#fff}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;border:1px solid rgba(127,216,195,.55);color:#bff0df;text-decoration:none;font-size:.95rem}
+.btn.solid{background:#7fd8c3;color:#06231c;border-color:#7fd8c3;font-weight:600}.btn:hover{filter:brightness(1.08)}
+.hero{position:relative;padding:88px 0 76px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80') center/cover;opacity:.32}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,31,.35),#07131f 92%)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:#7fd8c3}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.08;color:#f4f9f8;margin:.35em 0;max-width:760px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.15;color:#f4f9f8;margin:0 0 18px}
+h3{font-weight:500;color:#eef6f4}
+.lead{font-size:1.13rem;color:#b7c9cd;max-width:640px}
+section{padding:78px 0}
+.glass{background:rgba(255,255,255,.045);border:1px solid rgba(151,220,203,.16);border-radius:20px;padding:30px;backdrop-filter:blur(10px)}
+.cards{display:grid;gap:18px}.price{color:#7fd8c3;font-size:1.25rem}
+.cards p{color:#a9bfc4;margin:.4em 0 0}.cards h3{margin:0}
+.cols{display:grid;gap:36px;align-items:center}.cols img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:14px 0;border-bottom:1px solid rgba(151,220,203,.14);color:#b7c9cd}
+ul.clean b{color:#eef6f4;font-weight:500}
+.num{font-family:Georgia,serif;font-size:2.6rem;color:#7fd8c3;line-height:1}
+.quote{padding:28px}.quote p{font-size:1.06rem;color:#dce9ea}.quote footer{color:#84a3a9;font-size:.9rem}
+details{border-bottom:1px solid rgba(151,220,203,.16);padding:19px 0}summary{cursor:pointer;color:#eef6f4;font-weight:500}
+details p{color:#a9bfc4}
+form{display:grid;gap:16px}label{font-size:.88rem;color:#a9bfc4;display:grid;gap:7px}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(151,220,203,.25);background:rgba(255,255,255,.05);color:#f2f7f6;font:inherit}
+option{color:#122}input::placeholder,textarea::placeholder{color:#6f8a90}
+.ok{display:none;background:rgba(127,216,195,.13);border:1px solid rgba(127,216,195,.4);border-radius:12px;padding:18px;color:#c9f3e5}
+.hours{display:grid;gap:4px;color:#b7c9cd}.hours div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid rgba(151,220,203,.12)}
+.foot{padding:44px 0;color:#7e979e;font-size:.92rem;border-top:1px solid rgba(151,220,203,.14)}
+.wa{position:fixed;right:18px;bottom:18px;background:#1faa55;color:#fff;text-decoration:none;padding:14px 20px;border-radius:999px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.4);z-index:20}
+.comercial{background:#0b1e30;border-top:1px solid rgba(127,216,195,.25);padding:34px 0;color:#c4d8da}
+.comercial .wrap{display:grid;gap:18px}.comercial p{margin:0;max-width:760px}.comercial .btn{justify-self:start}
+@media(min-width:800px){nav{display:flex}.cards{grid-template-columns:repeat(3,1fr)}.cards.two{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr 1fr}.comercial .wrap{grid-template-columns:1fr auto;align-items:center}}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="#">Clínica Dental Atlántico<small>Vigo · desde 2009</small></a>
+<nav><a href="#tratamientos">Tratamientos</a><a href="#financiacion">Financiación</a><a href="#opiniones">Pacientes</a><a href="#faq">Dudas</a></nav>
+<a class="btn" href="#cita">Primera visita</a></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<p class="kicker">Clínica dental privada · Zona centro, Vigo</p>
+<h1>Ir al dentista no tiene por qué darte cosa.</h1>
+<p class="lead">Somos un equipo pequeño, de cuatro personas, y llevamos desde 2009 en el mismo sitio. Te atendemos sin prisas, te explicamos las opciones con el presupuesto delante y tú decides. Sin llamadas insistentes después.</p>
+<p><a class="btn solid" href="#cita">Pedir primera visita</a> <a class="btn" href="#tratamientos">Ver tratamientos y precios</a></p>
+<p style="color:#84a3a9;font-size:.92rem">Primera visita con revisión y radiografía: 30 €, que se descuentan si te tratas con nosotros.</p>
+</div></div>
+
+<section id="tratamientos"><div class="wrap"><p class="kicker">Tratamientos</p><h2>Precios orientativos, cerrados por escrito</h2>
+<p class="lead">Cada boca es distinta, así que estos precios son una referencia honesta. El tuyo te lo damos por escrito antes de empezar, y no cambia a mitad de tratamiento.</p>
+<div class="cards">
+<article class="glass"><h3>Implante completo</h3><p class="price">desde 890 €</p><p>Implante, pilar y corona de circonio. Con estudio 3D incluido. Si necesitas injerto de hueso, te lo decimos antes, no en el sillón.</p></article>
+<article class="glass"><h3>Ortodoncia invisible</h3><p class="price">desde 2.900 €</p><p>Alineadores transparentes con revisiones cada 6–8 semanas. Te enseñamos la simulación de cómo quedaría antes de que pagues nada.</p></article>
+<article class="glass"><h3>Blanqueamiento</h3><p class="price">290 €</p><p>En clínica, en una sesión de una hora. Si tus dientes no son candidatos, te lo decimos y no te lo hacemos.</p></article>
+<article class="glass"><h3>Limpieza dental</h3><p class="price">55 €</p><p>Con revisión completa. Si vemos algo, te lo enseñamos en pantalla y decides si lo tratamos o esperamos.</p></article>
+<article class="glass"><h3>Endodoncia</h3><p class="price">desde 180 €</p><p>Con microscopio y anestesia sin prisas. La mayoría de pacientes se sorprende de lo poco que duele; alguno hasta se duerme, y no es broma.</p></article>
+<article class="glass"><h3>Odontopediatría</h3><p class="price">Revisión 25 €</p><p>Primera visita de los peques sin tocar nada si no quieren: miramos, contamos dientes y ganamos confianza. Los padres entran siempre.</p></article>
+</div></div></section>
+
+<section id="financiacion"><div class="wrap cols"><div>
+<p class="kicker">Financiación y garantía</p><h2>Pagarlo a tu ritmo, sin intereses escondidos</h2>
+<ul class="clean">
+<li><b>Hasta 24 meses sin intereses</b> en tratamientos de más de 600 €, con respuesta en el momento y sin cambiarte de banco.</li>
+<li><b>Sin entrada obligatoria.</b> Empiezas el tratamiento y pagas la primera cuota al mes siguiente.</li>
+<li><b>Garantía por escrito:</b> 10 años en implantes, 5 en coronas y puentes, con tus revisiones anuales al día.</li>
+<li><b>Si algo falla, lo arreglamos.</b> Sin discutir y sin convertirlo en un tratamiento nuevo a cobrar.</li>
+</ul>
+<p style="color:#84a3a9">Ejemplo real: un implante de 890 € sale a unos 37 € al mes durante 24 meses. El cálculo exacto te lo hacemos con tu presupuesto delante.</p>
+</div><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1400&q=80" alt="Tratamiento dental en clínica"></div></section>
+
+<section><div class="wrap cols">
+<img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1400&q=80" alt="Profesional sanitaria en consulta">
+<div><p class="kicker">Quién te atiende</p><h2>Las mismas caras, año tras año</h2>
+<p class="lead">Dirijo la clínica yo, la Dra. Marta Vidal, y hago personalmente los implantes y la ortodoncia. No rotamos dentistas cada pocos meses: quien te empieza un tratamiento, te lo termina.</p>
+<div class="cards two" style="margin-top:26px">
+<div class="glass"><p class="num">15</p><p>años en la misma zona de Vigo</p></div>
+<div class="glass"><p class="num">4</p><p>personas en el equipo, ni una más</p></div>
+</div></div></div></section>
+
+<section id="opiniones"><div class="wrap"><p class="kicker">Pacientes</p><h2>Lo que cuentan al salir</h2>
+<div class="cards">
+<article class="glass quote"><p>“Me puse dos implantes después de años aguantando con una muela menos. Lo peor fue la espera entre fases, que se hace larga. El resto, mucho mejor de lo que esperaba.”</p><footer>José Manuel T. · O Calvario</footer></article>
+<article class="glass quote"><p>“Hice la ortodoncia invisible con 38 años porque no quería brackets en el trabajo. Dieciséis meses y ni mis compañeros se enteraron. Eso sí, hay que ser constante con los alineadores.”</p><footer>Lucía F. · Plaza de España</footer></article>
+<article class="glass quote"><p>“Mi hija de 6 años le tenía pánico al dentista por una mala experiencia. Aquí tardaron tres visitas en que se dejara mirar, y no nos cobraron esas visitas. Ahora entra tan tranquila.”</p><footer>Raquel D. · A Doblada</footer></article>
+</div></div></section>
+
+<section><div class="wrap cols"><div><p class="kicker">Horario</p><h2>Estamos en el centro de Vigo</h2>
+<div class="hours"><div><span>Lunes a jueves</span><b>9:30–14:00 · 16:00–20:00</b></div>
+<div><span>Viernes</span><b>9:30–15:00</b></div><div><span>Urgencias</span><b>Hueco reservado cada mañana</b></div></div>
+<p style="color:#84a3a9">Si te duele algo de verdad, llama a primera hora y te encajamos ese mismo día. Para revisiones, mejor pedir con una semana de margen.</p></div>
+<div id="cita" class="glass"><p class="kicker">Primera visita</p><h2 style="font-size:1.8rem">Cuéntanos qué necesitas</h2>
+<form id="form"><div class="cols formgrid" style="gap:16px">
+<label>Tu nombre<input required name="nombre" autocomplete="name" placeholder="Ej.: Pablo"></label>
+<label>Teléfono<input required name="telefono" type="tel" autocomplete="tel" placeholder="6XX XXX XXX"></label></div>
+<label>Motivo<select name="motivo"><option>Revisión general</option><option>Implantes</option><option>Ortodoncia invisible</option><option>Dolor o urgencia</option><option>Niños</option><option>Estética / blanqueamiento</option></select></label>
+<label>Algo que debamos saber<textarea name="detalle" rows="3" placeholder="Miedo al dentista, medicación, lo que sea: nos ayuda"></textarea></label>
+<button class="btn solid" type="submit">Solicitar cita</button>
+<p class="ok" id="ok" role="status"></p></form></div></div></section>
+
+<section id="faq"><div class="wrap"><p class="kicker">Dudas frecuentes</p><h2>Lo que nos preguntan siempre</h2>
+<details><summary>¿La primera visita es gratis?</summary><p>Cuesta 30 € e incluye revisión y radiografía. Preferimos cobrarla y dedicarte media hora de verdad, a “gratis” y cinco minutos. Si te tratas con nosotros, se descuenta.</p></details>
+<details><summary>¿Duele ponerse un implante?</summary><p>La cirugía se hace con anestesia local y la mayoría de pacientes vuelve a trabajar al día siguiente. Habrá molestias dos o tres días, controlables con la medicación que te pautamos.</p></details>
+<details><summary>¿Cuánto dura la ortodoncia invisible?</summary><p>Entre 8 y 18 meses según el caso. En la primera visita te damos una estimación y la simulación del resultado antes de decidir.</p></details>
+<details><summary>¿Aceptáis seguros dentales?</summary><p>Trabajamos con varias aseguradoras. Trae tu tarjeta y comprobamos tu cobertura antes de hacerte nada.</p></details>
+<details><summary>¿Y si tengo mucho miedo?</summary><p>Dilo sin vergüenza, nos pasa cada semana. Podemos ir por partes, parar cuando lo pidas y, en casos muy concretos, valorar sedación consciente.</p></details>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><b style="color:#eef6f4">Clínica Dental Atlántico</b> · Zona centro, Vigo. Dra. Marta Vidal y equipo.<br>Urgencias: hueco reservado cada mañana para pacientes con dolor.</div></footer>
+<div class="comercial"><div class="wrap"><p>¿Te gusta esta web para tu negocio? Precio fundador para los 10 primeros: Esencial 15 €/mes + IVA · Pro 20 €/mes + IVA, sin permanencia. Escríbeme WEB</p>
+<a class="btn" href="https://wa.me/34678026291?text=WEB">Escribir por WhatsApp</a></div></div>
+<a class="wa" href="https://wa.me/34678026291?text=Hola%2C%20quiero%20pedir%20cita%20en%20Cl%C3%ADnica%20Dental%20Atl%C3%A1ntico">WhatsApp</a>
+<script>
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var n=this.nombre.value.trim();var ok=document.getElementById('ok');ok.style.display='block';ok.textContent='Gracias, '+n+'. Solicitud recibida (demo: no se ha enviado nada). En la web real, recepción te llamaría para cerrar día y hora.';this.reset();});
+</script></body></html>

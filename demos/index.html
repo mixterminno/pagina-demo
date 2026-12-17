@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Webs para negocios · Adrián Álvarez Taboada</title>
-<meta name="description" content="Soy Adrián, de Vigo. Hago webs para negocios locales con reservas online. Entra y prueba una demo de tu sector.">
+<meta name="description" content="Soy Adrián, de Vigo. Hago webs para negocios locales con reservas online. Elige tu negocio y prueba dos estilos distintos.">
 <style>
   :root{
     --bg:#f5f5f7; --ink:#1d1d1f; --mut:#6e6e73; --line:#e3e3e6;
@@ -36,7 +36,7 @@
   /* Tarjetas */
   .grid{display:grid;grid-template-columns:1fr;gap:18px}
   @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  @media(min-width:920px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  
   a.card{
     display:block;background:var(--card);border-radius:var(--r);overflow:hidden;
     text-decoration:none;color:inherit;
@@ -84,75 +84,99 @@
   <header>
     <p class="hola">Hola, soy Adrián 👋</p>
     <h1>Hago webs para negocios como el tuyo.</h1>
-    <p class="intro">Soy de Vigo y trabajo online. Estas son <strong>demos de verdad</strong>: entra en la de tu sector, toca, reserva una cita de prueba y mira cómo la verían tus clientes.</p>
+    <p class="intro">Soy de Vigo y trabajo online. De cada negocio hay <strong>dos páginas distintas</strong> para probar. Entra en las dos, toca, reserva una cita de prueba y quédate con la que más se parezca a tu negocio.</p>
   </header>
 
-  <section>
-    <div class="sec-head"><h2>Estilo Noir</h2><span>oscuro y con presencia</span></div>
-    <p class="sec-note">Para negocios que quieren imagen fuerte: negro, dorado y tipografía grande.</p>
-    <div class="grid">
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/noir-taller/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80" alt="Motor de un coche en un taller" loading="lazy"></div>
-        <div class="body"><h3>Taller mecánico</h3><p>Precios claros, pre-ITV y cita sin llamar.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/noir-restaurante/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Mesa puesta en un restaurante" loading="lazy"></div>
-        <div class="body"><h3>Restaurante</h3><p>Carta, menú del día y reserva de mesa.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/noir-gimnasio/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Sala de máquinas de un gimnasio" loading="lazy"></div>
-        <div class="body"><h3>Gimnasio</h3><p>Cuotas, horario de clases y alta online.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>Estilo Claro</h2><span>limpio y tranquilo</span></div>
-    <p class="sec-note">Mucha luz, tonos suaves y todo a un toque. El favorito de salones y clínicas.</p>
-    <div class="grid">
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/claro-peluqueria/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Interior de una peluquería" loading="lazy"></div>
-        <div class="body"><h3>Peluquería</h3><p>Servicios, equipo y cita a cualquier hora.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/claro-estetica/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=900&q=80" alt="Tratamiento en un centro de estética" loading="lazy"></div>
-        <div class="body"><h3>Centro de estética</h3><p>Tratamientos, bonos y reserva sin interrumpir sesiones.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/claro-veterinaria/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Perros corriendo en el campo" loading="lazy"></div>
-        <div class="body"><h3>Veterinaria</h3><p>Urgencias 24 h, planes de salud y cita online.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>Estilo Vivo</h2><span>color y energía</span></div>
-    <p class="sec-note">Blanco, degradados de color y tarjetas grandes. Se lee de un vistazo.</p>
-    <div class="grid">
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/vivo-fisioterapia/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Profesional sanitario con una tablet" loading="lazy"></div>
-        <div class="body"><h3>Fisioterapia</h3><p>Especialidades, bonos y cita sin llamar.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/vivo-dental/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Tratamiento en una clínica dental" loading="lazy"></div>
-        <div class="body"><h3>Clínica dental</h3><p>Tratamientos, financiación clara y urgencias.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-      <a class="card" href="https://mixterminno.github.io/pagina-demo/demos/vivo-reformas/">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Obra de reforma en curso" loading="lazy"></div>
-        <div class="body"><h3>Reformas</h3><p>Presupuesto online, plazos y garantía por escrito.</p>
-        <span class="go">Probar la demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
-    </div>
-  </section>
-
+  <section><div class="sec-head"><h2>Taller mecánico</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Precios claros, pre-ITV y cita sin llamar.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/noir-taller/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80" alt="Motor Atlántico" loading="lazy"></div>
+        <div class="body"><h3>Motor Atlántico</h3><p>Oscuro y con presencia</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/taller-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=900&q=80" alt="Taller Outeiro" loading="lazy"></div>
+        <div class="body"><h3>Taller Outeiro</h3><p>Cálido, de barrio, como de toda la vida</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
+<section><div class="sec-head"><h2>Restaurante</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Carta, menú del día y reserva de mesa.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/noir-restaurante/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="La Brasa de la Ría" loading="lazy"></div>
+        <div class="body"><h3>La Brasa de la Ría</h3><p>Elegante y oscuro, para cenar bien</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/restaurante-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=900&q=80" alt="Casa Maruxa" loading="lazy"></div>
+        <div class="body"><h3>Casa Maruxa</h3><p>Taberna de siempre, papel y tinta</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
+<section><div class="sec-head"><h2>Gimnasio</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Cuotas, horario de clases y alta online.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/noir-gimnasio/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Forja Fitness" loading="lazy"></div>
+        <div class="body"><h3>Forja Fitness</h3><p>Fuerte y oscuro, energía pura</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/gimnasio-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" alt="NORTE Entrenamiento" loading="lazy"></div>
+        <div class="body"><h3>NORTE Entrenamiento</h3><p>Minimalista, blanco y directo</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
+<section><div class="sec-head"><h2>Peluquería</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Servicios, equipo y cita a cualquier hora.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/claro-peluqueria/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Estudio Lúa" loading="lazy"></div>
+        <div class="body"><h3>Estudio Lúa</h3><p>Claro y tranquilo, tonos suaves</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/peluqueria-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80" alt="Noa Vidal" loading="lazy"></div>
+        <div class="body"><h3>Noa Vidal</h3><p>Editorial, como una revista de moda</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
+<section><div class="sec-head"><h2>Centro de estética</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Tratamientos, bonos y reserva sin interrumpir sesiones.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/claro-estetica/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=900&q=80" alt="Alma Serena" loading="lazy"></div>
+        <div class="body"><h3>Alma Serena</h3><p>Limpio y luminoso</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/estetica-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Calma Studio" loading="lazy"></div>
+        <div class="body"><h3>Calma Studio</h3><p>Lujo sereno, beige y dorado fino</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
+<section><div class="sec-head"><h2>Veterinaria</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Urgencias 24 h, planes de salud y cita online.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/claro-veterinaria/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Huella Feliz" loading="lazy"></div>
+        <div class="body"><h3>Huella Feliz</h3><p>Claro y amable</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/veterinaria-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=80" alt="Clínica O Castro" loading="lazy"></div>
+        <div class="body"><h3>Clínica O Castro</h3><p>Cálido y de barrio, formas redondas</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
+<section><div class="sec-head"><h2>Fisioterapia</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Especialidades, bonos y cita sin llamar.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/vivo-fisioterapia/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Movimiento Vivo" loading="lazy"></div>
+        <div class="body"><h3>Movimiento Vivo</h3><p>Color y energía, se lee de un vistazo</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/fisioterapia-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" alt="Fisio Ría" loading="lazy"></div>
+        <div class="body"><h3>Fisio Ría</h3><p>Sereno y clínico, mucho aire</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
+<section><div class="sec-head"><h2>Clínica dental</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Tratamientos, financiación clara y urgencias.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/vivo-dental/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Sonríe Vigo" loading="lazy"></div>
+        <div class="body"><h3>Sonríe Vigo</h3><p>Cercano y con color</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/dental-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Dental Atlántico" loading="lazy"></div>
+        <div class="body"><h3>Dental Atlántico</h3><p>Premium oscuro, azul noche y menta</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
+<section><div class="sec-head"><h2>Reformas</h2><span>2 estilos para elegir</span></div>
+    <p class="sec-note">Presupuesto online, plazos y garantía por escrito.</p><div class="grid"><a class="card" href="https://mixterminno.github.io/pagina-demo/demos/vivo-reformas/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Obra Clara" loading="lazy"></div>
+        <div class="body"><h3>Obra Clara</h3><p>Claro y directo, sin humo</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+<a class="card" href="https://mixterminno.github.io/pagina-demo/demos/reformas-2/">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Reformas Brais" loading="lazy"></div>
+        <div class="body"><h3>Reformas Brais</h3><p>Directo de obra, negro y naranja</p>
+        <span class="go">Probar esta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+</div></section>
   <div class="precio">
     <h2>Precio fundador para los 10 primeros</h2>
     <p>Estoy empezando y quiero negocios reales para enseñar. A cambio de tu opinión honesta, la instalación va incluida y el precio se te queda un año.</p>
