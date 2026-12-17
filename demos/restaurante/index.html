@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="La Brasa de la Ría, restaurante en Vigo. Brasa, marisco de la ría y cocina gallega con un toque moderno. Reserva tu mesa.">
+<meta name="color-scheme" content="light">
+<title>La Brasa de la Ría — Restaurante en Vigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     VERSIÓN C · Colorida y moderna
+     Fondo claro, bloques de color, tarjetas muy redondeadas,
+     botones tipo píldora y tipografía redondeada.
+     Los colores principales se cambian desde el objeto CONFIG
+     que hay al principio del script final de la página.
+     ============================================================ */
+  :root{
+    --principal:#FF6B4A;        /* coral (se sobrescribe desde CONFIG) */
+    --principal-suave:#FFE3D9;
+    --secundario:#0FB5B1;       /* turquesa (se sobrescribe desde CONFIG) */
+    --secundario-suave:#D7F5F3;
+    --morado:#7C5CFC;
+    --morado-suave:#EAE4FF;
+    --amarillo:#FFC53D;
+    --amarillo-suave:#FFF0CC;
+    --fondo:#FFFBF4;
+    --tinta:#2B2140;
+    --tinta-suave:#6E6486;
+    --blanco:#FFFFFF;
+    --sombra:0 18px 40px rgba(43,33,64,.12);
+    --sombra-suave:0 10px 26px rgba(43,33,64,.09);
+    --radio:30px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;
+    background:var(--fondo);
+    color:var(--tinta);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.fuente-titulo{font-family:'Nunito',sans-serif;line-height:1.12;letter-spacing:-.01em}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer;border:0}
+  .contenedor{width:min(100% - 40px,1180px);margin-inline:auto}
+  section{scroll-margin-top:96px}
+
+  /* ---------- Animación suave al hacer scroll ---------- */
+  .revelar{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.32,1)}
+  .revelar.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .revelar{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Botones píldora y chips ---------- */
+  .boton{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.95rem 1.9rem;border-radius:999px;
+    font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;
+    transition:transform .2s ease,box-shadow .2s ease;
+    box-shadow:0 12px 26px rgba(255,107,74,.35);
+  }
+  .boton:hover{transform:translateY(-3px) scale(1.02)}
+  .boton:active{transform:translateY(0) scale(.98)}
+  .boton-principal{background:var(--principal);color:#fff}
+  .boton-turquesa{background:var(--secundario);color:#fff;box-shadow:0 12px 26px rgba(15,181,177,.35)}
+  .boton-blanco{background:#fff;color:var(--tinta);box-shadow:var(--sombra-suave)}
+  .chip{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.42rem 1rem;border-radius:999px;
+    font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;
+  }
+  .chip-coral{background:var(--principal-suave);color:#C93E1D}
+  .chip-turquesa{background:var(--secundario-suave);color:#067A77}
+  .chip-morado{background:var(--morado-suave);color:#5338C9}
+  .chip-amarillo{background:var(--amarillo-suave);color:#9A6B00}
+
+  /* ---------- Cabecera ---------- */
+  .cabecera{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,251,244,.9);backdrop-filter:blur(14px);
+    border-bottom:3px solid var(--principal-suave);
+  }
+  .cabecera-interior{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .logo{display:flex;align-items:center;gap:.7rem;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.25rem}
+  .logo-icono{
+    width:48px;height:48px;border-radius:16px;flex:none;
+    display:grid;place-items:center;font-size:1.5rem;
+    background:linear-gradient(135deg,var(--principal),var(--amarillo));
+    box-shadow:0 10px 22px rgba(255,107,74,.35);
+    transform:rotate(-6deg);
+  }
+  .logo small{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:.72rem;color:var(--tinta-suave);letter-spacing:.08em;text-transform:uppercase}
+  .menu{display:flex;align-items:center;gap:.35rem}
+  .menu a{
+    padding:.55rem 1.05rem;border-radius:999px;
+    font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;color:var(--tinta-suave);
+    transition:background .2s,color .2s;
+  }
+  .menu a:hover{background:var(--secundario-suave);color:#067A77}
+  .menu .boton{padding:.65rem 1.5rem;margin-left:.5rem}
+  .boton-menu-movil{
+    display:none;width:48px;height:48px;border-radius:16px;
+    background:var(--principal-suave);color:#C93E1D;font-size:1.4rem;font-weight:900;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:3.2rem 0 4.5rem;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);z-index:0}
+  .hero::before{width:460px;height:460px;background:var(--principal-suave);top:-190px;right:-120px}
+  .hero::after{width:340px;height:340px;background:var(--secundario-suave);bottom:-170px;left:-110px}
+  .hero-rejilla{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.6vw,4.1rem);font-weight:900;margin:1.1rem 0 1rem}
+  .hero h1 .resaltado{color:var(--principal);position:relative;white-space:nowrap}
+  .hero h1 .resaltado::after{
+    content:"";position:absolute;left:0;right:0;bottom:.06em;height:.32em;z-index:-1;
+    background:var(--amarillo-suave);border-radius:999px;
+  }
+  .hero p{font-size:1.12rem;color:var(--tinta-suave);max-width:32rem}
+  .hero-acciones{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.9rem}
+  .hero-datos{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+  .hero-foto{position:relative}
+  .hero-foto img{
+    width:100%;height:520px;object-fit:cover;
+    border-radius:44px;box-shadow:var(--sombra);
+    border:8px solid #fff;transform:rotate(2deg);
+  }
+  .hero-tarjeta-flotante{
+    position:absolute;left:-26px;bottom:34px;
+    background:#fff;border-radius:24px;box-shadow:var(--sombra);
+    padding:1rem 1.3rem;display:flex;align-items:center;gap:.9rem;
+    animation:flotar 4.5s ease-in-out infinite;
+  }
+  .hero-tarjeta-flotante .estrellas{color:var(--amarillo);font-size:1.05rem;letter-spacing:.1em}
+  .hero-tarjeta-flotante strong{font-family:'Nunito',sans-serif;font-size:1.05rem}
+  .hero-tarjeta-flotante span{display:block;font-size:.82rem;color:var(--tinta-suave)}
+  .hero-globo{
+    position:absolute;top:-18px;right:22px;z-index:2;
+    background:var(--secundario);color:#fff;
+    font-family:'Nunito',sans-serif;font-weight:900;
+    padding:.7rem 1.3rem;border-radius:999px;transform:rotate(5deg);
+    box-shadow:0 14px 28px rgba(15,181,177,.4);
+  }
+  @keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  /* ---------- Secciones genéricas ---------- */
+  .seccion{padding:4.6rem 0}
+  .seccion-cabecera{text-align:center;max-width:40rem;margin:0 auto 2.8rem}
+  .seccion-cabecera h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;margin:.9rem 0 .7rem}
+  .seccion-cabecera p{color:var(--tinta-suave)}
+
+  /* ---------- Sobre nosotros (bloque turquesa) ---------- */
+  .sobre{background:linear-gradient(135deg,var(--secundario),#0A8F9E);color:#fff;border-radius:56px;margin:0 14px}
+  .sobre-rejilla{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .sobre h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;margin:.9rem 0 1rem}
+  .sobre p{color:rgba(255,255,255,.92)}
+  .sobre .chip{background:rgba(255,255,255,.22);color:#fff}
+  .sobre-lista{display:grid;gap:.8rem;margin-top:1.6rem}
+  .sobre-lista li{
+    list-style:none;display:flex;gap:.8rem;align-items:flex-start;
+    background:rgba(255,255,255,.14);border-radius:20px;padding:.9rem 1.1rem;
+    font-weight:500;
+  }
+  .sobre-foto img{width:100%;height:430px;object-fit:cover;border-radius:40px;border:8px solid rgba(255,255,255,.35);transform:rotate(-2deg)}
+
+  /* ---------- Platos / servicios ---------- */
+  .platos-rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .plato{
+    background:#fff;border-radius:var(--radio);padding:1.9rem 1.7rem;
+    box-shadow:var(--sombra-suave);position:relative;overflow:hidden;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .plato:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:var(--sombra)}
+  .plato::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--color-tarjeta,var(--principal))}
+  .plato-icono{
+    width:60px;height:60px;border-radius:20px;display:grid;place-items:center;
+    font-size:1.8rem;background:var(--color-suave,var(--principal-suave));margin-bottom:1.1rem;
+  }
+  .plato h3{font-size:1.3rem;font-weight:900;margin-bottom:.45rem}
+  .plato p{color:var(--tinta-suave);font-size:.96rem;min-height:4.6em}
+  .plato-pie{display:flex;align-items:center;justify-content:space-between;margin-top:1.3rem}
+  .plato-precio{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.55rem;color:var(--color-tarjeta,var(--principal))}
+  .plato-precio small{font-size:.8rem;font-weight:700;color:var(--tinta-suave)}
+
+  /* ---------- Galería ---------- */
+  .galeria-fondo{background:var(--morado-suave);border-radius:56px;margin:0 14px}
+  .galeria-rejilla{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:1.1rem}
+  .galeria-rejilla figure{border-radius:28px;overflow:hidden;box-shadow:var(--sombra-suave);position:relative}
+  .galeria-rejilla figure:first-child{grid-column:span 2;grid-row:span 2}
+  .galeria-rejilla img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .galeria-rejilla figure:hover img{transform:scale(1.08) rotate(1deg)}
+  .galeria-rejilla figcaption{
+    position:absolute;left:14px;bottom:14px;
+    background:rgba(255,255,255,.92);border-radius:999px;
+    padding:.35rem 1rem;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;
+  }
+
+  /* ---------- Opiniones ---------- */
+  .opiniones-rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .opinion{
+    background:#fff;border-radius:var(--radio);padding:2rem 1.8rem;
+    box-shadow:var(--sombra-suave);transition:transform .25s ease;
+  }
+  .opinion:hover{transform:translateY(-6px)}
+  .opinion .estrellas{color:var(--amarillo);font-size:1.25rem;letter-spacing:.18em}
+  .opinion p{margin:1rem 0 1.4rem;color:var(--tinta-suave)}
+  .opinion-persona{display:flex;align-items:center;gap:.85rem}
+  .opinion-avatar{
+    width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-family:'Nunito',sans-serif;font-weight:900;color:#fff;font-size:1.15rem;
+    background:var(--color-tarjeta,var(--principal));
+  }
+  .opinion-persona strong{font-family:'Nunito',sans-serif}
+  .opinion-persona span{display:block;font-size:.82rem;color:var(--tinta-suave)}
+
+  /* ---------- Reserva ---------- */
+  .reserva-bloque{
+    background:linear-gradient(135deg,var(--principal),#FF8A3D);
+    border-radius:56px;padding:3.4rem;color:#fff;box-shadow:0 30px 60px rgba(255,107,74,.35);
+  }
+  .reserva-rejilla{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+  .reserva-bloque h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;margin:.9rem 0 1rem}
+  .reserva-bloque .chip{background:rgba(255,255,255,.24);color:#fff}
+  .reserva-bloque p{color:rgba(255,255,255,.94)}
+  .reserva-datos{display:grid;gap:.8rem;margin-top:1.8rem}
+  .reserva-datos li{list-style:none;display:flex;gap:.8rem;align-items:center;background:rgba(255,255,255,.16);border-radius:20px;padding:.85rem 1.1rem;font-weight:500}
+  .formulario{background:#fff;border-radius:36px;padding:2.1rem;color:var(--tinta);box-shadow:var(--sombra)}
+  .formulario h3{font-size:1.4rem;font-weight:900;margin-bottom:1.3rem}
+  .campo{margin-bottom:1.05rem}
+  .campo label{display:block;font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;margin-bottom:.4rem}
+  .campo input,.campo select,.campo textarea{
+    width:100%;padding:.9rem 1.15rem;border-radius:18px;
+    border:2.5px solid #F0E7DA;background:#FFFCF7;color:var(--tinta);
+    transition:border-color .2s,box-shadow .2s;appearance:none;
+  }
+  .campo textarea{resize:vertical;min-height:96px}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{
+    outline:none;border-color:var(--secundario);box-shadow:0 0 0 5px var(--secundario-suave);
+  }
+  .formulario .boton{width:100%;justify-content:center;font-size:1.05rem}
+  .aviso-demo{
+    display:none;margin-top:1.1rem;border-radius:20px;padding:1rem 1.2rem;
+    background:var(--amarillo-suave);color:#7A5500;font-weight:600;font-size:.94rem;
+    border:2px dashed var(--amarillo);
+  }
+  .aviso-demo.mostrar{display:block}
+
+  /* ---------- Franja comercial / planes ---------- */
+  .planes-fondo{background:var(--tinta);color:#fff;border-radius:56px;margin:0 14px}
+  .planes-fondo .seccion-cabecera p{color:rgba(255,255,255,.75)}
+  .planes-rejilla{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;max-width:880px;margin:0 auto}
+  .plan{
+    background:rgba(255,255,255,.07);border:2.5px solid rgba(255,255,255,.14);
+    border-radius:36px;padding:2.2rem;position:relative;
+    transition:transform .25s ease;
+  }
+  .plan:hover{transform:translateY(-6px)}
+  .plan-destacado{background:#fff;color:var(--tinta);border-color:var(--amarillo);box-shadow:0 26px 50px rgba(0,0,0,.35)}
+  .plan-etiqueta{
+    position:absolute;top:-16px;right:26px;transform:rotate(3deg);
+    background:var(--amarillo);color:#5C4000;
+    font-family:'Nunito',sans-serif;font-weight:900;font-size:.85rem;
+    padding:.45rem 1.1rem;border-radius:999px;
+  }
+  .plan h3{font-size:1.45rem;font-weight:900}
+  .plan-precio{font-family:'Nunito',sans-serif;font-weight:900;font-size:3rem;margin:.6rem 0 .2rem}
+  .plan-precio small{font-size:1rem;font-weight:700;opacity:.65}
+  .plan ul{display:grid;gap:.6rem;margin:1.4rem 0 1.8rem}
+  .plan li{list-style:none;display:flex;gap:.6rem;font-size:.96rem}
+  .plan .boton{width:100%;justify-content:center}
+  .planes-nota{text-align:center;max-width:44rem;margin:2.2rem auto 0;color:rgba(255,255,255,.78);font-size:.96rem}
+  .contacto-adri{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem;margin-top:1.8rem;
+  }
+  .contacto-adri a{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.7rem;border-radius:999px;
+    font-family:'Nunito',sans-serif;font-weight:800;
+    transition:transform .2s ease;
+  }
+  .contacto-adri a:hover{transform:translateY(-3px) scale(1.03)}
+  .contacto-whatsapp{background:#25D366;color:#083B1D;box-shadow:0 14px 28px rgba(37,211,102,.35)}
+  .contacto-correo{background:#fff;color:var(--tinta)}
+  .contacto-instagram{background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);color:#fff}
+
+  /* ---------- Pie ---------- */
+  .pie{padding:3.2rem 0 2.4rem;text-align:center}
+  .pie .logo{justify-content:center;margin-bottom:.8rem}
+  .pie p{color:var(--tinta-suave);font-size:.94rem}
+  .pie-enlaces{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:1.2rem 0}
+  .pie-enlaces a{padding:.45rem 1rem;border-radius:999px;font-family:'Nunito',sans-serif;font-weight:800;color:var(--tinta-suave)}
+  .pie-enlaces a:hover{background:var(--principal-suave);color:#C93E1D}
+
+  /* ---------- Tablet ---------- */
+  @media (max-width:980px){
+    .hero-rejilla,.sobre-rejilla,.reserva-rejilla{grid-template-columns:1fr}
+    .hero-foto img{height:400px}
+    .sobre-foto img{height:340px}
+    .platos-rejilla,.opiniones-rejilla{grid-template-columns:repeat(2,1fr)}
+    .galeria-rejilla{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+    .reserva-bloque{padding:2.4rem 1.8rem}
+  }
+  /* ---------- Móvil ---------- */
+  @media (max-width:680px){
+    .contenedor{width:min(100% - 32px,1180px)}
+    .menu{
+      display:none;position:absolute;top:calc(100% + 8px);left:16px;right:16px;
+      flex-direction:column;align-items:stretch;gap:.3rem;
+      background:#fff;border-radius:26px;box-shadow:var(--sombra);padding:1rem;
+    }
+    .menu.abierto{display:flex}
+    .menu a{padding:.8rem 1.1rem}
+    .menu .boton{margin:.4rem 0 0;justify-content:center}
+    .boton-menu-movil{display:grid;place-items:center}
+    .logo{font-size:1.08rem}
+    .hero{padding-top:2rem}
+    .hero-foto img{height:320px;border-radius:34px}
+    .hero-tarjeta-flotante{left:10px;bottom:16px;padding:.8rem 1rem}
+    .platos-rejilla,.opiniones-rejilla,.planes-rejilla{grid-template-columns:1fr}
+    .plato p{min-height:0}
+    .galeria-rejilla{grid-auto-rows:160px}
+    .sobre,.galeria-fondo,.planes-fondo{border-radius:38px;margin:0 8px}
+    .reserva-bloque{border-radius:38px;padding:2rem 1.2rem}
+    .formulario{padding:1.6rem 1.25rem;border-radius:28px}
+    .seccion{padding:3.4rem 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= CABECERA ================= -->
+<header class="cabecera">
+  <div class="contenedor cabecera-interior">
+    <a class="logo" href="#inicio" aria-label="Ir al inicio">
+      <span class="logo-icono" aria-hidden="true">🔥</span>
+      <span><span data-config="nombre">La Brasa de la Ría</span>
+      <small><span data-config="ciudad">Vigo</span> · Restaurante</small></span>
+    </a>
+    <button class="boton-menu-movil" id="botonMenu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="menu" id="menuPrincipal" aria-label="Menú principal">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#carta">Carta</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#planes">Tu web</a>
+      <a class="boton boton-principal" href="#reserva">Reservar mesa</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="contenedor hero-rejilla">
+      <div class="revelar visible">
+        <span class="chip chip-coral">🍽️ <span data-config="eslogan">Brasa, ría y buen rollo</span></span>
+        <h1 id="titularHero">Sabor a brasa, <span class="resaltado">olor a ría</span></h1>
+        <p id="subtituloHero">En pleno corazón de Vigo asamos pescados y carnes a fuego lento, con producto de la lonja y de la huerta gallega. Ven con hambre, sal con una sonrisa.</p>
+        <div class="hero-acciones">
+          <a class="boton boton-principal" href="#reserva">📅 Reservar mesa</a>
+          <a class="boton boton-blanco" href="#carta">Ver la carta ↓</a>
+        </div>
+        <div class="hero-datos">
+          <span class="chip chip-turquesa">📍 <span data-config="ciudad">Vigo</span></span>
+          <span class="chip chip-morado">🕐 <span id="horarioHero">Mar–Dom · 13:00–23:30</span></span>
+          <span class="chip chip-amarillo">⭐ 4,9 · 312 reseñas</span>
+        </div>
+      </div>
+      <div class="hero-foto revelar visible">
+        <span class="hero-globo">¡Terraza abierta! ☀️</span>
+        <img id="fotoHero" src="" alt="Interior acogedor del restaurante con mesas preparadas">
+        <div class="hero-tarjeta-flotante">
+          <span style="font-size:2rem" aria-hidden="true">🦐</span>
+          <div>
+            <span class="estrellas" aria-hidden="true">★★★★★</span>
+            <strong>«El mejor pulpo de Vigo»</strong>
+            <span>— Opinión de una clienta</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOBRE NOSOTROS ================= -->
+  <section class="seccion sobre" id="nosotros">
+    <div class="contenedor sobre-rejilla">
+      <div class="revelar">
+        <span class="chip">💙 Nuestra historia</span>
+        <h2>Una familia, una brasa y la ría de fondo</h2>
+        <p id="textoNosotros">Abrimos en 2012 con una idea sencilla: cocinar lo que nos gusta comer. Cada mañana bajamos a la lonja, elegimos el pescado del día y lo asamos sobre brasas de encina, como se ha hecho siempre en Galicia, pero con un toque alegre y moderno.</p>
+        <ul class="sobre-lista">
+          <li>🐟 <span><strong>Pescado de la lonja</strong> cada mañana, sin intermediarios.</span></li>
+          <li>🥩 <span><strong>Carne gallega madurada</strong> y asada al punto que tú elijas.</span></li>
+          <li>🌱 <span><strong>Huerta de proximidad</strong> y opciones vegetarianas de verdad.</span></li>
+        </ul>
+      </div>
+      <div class="sobre-foto revelar">
+        <img id="fotoNosotros" src="" alt="Plato a la brasa servido en la mesa">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CARTA / SERVICIOS ================= -->
+  <section class="seccion" id="carta">
+    <div class="contenedor">
+      <div class="seccion-cabecera revelar">
+        <span class="chip chip-coral">🍴 Nuestra carta</span>
+        <h2>Platos que enamoran</h2>
+        <p>Una selección de favoritos de la casa. Precios con IVA incluido, pan y sonrisa también.</p>
+      </div>
+      <div class="platos-rejilla" id="rejillaPlatos"><!-- Los platos se pintan desde CONFIG.servicios --></div>
+    </div>
+  </section>
+
+  <!-- ================= GALERÍA ================= -->
+  <section class="seccion galeria-fondo" id="galeria">
+    <div class="contenedor">
+      <div class="seccion-cabecera revelar">
+        <span class="chip chip-morado">📸 Galería</span>
+        <h2>Así se ve (y se saborea) aquí</h2>
+        <p>Un vistazo a nuestra sala, la terraza y algunos platos recién salidos de la brasa.</p>
+      </div>
+      <div class="galeria-rejilla" id="rejillaGaleria"><!-- Las fotos se pintan desde CONFIG.fotos.galeria --></div>
+    </div>
+  </section>
+
+  <!-- ================= OPINIONES ================= -->
+  <section class="seccion" id="opiniones">
+    <div class="contenedor">
+      <div class="seccion-cabecera revelar">
+        <span class="chip chip-amarillo">⭐ Opiniones</span>
+        <h2>Lo que dice la gente</h2>
+        <p>Clientes de Vigo y de fuera que ya han probado la casa.</p>
+      </div>
+      <div class="opiniones-rejilla" id="rejillaOpiniones"><!-- Las opiniones se pintan desde CONFIG.opiniones --></div>
+    </div>
+  </section>
+
+  <!-- ================= RESERVA ================= -->
+  <section class="seccion" id="reserva" style="padding-top:1rem">
+    <div class="contenedor">
+      <div class="reserva-bloque revelar">
+        <div class="reserva-rejilla">
+          <div>
+            <span class="chip">📅 Reserva tu mesa</span>
+            <h2>¿Te guardamos sitio junto a la ventana?</h2>
+            <p>Rellena el formulario y te confirmamos la mesa en cuanto podamos. Para grupos de más de 8 personas, mejor llámanos y lo organizamos a tu medida.</p>
+            <ul class="reserva-datos">
+              <li>📍 <span id="direccionReserva">Rúa do Porto 12, Vigo</span></li>
+              <li>📞 <a id="telefonoReserva" href="tel:+34986000000">986 00 00 00</a></li>
+              <li>🕐 <span id="horarioReserva">Martes a domingo · 13:00–16:00 y 20:00–23:30</span></li>
+            </ul>
+          </div>
+          <form class="formulario" id="formularioReserva" novalidate>
+            <h3>Pide tu mesa 🎉</h3>
+            <div class="campo">
+              <label for="campoNombre">Tu nombre</label>
+              <input id="campoNombre" name="nombre" type="text" placeholder="Ej.: Lucía Fernández" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="campoContacto">Teléfono o correo de contacto</label>
+              <input id="campoContacto" name="contacto" type="text" placeholder="Ej.: 600 123 456" autocomplete="tel" required>
+            </div>
+            <div class="campo">
+              <label for="campoServicio">Servicio / mesa</label>
+              <select id="campoServicio" name="servicio" required>
+                <option value="">Elige una opción…</option>
+                <option>Mesa interior (2 personas)</option>
+                <option>Mesa interior (4 personas)</option>
+                <option>Mesa en terraza</option>
+                <option>Menú degustación de la casa</option>
+                <option>Grupo / celebración</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="campoFecha">Fecha y hora</label>
+              <input id="campoFecha" name="fecha" type="datetime-local" required>
+            </div>
+            <div class="campo">
+              <label for="campoMensaje">Mensaje (alergias, trona, cumpleaños…)</label>
+              <textarea id="campoMensaje" name="mensaje" placeholder="Cuéntanos lo que necesites"></textarea>
+            </div>
+            <button class="boton boton-turquesa" type="submit">Enviar reserva →</button>
+            <p class="aviso-demo" id="avisoDemo" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FRANJA COMERCIAL / PLANES ================= -->
+  <section class="seccion planes-fondo" id="planes">
+    <div class="contenedor">
+      <div class="seccion-cabecera revelar">
+        <span class="chip chip-amarillo">🚀 ¿Tienes un negocio?</span>
+        <h2>Una web como esta para tu negocio</h2>
+        <p>Esta página es un ejemplo. La tuya puede estar lista en pocos días, con tus fotos, tu carta o tus servicios y tu botón de reserva o WhatsApp.</p>
+      </div>
+
+      <div class="planes-rejilla">
+        <article class="plan revelar">
+          <h3>Plan Esencial</h3>
+          <p class="plan-precio">15 €<small>/mes + IVA</small></p>
+          <p>Precio fundador para los 10 primeros negocios, durante 12 meses.</p>
+          <ul>
+            <li>✅ Página web completa y adaptada a móvil</li>
+            <li>✅ Tus servicios, precios y fotos</li>
+            <li>✅ Botón de WhatsApp y cómo llegar</li>
+            <li>✅ Instalación incluida</li>
+          </ul>
+          <a class="boton boton-turquesa" href="https://wa.me/34678026291?text=Hola%20Adri%2C%20quiero%20el%20plan%20Esencial%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero el Esencial</a>
+        </article>
+
+        <article class="plan plan-destacado revelar">
+          <span class="plan-etiqueta">⭐ El favorito</span>
+          <h3>Plan Pro</h3>
+          <p class="plan-precio">20 €<small>/mes + IVA</small></p>
+          <p>Precio fundador para los 10 primeros negocios, durante 12 meses.</p>
+          <ul>
+            <li>✅ Todo lo del plan Esencial</li>
+            <li>✅ Formulario de reservas o citas</li>
+            <li>✅ Galería y opiniones de clientes</li>
+            <li>✅ Cambios de textos y precios incluidos</li>
+          </ul>
+          <a class="boton boton-principal" href="https://wa.me/34678026291?text=Hola%20Adri%2C%20quiero%20el%20plan%20Pro%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero el Pro</a>
+        </article>
+      </div>
+
+      <p class="planes-nota revelar">
+        Precio fundador para los <strong>10 primeros negocios</strong> durante <strong>12 meses</strong>.
+        Instalación incluida a cambio de tu opinión sincera. <strong>Sin permanencia</strong>: si no te convence, lo dejas cuando quieras.
+      </p>
+
+      <div class="contacto-adri revelar">
+        <a class="contacto-whatsapp" href="https://wa.me/34678026291" target="_blank" rel="noopener">💬 WhatsApp · 678 026 291</a>
+        <a class="contacto-correo" href="mailto:adrianalvareztaboada23@gmail.com">✉️ adrianalvareztaboada23@gmail.com</a>
+        <a class="contacto-instagram" href="https://www.instagram.com/mixter.minne/" target="_blank" rel="noopener">📷 Instagram · @mixter.minne</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= PIE ================= -->
+<footer class="pie">
+  <div class="contenedor">
+    <a class="logo" href="#inicio">
+      <span class="logo-icono" aria-hidden="true">🔥</span>
+      <span data-config="nombre">La Brasa de la Ría</span>
+    </a>
+    <p><span data-config="eslogan">Brasa, ría y buen rollo</span> · <span id="direccionPie">Rúa do Porto 12, Vigo</span></p>
+    <nav class="pie-enlaces" aria-label="Enlaces del pie">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#carta">Carta</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#reserva">Reservar</a>
+      <a href="#planes">Tu web</a>
+    </nav>
+    <p>© <span id="anioActual"></span> <span data-config="nombre">La Brasa de la Ría</span> · <span data-config="ciudad">Vigo</span></p>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   CONFIG · TODO LO EDITABLE DE LA PÁGINA ESTÁ AQUÍ
+   ----------------------------------------------------------------
+   Para adaptar esta web a otro negocio solo hay que cambiar los
+   valores de este objeto: nombre, ciudad, colores, textos,
+   servicios, opiniones y fotos. El resto de la página se
+   construye sola a partir de estos datos.
+   ================================================================ */
+const CONFIG = {
+
+  /* --- Datos básicos del negocio --- */
+  nombre: "La Brasa de la Ría",          // Nombre que se ve en la cabecera, el pie y el título
+  ciudad: "Vigo",                        // Ciudad del negocio
+  eslogan: "Brasa, ría y buen rollo",    // Frase corta junto al logo y en el pie
+  direccion: "Rúa do Porto 12, Vigo",    // Dirección que se muestra en reserva y pie
+  horario: "Martes a domingo · 13:00–16:00 y 20:00–23:30",
+  horarioCorto: "Mar–Dom · 13:00–23:30",
+
+  /* --- Colores de la página (se aplican como variables CSS) --- */
+  colorPrincipal: "#FF6B4A",             // Coral: botones, precios y destacados
+  colorPrincipalSuave: "#FFE3D9",        // Fondo suave del color principal
+  colorSecundario: "#0FB5B1",            // Turquesa: bloque de historia y acentos
+  colorSecundarioSuave: "#D7F5F3",       // Fondo suave del color secundario
+
+  /* --- Contacto del negocio de ejemplo --- */
+  telefono: "986 00 00 00",              // Teléfono visible del restaurante
+  whatsapp: "34678026291",               // WhatsApp de Adri (sin + ni espacios)
+  email: "adrianalvareztaboada23@gmail.com",
+  instagram: "@mixter.minne",
+
+  /* --- Textos principales --- */
+  textos: {
+    // El titular admite <span class="resaltado">…</span> para resaltar una parte en color.
+    titularHero: 'Sabor a brasa, <span class="resaltado">olor a ría</span>',
+    subtituloHero: "En pleno corazón de Vigo asamos pescados y carnes a fuego lento, con producto de la lonja y de la huerta gallega. Ven con hambre, sal con una sonrisa.",
+    sobreNosotros: "Abrimos en 2012 con una idea sencilla: cocinar lo que nos gusta comer. Cada mañana bajamos a la lonja, elegimos el pescado del día y lo asamos sobre brasas de encina, como se ha hecho siempre en Galicia, pero con un toque alegre y moderno."
+  },
+
+  /* --- Servicios / platos de la carta (nombre, descripción y precio) --- */
+  servicios: [
+    { icono: "🐙", nombre: "Pulpo á feira",            descripcion: "Pulpo cocido en su punto, cachelos, pimentón de la Vera y aceite de oliva virgen extra.", precio: "18 €", etiqueta: "El clásico" },
+    { icono: "🦐", nombre: "Mariscada de la ría",      descripcion: "Cigalas, gambas, mejillones y almejas de la ría, al vapor y a la plancha. Para compartir.", precio: "42 €", etiqueta: "Para 2" },
+    { icono: "🥩", nombre: "Chuletón gallego a la brasa", descripcion: "Vaca gallega madurada 30 días, asada sobre encina y terminada con sal en escamas.", precio: "38 €", etiqueta: "De la casa" },
+    { icono: "🐟", nombre: "Lubina a la espalda",      descripcion: "Lubina salvaje de la lonja con refrito de ajo, guindilla y un chorro de vinagre de Jerez.", precio: "24 €", etiqueta: "Del día" },
+    { icono: "🍚", nombre: "Arroz caldoso de bogavante", descripcion: "Arroz meloso con bogavante gallego y fumet casero. Mínimo dos personas, merece la espera.", precio: "29 €", etiqueta: "Por persona" },
+    { icono: "🍰", nombre: "Tarta de queso al horno",  descripcion: "Cremosa, con queso de Arzúa y mermelada de frutos rojos. El final feliz de la comida.", precio: "7 €",  etiqueta: "Postre" }
+  ],
+
+  /* --- Opiniones de clientes (nombre, texto y estrellas de 1 a 5) --- */
+  opiniones: [
+    { nombre: "Lucía Fernández", detalle: "Vigo · Cena en pareja",   texto: "El pulpo estaba espectacular y el trato, de diez. Reservamos por la web en un minuto y nos guardaron la mesa junto a la ventana.", estrellas: 5 },
+    { nombre: "Marcos Souto",    detalle: "A Coruña · Comida familiar", texto: "Fuimos ocho con niños y todo facilísimo. El chuletón a la brasa es de otro nivel y la tarta de queso, obligatoria.", estrellas: 5 },
+    { nombre: "Ana Belén Roca",  detalle: "Madrid · Escapada a Galicia", texto: "Nos lo recomendaron y acertaron de pleno. Producto fresquísimo, terraza preciosa y precios muy razonables para la calidad.", estrellas: 5 }
+  ],
+
+  /* --- Fotos (enlaces de Unsplash; cambia la URL y listo) --- */
+  fotos: {
+    hero: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
+    nosotros: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80",
+    galeria: [
+      { url: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80", pie: "Nuestra sala" },
+      { url: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80", pie: "A la brasa" },
+      { url: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80", pie: "Plato del día" },
+      { url: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80", pie: "Mesa para dos" },
+      { url: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80", pie: "La barra" }
+    ]
+  }
+};
+
+/* ================================================================
+   A partir de aquí la página se construye sola desde CONFIG.
+   No hace falta tocar nada de abajo para cambiar el negocio.
+   ================================================================ */
+(function construirPagina() {
+  "use strict";
+
+  /* Colores: se pasan a variables CSS */
+  const raiz = document.documentElement.style;
+  raiz.setProperty("--principal", CONFIG.colorPrincipal);
+  raiz.setProperty("--principal-suave", CONFIG.colorPrincipalSuave);
+  raiz.setProperty("--secundario", CONFIG.colorSecundario);
+  raiz.setProperty("--secundario-suave", CONFIG.colorSecundarioSuave);
+
+  /* Nombre, ciudad y eslogan en todos los sitios marcados */
+  document.title = CONFIG.nombre + " — Restaurante en " + CONFIG.ciudad;
+  document.querySelectorAll('[data-config="nombre"]').forEach(el => el.textContent = CONFIG.nombre);
+  document.querySelectorAll('[data-config="ciudad"]').forEach(el => el.textContent = CONFIG.ciudad);
+  document.querySelectorAll('[data-config="eslogan"]').forEach(el => el.textContent = CONFIG.eslogan);
+
+  /* Textos principales */
+  document.getElementById("titularHero").innerHTML = CONFIG.textos.titularHero;
+  document.getElementById("subtituloHero").textContent = CONFIG.textos.subtituloHero;
+  document.getElementById("textoNosotros").textContent = CONFIG.textos.sobreNosotros;
+
+  /* Datos prácticos */
+  document.getElementById("horarioHero").textContent = CONFIG.horarioCorto;
+  document.getElementById("horarioReserva").textContent = CONFIG.horario;
+  document.getElementById("direccionReserva").textContent = CONFIG.direccion;
+  document.getElementById("direccionPie").textContent = CONFIG.direccion;
+  const enlaceTelefono = document.getElementById("telefonoReserva");
+  enlaceTelefono.textContent = CONFIG.telefono;
+  enlaceTelefono.href = "tel:+34" + CONFIG.telefono.replace(/\D/g, "");
+
+  /* Fotos principales */
+  document.getElementById("fotoHero").src = CONFIG.fotos.hero;
+  document.getElementById("fotoNosotros").src = CONFIG.fotos.nosotros;
+
+  /* Paleta rotativa para tarjetas y avatares */
+  const paleta = [
+    { color: "var(--principal)",  suave: "var(--principal-suave)" },
+    { color: "var(--secundario)", suave: "var(--secundario-suave)" },
+    { color: "var(--morado)",     suave: "var(--morado-suave)" },
+    { color: "#E8A100",           suave: "var(--amarillo-suave)" }
+  ];
+
+  /* Servicios / platos */
+  document.getElementById("rejillaPlatos").innerHTML = CONFIG.servicios.map((servicio, i) => {
+    const tono = paleta[i % paleta.length];
+    return `
+      <article class="plato revelar" style="--color-tarjeta:${tono.color};--color-suave:${tono.suave}">
+        <div class="plato-icono" aria-hidden="true">${servicio.icono || "🍽️"}</div>
+        <h3>${servicio.nombre}</h3>
+        <p>${servicio.descripcion}</p>
+        <div class="plato-pie">
+          <span class="plato-precio">${servicio.precio}</span>
+          ${servicio.etiqueta ? `<span class="chip" style="background:${tono.suave}">${servicio.etiqueta}</span>` : ""}
+        </div>
+      </article>`;
+  }).join("");
+
+  /* Galería */
+  document.getElementById("rejillaGaleria").innerHTML = CONFIG.fotos.galeria.map(foto => `
+    <figure class="revelar">
+      <img src="${foto.url}" alt="${foto.pie || "Foto del restaurante"}" loading="lazy">
+      ${foto.pie ? `<figcaption>${foto.pie}</figcaption>` : ""}
+    </figure>`).join("");
+
+  /* Opiniones */
+  document.getElementById("rejillaOpiniones").innerHTML = CONFIG.opiniones.map((opinion, i) => {
+    const tono = paleta[i % paleta.length];
+    const estrellas = "★".repeat(opinion.estrellas) + "☆".repeat(Math.max(0, 5 - opinion.estrellas));
+    return `
+      <article class="opinion revelar" style="--color-tarjeta:${tono.color}">
+        <div class="estrellas" aria-label="${opinion.estrellas} de 5 estrellas">${estrellas}</div>
+        <p>«${opinion.texto}»</p>
+        <div class="opinion-persona">
+          <span class="opinion-avatar" aria-hidden="true">${opinion.nombre.trim().charAt(0)}</span>
+          <div><strong>${opinion.nombre}</strong><span>${opinion.detalle || ""}</span></div>
+        </div>
+      </article>`;
+  }).join("");
+
+  /* Año del pie */
+  document.getElementById("anioActual").textContent = new Date().getFullYear();
+
+  /* Menú móvil */
+  const botonMenu = document.getElementById("botonMenu");
+  const menu = document.getElementById("menuPrincipal");
+  botonMenu.addEventListener("click", () => {
+    const abierto = menu.classList.toggle("abierto");
+    botonMenu.setAttribute("aria-expanded", abierto);
+    botonMenu.textContent = abierto ? "✕" : "☰";
+  });
+  menu.querySelectorAll("a").forEach(enlace => enlace.addEventListener("click", () => {
+    menu.classList.remove("abierto");
+    botonMenu.setAttribute("aria-expanded", "false");
+    botonMenu.textContent = "☰";
+  }));
+
+  /* Animaciones suaves al hacer scroll */
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(entrada => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add("visible");
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".revelar:not(.visible)").forEach(el => observador.observe(el));
+
+  /* Formulario de reserva: es una demostración, no envía nada */
+  document.getElementById("formularioReserva").addEventListener("submit", evento => {
+    evento.preventDefault();
+    const formulario = evento.target;
+    const aviso = document.getElementById("avisoDemo");
+    if (!formulario.checkValidity()) {
+      formulario.reportValidity();
+      return;
+    }
+    const nombre = document.getElementById("campoNombre").value.trim().split(" ")[0];
+    aviso.textContent = "¡Gracias" + (nombre ? ", " + nombre : "") + "! Esto es una demo: tu reserva no se ha enviado ni se ha guardado en ningún sitio. En la web real de tu negocio, este formulario llegaría directamente a tu correo o a tu WhatsApp.";
+    aviso.classList.add("mostrar");
+    aviso.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+})();
+</script>
+</body>
+</html>

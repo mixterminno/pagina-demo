@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudio Lúa — Peluquería en Vigo</title>
+<meta name="description" content="Peluquería en Vigo: corte, color y cuidado del cabello con cita previa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --principal:#7a8b6f;
+    --principal-oscuro:#5c6d54;
+    --fondo:#faf7f1;
+    --fondo-2:#f3ede2;
+    --texto:#2e2b26;
+    --texto-suave:#6f6a60;
+    --linea:#e3dccf;
+    --blanco:#fffdf9;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Inter",-apple-system,"Segoe UI",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--fondo);color:var(--texto);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .contenedor{width:min(1180px,92%);margin:0 auto}
+  .etiqueta{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--principal-oscuro);font-weight:500}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12}
+  h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:.55rem 0 1rem}
+  h2 em{font-style:italic;color:var(--principal-oscuro)}
+  .seccion{padding:clamp(4.5rem,9vw,7.5rem) 0}
+  .cabecera-seccion{max-width:640px;margin-bottom:3rem}
+  .cabecera-seccion p{color:var(--texto-suave)}
+
+  /* Aparición suave al hacer scroll */
+  .revelar{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .revelar.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .revelar{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* Cabecera */
+  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+  .barra{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.05rem 0}
+  .marca{font-family:var(--serif);font-size:1.45rem;letter-spacing:.01em;white-space:nowrap}
+  .marca span{color:var(--principal-oscuro);font-style:italic}
+  nav{display:flex;gap:2.1rem;font-size:.86rem;letter-spacing:.06em}
+  nav a{color:var(--texto-suave);padding:.25rem 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+  nav a:hover{color:var(--texto);border-color:var(--principal)}
+  .boton{display:inline-block;background:var(--principal);color:#fff;border:1px solid var(--principal);border-radius:999px;padding:.85rem 1.9rem;font-size:.88rem;font-weight:500;letter-spacing:.05em;cursor:pointer;transition:background .3s,color .3s;font-family:var(--sans)}
+  .boton:hover{background:var(--principal-oscuro);border-color:var(--principal-oscuro)}
+  .boton-linea{background:transparent;color:var(--texto);border-color:var(--texto-suave)}
+  .boton-linea:hover{background:transparent;color:var(--principal-oscuro);border-color:var(--principal)}
+  .boton-cabecera{padding:.6rem 1.4rem}
+
+  /* Hero */
+  .hero{padding:clamp(3.5rem,7vw,6rem) 0 clamp(4rem,8vw,6.5rem)}
+  .hero-rejilla{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+  .hero h1{font-size:clamp(2.9rem,6.4vw,5rem);font-weight:300;margin:1.1rem 0 1.4rem}
+  .hero h1 em{font-style:italic;color:var(--principal-oscuro)}
+  .hero .subtitulo{color:var(--texto-suave);font-size:1.08rem;max-width:30rem;margin-bottom:2.4rem}
+  .hero-acciones{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .hero-datos{display:flex;gap:2.6rem;margin-top:3.2rem;padding-top:1.8rem;border-top:1px solid var(--linea)}
+  .hero-datos div strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem}
+  .hero-datos div span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave)}
+  .hero-foto{position:relative}
+  .hero-foto img{width:100%;height:clamp(420px,58vw,640px);object-fit:cover;border-radius:999px 999px 18px 18px}
+  .hero-foto::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--principal);border-radius:999px 999px 18px 18px;opacity:.45;pointer-events:none}
+  .hero-nota{position:absolute;left:-1.4rem;bottom:2.2rem;background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:.9rem 1.2rem;font-size:.85rem;max-width:15rem}
+  .hero-nota strong{font-family:var(--serif);font-weight:500;display:block;font-size:1rem}
+
+  /* Sobre nosotros */
+  .sobre{background:var(--blanco);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .sobre-rejilla{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2.5rem,6vw,5rem)}
+  .sobre p{color:var(--texto-suave);margin-bottom:1.2rem;max-width:38rem}
+  .sobre-lista{list-style:none;margin-top:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem 2rem;font-size:.95rem}
+  .sobre-lista li{padding-left:1.5rem;position:relative}
+  .sobre-lista li::before{content:"—";position:absolute;left:0;color:var(--principal)}
+
+  /* Servicios */
+  .servicios-lista{border-top:1px solid var(--linea)}
+  .servicio{display:grid;grid-template-columns:4rem 1fr auto;gap:1.5rem;align-items:baseline;padding:1.9rem .4rem;border-bottom:1px solid var(--linea);transition:background .3s,padding-left .3s}
+  .servicio:hover{background:var(--blanco);padding-left:1rem}
+  .servicio .numero{font-family:var(--serif);font-style:italic;color:var(--principal-oscuro)}
+  .servicio h3{font-size:1.55rem;margin-bottom:.3rem}
+  .servicio p{color:var(--texto-suave);max-width:34rem;font-size:.96rem}
+  .servicio .precio{font-family:var(--serif);font-size:1.45rem;white-space:nowrap}
+  .servicio .precio small{font-family:var(--sans);font-size:.75rem;color:var(--texto-suave);letter-spacing:.08em}
+  .nota-precios{margin-top:1.4rem;font-size:.88rem;color:var(--texto-suave)}
+
+  /* Galería */
+  .galeria{background:var(--fondo-2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  .galeria-rejilla{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:1rem}
+  .galeria-rejilla figure{overflow:hidden;border-radius:16px}
+  .galeria-rejilla img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .galeria-rejilla figure:hover img{transform:scale(1.05)}
+  .galeria-rejilla figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .galeria-rejilla figure:nth-child(4){grid-column:span 2}
+
+  /* Opiniones */
+  .opiniones-rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .opinion{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:2.1rem}
+  .opinion .estrellas{color:var(--principal);letter-spacing:.35em;font-size:.85rem;margin-bottom:1.1rem}
+  .opinion blockquote{font-family:var(--serif);font-size:1.18rem;line-height:1.5;font-weight:300}
+  .opinion figcaption{margin-top:1.4rem;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+
+  /* Reserva */
+  .reserva{background:var(--blanco);border-top:1px solid var(--linea)}
+  .reserva-rejilla{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,6vw,5rem)}
+  .reserva-info p{color:var(--texto-suave);margin-bottom:1.6rem;max-width:26rem}
+  .reserva-info dl{display:grid;gap:1.1rem;font-size:.96rem}
+  .reserva-info dt{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--principal-oscuro);font-weight:500}
+  .reserva-info dd a{border-bottom:1px solid var(--linea)}
+  .reserva-info dd a:hover{border-color:var(--principal)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+  .campo{display:grid;gap:.45rem}
+  .campo-ancho{grid-column:1/-1}
+  label{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--texto-suave);font-weight:500}
+  input,select,textarea{font-family:var(--sans);font-size:1rem;font-weight:300;color:var(--texto);background:var(--fondo);border:1px solid var(--linea);border-radius:12px;padding:.85rem 1rem;width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--principal)}
+  textarea{resize:vertical;min-height:6.5rem}
+  .aviso-demo{display:none;grid-column:1/-1;border:1px solid var(--principal);background:color-mix(in srgb,var(--principal) 10%,var(--blanco));border-radius:14px;padding:1.1rem 1.3rem;font-size:.95rem}
+  .aviso-demo.visible{display:block}
+
+  /* Franja comercial */
+  .planes{background:var(--texto);color:#f2ede3}
+  .planes .etiqueta{color:#b9c4ad}
+  .planes h2 em{color:#b9c4ad}
+  .planes .intro{color:#c9c2b4;max-width:42rem;margin-bottom:3rem}
+  .planes-rejilla{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:2.6rem}
+  .plan{border:1px solid #4a463d;border-radius:20px;padding:2.4rem}
+  .plan.destacado{border-color:#b9c4ad;background:#35322b}
+  .plan h3{font-size:1.4rem;letter-spacing:.02em}
+  .plan .importe{font-family:var(--serif);font-size:2.9rem;font-weight:300;margin:.8rem 0 .2rem}
+  .plan .importe small{font-size:1rem;color:#c9c2b4}
+  .plan .iva{color:#c9c2b4;font-size:.9rem;margin-bottom:1.5rem}
+  .plan ul{list-style:none;display:grid;gap:.7rem;font-size:.96rem;color:#e6e0d2}
+  .plan li{padding-left:1.5rem;position:relative}
+  .plan li::before{content:"—";position:absolute;left:0;color:#b9c4ad}
+  .planes-condiciones{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;color:#c9c2b4;font-size:.93rem;margin-bottom:2.4rem}
+  .planes-contacto{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;border-top:1px solid #4a463d;padding-top:2.2rem}
+  .planes-contacto p{width:100%;color:#c9c2b4}
+  .planes .boton{background:#f2ede3;color:var(--texto);border-color:#f2ede3}
+  .planes .boton:hover{background:#fff;border-color:#fff}
+  .planes .boton-linea{background:transparent;color:#f2ede3;border-color:#6b665a}
+  .planes .boton-linea:hover{border-color:#b9c4ad;color:#fff}
+
+  /* Pie */
+  footer{padding:3.5rem 0 2.5rem}
+  .pie{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-bottom:2.2rem;border-bottom:1px solid var(--linea)}
+  .pie nav{flex-wrap:wrap}
+  .pie-abajo{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;font-size:.85rem;color:var(--texto-suave)}
+
+  /* Tablet */
+  @media (max-width:960px){
+    nav.principal{display:none}
+    .hero-rejilla,.sobre-rejilla,.reserva-rejilla{grid-template-columns:1fr}
+    .hero-foto{max-width:520px}
+    .opiniones-rejilla{grid-template-columns:1fr}
+    .galeria-rejilla{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+    .planes-rejilla{grid-template-columns:1fr}
+  }
+  /* Móvil */
+  @media (max-width:600px){
+    .boton-cabecera{display:none}
+    .hero-datos{gap:1.6rem;flex-wrap:wrap}
+    .hero-nota{left:.8rem;bottom:.8rem}
+    .hero-foto::after{inset:12px -8px -12px 12px}
+    .servicio{grid-template-columns:2.2rem 1fr;gap:.8rem}
+    .servicio .precio{grid-column:2}
+    .sobre-lista{grid-template-columns:1fr}
+    form{grid-template-columns:1fr}
+    .galeria-rejilla{grid-auto-rows:160px;gap:.6rem}
+    .plan{padding:1.8rem}
+    .planes-contacto .boton{width:100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor barra">
+    <a class="marca" href="#inicio" data-nombre>Estudio Lúa</a>
+    <nav class="principal" aria-label="Menú principal">
+      <a href="#sobre">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="boton boton-cabecera" href="#reserva">Reservar cita</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="contenedor hero-rejilla">
+      <div class="revelar">
+        <p class="etiqueta" data-eslogan></p>
+        <h1 data-titular-hero></h1>
+        <p class="subtitulo" data-subtitulo-hero></p>
+        <div class="hero-acciones">
+          <a class="boton" href="#reserva">Reservar cita</a>
+          <a class="boton boton-linea" href="#servicios">Ver servicios</a>
+        </div>
+        <div class="hero-datos">
+          <div><strong>4,9</strong><span>Valoración media</span></div>
+          <div><strong>+12</strong><span>Años de oficio</span></div>
+          <div><strong data-ciudad></strong><span>Te esperamos</span></div>
+        </div>
+      </div>
+      <div class="hero-foto revelar">
+        <img data-foto-hero src="" alt="Interior del salón">
+        <div class="hero-nota">
+          <strong>Cita previa</strong>
+          Reserva en un minuto y ven sin esperas.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre nosotros -->
+  <section class="seccion sobre" id="sobre">
+    <div class="contenedor sobre-rejilla">
+      <div class="revelar">
+        <p class="etiqueta">Sobre nosotros</p>
+        <h2>Un salón pequeño, <em>con calma</em> y buen oficio</h2>
+      </div>
+      <div class="revelar">
+        <p data-sobre-nosotros></p>
+        <ul class="sobre-lista">
+          <li>Diagnóstico gratuito antes de cada servicio</li>
+          <li>Productos sin sulfatos ni parabenos</li>
+          <li>Atención una a una, sin prisas</li>
+          <li>Asesoramiento para cuidar tu pelo en casa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="seccion" id="servicios">
+    <div class="contenedor">
+      <div class="cabecera-seccion revelar">
+        <p class="etiqueta">Servicios y precios</p>
+        <h2>Lo que hacemos, <em>sin letra pequeña</em></h2>
+        <p>Precios cerrados para melena media. Si tu pelo necesita algo distinto, te lo decimos antes de empezar, nunca después.</p>
+      </div>
+      <div class="servicios-lista" data-servicios></div>
+      <p class="nota-precios revelar">Todos los servicios incluyen lavado, masaje capilar y peinado final.</p>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section class="seccion galeria" id="galeria">
+    <div class="contenedor">
+      <div class="cabecera-seccion revelar">
+        <p class="etiqueta">Galería</p>
+        <h2>El salón y <em>nuestro trabajo</em></h2>
+      </div>
+      <div class="galeria-rejilla revelar" data-galeria></div>
+    </div>
+  </section>
+
+  <!-- Opiniones -->
+  <section class="seccion" id="opiniones">
+    <div class="contenedor">
+      <div class="cabecera-seccion revelar">
+        <p class="etiqueta">Opiniones</p>
+        <h2>Lo que dicen <em>nuestras clientas</em></h2>
+      </div>
+      <div class="opiniones-rejilla" data-opiniones></div>
+    </div>
+  </section>
+
+  <!-- Reserva y contacto del negocio -->
+  <section class="seccion reserva" id="reserva">
+    <div class="contenedor reserva-rejilla">
+      <div class="reserva-info revelar" id="contacto">
+        <p class="etiqueta">Reserva tu cita</p>
+        <h2>Cuéntanos qué <em>te apetece</em></h2>
+        <p>Rellena el formulario y te confirmamos la hora. Si prefieres hablar directamente, también puedes llamarnos o escribirnos.</p>
+        <dl>
+          <div><dt>Teléfono</dt><dd><a data-telefono href="#"></a></dd></div>
+          <div><dt>Correo</dt><dd><a data-email href="#"></a></dd></div>
+          <div><dt>Instagram</dt><dd><a data-instagram href="#" target="_blank" rel="noopener"></a></dd></div>
+          <div><dt>Horario</dt><dd>Martes a viernes, 10:00–19:30<br>Sábados, 10:00–14:00</dd></div>
+        </dl>
+      </div>
+      <form class="revelar" data-formulario novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre">
+        </div>
+        <div class="campo">
+          <label for="contacto-campo">Teléfono o correo</label>
+          <input id="contacto-campo" name="contacto" type="text" autocomplete="tel" required placeholder="Para confirmarte la cita">
+        </div>
+        <div class="campo">
+          <label for="servicio">Servicio</label>
+          <select id="servicio" name="servicio" data-select-servicios required></select>
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha preferida</label>
+          <input id="fecha" name="fecha" type="date" required>
+        </div>
+        <div class="campo campo-ancho">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué buscas: un cambio de color, sanear puntas, un recogido para un evento…"></textarea>
+        </div>
+        <div class="aviso-demo" data-aviso role="status"></div>
+        <div class="campo-ancho">
+          <button class="boton" type="submit">Enviar solicitud de reserva</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Franja comercial: planes para negocios -->
+  <section class="seccion planes" id="planes">
+    <div class="contenedor">
+      <div class="revelar">
+        <p class="etiqueta">Para tu negocio</p>
+        <h2>¿Quieres una web así <em>para tu salón?</em></h2>
+        <p class="intro">Precio fundador para los 10 primeros negocios, válido durante 12 meses. Instalación incluida a cambio de tu opinión sincera sobre el servicio. Sin permanencia: si no te convence, te vas cuando quieras.</p>
+      </div>
+      <div class="planes-rejilla">
+        <article class="plan revelar">
+          <h3>Esencial</h3>
+          <p class="importe">15 €<small>/mes</small></p>
+          <p class="iva">+ IVA · precio fundador 12 meses</p>
+          <ul>
+            <li>Página web con tu nombre, colores y fotos</li>
+            <li>Servicios y precios siempre actualizados</li>
+            <li>Botón de reserva y contacto directo</li>
+            <li>Adaptada a móvil, tablet y ordenador</li>
+          </ul>
+        </article>
+        <article class="plan destacado revelar">
+          <h3>Pro</h3>
+          <p class="importe">20 €<small>/mes</small></p>
+          <p class="iva">+ IVA · precio fundador 12 meses</p>
+          <ul>
+            <li>Todo lo del plan Esencial</li>
+            <li>Galería y opiniones de tus clientes</li>
+            <li>Formulario de reserva en la propia web</li>
+            <li>Cambios de textos y precios cuando los necesites</li>
+          </ul>
+        </article>
+      </div>
+      <div class="planes-condiciones revelar">
+        <span>Solo para los 10 primeros negocios</span>
+        <span>Precio fijo durante 12 meses</span>
+        <span>Instalación incluida a cambio de tu opinión</span>
+        <span>Sin permanencia</span>
+      </div>
+      <div class="planes-contacto revelar">
+        <p>Habla con Adri y te enseña cómo quedaría la web de tu negocio, sin compromiso.</p>
+        <a class="boton" href="https://wa.me/34678026291" target="_blank" rel="noopener">WhatsApp · 678 026 291</a>
+        <a class="boton boton-linea" href="mailto:adrianalvareztaboada23@gmail.com">adrianalvareztaboada23@gmail.com</a>
+        <a class="boton boton-linea" href="https://instagram.com/mixter.minne" target="_blank" rel="noopener">Instagram · @mixter.minne</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div class="pie">
+      <div>
+        <a class="marca" href="#inicio" data-nombre>Estudio Lúa</a>
+        <p style="color:var(--texto-suave);margin-top:.5rem" data-eslogan></p>
+      </div>
+      <nav aria-label="Menú del pie">
+        <a href="#sobre">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#reserva">Reservar cita</a>
+      </nav>
+    </div>
+    <div class="pie-abajo">
+      <span>© <span data-anio></span> <span data-nombre>Estudio Lúa</span> · <span data-ciudad></span></span>
+      <span><a data-telefono href="#"></a> · <a data-instagram href="#" target="_blank" rel="noopener"></a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG — Edita solo este objeto para cambiar de negocio.
+   Nombre, ciudad, textos, color, contacto, servicios,
+   opiniones y fotos se leen desde aquí y la página se
+   construye sola. No hace falta tocar nada más.
+   ============================================================ */
+const CONFIG = {
+  // Datos básicos del negocio
+  nombre: "Estudio Lúa",
+  ciudad: "Vigo",
+  eslogan: "Peluquería y cuidado del cabello",
+
+  // Color principal de la página (botones, acentos y detalles)
+  colorPrincipal: "#7a8b6f", // verde salvia
+
+  // Contacto del negocio
+  telefono: "986 123 456",
+  whatsapp: "34986123456", // con prefijo de país, sin espacios ni +
+  email: "hola@estudiolua.es",
+  instagram: "@estudio.lua.vigo",
+
+  // Textos principales
+  textos: {
+    // En el titular, lo que va entre *asteriscos* se muestra en cursiva
+    titularHero: "Tu pelo, cuidado *con calma*",
+    subtituloHero: "Corte, color y tratamientos en el centro de Vigo. Te escuchamos primero y cortamos después: así de sencillo.",
+    sobreNosotros: "Somos un equipo pequeño de peluqueras con más de doce años de oficio. Creemos en los cortes que se mantienen solos, en el color que respeta tu pelo y en dedicarte el tiempo que mereces, sin solapar citas ni correr. Cada visita empieza con una conversación y un diagnóstico gratuito."
+  },
+
+  // Servicios con su precio (añade o quita filas según el negocio)
+  servicios: [
+    { nombre: "Corte y peinado", descripcion: "Lavado, masaje capilar, corte a medida y peinado final.", precio: "28 €" },
+    { nombre: "Color completo", descripcion: "Tinte sin amoníaco con tratamiento protector y brillo final.", precio: "45 €" },
+    { nombre: "Mechas balayage", descripcion: "Degradado luminoso y natural, con matiz y tratamiento incluidos.", precio: "75 €" },
+    { nombre: "Tratamiento reparador", descripcion: "Reconstrucción profunda para pelo dañado o muy seco.", precio: "35 €" },
+    { nombre: "Recogidos y eventos", descripcion: "Peinados para bodas y celebraciones, con prueba previa.", precio: "desde 40 €" },
+    { nombre: "Corte caballero", descripcion: "Corte clásico o degradado, lavado y acabado.", precio: "18 €" }
+  ],
+
+  // Opiniones de clientas (estrellas: de 1 a 5)
+  opiniones: [
+    { nombre: "Carmen R.", texto: "Llevaba años sin dar con mi corte. Aquí me escucharon, me explicaron qué me sentaba bien y salí encantada. Ya no cambio.", estrellas: 5 },
+    { nombre: "Lucía M.", texto: "El balayage más natural que me han hecho nunca. El pelo me quedó suave, sin ese aspecto castigado de otras veces.", estrellas: 5 },
+    { nombre: "Ana P.", texto: "Reservé por la mañana y por la tarde ya estaba peinada para una boda. Trato cercano y un recogido que aguantó toda la noche.", estrellas: 5 }
+  ],
+
+  // Fotos por enlace (hero: la grande de arriba; galeria: cinco fotos)
+  fotos: {
+    hero: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
+    galeria: [
+      "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=1200&q=80"
+    ]
+  }
+};
+
+/* ---------- A partir de aquí, la página se construye sola ---------- */
+(function construirPagina() {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  // Color principal mediante variables CSS
+  document.documentElement.style.setProperty("--principal", CONFIG.colorPrincipal);
+  document.documentElement.style.setProperty(
+    "--principal-oscuro",
+    "color-mix(in srgb, " + CONFIG.colorPrincipal + " 78%, black)"
+  );
+
+  // Título de la pestaña
+  document.title = CONFIG.nombre + " — " + CONFIG.eslogan + " en " + CONFIG.ciudad;
+
+  // Nombre, ciudad y eslogan en todos los sitios donde aparecen
+  $$("[data-nombre]").forEach((el) => { el.textContent = CONFIG.nombre; });
+  $$("[data-ciudad]").forEach((el) => { el.textContent = CONFIG.ciudad; });
+  $$("[data-eslogan]").forEach((el) => { el.textContent = CONFIG.eslogan; });
+  $("[data-anio]").textContent = new Date().getFullYear();
+
+  // Titular del hero: lo marcado entre *asteriscos* va en cursiva
+  $("[data-titular-hero]").innerHTML = CONFIG.textos.titularHero
+    .replace(/\*(.+?)\*/g, "<em>$1</em>");
+  $("[data-subtitulo-hero]").textContent = CONFIG.textos.subtituloHero;
+  $("[data-sobre-nosotros]").textContent = CONFIG.textos.sobreNosotros;
+
+  // Foto principal
+  const fotoHero = $("[data-foto-hero]");
+  fotoHero.src = CONFIG.fotos.hero;
+  fotoHero.alt = "Interior de " + CONFIG.nombre + ", en " + CONFIG.ciudad;
+
+  // Contacto del negocio
+  $$("[data-telefono]").forEach((el) => {
+    el.textContent = CONFIG.telefono;
+    el.href = "tel:+" + CONFIG.whatsapp;
+  });
+  $$("[data-email]").forEach((el) => {
+    el.textContent = CONFIG.email;
+    el.href = "mailto:" + CONFIG.email;
+  });
+  $$("[data-instagram]").forEach((el) => {
+    el.textContent = CONFIG.instagram;
+    el.href = "https://instagram.com/" + CONFIG.instagram.replace("@", "");
+  });
+
+  // Servicios con precios
+  $("[data-servicios]").innerHTML = CONFIG.servicios.map((s, i) =>
+    '<article class="servicio revelar">' +
+      '<span class="numero">' + String(i + 1).padStart(2, "0") + "</span>" +
+      "<div><h3>" + s.nombre + "</h3><p>" + s.descripcion + "</p></div>" +
+      '<p class="precio">' + s.precio + "</p>" +
+    "</article>"
+  ).join("");
+
+  // Opciones del desplegable de reserva, desde los mismos servicios
+  $("[data-select-servicios]").innerHTML =
+    '<option value="">Elige un servicio</option>' +
+    CONFIG.servicios.map((s) =>
+      '<option value="' + s.nombre + '">' + s.nombre + " · " + s.precio + "</option>"
+    ).join("");
+
+  // Galería de fotos
+  $("[data-galeria]").innerHTML = CONFIG.fotos.galeria.map((url, i) =>
+    '<figure><img src="' + url + '" alt="Foto ' + (i + 1) + " de " + CONFIG.nombre + '" loading="lazy"></figure>'
+  ).join("");
+
+  // Opiniones con estrellas
+  $("[data-opiniones]").innerHTML = CONFIG.opiniones.map((o) =>
+    '<figure class="opinion revelar">' +
+      '<p class="estrellas" aria-label="' + o.estrellas + ' de 5 estrellas">' +
+        "★".repeat(o.estrellas) + "☆".repeat(5 - o.estrellas) + "</p>" +
+      "<blockquote>«" + o.texto + "»</blockquote>" +
+      "<figcaption>" + o.nombre + "</figcaption>" +
+    "</figure>"
+  ).join("");
+
+  // Aparición suave de cada bloque al hacer scroll
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        observador.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$(".revelar").forEach((el) => observador.observe(el));
+
+  // Formulario de reserva: es una demostración, no envía ni guarda nada
+  $("[data-formulario]").addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    const aviso = $("[data-aviso]");
+    aviso.textContent =
+      "Gracias por probarlo. Esto es una demostración: tu solicitud no se ha enviado ni se ha guardado en ningún sitio. " +
+      "Para reservar de verdad, llama a " + CONFIG.nombre + " al " + CONFIG.telefono + ".";
+    aviso.classList.add("visible");
+    aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+})();
+</script>
+</body>
+</html>

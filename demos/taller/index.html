@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor Atlántico — Taller mecánico en Vigo</title>
+<meta name="description" content="Taller mecánico en Vigo. Revisiones, frenos, diagnóstico y mantenimiento con presupuesto claro y cita rápida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-principal:#c9a227;
+    --fondo:#0b0b0d;
+    --fondo-2:#121216;
+    --fondo-3:#17171c;
+    --texto:#f4f1e8;
+    --texto-suave:#b8b4a8;
+    --borde:rgba(201,162,39,.38);
+    --borde-suave:rgba(255,255,255,.09);
+    --radio:18px;
+    --ancho:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,-apple-system,sans-serif;
+    background:var(--fondo);
+    color:var(--texto);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .contenedor{width:min(var(--ancho),92%);margin:0 auto}
+  h1,h2,h3,.fuente-titulo{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.08}
+  .etiqueta{
+    display:inline-flex;align-items:center;gap:.6rem;
+    color:var(--color-principal);font-weight:800;font-size:.78rem;
+    letter-spacing:.28em;text-transform:uppercase;
+  }
+  .etiqueta::before{content:"";width:34px;height:1px;background:var(--color-principal)}
+  .titulo-seccion{font-size:clamp(2rem,5vw,3.4rem);font-weight:600;margin:.7rem 0 1rem}
+  .titulo-seccion em{font-style:normal;color:var(--color-principal)}
+  .texto-suave{color:var(--texto-suave);max-width:640px}
+  section{padding:6rem 0}
+
+  /* ---------- Cabecera ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(11,11,13,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--borde-suave);
+  }
+  .cabecera-interior{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+  .logo{display:flex;align-items:center;gap:.8rem}
+  .logo-marca{
+    width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;
+    border:1px solid var(--color-principal);color:var(--color-principal);
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.05em;
+  }
+  .logo-nombre{font-family:'Oswald',sans-serif;font-size:1.25rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;line-height:1.1}
+  .logo-ciudad{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--color-principal);font-weight:700}
+  nav.menu{display:flex;align-items:center;gap:2rem}
+  nav.menu a{font-size:.86rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-suave);transition:color .25s}
+  nav.menu a:hover{color:var(--color-principal)}
+  .boton{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    padding:.9rem 1.7rem;border:1px solid var(--color-principal);
+    font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+    transition:transform .25s,background .25s,color .25s,box-shadow .25s;
+    background:transparent;color:var(--texto);
+  }
+  .boton:hover{transform:translateY(-2px)}
+  .boton-dorado{background:var(--color-principal);color:#141005}
+  .boton-dorado:hover{box-shadow:0 14px 34px rgba(201,162,39,.28)}
+  .boton-fantasma:hover{background:rgba(201,162,39,.12);color:var(--color-principal)}
+  .boton-cabecera{padding:.65rem 1.25rem;font-size:.82rem}
+  .boton-menu{display:none;background:none;border:1px solid var(--borde);color:var(--texto);width:44px;height:44px;font-size:1.25rem;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:flex-end;
+    padding:9rem 0 5.5rem;isolation:isolate;
+  }
+  .hero-foto{position:absolute;inset:0;z-index:-2}
+  .hero-foto img{width:100%;height:100%;object-fit:cover;filter:brightness(.48) saturate(.85)}
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(11,11,13,.55) 0%,rgba(11,11,13,.15) 42%,rgba(11,11,13,.96) 100%),
+               linear-gradient(90deg,rgba(11,11,13,.78) 0%,transparent 62%);
+  }
+  .hero h1{font-size:clamp(2.9rem,8.5vw,6.4rem);font-weight:700;max-width:11ch;margin:1.1rem 0 1.2rem}
+  .hero h1 em{font-style:normal;color:var(--color-principal)}
+  .hero-sub{font-size:clamp(1.02rem,2vw,1.22rem);color:#e6e1d3;max-width:560px;margin-bottom:2.2rem}
+  .hero-botones{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:3rem}
+  .hero-datos{display:flex;flex-wrap:wrap;gap:1rem 2.6rem;border-top:1px solid var(--borde-suave);padding-top:1.4rem}
+  .hero-datos span{font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave);font-weight:700}
+  .hero-datos strong{color:var(--color-principal)}
+
+  /* ---------- Estadísticas ---------- */
+  .estadisticas{padding:0;border-block:1px solid var(--borde-suave);background:var(--fondo-2)}
+  .estadisticas-rejilla{display:grid;grid-template-columns:repeat(4,1fr)}
+  .estadistica{padding:2.6rem 1.4rem;text-align:center;border-left:1px solid var(--borde-suave)}
+  .estadistica:first-child{border-left:none}
+  .estadistica-numero{font-family:'Oswald',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;color:var(--color-principal);line-height:1}
+  .estadistica-texto{margin-top:.55rem;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--texto-suave);font-weight:700}
+
+  /* ---------- Sobre nosotros ---------- */
+  .sobre-rejilla{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
+  .sobre-foto{position:relative}
+  .sobre-foto img{width:100%;height:520px;object-fit:cover;filter:saturate(.85)}
+  .sobre-foto::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--borde);z-index:-1}
+  .sobre-lista{list-style:none;margin-top:1.8rem;display:grid;gap:1rem}
+  .sobre-lista li{display:flex;gap:.9rem;align-items:flex-start;color:var(--texto-suave)}
+  .sobre-lista li::before{content:"—";color:var(--color-principal);font-weight:800}
+  .sobre-lista strong{color:var(--texto)}
+
+  /* ---------- Servicios ---------- */
+  .servicios{background:var(--fondo-2);border-block:1px solid var(--borde-suave)}
+  .servicios-cabecera{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+  .servicios-rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .tarjeta{
+    background:var(--fondo-3);border:1px solid var(--borde);border-radius:var(--radio);
+    padding:2rem;display:flex;flex-direction:column;gap:.8rem;
+    transition:transform .3s,box-shadow .3s,border-color .3s;
+  }
+  .tarjeta:hover{transform:translateY(-6px);border-color:var(--color-principal);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+  .tarjeta-numero{font-family:'Oswald',sans-serif;color:var(--color-principal);font-size:.9rem;letter-spacing:.3em;font-weight:600}
+  .tarjeta h3{font-size:1.45rem;font-weight:600}
+  .tarjeta p{color:var(--texto-suave);font-size:.96rem;flex:1}
+  .tarjeta-pie{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;border-top:1px solid var(--borde-suave);padding-top:1.1rem}
+  .precio{font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;color:var(--color-principal);line-height:1}
+  .precio small{display:block;font-family:'Manrope',sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-suave);margin-top:.35rem}
+  .tarjeta a{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--texto)}
+  .tarjeta a:hover{color:var(--color-principal)}
+  .servicios-nota{margin-top:1.8rem;color:var(--texto-suave);font-size:.92rem}
+
+  /* ---------- Galería ---------- */
+  .galeria-rejilla{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:1rem;margin-top:3rem}
+  .galeria-rejilla figure{overflow:hidden;position:relative;border:1px solid var(--borde-suave)}
+  .galeria-rejilla figure:first-child{grid-column:span 2;grid-row:span 2}
+  .galeria-rejilla img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.9);transition:transform .6s,filter .6s}
+  .galeria-rejilla figure:hover img{transform:scale(1.06);filter:saturate(1) brightness(1)}
+
+  /* ---------- Opiniones ---------- */
+  .opiniones{background:var(--fondo-2);border-block:1px solid var(--borde-suave)}
+  .opiniones-rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+  .opinion{background:var(--fondo);border:1px solid var(--borde);border-radius:var(--radio);padding:2rem;display:flex;flex-direction:column;gap:1rem}
+  .estrellas{color:var(--color-principal);letter-spacing:.3em;font-size:1rem}
+  .opinion p{color:#e3ded0;font-size:1.02rem;flex:1}
+  .opinion-nombre{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+  .opinion-detalle{font-size:.8rem;color:var(--texto-suave);letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---------- Reserva ---------- */
+  .reserva-rejilla{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
+  .reserva-contacto{margin-top:2.2rem;display:grid;gap:1rem}
+  .reserva-contacto a{
+    display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;
+    border:1px solid var(--borde-suave);background:var(--fondo-2);transition:border-color .25s;
+  }
+  .reserva-contacto a:hover{border-color:var(--color-principal)}
+  .reserva-contacto span{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--texto-suave);font-weight:800}
+  .reserva-contacto strong{font-size:1rem}
+  form{background:var(--fondo-2);border:1px solid var(--borde);border-radius:var(--radio);padding:2.2rem}
+  .campo{margin-bottom:1.2rem}
+  .campo-doble{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  label{display:block;font-size:.76rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:.5rem}
+  input,select,textarea{
+    width:100%;padding:.95rem 1rem;background:var(--fondo);color:var(--texto);
+    border:1px solid var(--borde-suave);border-radius:10px;font:inherit;font-size:1rem;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--color-principal);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+  textarea{resize:vertical;min-height:110px}
+  form .boton{width:100%}
+  .aviso-demo{
+    display:none;margin-top:1.3rem;padding:1.1rem 1.25rem;border-radius:10px;
+    border:1px solid var(--color-principal);background:rgba(201,162,39,.1);color:#f0e6c8;font-size:.95rem;
+  }
+  .aviso-demo.visible{display:block}
+  .aviso-demo a{color:var(--color-principal);font-weight:800;text-decoration:underline}
+
+  /* ---------- Franja comercial ---------- */
+  .comercial{background:linear-gradient(180deg,var(--fondo-2),#0e0d09);border-top:1px solid var(--borde)}
+  .planes{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
+  .plan{background:var(--fondo);border:1px solid var(--borde);border-radius:var(--radio);padding:2.4rem;position:relative}
+  .plan-destacado{border-color:var(--color-principal);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+  .plan-insignia{
+    position:absolute;top:-14px;right:1.6rem;background:var(--color-principal);color:#141005;
+    font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:.4rem .9rem;
+  }
+  .plan h3{font-size:1.6rem;font-weight:600}
+  .plan-precio{font-family:'Oswald',sans-serif;font-size:3.4rem;font-weight:700;color:var(--color-principal);line-height:1.1;margin:.6rem 0 .2rem}
+  .plan-precio small{font-size:1rem;color:var(--texto-suave);font-weight:500}
+  .plan ul{list-style:none;margin:1.4rem 0 1.8rem;display:grid;gap:.7rem;color:var(--texto-suave)}
+  .plan ul li{display:flex;gap:.7rem}
+  .plan ul li::before{content:"✓";color:var(--color-principal);font-weight:800}
+  .plan .boton{width:100%}
+  .comercial-condiciones{margin-top:1.8rem;text-align:center;color:var(--texto-suave);font-size:.94rem}
+  .comercial-contacto{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2rem}
+
+  /* ---------- Pie ---------- */
+  footer{border-top:1px solid var(--borde-suave);padding:3.4rem 0 2.4rem;background:#08080a}
+  .pie-rejilla{display:flex;justify-content:space-between;gap:2.5rem;flex-wrap:wrap}
+  .pie-enlaces{display:flex;gap:3.5rem;flex-wrap:wrap}
+  .pie-enlaces h4{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.9rem;color:var(--color-principal);margin-bottom:1rem}
+  .pie-enlaces ul{list-style:none;display:grid;gap:.55rem}
+  .pie-enlaces a{color:var(--texto-suave);font-size:.94rem}
+  .pie-enlaces a:hover{color:var(--color-principal)}
+  .pie-final{margin-top:2.8rem;padding-top:1.4rem;border-top:1px solid var(--borde-suave);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#7d7a70;font-size:.86rem}
+
+  /* ---------- Animaciones al hacer scroll ---------- */
+  .revelar{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+  .revelar.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .revelar{opacity:1;transform:none;transition:none}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .servicios-rejilla,.opiniones-rejilla{grid-template-columns:repeat(2,1fr)}
+    .sobre-rejilla,.reserva-rejilla{grid-template-columns:1fr;gap:3rem}
+    .sobre-foto img{height:400px}
+    .estadisticas-rejilla{grid-template-columns:repeat(2,1fr)}
+    .estadistica:nth-child(3){border-left:none}
+    .estadistica{border-top:1px solid var(--borde-suave)}
+    .estadistica:nth-child(-n+2){border-top:none}
+  }
+  @media (max-width:760px){
+    section{padding:4.2rem 0}
+    nav.menu{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:0;padding:.6rem 4% 1.2rem;
+      background:rgba(11,11,13,.97);border-bottom:1px solid var(--borde);
+    }
+    nav.menu.abierto{display:flex}
+    nav.menu a{padding:.85rem 0;border-bottom:1px solid var(--borde-suave)}
+    nav.menu .boton{margin-top:1rem}
+    .boton-menu{display:grid;place-items:center}
+    .servicios-rejilla,.opiniones-rejilla,.planes{grid-template-columns:1fr}
+    .galeria-rejilla{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+    .galeria-rejilla figure:first-child{grid-column:span 2;grid-row:span 1}
+    .campo-doble{grid-template-columns:1fr}
+    .hero{padding-top:7.5rem}
+    .hero-botones .boton{flex:1 1 100%}
+    form,.plan,.tarjeta,.opinion{padding:1.6rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor cabecera-interior">
+    <a class="logo" href="#inicio" aria-label="Ir al inicio">
+      <span class="logo-marca" id="logo-marca">MA</span>
+      <span>
+        <span class="logo-nombre" id="logo-nombre"></span><br>
+        <span class="logo-ciudad" id="logo-ciudad"></span>
+      </span>
+    </a>
+    <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a class="boton boton-dorado boton-cabecera" href="#reserva">Pedir cita</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-foto"><img id="hero-foto" alt="Motor de un coche en el taller"></div>
+    <div class="contenedor">
+      <span class="etiqueta" id="hero-etiqueta"></span>
+      <h1 id="hero-titular"></h1>
+      <p class="hero-sub" id="hero-subtitulo"></p>
+      <div class="hero-botones">
+        <a class="boton boton-dorado" href="#reserva">Reservar cita</a>
+        <a class="boton boton-fantasma" href="#servicios">Ver servicios y precios</a>
+      </div>
+      <div class="hero-datos" id="hero-datos"></div>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <div class="estadisticas">
+    <div class="contenedor estadisticas-rejilla" id="estadisticas"></div>
+  </div>
+
+  <!-- Sobre nosotros -->
+  <section id="nosotros">
+    <div class="contenedor sobre-rejilla">
+      <div class="sobre-foto revelar"><img id="sobre-foto" alt="Trabajo en el taller"></div>
+      <div class="revelar">
+        <span class="etiqueta">Sobre nosotros</span>
+        <h2 class="titulo-seccion">Oficio, precisión <em>y palabra</em></h2>
+        <p class="texto-suave" id="sobre-texto"></p>
+        <ul class="sobre-lista" id="sobre-lista"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="servicios" id="servicios">
+    <div class="contenedor">
+      <div class="servicios-cabecera revelar">
+        <div>
+          <span class="etiqueta">Servicios</span>
+          <h2 class="titulo-seccion">Precios claros, <em>sin sorpresas</em></h2>
+        </div>
+        <p class="texto-suave">Presupuesto cerrado antes de tocar tu coche. Si aparece algo más durante el trabajo, te llamamos antes de seguir.</p>
+      </div>
+      <div class="servicios-rejilla" id="servicios-rejilla"></div>
+      <p class="servicios-nota">Precios orientativos de demostración, con mano de obra incluida. El presupuesto final depende del modelo y del estado del vehículo.</p>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria">
+    <div class="contenedor">
+      <div class="revelar">
+        <span class="etiqueta">Galería</span>
+        <h2 class="titulo-seccion">El taller <em>por dentro</em></h2>
+        <p class="texto-suave">Boxes, diagnóstico y entrega: así trabajamos cada día.</p>
+      </div>
+      <div class="galeria-rejilla" id="galeria-rejilla"></div>
+    </div>
+  </section>
+
+  <!-- Opiniones -->
+  <section class="opiniones" id="opiniones">
+    <div class="contenedor">
+      <div class="revelar">
+        <span class="etiqueta">Opiniones</span>
+        <h2 class="titulo-seccion">Clientes que <em>vuelven</em></h2>
+      </div>
+      <div class="opiniones-rejilla" id="opiniones-rejilla"></div>
+    </div>
+  </section>
+
+  <!-- Reserva -->
+  <section id="reserva">
+    <div class="contenedor reserva-rejilla">
+      <div class="revelar">
+        <span class="etiqueta">Reserva</span>
+        <h2 class="titulo-seccion">Pide tu cita <em>en un minuto</em></h2>
+        <p class="texto-suave">Cuéntanos qué necesita tu coche y qué día te viene bien. Te confirmamos la cita y el presupuesto antes de que vengas.</p>
+        <div class="reserva-contacto" id="reserva-contacto"></div>
+      </div>
+      <form id="formulario-reserva" class="revelar" novalidate>
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="campo-nombre">Nombre</label>
+            <input id="campo-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+          </div>
+          <div class="campo">
+            <label for="campo-contacto">Teléfono o correo</label>
+            <input id="campo-contacto" name="contacto" type="text" autocomplete="tel" placeholder="600 000 000" required>
+          </div>
+        </div>
+        <div class="campo-doble">
+          <div class="campo">
+            <label for="campo-servicio">Servicio</label>
+            <select id="campo-servicio" name="servicio" required></select>
+          </div>
+          <div class="campo">
+            <label for="campo-fecha">Fecha preferida</label>
+            <input id="campo-fecha" name="fecha" type="date" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="campo-mensaje">Mensaje</label>
+          <textarea id="campo-mensaje" name="mensaje" placeholder="Modelo del coche y qué le pasa…"></textarea>
+        </div>
+        <button class="boton boton-dorado" type="submit">Solicitar cita</button>
+        <div class="aviso-demo" id="aviso-demo" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Franja comercial -->
+  <section class="comercial" id="planes">
+    <div class="contenedor">
+      <div class="revelar" style="text-align:center">
+        <span class="etiqueta" style="justify-content:center">¿Te gusta esta página para tu negocio?</span>
+        <h2 class="titulo-seccion">Tu negocio, <em>en internet</em></h2>
+        <p class="texto-suave" style="margin:0 auto">Una página como esta, con tu nombre, tus fotos, tus servicios y tus precios, lista para recibir citas y mensajes.</p>
+      </div>
+      <div class="planes">
+        <article class="plan revelar">
+          <h3>Esencial</h3>
+          <p class="plan-precio">15 €<small>/mes + IVA</small></p>
+          <p class="texto-suave">Para empezar a captar clientes desde el móvil.</p>
+          <ul>
+            <li>Página completa con tus servicios y precios</li>
+            <li>Botón directo a tu WhatsApp</li>
+            <li>Galería de fotos y opiniones</li>
+            <li>Formulario de reserva</li>
+          </ul>
+          <a class="boton boton-fantasma" data-contacto="whatsapp-plan" href="#" target="_blank" rel="noopener">Quiero el plan Esencial</a>
+        </article>
+        <article class="plan plan-destacado revelar">
+          <span class="plan-insignia">Recomendado</span>
+          <h3>Pro</h3>
+          <p class="plan-precio">20 €<small>/mes + IVA</small></p>
+          <p class="texto-suave">Para negocios que quieren ir un paso más allá.</p>
+          <ul>
+            <li>Todo lo del plan Esencial</li>
+            <li>Secciones extra a medida de tu sector</li>
+            <li>Cambios de textos, fotos y precios incluidos</li>
+            <li>Atención prioritaria</li>
+          </ul>
+          <a class="boton boton-dorado" data-contacto="whatsapp-plan" href="#" target="_blank" rel="noopener">Quiero el plan Pro</a>
+        </article>
+      </div>
+      <p class="comercial-condiciones">Precio fundador para los <strong>10 primeros negocios</strong>, mantenido durante <strong>12 meses</strong>. Instalación incluida a cambio de tu opinión. Sin permanencia: cancelas cuando quieras.</p>
+      <div class="comercial-contacto" id="comercial-contacto"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="#inicio">
+          <span class="logo-marca" id="pie-marca">MA</span>
+          <span>
+            <span class="logo-nombre" id="pie-nombre"></span><br>
+            <span class="logo-ciudad" id="pie-ciudad"></span>
+          </span>
+        </a>
+        <p class="texto-suave" style="margin-top:1.1rem;max-width:320px" id="pie-eslogan"></p>
+      </div>
+      <div class="pie-enlaces">
+        <div>
+          <h4>Explorar</h4>
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#reserva">Pedir cita</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul id="pie-contacto"></ul>
+        </div>
+        <div>
+          <h4>Horario</h4>
+          <ul>
+            <li><a href="#reserva">Lunes a viernes · 9:00–19:00</a></li>
+            <li><a href="#reserva">Sábado · 10:00–14:00</a></li>
+            <li><a href="#reserva">Domingo · Cerrado</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pie-final">
+      <span id="pie-copy"></span>
+      <span>Página de demostración</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG — EDITA SOLO ESTE OBJETO PARA CAMBIAR DE NEGOCIO
+   ---------------------------------------------------------------------
+   Toda la página se construye desde aquí: nombre, ciudad, color,
+   textos, servicios, opiniones y fotos.
+   Para adaptar la página a otro negocio, cambia los valores de abajo
+   y guarda el archivo. No hace falta tocar nada más.
+   ===================================================================== */
+const CONFIG = {
+  // Datos básicos del negocio
+  nombre: "Motor Atlántico",
+  ciudad: "Vigo",
+  eslogan: "Mecánica de confianza junto al Atlántico.",
+  colorPrincipal: "#c9a227", // Color de acento de toda la página
+
+  // Contacto (en esta demostración, los datos de Adri)
+  telefono: "678 026 291",
+  whatsapp: "34678026291", // Número con prefijo de país, sin espacios ni + (enlaza a https://wa.me/34678026291)
+  email: "adrianalvareztaboada23@gmail.com",
+  instagram: "mixter.minne", // Usuario sin la @
+
+  // Textos principales
+  textos: {
+    titularHero: "Tu coche, <em>como nuevo</em>",
+    subtituloHero: "Taller mecánico en Vigo con presupuesto cerrado, piezas de calidad y entrega puntual. Pide cita en un minuto y olvídate de esperas.",
+    sobreNosotros: "Somos un taller independiente de Vigo. Llevamos más de 18 años cuidando los coches de nuestros vecinos: diagnóstico honesto, presupuesto antes de empezar y garantía escrita en cada reparación. Sin letra pequeña y sin cambiar piezas que no hacen falta.",
+    ventajas: [
+      "<strong>Presupuesto cerrado</strong> antes de empezar cualquier trabajo.",
+      "<strong>Coche de sustitución</strong> en reparaciones de más de un día.",
+      "<strong>Garantía escrita</strong> en mano de obra y recambios.",
+      "<strong>Entrega el mismo día</strong> en revisiones y mantenimiento."
+    ]
+  },
+
+  // Cifras grandes de la franja de estadísticas
+  estadisticas: [
+    { numero: 18, sufijo: "+", texto: "Años de oficio" },
+    { numero: 12500, sufijo: "+", texto: "Coches atendidos" },
+    { numero: 49, sufijo: "/5", texto: "Valoración media", decimal: true },
+    { numero: 24, sufijo: "h", texto: "Entrega media" }
+  ],
+
+  // Servicios con precio (se muestran como tarjetas y en el formulario)
+  servicios: [
+    { nombre: "Revisión completa", descripcion: "Inspección de 40 puntos, niveles, frenos, suspensión y puesta a punto para pasar la ITV sin sustos.", precio: "desde 89 €" },
+    { nombre: "Aceite y filtros", descripcion: "Cambio de aceite sintético y filtros de aceite, aire y habitáculo, con revisión de niveles incluida.", precio: "desde 69 €" },
+    { nombre: "Frenos", descripcion: "Pastillas, discos y líquido de frenos de primeras marcas, con prueba de frenada antes de entregar.", precio: "desde 119 €" },
+    { nombre: "Diagnóstico electrónico", descripcion: "Lectura de averías con equipo profesional y informe claro de qué falla y cuánto cuesta arreglarlo.", precio: "45 €" },
+    { nombre: "Neumáticos y alineación", descripcion: "Montaje, equilibrado y alineación de dirección para que el coche vaya recto y gaste menos.", precio: "desde 59 €" },
+    { nombre: "Aire acondicionado", descripcion: "Carga de gas, detección de fugas y tratamiento antibacteriano para que vuelva a enfriar como el primer día.", precio: "desde 79 €" }
+  ],
+
+  // Opiniones de clientes (estrellas de 1 a 5)
+  opiniones: [
+    { nombre: "Carlos M.", detalle: "Revisión y frenos", texto: "Me dieron el presupuesto por WhatsApp, lo cumplieron al euro y el coche estaba listo esa misma tarde. Así da gusto.", estrellas: 5 },
+    { nombre: "Lucía R.", detalle: "Diagnóstico electrónico", texto: "En otro taller me querían cambiar media electrónica. Aquí encontraron un sensor suelto y me lo resolvieron en una mañana.", estrellas: 5 },
+    { nombre: "Javier P.", detalle: "Cliente desde 2016", texto: "Llevo años trayendo el coche de toda la familia. Trato cercano, precios honestos y nunca intentan venderte lo que no necesitas.", estrellas: 5 }
+  ],
+
+  // Fotos por enlace (hero grande + galería de 5)
+  fotos: {
+    hero: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=80",
+    galeria: [
+      "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80"
+    ]
+  }
+};
+/* ==================== FIN DEL CONFIG ==================== */
+
+
+/* ---------- Construcción de la página desde CONFIG ---------- */
+const $ = (selector) => document.querySelector(selector);
+const enlaceWhatsApp = (mensaje) =>
+  "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(mensaje);
+
+// Color principal y título de la pestaña
+document.documentElement.style.setProperty("--color-principal", CONFIG.colorPrincipal);
+document.title = CONFIG.nombre + " — Taller mecánico en " + CONFIG.ciudad;
+
+// Iniciales del logotipo (primera letra de las dos primeras palabras)
+const iniciales = CONFIG.nombre.split(" ").slice(0, 2).map(p => p[0]).join("").toUpperCase();
+$("#logo-marca").textContent = iniciales;
+$("#pie-marca").textContent = iniciales;
+$("#logo-nombre").textContent = CONFIG.nombre;
+$("#pie-nombre").textContent = CONFIG.nombre;
+$("#logo-ciudad").textContent = CONFIG.ciudad;
+$("#pie-ciudad").textContent = CONFIG.ciudad;
+$("#pie-eslogan").textContent = CONFIG.eslogan;
+$("#pie-copy").textContent = "© " + new Date().getFullYear() + " " + CONFIG.nombre + " · " + CONFIG.ciudad;
+
+// Hero
+$("#hero-foto").src = CONFIG.fotos.hero;
+$("#hero-etiqueta").textContent = "Taller mecánico · " + CONFIG.ciudad;
+$("#hero-titular").innerHTML = CONFIG.textos.titularHero;
+$("#hero-subtitulo").textContent = CONFIG.textos.subtituloHero;
+$("#hero-datos").innerHTML =
+  "<span><strong>★ 4,9</strong> valoración</span>" +
+  "<span>Presupuesto <strong>cerrado</strong></span>" +
+  "<span>Entrega <strong>el mismo día</strong></span>";
+
+// Estadísticas
+$("#estadisticas").innerHTML = CONFIG.estadisticas.map(e =>
+  '<div class="estadistica revelar">' +
+    '<div class="estadistica-numero" data-numero="' + e.numero + '" data-sufijo="' + e.sufijo + '" data-decimal="' + (e.decimal ? "1" : "") + '">0</div>' +
+    '<div class="estadistica-texto">' + e.texto + "</div>" +
+  "</div>"
+).join("");
+
+// Sobre nosotros (usa la primera foto de la galería)
+$("#sobre-foto").src = CONFIG.fotos.galeria[0];
+$("#sobre-texto").textContent = CONFIG.textos.sobreNosotros;
+$("#sobre-lista").innerHTML = CONFIG.textos.ventajas.map(v => "<li><span>" + v + "</span></li>").join("");
+
+// Servicios
+$("#servicios-rejilla").innerHTML = CONFIG.servicios.map((s, i) =>
+  '<article class="tarjeta revelar">' +
+    '<span class="tarjeta-numero">0' + (i + 1) + "</span>" +
+    "<h3>" + s.nombre + "</h3>" +
+    "<p>" + s.descripcion + "</p>" +
+    '<div class="tarjeta-pie">' +
+      '<div class="precio">' + s.precio + "<small>IVA incluido</small></div>" +
+      '<a href="#reserva" data-servicio="' + s.nombre + '">Reservar →</a>' +
+    "</div>" +
+  "</article>"
+).join("");
+
+// Galería
+$("#galeria-rejilla").innerHTML = CONFIG.fotos.galeria.map((foto, i) =>
+  '<figure class="revelar"><img src="' + foto + '" alt="Foto del taller ' + (i + 1) + '" loading="lazy"></figure>'
+).join("");
+
+// Opiniones
+$("#opiniones-rejilla").innerHTML = CONFIG.opiniones.map(o =>
+  '<article class="opinion revelar">' +
+    '<div class="estrellas" aria-label="' + o.estrellas + ' de 5 estrellas">' +
+      "★".repeat(o.estrellas) + "☆".repeat(5 - o.estrellas) +
+    "</div>" +
+    "<p>“" + o.texto + "”</p>" +
+    '<div><div class="opinion-nombre">' + o.nombre + '</div>' +
+    '<div class="opinion-detalle">' + o.detalle + "</div></div>" +
+  "</article>"
+).join("");
+
+// Contactos de la zona de reserva
+$("#reserva-contacto").innerHTML =
+  '<a href="' + enlaceWhatsApp("Hola, quiero pedir cita en " + CONFIG.nombre + ".") + '" target="_blank" rel="noopener"><span>WhatsApp</span><strong>' + CONFIG.telefono + "</strong></a>" +
+  '<a href="tel:+34' + CONFIG.telefono.replace(/\s/g, "") + '"><span>Teléfono</span><strong>' + CONFIG.telefono + "</strong></a>" +
+  '<a href="mailto:' + CONFIG.email + '"><span>Correo</span><strong>' + CONFIG.email + "</strong></a>";
+
+// Botones de planes y contacto comercial
+document.querySelectorAll('[data-contacto="whatsapp-plan"]').forEach(boton => {
+  const plan = boton.textContent.includes("Pro") ? "Pro (20 €/mes + IVA)" : "Esencial (15 €/mes + IVA)";
+  boton.href = enlaceWhatsApp("Hola Adri, me interesa el plan " + plan + " para mi negocio.");
+});
+$("#comercial-contacto").innerHTML =
+  '<a class="boton boton-dorado" href="' + enlaceWhatsApp("Hola Adri, quiero una página como esta para mi negocio.") + '" target="_blank" rel="noopener">WhatsApp · ' + CONFIG.telefono + "</a>" +
+  '<a class="boton boton-fantasma" href="mailto:' + CONFIG.email + '">' + CONFIG.email + "</a>" +
+  '<a class="boton boton-fantasma" href="https://www.instagram.com/' + CONFIG.instagram + '/" target="_blank" rel="noopener">Instagram · @' + CONFIG.instagram + "</a>";
+
+// Contacto del pie
+$("#pie-contacto").innerHTML =
+  '<li><a href="' + enlaceWhatsApp("Hola, quiero información.") + '" target="_blank" rel="noopener">WhatsApp · ' + CONFIG.telefono + "</a></li>" +
+  '<li><a href="mailto:' + CONFIG.email + '">' + CONFIG.email + "</a></li>" +
+  '<li><a href="https://www.instagram.com/' + CONFIG.instagram + '/" target="_blank" rel="noopener">Instagram · @' + CONFIG.instagram + "</a></li>";
+
+// Opciones del selector de servicio del formulario
+$("#campo-servicio").innerHTML =
+  '<option value="">Elige un servicio…</option>' +
+  CONFIG.servicios.map(s => '<option value="' + s.nombre + '">' + s.nombre + " · " + s.precio + "</option>").join("") +
+  '<option value="Otro">Otro / no lo sé</option>';
+
+// Al pulsar «Reservar» en una tarjeta, el servicio queda elegido en el formulario
+document.querySelectorAll("[data-servicio]").forEach(enlace => {
+  enlace.addEventListener("click", () => { $("#campo-servicio").value = enlace.dataset.servicio; });
+});
+
+// Menú móvil
+const botonMenu = $("#boton-menu");
+const menu = $("#menu");
+botonMenu.addEventListener("click", () => {
+  const abierto = menu.classList.toggle("abierto");
+  botonMenu.setAttribute("aria-expanded", abierto);
+  botonMenu.textContent = abierto ? "✕" : "☰";
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  menu.classList.remove("abierto");
+  botonMenu.textContent = "☰";
+  botonMenu.setAttribute("aria-expanded", "false");
+}));
+
+// Formulario de reserva: es una demostración, no envía ni guarda nada
+$("#formulario-reserva").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const nombre = $("#campo-nombre").value.trim();
+  const contacto = $("#campo-contacto").value.trim();
+  const servicio = $("#campo-servicio").value;
+  const fecha = $("#campo-fecha").value;
+  const aviso = $("#aviso-demo");
+
+  if (!nombre || !contacto || !servicio || !fecha) {
+    aviso.innerHTML = "Faltan datos: completa tu nombre, un contacto, el servicio y la fecha para poder pedir cita.";
+    aviso.classList.add("visible");
+    return;
+  }
+  const fechaTexto = new Date(fecha + "T12:00:00").toLocaleDateString("es-ES", {
+    weekday: "long", day: "numeric", month: "long"
+  });
+  aviso.innerHTML =
+    "Gracias, " + nombre + ". Esto es una <strong>demostración</strong>: tu solicitud de «" + servicio +
+    "» para el " + fechaTexto + " <strong>no se ha enviado ni se ha guardado</strong>. " +
+    'Para pedir cita de verdad, escríbenos por <a href="' +
+    enlaceWhatsApp("Hola, soy " + nombre + ". Quiero cita para " + servicio + " el " + fechaTexto + ".") +
+    '" target="_blank" rel="noopener">WhatsApp al ' + CONFIG.telefono + "</a>.";
+  aviso.classList.add("visible");
+  aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+/* ---------- Animaciones suaves al hacer scroll + contadores ---------- */
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach(entrada => {
+    if (!entrada.isIntersecting) return;
+    entrada.target.classList.add("visible");
+    const contador = entrada.target.querySelector(".estadistica-numero");
+    if (contador && !contador.dataset.hecho) {
+      contador.dataset.hecho = "1";
+      const destino = parseInt(contador.dataset.numero, 10);
+      const sufijo = contador.dataset.sufijo;
+      const esDecimal = contador.dataset.decimal === "1";
+      const inicio = performance.now();
+      const duracion = 1600;
+      const paso = (ahora) => {
+        const avance = Math.min((ahora - inicio) / duracion, 1);
+        const valor = Math.round(destino * (1 - Math.pow(1 - avance, 3)));
+        contador.textContent = (esDecimal
+          ? (valor / 10).toFixed(1).replace(".", ",")
+          : valor.toLocaleString("es-ES")) + sufijo;
+        if (avance < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }
+    observador.unobserve(entrada.target);
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".revelar").forEach(el => observador.observe(el));
+</script>
+</body>
+</html>
