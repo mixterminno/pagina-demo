@@ -32,6 +32,34 @@ button{background:linear-gradient(135deg,var(--gold),var(--gold-lt));border:0;pa
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:rgba(20,18,16,.92);color:#f0e4cc;padding:14px 24px;border-radius:99px;transition:.45s var(--ease);z-index:20}.toast.show{transform:translate(-50%,0)}
 @keyframes heroUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @media(max-width:640px){nav a:not(:last-child){display:none}}
+
+/* --- v2 extras --- */
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.extra-card{padding:26px;border-radius:20px}
+.extra-card h3{margin-bottom:8px}
+.extra-card ul{padding-left:18px}
+.tabla{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}
+.tabla th,.tabla td{padding:13px 16px;text-align:left}
+details{padding:16px 20px;border-radius:16px;margin-bottom:12px}
+details summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;
+ background:#25d366;display:grid;place-items:center;font-size:28px;text-decoration:none;
+ box-shadow:0 14px 34px rgba(0,0,0,.35);animation:waPulse 2.4s infinite}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.horario{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+
+.extra-card{background:var(--card);border:1px solid var(--border)}
+.extra-card h3{font-size:24px}
+.tabla{background:var(--card);border:1px solid var(--border)}
+.tabla th{color:var(--gold-lt);font-family:'Bebas Neue';letter-spacing:1px;font-size:18px}
+.tabla td{border-top:1px solid var(--border)}
+details{background:var(--card);border:1px solid var(--border)}
+details summary{color:var(--cream)}
+.chip{border:1px solid var(--gold);color:var(--gold-lt)}
+.srv-card{border-top:4px solid var(--gold)}.hero h1{text-transform:uppercase;transform:skewX(-4deg)}
 </style></head><body>
 <script>const CONFIG={nombre:"Forja Fitness",sector:"Gimnasio · Vigo",eslogan:"Forja tu mejor versión"};</script>
 <div class="rgb"></div><nav><div class="wrap"><span class="logo">FORJA <b>FITNESS</b></span>
@@ -53,7 +81,7 @@ button{background:linear-gradient(135deg,var(--gold),var(--gold-lt));border:0;pa
 <input required placeholder="Tu nombre"><input required type="tel" placeholder="Tu teléfono">
 <input required type="date"><select><option>Elige un servicio</option></select>
 <button type="submit">Confirmar reserva</button></form></div></section>
-<section class="franja"><div class="wrap">
+<section><div class="wrap"><h2>Horario de clases</h2><table class="tabla"><tr><th>Hora</th><th>Lunes</th><th>Miércoles</th><th>Viernes</th></tr><tr><td>7:30</td><td>HIIT</td><td>Spinning</td><td>HIIT</td></tr><tr><td>13:30</td><td>Pilates</td><td>Yoga</td><td>Pilates</td></tr><tr><td>18:30</td><td>Spinning</td><td>HIIT</td><td>Zumba</td></tr><tr><td>20:00</td><td>Yoga</td><td>Pilates</td><td>Spinning</td></tr></table></div></section><section><div class="wrap"><h2>Cuotas comparadas</h2><table class="tabla"><tr><th></th><th>Mensual 39 €</th><th>Pareja 65 €</th><th>Anual 29 €/mes</th></tr><tr><td>Sala completa</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Clases dirigidas</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>Invitado 1 día/mes</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td>Congelar 1 mes</td><td>—</td><td>—</td><td>✔</td></tr><tr><td>Permanencia</td><td>No</td><td>No</td><td>12 meses</td></tr></table></div></section><section><div class="wrap"><h2>Prueba gratis</h2><div class="extra-grid"><article class="extra-card"><h3>🎁 Primera semana gratis</h3><p>Ven 7 días, prueba sala y clases, y decide sin presión. Solo necesitas reservar tu plaza.</p></article><article class="extra-card"><h3>📱 Reserva tu clase</h3><p>Desde la web ves plazas libres en tiempo real y reservas en un toque.</p></article></div></div></section><section><div class="wrap"><h2>Horario</h2><div class="horario"><article class="extra-card"><h3>Lunes a viernes</h3><p>6:30 – 22:30</p></article><article class="extra-card"><h3>Sábados</h3><p>9:00 – 14:00</p></article><article class="extra-card"><h3>Domingos</h3><p>10:00 – 14:00</p></article></div></div></section><section><div class="wrap"><h2>Preguntas frecuentes</h2><details><summary>¿Hay permanencia?</summary><p>En la cuota mensual, ninguna. Te vas cuando quieras.</p></details><details><summary>¿Puedo ducharme allí?</summary><p>Sí, vestuarios con duchas y taquillas.</p></details><details><summary>¿Hacéis plan de entrenamiento?</summary><p>Incluido al apuntarte, revisado cada 2 meses.</p></details></div></section><section><div class="wrap"><h2>Dónde estamos</h2><p>Estamos en <b>Vigo</b> y atendemos a clientes de toda la comarca: Nigrán, Gondomar, Redondela, Mos y O Porriño. A 5 minutos andando del centro, con aparcamiento de bicis en la puerta.</p><p style="margin-top:14px"><a href="https://wa.me/34678026291">Escríbenos por WhatsApp y te pasamos la ubicación exacta 📍</a></p></div></section><a class="wa-float" href="https://wa.me/34678026291" aria-label="WhatsApp">💬</a><section class="franja"><div class="wrap">
 <h2>¿Quieres una web así para tu negocio?</h2>
 <p>Esencial <b>15 €/mes + IVA</b> · Pro <b>20 €/mes + IVA</b> — precio fundador para los 10 primeros, 12 meses, sin permanencia e instalación incluida a cambio de tu opinión.</p>
 <p><a class="cta" href="https://wa.me/34678026291">Escríbeme por WhatsApp</a></p>

@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Obra Clara — Reformas y fontanería · Vigo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#ff7a00;--c2:#ffb300;--tinta:#17171c;--suave:#5c5c66}
+*{box-sizing:border-box;margin:0}body{background:#fff;color:var(--tinta);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(700px 420px at 85% -5%,#ff7a0033,transparent 60%),
+ radial-gradient(700px 420px at -10% 30%,#ffb3002e,transparent 60%),#fff}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}h1,h2,h3{font-family:'Sora',sans-serif}
+nav{position:sticky;top:12px;margin:12px auto 0;max-width:1080px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px);border:1px solid #eee;border-radius:99px;box-shadow:0 14px 36px rgba(30,30,60,.10);z-index:9}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
+.logo{font-family:'Sora';font-weight:800;font-size:22px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--tinta);text-decoration:none;margin-left:18px;font-weight:600}
+.hero{padding:64px 0 72px}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,70px);line-height:1.05;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-block;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;font-weight:700;padding:6px 16px;border-radius:99px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.hero img{width:100%;height:500px;object-fit:cover;border-radius:36px;box-shadow:0 34px 70px rgba(30,30,60,.25);transform:rotate(1.5deg)}
+.btn{display:inline-block;margin-top:26px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;padding:16px 34px;border-radius:99px;font-weight:700;text-decoration:none;box-shadow:0 16px 34px #ff7a0055}
+.stats{display:flex;gap:34px;margin-top:36px}.stats b{font-family:'Sora';font-size:28px;display:block}.stats span{color:var(--suave);font-size:14px}
+section{padding:62px 0}h2{font-size:38px;font-weight:800;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.bento{background:#fff;border:1px solid #f0f0f4;border-radius:28px;padding:28px;box-shadow:0 18px 44px rgba(30,30,60,.08);transition:.3s}
+.bento:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 26px 54px rgba(30,30,60,.14)}
+.bento:first-child{background:linear-gradient(140deg,var(--c1),var(--c2));color:#fff}
+.bento:first-child .precio{color:#fff}
+.precio{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+blockquote{background:#fff;border:1px solid #f0f0f4;border-radius:28px;padding:26px;box-shadow:0 18px 44px rgba(30,30,60,.08);color:#f5a623}
+blockquote p{color:var(--tinta);margin:8px 0}cite{color:var(--suave);font-style:normal;font-weight:700}
+.reserva form{display:grid;gap:14px;max-width:520px}input,select{background:#fff;border:2px solid #eee;border-radius:16px;padding:15px;font:inherit}
+button{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;border:0;border-radius:99px;padding:16px;font-weight:700;cursor:pointer;font:inherit}
+.franja{text-align:center;background:linear-gradient(140deg,#17171c,#23232b);color:#f5f5f7;border-radius:36px;margin:0 18px 30px}
+.franja .cta{display:inline-block;margin:18px 0;background:#25d366;color:#062b16;padding:14px 30px;font-weight:700;text-decoration:none;border-radius:99px}
+.mini{opacity:.75;font-size:14px}footer{padding:26px 0;text-align:center;color:var(--suave)}
+
+/* --- v2 extras --- */
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.extra-card{padding:26px;border-radius:20px}
+.extra-card h3{margin-bottom:8px}
+.extra-card ul{padding-left:18px}
+.tabla{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}
+.tabla th,.tabla td{padding:13px 16px;text-align:left}
+details{padding:16px 20px;border-radius:16px;margin-bottom:12px}
+details summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;
+ background:#25d366;display:grid;place-items:center;font-size:28px;text-decoration:none;
+ box-shadow:0 14px 34px rgba(0,0,0,.35);animation:waPulse 2.4s infinite}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.horario{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+
+.extra-card{background:#fff;border:1px solid #f0f0f4;box-shadow:0 16px 40px rgba(30,30,60,.07)}
+.tabla{background:#fff;box-shadow:0 16px 40px rgba(30,30,60,.07)}
+.tabla th{color:var(--c1)}.tabla td{border-top:1px solid #f2f2f6}
+details{background:#fff;border:1px solid #f0f0f4;box-shadow:0 12px 30px rgba(30,30,60,.06)}
+.chip{background:linear-gradient(90deg,#ff7a001f,#ffb3001f);color:var(--tinta)}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero img{height:340px}nav a:not(:last-child){display:none}}
+</style></head><body>
+<script>const CONFIG={nombre:"Obra Clara",sector:"Reformas y fontanería · Vigo",eslogan:"Tu reforma, sin sorpresas"};</script>
+<nav><div class="wrap"><span class="logo">Obra Clara</span>
+<span><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#reserva">Reservar</a></span></div></nav>
+<header class="hero"><div class="wrap"><div><p class="eyebrow">Reformas y fontanería · Vigo</p>
+<h1 style="margin-top:18px">Tu reforma, <em>sin sorpresas</em></h1>
+<p style="margin-top:16px">Reserva online en menos de un minuto, precios claros y sin letra pequeña. Así de fácil es pedir cita en Obra Clara.</p>
+<a class="btn" href="#reserva">Reservar ahora →</a>
+<div class="stats"><div><b>+2.000</b><span>clientes felices</span></div><div><b>4,9★</b><span>valoración media</span></div><div><b>24 h</b><span>respuesta máxima</span></div></div></div>
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80" alt="Obra Clara"></div></header>
+<section id="servicios"><div class="wrap"><h2>Servicios y precios</h2><div class="grid"><article class="bento"><h3>Reforma de baño</h3><p>Completa, con materiales y fontanería incluidos.</p><span class="precio">desde 4.900 €</span></article>
+<article class="bento"><h3>Reforma de cocina</h3><p>Muebles, encimera y electrodomésticos a tu medida.</p><span class="precio">desde 6.500 €</span></article>
+<article class="bento"><h3>Fontanería urgente</h3><p>Fugas, atascos y calentadores, el mismo día.</p><span class="precio">desde 60 €</span></article>
+<article class="bento"><h3>Pintura</h3><p>Piso completo con pintura plástica lavable.</p><span class="precio">desde 9 €/m²</span></article>
+<article class="bento"><h3>Suelos y tarima</h3><p>Instalación con rodapié y retirada del antiguo.</p><span class="precio">desde 28 €/m²</span></article>
+<article class="bento"><h3>Presupuesto cerrado</h3><p>Por escrito, con plazos y penalización por retraso.</p><span class="precio">gratis</span></article></div></div></section>
+<section><div class="wrap"><h2>Cómo trabajamos</h2><div class="extra-grid"><article class="extra-card"><h3>📐 Visita y medición gratis</h3><p>Vamos, medimos y en 48 h tienes presupuesto cerrado.</p></article><article class="extra-card"><h3>📅 Plazos por escrito</h3><p>Fecha de fin en el contrato, con penalización si nos retrasamos.</p></article><article class="extra-card"><h3>🧹 Obra limpia</h3><p>Protegemos suelos y muebles y retiramos escombros a diario.</p></article><article class="extra-card"><h3>🛡️ Garantía 3 años</h3><p>En mano de obra, por escrito.</p></article></div></div></section>
+<section id="opiniones"><div class="wrap"><h2>Lo que dicen nuestros clientes</h2><div class="grid"><blockquote>★★★★★<p>“Baño reformado en 12 días, tal como dijeron. Ni un euro de más.”</p><cite>Familia R.</cite></blockquote>
+<blockquote>★★★★★<p>“Vinieron el mismo día por una fuga y lo dejaron todo limpio.”</p><cite>Manolo P.</cite></blockquote></div></div></section>
+<section id="reserva" class="reserva"><div class="wrap"><h2>Reserva tu cita</h2>
+<form onsubmit="event.preventDefault();this.innerHTML='<p>✅ ¡Reserva recibida! Te confirmamos por WhatsApp en unos minutos. (Demo: no se ha enviado nada.)</p>'">
+<input required placeholder="Tu nombre"><input required type="tel" placeholder="Tu teléfono">
+<input required type="date"><select><option>Elige un servicio</option></select>
+<button type="submit">Confirmar reserva</button></form></div></section>
+<section><div class="wrap"><h2>Horario</h2><div class="horario"><article class="extra-card"><h3>Lunes a viernes</h3><p>8:30 – 19:30</p></article><article class="extra-card"><h3>Sábados</h3><p>9:00 – 13:00</p></article><article class="extra-card"><h3>Urgencias fontanería</h3><p>24 h</p></article></div></div></section><section><div class="wrap"><h2>Preguntas frecuentes</h2><details><summary>¿El presupuesto es cerrado de verdad?</summary><p>Sí. Si aparece un imprevisto oculto, te lo enseñamos y lo aprobamos contigo antes.</p></details><details><summary>¿Gestionáis licencias?</summary><p>Sí, nos encargamos del permiso de obra menor.</p></details><details><summary>¿Puedo vivir en casa durante la reforma?</summary><p>En baños y cocinas solemos poder organizarlo por fases.</p></details></div></section><section><div class="wrap"><h2>Dónde estamos</h2><p>Estamos en <b>Vigo</b> y atendemos a clientes de toda la comarca: Nigrán, Gondomar, Redondela, Mos y O Porriño. </p><p style="margin-top:14px"><a href="https://wa.me/34678026291">Escríbenos por WhatsApp y te pasamos la ubicación exacta 📍</a></p></div></section><a class="wa-float" href="https://wa.me/34678026291" aria-label="WhatsApp">💬</a>
+
+<section class="franja"><div class="wrap">
+<h2>¿Quieres una web así para tu negocio?</h2>
+<p>Esencial <b>15 €/mes + IVA</b> · Pro <b>20 €/mes + IVA</b> — precio fundador para los 10 primeros, 12 meses, sin permanencia e instalación incluida a cambio de tu opinión.</p>
+<p><a class="cta" href="https://wa.me/34678026291">Escríbeme por WhatsApp</a></p>
+<p class="mini">Adrián Álvarez Taboada · adrianalvareztaboada23@gmail.com · Instagram @adri.programa</p>
+</div></section>
+<footer>Obra Clara · Reformas y fontanería · Vigo · Página de ejemplo</footer></body></html>

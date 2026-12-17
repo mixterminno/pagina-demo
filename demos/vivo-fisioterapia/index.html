@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Movimiento Vivo — Fisioterapia · Vigo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#7c4dff;--c2:#00bfa5;--tinta:#17171c;--suave:#5c5c66}
+*{box-sizing:border-box;margin:0}body{background:#fff;color:var(--tinta);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(700px 420px at 85% -5%,#7c4dff33,transparent 60%),
+ radial-gradient(700px 420px at -10% 30%,#00bfa52e,transparent 60%),#fff}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}h1,h2,h3{font-family:'Sora',sans-serif}
+nav{position:sticky;top:12px;margin:12px auto 0;max-width:1080px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px);border:1px solid #eee;border-radius:99px;box-shadow:0 14px 36px rgba(30,30,60,.10);z-index:9}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
+.logo{font-family:'Sora';font-weight:800;font-size:22px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--tinta);text-decoration:none;margin-left:18px;font-weight:600}
+.hero{padding:64px 0 72px}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,70px);line-height:1.05;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-block;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;font-weight:700;padding:6px 16px;border-radius:99px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.hero img{width:100%;height:500px;object-fit:cover;border-radius:36px;box-shadow:0 34px 70px rgba(30,30,60,.25);transform:rotate(1.5deg)}
+.btn{display:inline-block;margin-top:26px;background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;padding:16px 34px;border-radius:99px;font-weight:700;text-decoration:none;box-shadow:0 16px 34px #7c4dff55}
+.stats{display:flex;gap:34px;margin-top:36px}.stats b{font-family:'Sora';font-size:28px;display:block}.stats span{color:var(--suave);font-size:14px}
+section{padding:62px 0}h2{font-size:38px;font-weight:800;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.bento{background:#fff;border:1px solid #f0f0f4;border-radius:28px;padding:28px;box-shadow:0 18px 44px rgba(30,30,60,.08);transition:.3s}
+.bento:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 26px 54px rgba(30,30,60,.14)}
+.bento:first-child{background:linear-gradient(140deg,var(--c1),var(--c2));color:#fff}
+.bento:first-child .precio{color:#fff}
+.precio{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+blockquote{background:#fff;border:1px solid #f0f0f4;border-radius:28px;padding:26px;box-shadow:0 18px 44px rgba(30,30,60,.08);color:#f5a623}
+blockquote p{color:var(--tinta);margin:8px 0}cite{color:var(--suave);font-style:normal;font-weight:700}
+.reserva form{display:grid;gap:14px;max-width:520px}input,select{background:#fff;border:2px solid #eee;border-radius:16px;padding:15px;font:inherit}
+button{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;border:0;border-radius:99px;padding:16px;font-weight:700;cursor:pointer;font:inherit}
+.franja{text-align:center;background:linear-gradient(140deg,#17171c,#23232b);color:#f5f5f7;border-radius:36px;margin:0 18px 30px}
+.franja .cta{display:inline-block;margin:18px 0;background:#25d366;color:#062b16;padding:14px 30px;font-weight:700;text-decoration:none;border-radius:99px}
+.mini{opacity:.75;font-size:14px}footer{padding:26px 0;text-align:center;color:var(--suave)}
+
+/* --- v2 extras --- */
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.extra-card{padding:26px;border-radius:20px}
+.extra-card h3{margin-bottom:8px}
+.extra-card ul{padding-left:18px}
+.tabla{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}
+.tabla th,.tabla td{padding:13px 16px;text-align:left}
+details{padding:16px 20px;border-radius:16px;margin-bottom:12px}
+details summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;
+ background:#25d366;display:grid;place-items:center;font-size:28px;text-decoration:none;
+ box-shadow:0 14px 34px rgba(0,0,0,.35);animation:waPulse 2.4s infinite}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.horario{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+
+.extra-card{background:#fff;border:1px solid #f0f0f4;box-shadow:0 16px 40px rgba(30,30,60,.07)}
+.tabla{background:#fff;box-shadow:0 16px 40px rgba(30,30,60,.07)}
+.tabla th{color:var(--c1)}.tabla td{border-top:1px solid #f2f2f6}
+details{background:#fff;border:1px solid #f0f0f4;box-shadow:0 12px 30px rgba(30,30,60,.06)}
+.chip{background:linear-gradient(90deg,#7c4dff1f,#00bfa51f);color:var(--tinta)}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero img{height:340px}nav a:not(:last-child){display:none}}
+</style></head><body>
+<script>const CONFIG={nombre:"Movimiento Vivo",sector:"Fisioterapia · Vigo",eslogan:"Muévete sin dolor, vive sin límites"};</script>
+<nav><div class="wrap"><span class="logo">Movimiento Vivo</span>
+<span><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#reserva">Reservar</a></span></div></nav>
+<header class="hero"><div class="wrap"><div><p class="eyebrow">Fisioterapia · Vigo</p>
+<h1 style="margin-top:18px">Muévete sin dolor, <em>vive sin límites</em></h1>
+<p style="margin-top:16px">Reserva online en menos de un minuto, precios claros y sin letra pequeña. Así de fácil es pedir cita en Movimiento Vivo.</p>
+<a class="btn" href="#reserva">Reservar ahora →</a>
+<div class="stats"><div><b>+2.000</b><span>clientes felices</span></div><div><b>4,9★</b><span>valoración media</span></div><div><b>24 h</b><span>respuesta máxima</span></div></div></div>
+<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=80" alt="Movimiento Vivo"></div></header>
+<section id="servicios"><div class="wrap"><h2>Servicios y precios</h2><div class="grid"><article class="bento"><h3>Sesión de fisioterapia</h3><p>Valoración + tratamiento manual y ejercicio terapéutico.</p><span class="precio">40 €</span></article>
+<article class="bento"><h3>Readaptación deportiva</h3><p>Vuelve a entrenar tras una lesión con plan progresivo.</p><span class="precio">45 €</span></article>
+<article class="bento"><h3>Pilates terapéutico</h3><p>Grupos reducidos de máximo 6 personas.</p><span class="precio">55 €/mes</span></article>
+<article class="bento"><h3>Punción seca</h3><p>Para puntos gatillo y dolor muscular persistente.</p><span class="precio">incluida</span></article>
+<article class="bento"><h3>Fisio a domicilio</h3><p>En Vigo y alrededores, con todo el material.</p><span class="precio">55 €</span></article>
+<article class="bento"><h3>Primera valoración</h3><p>Estudiamos tu caso y te damos plan y plazos.</p><span class="precio">gratis</span></article></div></div></section>
+<section><div class="wrap"><h2>Especialidades</h2><div class="chips"><span class="chip">Espalda y cuello</span><span class="chip">Deportiva</span><span class="chip">Suelo pélvico</span><span class="chip">ATM / mandíbula</span><span class="chip">Postoperatorio</span><span class="chip">Tendinopatías</span></div></div></section><section><div class="wrap"><h2>Bonos</h2><div class="extra-grid"><article class="extra-card"><h3>🎟️ Bono 5 sesiones</h3><p>175 € en vez de 200 €, sin caducidad de 6 meses.</p></article><article class="extra-card"><h3>🏃 Plan corredor</h3><p>Valoración + 3 sesiones + plan de fuerza: 129 €.</p></article></div></div></section>
+<section id="opiniones"><div class="wrap"><h2>Lo que dicen nuestros clientes</h2><div class="grid"><blockquote>★★★★★<p>“Llegué con la espalda fatal y en 4 sesiones volví a correr.”</p><cite>Iván G.</cite></blockquote>
+<blockquote>★★★★★<p>“Reservas online y cero esperas. El trato, cercanísimo.”</p><cite>Laura D.</cite></blockquote></div></div></section>
+<section id="reserva" class="reserva"><div class="wrap"><h2>Reserva tu cita</h2>
+<form onsubmit="event.preventDefault();this.innerHTML='<p>✅ ¡Reserva recibida! Te confirmamos por WhatsApp en unos minutos. (Demo: no se ha enviado nada.)</p>'">
+<input required placeholder="Tu nombre"><input required type="tel" placeholder="Tu teléfono">
+<input required type="date"><select><option>Elige un servicio</option></select>
+<button type="submit">Confirmar reserva</button></form></div></section>
+<section><div class="wrap"><h2>Horario</h2><div class="horario"><article class="extra-card"><h3>Lunes a viernes</h3><p>9:00 – 21:00</p></article><article class="extra-card"><h3>Sábados</h3><p>10:00 – 14:00</p></article><article class="extra-card"><h3>Domingos</h3><p>Cerrado</p></article></div></div></section><section><div class="wrap"><h2>Preguntas frecuentes</h2><details><summary>¿Necesito volante médico?</summary><p>No, puedes venir directamente.</p></details><details><summary>¿Cuántas sesiones necesitaré?</summary><p>En la valoración gratuita te lo estimamos con honestidad.</p></details><details><summary>¿Trabajáis con seguros?</summary><p>Sí, con las principales mutuas. Pregúntanos por la tuya.</p></details></div></section><section><div class="wrap"><h2>Dónde estamos</h2><p>Estamos en <b>Vigo</b> y atendemos a clientes de toda la comarca: Nigrán, Gondomar, Redondela, Mos y O Porriño. </p><p style="margin-top:14px"><a href="https://wa.me/34678026291">Escríbenos por WhatsApp y te pasamos la ubicación exacta 📍</a></p></div></section><a class="wa-float" href="https://wa.me/34678026291" aria-label="WhatsApp">💬</a>
+
+<section class="franja"><div class="wrap">
+<h2>¿Quieres una web así para tu negocio?</h2>
+<p>Esencial <b>15 €/mes + IVA</b> · Pro <b>20 €/mes + IVA</b> — precio fundador para los 10 primeros, 12 meses, sin permanencia e instalación incluida a cambio de tu opinión.</p>
+<p><a class="cta" href="https://wa.me/34678026291">Escríbeme por WhatsApp</a></p>
+<p class="mini">Adrián Álvarez Taboada · adrianalvareztaboada23@gmail.com · Instagram @adri.programa</p>
+</div></section>
+<footer>Movimiento Vivo · Fisioterapia · Vigo · Página de ejemplo</footer></body></html>
