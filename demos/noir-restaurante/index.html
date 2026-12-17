@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>La Brasa de la Ría — Restaurante · Vigo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#b02020;--gold-lt:#e8b84a;--bg:#080807;--card:#1a1714;--cream:#f0e4cc;--text:#cbbfa5;--border:rgba(200,146,42,.18);--glass:rgba(8,8,7,.9);--ease:cubic-bezier(.25,.1,.25,1)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}h1,h2,h3{font-family:'Bebas Neue',sans-serif;letter-spacing:1px;color:var(--cream)}
+nav{position:fixed;inset:0 0 auto;background:var(--glass);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:9}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.logo{font-family:'Bebas Neue';font-size:26px;color:var(--cream)}.logo b{color:var(--gold)}
+nav a{color:var(--text);text-decoration:none;margin-left:18px;font-weight:600}
+.hero{min-height:100svh;display:flex;align-items:center;background:linear-gradient(rgba(8,8,7,.55),rgba(8,8,7,.92)),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=80') center/cover}
+.hero h1{font-size:clamp(52px,10vw,110px);line-height:.95;animation:heroUp 1s var(--ease) both}
+.eyebrow{color:var(--gold-lt);letter-spacing:4px;text-transform:uppercase;font-weight:700;animation:heroUp 1s .1s var(--ease) both}
+.hero p{font-size:20px;max-width:560px;animation:heroUp 1s .2s var(--ease) both}
+.btn-gold{display:inline-block;margin-top:26px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:#141005;padding:15px 34px;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:1px;animation:heroUp 1s .3s var(--ease) both}
+.btn-gold:hover{filter:brightness(1.12)}
+.rgb{height:3px;background:linear-gradient(90deg,#ff3b30,#ff9500,#ffd60a,#32d74b,#0a84ff,#bf5af2)}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s var(--ease)}.reveal.in{opacity:1;transform:none}
+section{padding:80px 0}h2{font-size:44px;margin-bottom:30px}h2::after{content:'';display:block;width:70px;height:3px;background:var(--gold);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.srv-card{background:var(--card);border:1px solid var(--border);padding:28px;transition:.35s var(--ease)}
+.srv-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.srv-card h3{font-size:26px}.precio{color:var(--gold-lt);font-weight:700;font-size:20px}
+blockquote{background:var(--card);border-left:3px solid var(--gold);padding:24px;color:var(--gold-lt)}
+blockquote p{color:var(--text);margin:8px 0}cite{color:var(--cream);font-style:normal;font-weight:700}
+.reserva form{display:grid;gap:14px;max-width:520px}input,select{background:#100e0c;border:1px solid var(--border);color:var(--cream);padding:14px;font:inherit}
+button{background:linear-gradient(135deg,var(--gold),var(--gold-lt));border:0;padding:15px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.franja{background:linear-gradient(135deg,#171208,#0c0a08);border-top:1px solid var(--border);text-align:center}
+.franja .cta{display:inline-block;margin:18px 0;background:#25d366;color:#062b16;padding:14px 30px;font-weight:700;text-decoration:none;border-radius:99px}
+.mini{opacity:.75;font-size:14px}footer{padding:30px 0;text-align:center;opacity:.7}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:rgba(20,18,16,.92);color:#f0e4cc;padding:14px 24px;border-radius:99px;transition:.45s var(--ease);z-index:20}.toast.show{transform:translate(-50%,0)}
+@keyframes heroUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@media(max-width:640px){nav a:not(:last-child){display:none}}
+</style></head><body>
+<script>const CONFIG={nombre:"La Brasa de la Ría",sector:"Restaurante · Vigo",eslogan:"Brasa, ría y producto de verdad"};</script>
+<div class="rgb"></div><nav><div class="wrap"><span class="logo">LA <b>BRASA DE LA RÍA</b></span>
+<span><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#reserva">Reservar</a></span></div></nav>
+<header class="hero"><div class="wrap"><p class="eyebrow">Restaurante · Vigo</p><h1>Brasa, ría y producto de verdad</h1>
+<p>Reserva online en menos de un minuto, sin llamadas y sin esperas. Así de fácil es pedir cita en La Brasa de la Ría.</p>
+<a class="btn-gold" href="#reserva">Reservar ahora</a></div></header>
+<section id="servicios"><div class="wrap"><h2>Servicios y precios</h2><div class="grid"><article class="srv-card"><h3>Menú del día</h3><p>Primero, segundo, postre y bebida. De lunes a viernes.</p><span class="precio">14,90 €</span></article>
+<article class="srv-card"><h3>Pulpo a la brasa</h3><p>Con cachelos y pimentón de la Vera.</p><span class="precio">19 €</span></article>
+<article class="srv-card"><h3>Chuleta madurada</h3><p>45 días de maduración, para compartir.</p><span class="precio">58 €</span></article>
+<article class="srv-card"><h3>Arroz de marisco</h3><p>Mínimo 2 personas, 25 minutos de espera que valen la pena.</p><span class="precio">24 €/pers.</span></article>
+<article class="srv-card"><h3>Zamburiñas</h3><p>A la plancha con ajo y perejil.</p><span class="precio">16 €</span></article>
+<article class="srv-card"><h3>Tarta de queso</h3><p>La de la casa, horneada cada mañana.</p><span class="precio">6,50 €</span></article></div></div></section>
+<section id="opiniones"><div class="wrap"><h2>Lo que dicen nuestros clientes</h2><div class="grid"><blockquote>★★★★★<p>“Reservé desde el móvil y a la llegada la mesa estaba lista. La chuleta, espectacular.”</p><cite>Marcos T.</cite></blockquote>
+<blockquote>★★★★★<p>“Producto de la ría y trato de diez. Repetiremos.”</p><cite>Ana G.</cite></blockquote></div></div></section>
+
+<section id="reserva" class="reserva"><div class="wrap"><h2>Reserva tu cita</h2>
+<form onsubmit="event.preventDefault();this.innerHTML='<p class=ok>✅ ¡Reserva recibida! Te confirmamos por WhatsApp en unos minutos. (Demo: no se ha enviado nada.)</p>'">
+<input required placeholder="Tu nombre"><input required type="tel" placeholder="Tu teléfono">
+<input required type="date"><select><option>Elige un servicio</option></select>
+<button type="submit">Confirmar reserva</button></form></div></section>
+<section class="franja"><div class="wrap">
+<h2>¿Quieres una web así para tu negocio?</h2>
+<p>Esencial <b>15 €/mes + IVA</b> · Pro <b>20 €/mes + IVA</b> — precio fundador para los 10 primeros, 12 meses, sin permanencia e instalación incluida a cambio de tu opinión.</p>
+<p><a class="cta" href="https://wa.me/34678026291">Escríbeme por WhatsApp</a></p>
+<p class="mini">Adrián Álvarez Taboada · adrianalvareztaboada23@gmail.com · Instagram @adri.programa</p>
+</div></section>
+<footer>La Brasa de la Ría · Restaurante · Vigo · Página de ejemplo</footer><script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.srv-card,blockquote').forEach(el=>{el.classList.add('reveal');io.observe(el)});</script></body></html>
