@@ -10061,6 +10061,85 @@ try{
  };
 }catch(e){console.warn('v29',e);}
 
+/* v30: calidad/rendimiento sin parar — realismo, FPS ciudad/construccion, memoria amplia */
+try{
+ window.V30={fps:0,frameMs:0,pixelRatio:0,drawCalls:0,triangles:0,quality:'maxima',materials:0,geometries:0};
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.52;
+ if('outputColorSpace' in renderer)renderer.outputColorSpace=THREE.SRGBColorSpace;
+ if('useLegacyLights' in renderer)renderer.useLegacyLights=false;
+ renderer.sortObjects=true;
+ const maxAniso30=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():8;
+ const seenM30=new Set(),seenG30=new Set(),seenT30=new Set();
+ function upgrade30(root){
+  if(!root||!root.traverse)return;
+  root.traverse(o=>{
+   if(o.isMesh||o.isPoints||o.isLine){
+    o.frustumCulled=true;
+    const g=o.geometry;
+    if(g&&!seenG30.has(g.uuid)){seenG30.add(g.uuid);
+     try{if(!g.boundingSphere)g.computeBoundingSphere();}catch(e){}}
+    const mats=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
+    mats.forEach(m=>{if(!m||seenM30.has(m.uuid))return;seenM30.add(m.uuid);
+     if('envMapIntensity' in m)m.envMapIntensity=Math.max(m.envMapIntensity||0,1.55);
+     if(m.isMeshStandardMaterial||m.isMeshPhysicalMaterial){
+      if(m.roughness!==undefined)m.roughness=Math.min(Math.max(m.roughness,.14),.94);
+      if(m.metalness!==undefined&&m.metalness>0)m.metalness=Math.min(1,m.metalness*1.05);
+     }
+     if(m.isMeshPhysicalMaterial){m.clearcoat=Math.max(m.clearcoat||0,.45);
+      m.clearcoatRoughness=Math.min(m.clearcoatRoughness??.35,.35);
+      if('ior' in m)m.ior=Math.max(m.ior||1.5,1.45);}
+     ['map','emissiveMap','roughnessMap','metalnessMap','normalMap','bumpMap','aoMap'].forEach(k=>{
+      const t=m[k];if(t&&!seenT30.has(t.uuid)){seenT30.add(t.uuid);
+       t.anisotropy=maxAniso30;t.generateMipmaps=true;
+       if(k==='map'||k==='emissiveMap')t.colorSpace=THREE.SRGBColorSpace;
+       t.needsUpdate=true;}});
+    });
+   }
+   if(o.isDirectionalLight&&o.castShadow&&o.shadow){
+    const sz=(typeof LOWEND!=='undefined'&&LOWEND)?2048:4096;
+    if(o.shadow.mapSize&&o.shadow.mapSize.x<sz){o.shadow.mapSize.set(sz,sz);
+     if(o.shadow.map){o.shadow.map.dispose();o.shadow.map=null;}}
+    o.shadow.bias=-0.0003;o.shadow.normalBias=.02;o.shadow.radius=6;}
+  });
+  V30.materials=seenM30.size;V30.geometries=seenG30.size;
+ }
+ upgrade30(scene);
+ // precarga/compila shaders en segundo plano para evitar tirones al entrar en ciudad/planeta
+ let compile30=0,lastMode30='';
+ function warm30(){const now=performance.now();
+  const mk=mode+'|'+(typeof currentPlanet!=='undefined'?currentPlanet:'');
+  if(mk!==lastMode30&&compile30<now){lastMode30=mk;compile30=now+6000;
+   const run=()=>{try{renderer.compile(scene,cam);}catch(e){}};
+   if(window.requestIdleCallback)requestIdleCallback(run,{timeout:1200});else setTimeout(run,50);}}
+ let frame30=0,ema30=16.7,last30=performance.now(),up30=0,adj30=0;
+ const _a30=animate;
+ animate=function(){
+  _a30();
+  const now=performance.now(),dtMs=Math.min(now-last30,100);last30=now;frame30++;
+  ema30=ema30*.92+dtMs*.08;
+  V30.frameMs=+ema30.toFixed(1);V30.fps=Math.round(1000/Math.max(ema30,1));
+  V30.drawCalls=renderer.info.render.calls;V30.triangles=renderer.info.render.triangles;
+  // resolucion dinamica suave con histeresis: maxima calidad que mantenga fluidez
+  adj30-=dtMs;
+  if(adj30<=0){adj30=700;
+   let pr=renderer.getPixelRatio();
+   const maxPR=(typeof LOWEND!=='undefined'&&LOWEND)?1.9:2.6;
+   if(ema30<15.5&&pr<maxPR)pr=Math.min(maxPR,pr+.12);
+   else if(ema30>23&&pr>1)pr=Math.max(1,pr-.18);
+   if(Math.abs(pr-renderer.getPixelRatio())>.01){
+    renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight);}
+   V30.pixelRatio=+renderer.getPixelRatio().toFixed(2);
+   V30.quality=ema30<17?'maxima':(ema30<25?'alta-adaptativa':'fluida-adaptativa');}
+  if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;
+   renderer.shadowMap.needsUpdate=(frame30%(ema30>25?3:2)===0);}
+  up30-=dtMs/1000;if(up30<=0){up30=3.5;upgrade30(scene);}
+  warm30();
+ };
+ document.addEventListener('visibilitychange',()=>{last30=performance.now();ema30=16.7;});
+}catch(e){console.warn('v30',e);}
+
+
 animate();
 
 </script></body></html>
