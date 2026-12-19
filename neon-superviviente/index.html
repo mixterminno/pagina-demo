@@ -544,6 +544,70 @@
     #bossWrap{top:calc(var(--safe-t) + 192px)}#hint{top:calc(var(--safe-t) + 262px)}}
   #banner{width:min(94vw,920px);font-size:clamp(25px,5.4vw,52px);letter-spacing:.1em;line-height:1.12}
   @media (prefers-reduced-motion:reduce){.screen.open .card,#wipe.go,#hangarScr,#hangarScr::before,#hangarScr::after,.shipPreview::after{animation:none}}
+
+  /* ===== v4.0: campaña, personalización, mercante, tutorial, accesibilidad ===== */
+  .modeRow{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:560px){.modeRow{grid-template-columns:repeat(2,1fr)}}
+  #campaignBtn{border-color:rgba(61,255,158,.55)}
+  .sectorMap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media (max-width:560px){.sectorMap{grid-template-columns:repeat(2,1fr)}}
+  .sectorNode{position:relative;text-align:left;padding:12px 12px 10px;border-radius:17px;color:var(--txt);
+    border:1px solid var(--line);background:linear-gradient(165deg,rgba(46,54,104,.72),rgba(9,11,34,.92));
+    display:grid;gap:2px;transition:transform .13s,border-color .13s,box-shadow .13s}
+  .sectorNode:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cyan)}
+  .sectorNode:disabled{opacity:.45;cursor:not-allowed}
+  .sectorNode .snum{font-size:11px;letter-spacing:.22em;color:var(--mut);font-weight:800}
+  .sectorNode b{font-size:15px;letter-spacing:.04em}
+  .sectorNode small{font-size:11px;color:var(--mut);line-height:1.35}
+  .sectorNode .stars{color:var(--gold);letter-spacing:.18em;font-size:13px;min-height:16px}
+  .sectorNode.cleared{border-color:rgba(61,255,158,.6)}
+  .sectorNode.next{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.30),0 14px 32px rgba(255,170,60,.20)}
+  .customRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .customRow .clabel{font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:800;min-width:74px}
+  .swatch{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0;
+    transition:transform .12s,border-color .12s}
+  .swatch:hover{transform:scale(1.14)}
+  .swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--gold),0 0 14px rgba(255,201,77,.7)}
+  .decalBtn{min-width:44px;height:40px;padding:4px 8px;border-radius:13px;border:1px solid var(--line);
+    background:linear-gradient(165deg,rgba(46,54,104,.72),rgba(9,11,34,.9));color:var(--txt);font-size:19px;
+    display:grid;justify-items:center;gap:0}
+  .decalBtn small{font-size:9px;color:var(--mut)}
+  .decalBtn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.35)}
+  .decalBtn:disabled{opacity:.5;cursor:not-allowed}
+  .offerGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media (max-width:560px){.offerGrid{grid-template-columns:1fr}}
+  .offerCard{padding:14px 12px;border-radius:17px;border:1px solid rgba(255,201,77,.5);text-align:center;
+    background:linear-gradient(165deg,rgba(255,201,77,.13),rgba(9,11,34,.92));display:grid;gap:5px;justify-items:center}
+  .offerCard .oico{font-size:32px;line-height:1}
+  .offerCard b{font-size:14px}
+  .offerCard small{font-size:11.5px;color:var(--mut);line-height:1.35;min-height:30px}
+  .offerCard button{padding:8px 16px;border-radius:99px;border:1px solid var(--gold);font-weight:900;
+    background:linear-gradient(92deg,#ffb03d,#ffc94d);color:#241a02}
+  .offerCard button:disabled{opacity:.45;cursor:not-allowed}
+  #tutorial{position:fixed;left:50%;bottom:calc(var(--safe-b) + 92px);transform:translate(-50%,16px);z-index:26;
+    width:min(430px,calc(100vw - 28px));padding:13px 16px;border-radius:19px;text-align:left;
+    border:1px solid rgba(34,230,255,.6);background:rgba(7,10,32,.92);backdrop-filter:blur(10px);
+    box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 26px rgba(34,230,255,.22);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  #tutorial.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  #tutorial b{color:var(--cyan);letter-spacing:.08em;font-size:13px}
+  #tutorial p{margin:5px 0 9px;font-size:14px;line-height:1.45}
+  #tutorial .trow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #tutorial .tdots{color:var(--gold);letter-spacing:.3em;font-size:11px}
+  #tutorial button{padding:7px 14px;border-radius:99px;border:1px solid var(--line);
+    background:rgba(46,54,104,.8);color:var(--txt);font-weight:800;font-size:12.5px}
+  #tutorial button.next{border-color:var(--cyan);color:var(--cyan)}
+  /* Tamaño del HUD (accesibilidad) */
+  body[data-hud="grande"] #stats{transform:scale(1.28);transform-origin:top left}
+  body[data-hud="grande"] #abilities{transform:scale(1.22);transform-origin:bottom right}
+  body[data-hud="grande"] #topBtns{transform:scale(1.18);transform-origin:top right}
+  body[data-hud="pequeno"] #stats{transform:scale(.82);transform-origin:top left}
+  body[data-hud="pequeno"] #abilities{transform:scale(.86);transform-origin:bottom right}
+  /* Paletas daltonismo: acentos de interfaz seguros */
+  body[data-cb="deuter"]{--green:#4db8ff;--red:#ffb03d;--mag:#4db8ff}
+  body[data-cb="protan"]{--green:#57c8ff;--red:#ffd23d;--mag:#57c8ff}
+  body[data-cb="tritan"]{--cyan:#3dff9e;--mag:#ff5e5e;--gold:#ff8ae0}
+
 </style>
 </head>
 <body>
@@ -598,6 +662,7 @@
       <button class="modeBtn" data-mode="survival" aria-pressed="true"><span class="mi">🛡️</span><b>SUPERVIVENCIA</b><span>Oleadas sin fin, jefe cada 4</span></button>
       <button class="modeBtn" data-mode="assault" aria-pressed="false"><span class="mi">🏰</span><b>ASALTO</b><span>Directo a por la nave capital</span></button>
       <button class="modeBtn" data-mode="rush" aria-pressed="false"><span class="mi">⏱️</span><b>CONTRARRELOJ</b><span>3 minutos, máxima puntuación</span></button>
+      <button class="modeBtn" data-mode="campaign" aria-pressed="false"><span class="mi">🗺️</span><b>CAMPAÑA</b><span>12 sectores con jefe final</span></button>
     </div>
     <p class="modeDesc" id="modeDesc"></p>
     <div class="diffRow" role="group" aria-label="Dificultad">
@@ -606,9 +671,9 @@
       <button class="diffBtn nightmare" id="diffNightmare" aria-pressed="false">💀 PESADILLA</button>
     </div>
     <div><span class="creditPill" id="menuCredits">◈ 0 créditos</span></div>
-    <p class="skinTitle">🚀 TU FLOTA · 25 NAVES — desliza, elige o compra con créditos</p>
+    <p class="skinTitle">🚀 TU FLOTA · 29 NAVES — desliza, elige o compra con créditos</p>
     <div class="skinRow" id="skinRow" role="group" aria-label="Elige la skin de tu nave"></div>
-    <div class="menuActions"><button class="hangarBtn" id="hangarBtn">🛰️ BASE / HANGAR</button><button class="bigBtn" id="playBtn">▶&nbsp; JUGAR</button></div>
+    <div class="menuActions"><button class="hangarBtn" id="hangarBtn">🛰️ BASE / HANGAR</button><button class="hangarBtn" id="campaignBtn">🗺️ CAMPAÑA</button><button class="bigBtn" id="playBtn">▶&nbsp; JUGAR</button></div>
     <div class="how">
       <div><b>🕹️ Moverse</b><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas. En móvil, joystick táctil.</span></div>
       <div><b>🎯 Disparar</b><span>Apunta con el ratón; disparo automático o clic mantenido. En móvil apunta solo al más cercano.</span></div>
@@ -645,6 +710,8 @@
         <div class="hangarShips" id="hangarShips" role="group" aria-label="Elige tu nave"></div>
       </div>
     </div>
+    <p class="upTitle">🎨 PERSONALIZACIÓN DE TU NAVE · SE VE EN LA VISTA PREVIA</p>
+    <div id="customPanel" aria-label="Personalización visual de tu nave"></div>
     <p class="upTitle">🎖️ PILOTO Y ESTADÍSTICAS TOTALES</p>
     <div class="missionGrid" id="pilotStats"></div>
     <p class="upTitle">MEJORAS DE LA BASE · PERMANENTES PARA TODAS TUS NAVES</p>
@@ -685,6 +752,10 @@
       <button class="setBtn" id="setFx" aria-pressed="false">🌙 Efectos reducidos</button>
       <button class="setBtn" id="setQuality" aria-label="Calidad gráfica">🎨 Calidad: Alta</button>
       <button class="setBtn" id="setHaptics" aria-pressed="true">📳 Vibración móvil</button>
+      <button class="setBtn" id="setHud" aria-label="Tamaño del HUD">🔎 HUD: Normal</button>
+      <button class="setBtn" id="setCb" aria-label="Paleta para daltonismo">👁️ Daltonismo: No</button>
+      <button class="setBtn" id="setVignette" aria-pressed="true">🎬 Viñeta cine</button>
+      <button class="setBtn" id="setTutorial">🎓 Repetir tutorial</button>
     </div>
   </div>
 </section>
@@ -712,6 +783,41 @@
     <button class="ghostBtn" id="quitBtn2">⌂ Menú</button>
   </div>
 </section>
+
+
+<!-- Campaña por sectores -->
+<section class="screen" id="campaignScr" aria-label="Campaña por sectores">
+  <div class="card panel">
+    <div class="hangarHead">
+      <div><h2>🗺️ CAMPAÑA · 12 SECTORES</h2>
+      <p class="sub" style="margin:2px 0 0">Limpia cada sector y rompe a su jefe final para desbloquear el siguiente. Recompensas y calcomanías por el camino.</p></div>
+      <span class="creditPill" id="campaignCredits">◈ 0 créditos</span>
+    </div>
+    <p class="record" id="campaignProgress"></p>
+    <div class="sectorMap" id="sectorMap" role="group" aria-label="Mapa de sectores"></div>
+    <div class="hangarFoot">
+      <button class="ghostBtn" id="campaignBackBtn">⌂ Volver al menú</button>
+    </div>
+  </div>
+</section>
+
+<!-- Nave mercante -->
+<section class="screen" id="merchantScr" aria-label="Nave mercante">
+  <div class="card panel">
+    <h2 class="screenTitle">🛸 NAVE MERCANTE</h2>
+    <p class="sub" id="merchantSub">«Buen piloto, mejores precios. Solo hoy, solo aquí.»</p>
+    <div><span class="creditPill" id="merchantCredits">◈ 0 créditos</span></div>
+    <div class="offerGrid" id="offerGrid"></div>
+    <button class="bigBtn" id="merchantCloseBtn">▶&nbsp; SEGUIR VOLANDO</button>
+  </div>
+</section>
+
+<div id="tutorial" role="dialog" aria-label="Tutorial" aria-live="polite">
+  <b id="tutTitle">🎓 TUTORIAL</b>
+  <p id="tutText"></p>
+  <div class="trow"><span class="tdots" id="tutDots"></span>
+    <span><button id="tutSkip">Saltar</button> <button class="next" id="tutNext">Siguiente ▸</button></span></div>
+</div>
 
 <script>
 "use strict";
@@ -750,6 +856,11 @@ function waveConfig(wave) {
       charger: wave >= 6 ? 1.2 + wave * 0.15 : 0,          // embestida telegrafiada
       healer: wave >= 7 ? 0.7 + wave * 0.07 : 0,           // cura a sus aliados: ¡prioridad!
       sniper: wave >= 8 ? 0.8 + wave * 0.06 : 0,         // francotirador que telegrafía
+      kamikaze: wave >= 4 ? 0.9 + wave * 0.10 : 0,       // se acerca y explota (v4)
+      aegis: wave >= 6 ? 0.45 + wave * 0.035 : 0,        // escudero: protege a los suyos (v4)
+      repairer: wave >= 7 ? 0.4 + wave * 0.03 : 0,       // repara a los dañados (v4)
+      minicapital: wave >= 10 ? 0.10 + wave * 0.008 : 0, // minicapital intermedia (v4)
+      hexwing: wave >= 5 ? 0.8 + wave * 0.07 : 0,       // paneles hexagonales (v4.1)
     },
   };
 }
@@ -796,6 +907,11 @@ const ENEMY_TYPES = {
   charger: { hp: 58,  speed: 104, dmg: 16, xp: 3, r: 19, score: 40, color: "#ffd23d" },
   healer:  { hp: 40,  speed: 88,  dmg: 8,  xp: 4, r: 18, score: 60, color: "#5effd2" },
   sniper:  { hp: 38,  speed: 82,  dmg: 18, xp: 5, r: 17, score: 80, color: "#ff5ee1" },
+  kamikaze:{ hp: 16,  speed: 158, dmg: 22, xp: 2, r: 14, score: 30, color: "#ff4d2e" },
+  aegis:   { hp: 95,  speed: 62,  dmg: 10, xp: 5, r: 24, score: 90, color: "#57c8ff" },
+  repairer:{ hp: 44,  speed: 118, dmg: 6,  xp: 5, r: 16, score: 85, color: "#ffd76a" },
+  minicapital:{ hp: 560, speed: 40, dmg: 24, xp: 22, r: 47, score: 520, color: "#ff8a5e" },
+  hexwing: { hp: 36,  speed: 108, dmg: 11, xp: 3, r: 19, score: 55, color: "#c8d4e2" },
   boss:    { hp: 1350, speed: 52, dmg: 28, xp: 40, r: 68, score: 1200, color: "#ffc94d" },
 };
 const UPGRADES = [
@@ -840,6 +956,7 @@ const els = {
   bossWrap: $("bossWrap"), bossBar: $("bossBar"), bossName: $("bossName"),
   banner: $("banner"), hint: $("hint"), lowHp: $("lowHp"), live: $("live"),
   menu: $("menuScr"), level: $("levelScr"), pause: $("pauseScr"), over: $("overScr"), hangar: $("hangarScr"),
+  campaign: $("campaignScr"), merchant: $("merchantScr"),
   creditTxt: $("creditTxt"),
   choices: $("choices"), joy: $("joy"), joyKnob: $("joyKnob"),
   xpTxt: $("xpTxt"), waveBar: $("waveBar"), comboRow: $("comboRow"), comboTxt: $("comboTxt"),
@@ -857,9 +974,13 @@ let record = store.get("neon-superviviente-record-v1", null);
 if (!record || typeof record.score !== "number" || typeof record.time !== "number") record = null;
 const settings = Object.assign({ muted: false, autoFire: true, hard: false, skin: "falcon",
   music: true, shake: true, flash: true, reduceFx: false, quality: "alta", haptics: true,
-  mode: "survival", diff: null },
+  mode: "survival", diff: null, sector: 1, hudSize: "normal", colorblind: "normal",
+  vignette: true, tutorialDone: false },
   store.get("neon-superviviente-ajustes-v1", {}));
-if (!["survival", "assault", "rush"].includes(settings.mode)) settings.mode = "survival";
+if (!["survival", "assault", "rush", "campaign"].includes(settings.mode)) settings.mode = "survival";
+settings.sector = Math.min(12, Math.max(1, Math.floor(settings.sector) || 1));
+if (!["normal", "grande", "pequeno"].includes(settings.hudSize)) settings.hudSize = "normal";
+if (!["normal", "deuter", "protan", "tritan"].includes(settings.colorblind)) settings.colorblind = "normal";
 if (!["normal", "hard", "nightmare"].includes(settings.diff))
   settings.diff = settings.hard ? "hard" : "normal";
 settings.hard = settings.diff !== "normal";
@@ -871,6 +992,8 @@ const MODES = {
     desc: "🏰 Asalto: directo a por la nave capital con su escolta. Destrúyela y victoria (◈ +250)." },
   rush: { ico: "⏱️", name: "Contrarreloj 3 min", short: "Contrarreloj",
     desc: "⏱️ Contrarreloj: 3 minutos de caos. Cada baja vale más puntos: a por el récord." },
+  campaign: { ico: "🗺️", name: "Campaña por sectores", short: "Campaña",
+    desc: "🗺️ Campaña: 12 sectores con jefe final, recompensas y desbloqueo progresivo. Elige sector en el mapa." },
 };
 const DIFFS = {
   normal:    { name: "Normal",    hp: 1,    dmg: 1,    score: 1,   credits: 1, spawn: 1,    elite: .045 },
@@ -926,11 +1049,15 @@ function resetRun() {
           combo: 0, comboTimer: 0, bestCombo: 0,
           elites: 0, eventTimer: rand(34, 46), overchargeUntil: 0, credits: 0, bonusPaid: false, formationTimer: 14,
           crits: 0, missileTimer: 1.2, mineTimer: 2, chainTimer: 1.6,
-          laserTick: 0, laserSndAt: 0, shotgunTimer: 1.1, turretTimer: 1.2 };
+          laserTick: 0, laserSndAt: 0, shotgunTimer: 1.1, turretTimer: 1.2,
+          sector: settings.mode === "campaign" ? settings.sector : 0,
+          sectorMul: settings.mode === "campaign" ? 1 + (settings.sector - 1) * 0.20 : 1,
+          sectorBossSpawned: false, sectorMiniSpawned: false, campaignReward: 0 };
   hitStop = 0; hurtDirTimer = 0; musicTimer = 0; musicStep = 0;
   for (const k in prevReady) prevReady[k] = true;
   for (const k in ABILITIES) ABILITIES[k].readyAt = 0;
   cam.x = player.x; cam.y = player.y; cam.shake = 0; cam.zoomPulse = 0;
+  resetV4();
 }
 resetRun();
 
@@ -1013,6 +1140,18 @@ const SKINS = [
   { id:"wraith", name:"WRAITH", role:"La última sombra: todo al máximo", shape:"wraith", shield:30, crit:.06, pierce:1,
     hull:["#0a0a12","#2e2e42","#8a8ab0"], trim:"#ff2e9a", core:"#ff5ee1", flame:"#b06bff", accent:"#ff2e9a", lights:"#ffd8f4",
     stats:{spd:1.18,hull:1.12,dmg:1.3,rate:1.1}, cost:3400, unlock:{wave:14}, engines:[-.58,.58], cannons:[-.64,0,.64], canopy:.32, longGuns:true },
+  { id:"orbis", name:"ORBIS", role:"Carguero circular con torreta giratoria de serie", shape:"orbis", turret:1, armor:.04,
+    hull:["#2a2c30","#7d848e","#eef1f4"], trim:"#c8d0da", core:"#ffd76a", flame:"#57c8ff", accent:"#ff5e4d", lights:"#ffe9ad",
+    stats:{spd:.94,hull:1.34,dmg:1.08,rate:.96}, cost:1300, unlock:{wave:9}, engines:[-.3,.3], cannons:[-.62,.62], canopy:.24, pods:false },
+  { id:"crux", name:"CRUX", role:"Caza de alas en X que se abren y cierran en vuelo", shape:"crux", crit:.04,
+    hull:["#3a332a","#9a8a72","#f4ecd8"], trim:"#ff8a3d", core:"#ffd76a", flame:"#ffb03d", accent:"#ff5e3d", lights:"#ffe9ad",
+    stats:{spd:1.12,hull:.95,dmg:1.12,rate:1.14}, cost:1100, unlock:{score:10000}, engines:[-.22,.22], cannons:[-.78,-.5,.5,.78], canopy:.3, pods:false },
+  { id:"hexia", name:"HEXIA", role:"Cabina esférica entre paneles hexagonales, escudo de serie", shape:"hexia", shield:32,
+    hull:["#1c222c","#5c6a7c","#dfe8f2"], trim:"#9fb6d8", core:"#ff4d5e", flame:"#57c8ff", accent:"#c8d4e2", lights:"#ffd7dc",
+    stats:{spd:1.04,hull:1.0,dmg:1.06,rate:1.08}, cost:1600, unlock:{wave:10}, engines:[0], cannons:[-.3,.3], canopy:.2, pods:false },
+  { id:"zafiro", name:"ZAFIRO", role:"Interceptor azul y dorado, afilado como una daga", shape:"zafiro", pierce:1, crit:.05, bspeed:1.25,
+    hull:["#0e1e3e","#2456a8","#bcd8ff"], trim:"#ffc94d", core:"#ffd76a", flame:"#35a8ff", accent:"#ffc94d", lights:"#ffe9ad",
+    stats:{spd:1.2,hull:.9,dmg:1.24,rate:1.04}, cost:2400, unlock:{score:20000}, engines:[-.34,.34], cannons:[-.42,.42], canopy:.34, longGuns:true },
 ];
 const skinById = id => SKINS.find(s => s.id === id) || SKINS[1];
 /* Migración de skins antiguas a la flota nueva */
@@ -1035,6 +1174,13 @@ for (const k of ["kills","crits","bosses","elites","time","games","wins","assaul
 meta.pilotXp = Math.max(0, Math.floor(+meta.pilotXp || 0));
 meta.nightmare = !!meta.nightmare;
 if (!Array.isArray(meta.claimedAch)) meta.claimedAch = [];
+/* v4: campaña, personalización y calcomanías */
+if (!meta.campaign || typeof meta.campaign !== "object") meta.campaign = {};
+meta.campaign.unlocked = Math.min(12, Math.max(1, Math.floor(meta.campaign.unlocked) || 1));
+if (!Array.isArray(meta.campaign.cleared)) meta.campaign.cleared = [];
+if (!meta.campaign.stars || typeof meta.campaign.stars !== "object") meta.campaign.stars = {};
+if (!meta.custom || typeof meta.custom !== "object") meta.custom = {};
+if (!Array.isArray(meta.decalsOwned)) meta.decalsOwned = ["none"];
 /* Misiones diarias: 3 al día elegidas por semilla de fecha + logros permanentes. */
 const DAILY_POOL = [
   { id:"kills",  ico:"💥", name:"Caza del día",      desc:"Destruye {n} naves hoy.",            goal:140, reward:120 },
@@ -1049,7 +1195,7 @@ const ACHIEVEMENTS = [
   { id:"k2500", ico:"☠️", name:"2.500 bajas",      desc:"Destruye 2.500 naves en total.",    stat:"kills",  goal:2500, reward:600 },
   { id:"b5",    ico:"🏆", name:"5 capitales",      desc:"Destruye 5 naves capital.",         stat:"bosses", goal:5,    reward:500 },
   { id:"fleet10",ico:"🚀",name:"Flota de 10",      desc:"Ten 10 naves en tu flota.",         stat:"fleet",  goal:10,   reward:300 },
-  { id:"fleet25",ico:"👑",name:"Flota completa",   desc:"Ten las 25 naves de la lámina.",    stat:"fleet",  goal:25,   reward:1500 },
+  { id:"fleet25",ico:"👑",name:"Flota completa",   desc:"Ten las 29 naves de tu flota.",    stat:"fleet",  goal:29,   reward:1500 },
   { id:"earn5k",ico:"◈",  name:"5.000 créditos",   desc:"Gana 5.000 créditos en total.",     stat:"earned", goal:5000, reward:500 },
 ];
 const todayKey = () => new Date().toISOString().slice(0, 10);
@@ -1160,7 +1306,7 @@ function progressUnlocked(skin){
   return false;
 }
 function skinUnlocked(skin){ return meta.owned.includes(skin.id) || progressUnlocked(skin) || !skin.cost; }
-function currentSkin(){ const k = skinById(settings.skin); return skinUnlocked(k) ? k : skinById("falcon"); }
+function currentSkin(){ const k = skinById(settings.skin); return customizedSkin(skinUnlocked(k) ? k : skinById("falcon")); }
 function shipHint(skin){
   if (meta.owned.includes(skin.id) || !skin.cost) return "En tu flota";
   if (progressUnlocked(skin)) return "¡Desbloqueada por tu récord!";
@@ -1232,7 +1378,7 @@ function applyLoadout(){
   const bayLvl = (id, at2) => baseLvl(id) >= at2 ? 2 : baseLvl(id) >= 1 ? 1 : 0;
   player.laser = Math.min(3, bayLvl("laserBay", 3) + (player.build.laser || 0));
   player.shotgun = Math.min(3, bayLvl("shotgunBay", 3) + (player.build.shotgun || 0));
-  player.turret = Math.min(2, (baseLvl("turretBay") >= 2 ? 1 : 0) + (player.build.turret || 0));
+  player.turret = Math.min(3, (baseLvl("turretBay") >= 2 ? 1 : 0) + (player.build.turret || 0) + (ship.turret || 0));
   player.drone = Math.min(2, (baseLvl("droneBay") >= 2 ? 1 : 0) + (player.build.drone || 0));
   player.laserMul = 1 + .07 * baseLvl("laserBay");
   player.shotgunMul = 1 + .07 * baseLvl("shotgunBay");
@@ -1274,11 +1420,15 @@ const SHIP_HALF = {
   gamma:[[1.55,0],[1.1,.34],[.55,.5],[.25,1.1],[-.5,1.05],[-.75,.55],[-.98,.45],[-.98,0]],
   specter:[[1.5,0],[1.05,.3],[.5,.52],[.15,1.22],[-.6,1.08],[-.85,.55],[-.95,.42],[-.95,0]],
   wraith:[[1.85,0],[1.3,.26],[.7,.44],[.3,1.15],[-.45,1.12],[-.78,.6],[-1.05,.5],[-1.05,0]],
+  crux:[[1.72,0],[1.15,.17],[.55,.25],[.05,.34],[-.55,.4],[-.98,.3],[-.98,0]],
+  hexia:[[.92,0],[.62,.42],[.1,.62],[-.5,.55],[-.85,.3],[-.85,0]],
+  zafiro:[[2.18,0],[1.35,.15],[.65,.28],[.12,.82],[-.5,.98],[-.78,.45],[-1.02,.3],[-1.02,0]],
 };
 const SHIP_FULL = {
   sidewinder:[[1.75,0],[1.3,.28],[.7,.34],[.35,.85],[-.25,1.02],[-.8,.78],[-.62,.4],[-.95,.34],[-.95,-.28],[-.55,-.42],[-.75,-.72],[-.1,-.62],[.45,-.4],[1.05,-.22]],
   glaive:[[2.05,-.12],[1.45,.16],[.75,.3],[.3,.78],[-.3,1.05],[-.85,.82],[-.62,.42],[-.98,.36],[-.98,-.3],[-.5,-.44],[-.7,-.68],[0,-.52],[.8,-.34],[1.5,-.28]],
   cutlass:[[1.8,-.2],[1.35,.14],[.8,.3],[.35,.82],[-.3,1.08],[-.85,.85],[-.6,.42],[-.95,.36],[-.95,-.3],[-.5,-.46],[-.72,-.7],[-.05,-.58],[.7,-.42],[1.35,-.4]],
+  orbis:[[1.5,.34],[1.12,.68],[.58,1.08],[0,1.24],[-.62,1.06],[-1.06,.6],[-1.24,0],[-1.06,-.6],[-.62,-1.06],[0,-1.24],[.58,-1.08],[1.12,-.68],[1.5,-.34],[1.02,0]],
 };
 function shipOutline(c, shape, r){
   let P;
@@ -1304,6 +1454,45 @@ function drawShipSkin(c, skin, r, time = 0, opts = {}){
       shipOutline(c, skin.shape, r*sc); c.fill();
     }
     c.restore();
+  }
+  /* v4.1: alas en X que se abren/cierran (CRUX) y paneles hexagonales (HEXIA) */
+  if (skin.shape === "crux" && !simple) {
+    const open = .62 + .38 * Math.sin(time * 1.5) * (0.4 + thrust * 0.6);
+    for (const sgn of [-1, 1]) for (const dir of [-1, 1]) {
+      c.save(); c.rotate(sgn * dir * open * .62 + (dir > 0 ? 0 : Math.PI));
+      const wg = c.createLinearGradient(0, 0, r * 1.5, 0);
+      wg.addColorStop(0, skin.hull[1]); wg.addColorStop(1, skin.hull[2]);
+      c.fillStyle = wg; c.strokeStyle = accent; c.lineWidth = Math.max(1, r * .05);
+      c.beginPath();
+      c.moveTo(r * .1, -r * .13); c.lineTo(r * 1.52, -r * .07); c.lineTo(r * 1.58, r * .1); c.lineTo(r * .1, r * .16);
+      c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = accent;
+      c.beginPath(); c.arc(r * 1.56, 0, Math.max(1.4, r * .07), 0, TAU); c.fill();
+      c.restore();
+    }
+  }
+  if (skin.shape === "hexia" && !simple) {
+    for (const sgn of [-1, 1]) {
+      c.save(); c.translate(-r * .05, sgn * r * 1.02);
+      const pg = c.createLinearGradient(-r, -r, r, r);
+      pg.addColorStop(0, "#141a24"); pg.addColorStop(.55, skin.hull[1]); pg.addColorStop(1, skin.hull[2]);
+      c.fillStyle = pg; c.strokeStyle = skin.trim; c.lineWidth = Math.max(1.2, r * .06);
+      c.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = i / 6 * TAU + Math.PI / 6;
+        const px = Math.cos(a) * r * .86, py = Math.sin(a) * r * .86;
+        i ? c.lineTo(px, py) : c.moveTo(px, py);
+      }
+      c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = "rgba(10,14,22,.6)"; c.lineWidth = Math.max(.8, r * .04);
+      for (let i = 0; i < 6; i++) {
+        const a = i / 6 * TAU + Math.PI / 6;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * r * .86, Math.sin(a) * r * .86); c.stroke();
+      }
+      c.restore();
+      c.strokeStyle = skin.hull[1]; c.lineWidth = Math.max(2, r * .12); c.lineCap = "round";
+      c.beginPath(); c.moveTo(-r * .05, sgn * r * .3); c.lineTo(-r * .05, sgn * r * .95); c.stroke();
+    }
   }
   /* Llamas de motor con resplandor y parpadeo */
   for (const off of skin.engines) {
@@ -1474,6 +1663,35 @@ function drawShipSkin(c, skin, r, time = 0, opts = {}){
   c.beginPath(); c.ellipse(cx + r*.22, -r*.15, r*.19, r*.068, -.5, 0, TAU); c.fill();
   c.fillStyle = "rgba(255,255,255,.42)";
   c.beginPath(); c.ellipse(cx - r*.16, r*.14, r*.24, r*.058, -.35, 0, TAU); c.fill();
+  /* v4.1: torreta giratoria del carguero circular (apunta donde miras) */
+  if (skin.shape === "orbis" && !simple) {
+    const ta = opts.turretAngle !== undefined ? opts.turretAngle : time * 1.7;
+    c.save(); c.translate(-r * .18, 0);
+    c.fillStyle = skin.hull[1]; c.strokeStyle = accent; c.lineWidth = Math.max(1.2, r * .06);
+    c.beginPath(); c.arc(0, 0, r * .4, 0, TAU); c.fill(); c.stroke();
+    c.rotate(ta);
+    c.strokeStyle = "#1c2028"; c.lineWidth = Math.max(2, r * .13); c.lineCap = "round";
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(r * .95, 0); c.stroke();
+    c.strokeStyle = "rgba(230,240,250,.8)"; c.lineWidth = Math.max(1, r * .05);
+    c.beginPath(); c.moveTo(r * .1, -r * .04); c.lineTo(r * .95, -r * .04); c.stroke();
+    c.fillStyle = accent; c.beginPath(); c.arc(r * .98, 0, Math.max(1.6, r * .08), 0, TAU); c.fill();
+    c.restore();
+    c.fillStyle = "#0b0d20"; c.beginPath(); c.arc(-r * .18, 0, r * .17, 0, TAU); c.fill();
+    c.fillStyle = "rgba(255,255,255,.9)";
+    c.beginPath(); c.ellipse(-r * .24, -r * .07, r * .08, r * .04, -.5, 0, TAU); c.fill();
+  }
+  /* v4: calcomanía personalizada + reflejo vivo en la cabina */
+  if (skin.decal && skin.decal !== "none" && !simple) drawDecal(c, skin.decal, r, accent, time);
+  if (!simple) {
+    const refl = .5 + .5 * Math.sin(time * 1.7 + (skin.canopy || .3) * 9);
+    c.save(); c.beginPath(); c.ellipse(cx, 0, r*.50, r*.30, 0, 0, TAU); c.clip();
+    const rg = c.createLinearGradient(cx - r*.5, -r*.3, cx + r*.5, r*.3);
+    rg.addColorStop(0, "rgba(255,255,255,0)");
+    rg.addColorStop(.38 + refl * .24, `rgba(255,255,255,${.34 + refl * .3})`);
+    rg.addColorStop(.55 + refl * .24, "rgba(255,255,255,0)");
+    c.fillStyle = rg; c.fillRect(cx - r*.55, -r*.34, r*1.1, r*.68);
+    c.restore();
+  }
   /* Luces de navegación */
   const nav = .3 + .7*Math.max(0, Math.sin(time*6));
   for (const [sgn, col] of [[-1,"#ff4d5e"],[1,"#3dff9e"]]) {
@@ -1706,7 +1924,7 @@ function renderHangar(){
       sel.innerHTML = SKINS.map(k => `<option value="${k.id}">${k.name}</option>`).join("");
     sel.value = compareId;
   }
-  renderMissions(); renderPilot();
+  renderMissions(); renderPilot(); renderCustom();
   const base = $("baseUpgrades");
   if (base) { base.innerHTML = ""; for (const def of BASE_UPGRADES) base.appendChild(upgradeCard(def, baseLvl(def.id), "base")); }
   const title = $("shipUpTitle");
@@ -2036,12 +2254,12 @@ function spawnEnemy(type, at = null) {
   const hardMul = dc.hp;
   const pos = at || spawnPos();
   // Élites: raros, grandes, con anillo dorado y botín asegurado (desde la oleada 3).
-  const elite = type !== "boss" && type !== "mini" && !at &&
+  const elite = type !== "boss" && type !== "mini" && type !== "minicapital" && !at &&
     run.wave >= 3 && Math.random() < dc.elite;
   // El jefe escala por nº de jefe, no por el multiplicador de oleada (antes: ~4190 HP el 1º).
   const hp = type === "boss"
     ? base.hp * hardMul * (1 + (run.bossCount - 1) * 0.75) * (1 + Math.max(0, run.wave - 4) * 0.045)
-    : base.hp * cfg.hpMul * hardMul;
+    : base.hp * cfg.hpMul * hardMul * (run.sectorMul || 1);
   const e = {
     type, x: pos.x, y: pos.y, vx: 0, vy: 0, r: base.r * (elite ? 1.45 : 1), elite,
     hp: elite ? hp * 4.2 : hp, maxHp: elite ? hp * 4.2 : hp,
@@ -2055,7 +2273,8 @@ function spawnEnemy(type, at = null) {
     flank: rand(-1, 1), strafe: Math.random() < .5 ? -1 : 1,
     retreatUntil: 0, retreated: false, formOff: null, formUntil: 0,
     snipeTimer: rand(1.6, 2.6), snipeTeleUntil: 0, snipeAngle: 0,
-    turretTimer: 2.2, spreadTimer: 4.5, phase1: false, phase2: false, bank: 0,
+turretTimer: 2.2, spreadTimer: 4.5, phase1: false, phase2: false, bank: 0,
+    fuseUntil: 0, beepAt: 0, repairTimer: rand(.6, 1.4), launchMiniTimer: 5, aegisPulse: rand(0, TAU),
     bossKind: "dreadnought", launchTimer: 3.2, beamTimer: 3.6, beamTeleUntil: 0, beamUntil: 0, beamAngle: 0,
   };
   if (elite) floater(e.x, e.y - e.r - 18, "⭐ ÉLITE", "#ffc94d", true);
@@ -2071,6 +2290,8 @@ const BOSS_TYPES = [
     bar: "linear-gradient(90deg,#7d1cff,#ff2e9a,#ff8ae0)" },
   { id: "lancer", name: "ARTILLERO DE RAYO", sub: "ESQUIVA SU RAYO TELEGRAFIADO", color: "#8f7bff", hp: 1.06, r: 62, speed: 58,
     bar: "linear-gradient(90deg,#3d2bff,#8f7bff,#22e6ff)" },
+  { id: "destructor", name: "CUÑA DESTRUCTORA", sub: "TRIÁNGULO CAPITAL · ANDANADAS LATERALES", color: "#9fb6d8", hp: 1.14, r: 74, speed: 42,
+    bar: "linear-gradient(90deg,#5c6a7c,#dfe8f2,#ff5e5e)" },
 ];
 const bossTypeById = id => BOSS_TYPES.find(b => b.id === id) || BOSS_TYPES[0];
 function spawnBoss(forcedKind) {
@@ -2134,7 +2355,8 @@ function updateSpawner(dt) {
     run.waveTimer = 0; run.wave++;
     missionProgress("wave", run.wave, true);
     if (run.wave >= 8) unlockNightmare("LLEGASTE A LA OLEADA 8");
-    if (isBossWave(run.wave) && run.mode !== "rush") spawnBoss();
+    if (run.mode === "campaign") campaignWaveAdvance();
+    else if (isBossWave(run.wave) && run.mode !== "rush") spawnBoss();
     else {
       run.score += run.wave * 25;                    // bonus por oleada superada
       missionProgress("wave", run.wave, true);
@@ -2193,11 +2415,21 @@ function shoot(baseAngle) {
 }
 function damageEnemy(e, raw, angle, knock = 130, opts = {}) {
   if (!e || e.dead) return;
+  if (e.type !== "aegis" && !opts.pierceShield) {   // v4: el escudero protege a los suyos
+    for (const o of enemies) {
+      if (o.type === "aegis" && !o.dead && dist2(e.x, e.y, o.x, o.y) < 175 * 175) {
+        raw *= 0.42;
+        if (Math.random() < .25) floater(e.x, e.y - e.r - 16, "🛡️ ESCUDADO", "#57c8ff", false);
+        if (Math.random() < .3) rings.push({ x: e.x, y: e.y, r: 6, maxR: e.r * 1.7, life: .28, maxLife: .28, color: "#57c8ff", width: 3 });
+        break;
+      }
+    }
+  }
   const crit = opts.crit !== undefined ? opts.crit : Math.random() < player.crit;
   const quiet = !!opts.quiet;
   const dmg = raw * (crit ? 2.1 : 1) * rand(0.9, 1.1);
   e.hp -= dmg; e.flash = 0.09;
-  const kb = e.type === "boss" ? knock * 0.04 : e.type === "tank" ? knock * 0.3 : knock;
+  const kb = e.type === "boss" ? knock * 0.04 : e.type === "minicapital" ? knock * 0.1 : e.type === "tank" ? knock * 0.3 : knock;
   e.vx += Math.cos(angle) * kb; e.vy += Math.sin(angle) * kb;
   if (crit) {
     run.crits++; meta.stats.crits++; missionProgress("crits");
@@ -2257,11 +2489,20 @@ function killEnemy(e) {
   } else if (e.elite || e.type === "tank") haptic(30);
   saveMeta();
   const creditGain = e.type === "boss" ? 160 : e.elite ? 26 :
-    ({ tank:6, sniper:5, healer:5, charger:4, splitter:3, shooter:3, chaser:2, dart:2, mini:1 })[e.type] || 2;
+    ({ tank:6, sniper:5, healer:5, charger:4, splitter:3, shooter:3, chaser:2, dart:2, mini:1, kamikaze:3, aegis:9, repairer:8, minicapital:80, hexwing:4 })[e.type] || 2;
   earnCredits(creditGain * run.creditMul,
     (e.elite || e.type === "boss" || e.type === "tank") ? e.x : undefined, e.y - e.r - 22,
     e.type === "boss" ? "nave capital destruida" : e.elite ? "élite" : "");
   dropGems(e);
+  if (e.type === "kamikaze") kamikazeExplode(e, true);   // v4: explota también al caer
+  if (e.type === "minicapital") {                        // v4: botín de minicapital
+    freeze(0.09); shake(12); haptic([50, 40, 90]);
+    pickups.push({ x: e.x, y: e.y, kind: "chest", r: 16, life: 22, wobble: 0 });
+    showBanner("💥 MINICAPITAL DESTRUIDA<small>◈ +80 · COFRE EN CAMINO</small>", 2);
+    announce("Minicapital destruida");
+    for (let i = 0; i < 4; i++)
+      setTimeout(() => explode(e.x + rand(-70, 70), e.y + rand(-60, 60), i % 2 ? "#ffb03d" : e.color, 1.5), i * 120);
+  }
   if (e.type === "splitter") {                       // se divide en tres minis
     for (let i = 0; i < 3 && enemies.length < 135; i++) {
       const a = i / 3 * TAU + rand(0, 1);
@@ -2281,9 +2522,10 @@ function killEnemy(e) {
     unlockNightmare("ROMPISTE UNA NAVE CAPITAL");
     showBanner("🏆 NAVE CAPITAL DESTRUIDA<small>+1200 PUNTOS · ◈ +160</small>", 2.4);
     announce("Jefe derrotado");
-    if (run.mode === "assault" && !run.ended) {
+    if ((run.mode === "assault" || run.mode === "campaign") && !run.ended) {
       run.victoryPending = true;
-      setTimeout(() => { if ((state === "playing" || state === "levelup") && run.mode === "assault") victoryGame(); }, 1150);
+      const m = run.mode;
+      setTimeout(() => { if ((state === "playing" || state === "levelup") && run.mode === m) victoryGame(); }, 1150);
     }
     pickups.push({ x: e.x, y: e.y, kind: "heart", r: 15, life: 18, wobble: 0 });
     heal(30); floater(player.x, player.y - 34, "+30 ❤️", "#3dff9e", true);
@@ -2863,6 +3105,7 @@ function updateEnemies(dt) {
       }
       if (run.time < e.snipeTeleUntil) speedMul = .18;   // se queda quieto apuntando: ¡aprovecha!
     }
+    updateEnemyV4(e, dt, ux, uy, d);               // v4: kamikaze/escudero/reparador/minicapital
     if (e.type === "boss") updateBoss(e, dt, ux, uy, d);
     if ((e.type === "boss" || e.type === "charger") && run.time < e.chargeUntil &&
         run.time >= e.telegraphUntil) speedMul = e.type === "boss" ? 4.6 : 5.2;
@@ -2888,7 +3131,10 @@ function updateEnemies(dt) {
     e.y = clamp(e.y + e.vy * dt, e.r, WORLD - e.r);
     e.angle += dt * (e.type === "boss" ? 0.7 : 1.6);
 
-    // Daño por contacto
+    // Daño por contacto (el kamikaze se detona: v4)
+    if (e.type === "kamikaze" && e.spawnAge > 0.3 && d < e.r + player.r + 26 && !e.dead) {
+      e.hp = 0; killEnemy(e); continue;
+    }
     if (e.spawnAge > 0.3 && d < e.r + player.r && e.touchCd <= 0) {
       e.touchCd = 0.75;
       damagePlayer(e.dmg, Math.atan2(player.y - e.y, player.x - e.x));
@@ -3084,7 +3330,8 @@ function updateBullets(dt) {
   }
   enemyBullets = enemyBullets.filter(b => b.life > 0);
 }
-const EVENT_NAMES = ["gemRain", "swarm", "chest", "overcharge", "magnetPulse"];
+const EVENT_NAMES = ["gemRain", "swarm", "chest", "overcharge", "magnetPulse",
+  "asteroidStorm", "merchant", "blackhole", "reinforcements"];   // v4
 function triggerEvent(forced = null) {
   const kind = forced || EVENT_NAMES[Math.floor(Math.random() * EVENT_NAMES.length)];
   if (kind === "gemRain") {
@@ -3123,6 +3370,9 @@ function triggerEvent(forced = null) {
     announce("Evento: pulso magnético");
     rings.push({ x: player.x, y: player.y, r: 16, maxR: 420, life: 0.6, maxLife: 0.6, color: "#3dff9e", width: 5 });
   }
+  else if (["asteroidStorm", "merchant", "blackhole", "reinforcements"].includes(kind)) {
+    triggerEventV4(kind);                            // v4
+  }
   sfx.event();
   return kind;
 }
@@ -3131,7 +3381,7 @@ function updateEvents(dt) {
   run.eventTimer -= dt;
   if (run.eventTimer <= 0) {
     run.eventTimer = rand(38, 55);
-    triggerEvent(boss && !boss.dead ? "overcharge" : null);  // con jefe: solo ayuda
+    triggerEvent(boss && !boss.dead ? (Math.random() < .5 ? "overcharge" : "reinforcements") : null);
   }
 }
 function collectPickup(p) {
@@ -3245,6 +3495,7 @@ function update(dt) {
   }
   updateSpawner(dt);
   updateEvents(dt);
+  updateV4(dt); updateTutorial(dt);
   updatePlayer(dt);
   updateWeapons(dt);
   updateOrbitals(dt);
@@ -3594,8 +3845,15 @@ function enemyShipOutline(type,r,kind){
     healer:[[1.3,0],[.6,-.6],[.05,-1.12],[-.92,-.68],[-.62,0],[-.92,.68],[.05,1.12],[.6,.6]],
     sniper:[[1.85,0],[1.3,.2],[.7,.34],[.3,.78],[-.3,1.02],[-.85,.8],[-.6,.42],[-.95,.36],[-.95,-.36],[-.6,-.42],[-.85,-.8],[-.3,-1.02],[.3,-.78],[.7,-.34],[1.3,-.2]],
     boss:[[1.55,0],[1.15,-.55],[.8,-1.05],[.25,-1.28],[-.55,-1.12],[-1.18,-.78],[-.95,-.34],[-1.18,0],[-.95,.34],[-1.18,.78],[-.55,1.12],[.25,1.28],[.8,1.05],[1.15,.55]],
+    kamikaze:[[1.7,0],[.5,-.5],[-.2,-.95],[-.95,-.55],[-.7,0],[-.95,.55],[-.2,.95],[.5,.5]],
+    aegis:[[1.2,0],[.8,-.7],[.1,-1.15],[-.85,-.85],[-1.05,0],[-.85,.85],[.1,1.15],[.8,.7]],
+    repairer:[[1.35,0],[.55,-.55],[.05,-1.05],[-.9,-.6],[-.65,0],[-.9,.6],[.05,1.05],[.55,.55]],
+    minicapital:[[1.5,0],[1.1,-.6],[.7,-1.12],[.1,-1.3],[-.7,-1.12],[-1.2,-.7],[-1.0,0],[-1.2,.7],[-.7,1.12],[.1,1.3],[.7,1.12],[1.1,.6]],
+    hexwing:[[.95,0],[.6,.45],[0,.66],[-.6,.45],[-.88,0],[-.6,-.45],[0,-.66],[.6,-.45]],
   }[type]||[];
-  const P2 = type === "boss" && kind === "carrier"
+  const P2 = type === "boss" && kind === "destructor"
+    ? [[2.05,0],[.35,-1.0],[-1.25,-1.42],[-1.45,-.85],[-1.45,.85],[-1.25,1.42],[.35,1.0]]
+    : type === "boss" && kind === "carrier"
     ? [[1.35,0],[1.2,-.7],[.7,-1.3],[-.6,-1.42],[-1.25,-1.05],[-1.05,-.4],[-1.25,0],[-1.05,.4],[-1.25,1.05],[-.6,1.42],[.7,1.3],[1.2,.7]]
     : type === "boss" && kind === "lancer"
     ? [[2.05,0],[1.3,-.3],[.7,-.85],[.1,-1.18],[-.7,-1.0],[-1.2,-.55],[-.95,0],[-1.2,.55],[-.7,1.0],[.1,1.18],[.7,.85],[1.3,.3]]
@@ -3608,12 +3866,13 @@ function drawEnemy(e) {
   const born=clamp(e.spawnAge/0.35,0,1);
   const scale=born>=1?1:1+2.7*Math.pow(born-1,3)+1.7*Math.pow(born-1,2);
   const flash=e.flash>0;
-  const body=flash?"#ffffff":(e.enraged?"#ff4d5e":e.color);
+  const body=flash?"#ffffff":cbColor(e.enraged?"#ff4d5e":e.color);   // v4 paleta daltonismo
   const face=Math.atan2(player.y-e.y,player.x-e.x);
   const velA=Math.hypot(e.vx,e.vy)>24?Math.atan2(e.vy,e.vx):face;
   const rot=e.type==="boss"?face:velA;
   const alpha=born<1?0.35+born*0.65:1;
-  ctx.save();ctx.translate(e.x+8,e.y+12);ctx.rotate(rot);ctx.scale(scale,scale*.92);
+  const shA = bgTime * .07 + 2.2, shL = 9 + Math.sin(bgTime * .5 + e.wobble) * 4;   // v4 sombra dinámica
+  ctx.save();ctx.translate(e.x + Math.cos(shA) * shL, e.y + Math.abs(Math.sin(shA)) * shL + 6);ctx.rotate(rot);ctx.scale(scale * 1.06, scale * .88);
   ctx.globalAlpha=.34*alpha;ctx.fillStyle="#000";enemyShipOutline(e.type,e.r*1.03,e.bossKind);ctx.fill();ctx.restore();
   ctx.save();ctx.translate(e.x,e.y);
   if(e.type==="boss"){
@@ -3843,11 +4102,11 @@ function drawShieldBubble() {
   ctx.save();ctx.translate(player.x,player.y);
   const g=ctx.createRadialGradient(-baseR*.38,-baseR*.42,4,0,0,baseR*pulse);
   g.addColorStop(0,`rgba(255,255,255,${active?.34:.2})`);
-  g.addColorStop(.45,`rgba(90,200,255,${active?.18:.1})`);
+  g.addColorStop(.45,hexA(customShieldColor(),active?.20:.11));   // v4 color de escudo
   g.addColorStop(.82,`rgba(35,110,255,${active?.28:.16})`);
   g.addColorStop(1,"rgba(20,70,255,0)");
   ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,baseR*pulse,0,TAU);ctx.fill();
-  ctx.strokeStyle=`rgba(150,225,255,${active?.62:.38})`;ctx.lineWidth=1.5;
+  ctx.strokeStyle=hexA(customShieldColor(),active?.66:.42);ctx.lineWidth=1.5;
   for(let ring=0;ring<2;ring++){
     const rr=baseR*pulse*(ring?0.76:1),rot=bgTime*(ring?-0.55:0.42);
     ctx.beginPath();
@@ -3913,7 +4172,8 @@ function drawPlayer() {
   }
   ctx.shadowColor=skin.flame;ctx.shadowBlur=dashing?30:18;
   drawShipSkin(ctx,skin,20,bgTime,{thrust:dashing?1.25:.35+player.tilt*.75,bank:player.bank,
-    muzzle:player.muzzle,damage:1-clamp(player.hp/player.maxHp,0,1)});
+    muzzle:player.muzzle,damage:1-clamp(player.hp/player.maxHp,0,1),
+    turretAngle:aimAngle() - player.drawAngle});
   ctx.shadowBlur=0;
   ctx.restore();
   drawShieldBubble();
@@ -4263,6 +4523,7 @@ function draw() {
   ctx.scale(zoom, zoom);
   ctx.translate(-cam.x, -cam.y);
   drawBackground();
+  drawV4World(false);
   drawGemsAndPickups();
   drawWeaponsAndDebris();
   for (const e of enemies) if (onScreen(e.x, e.y, 130)) drawEnemy(e);
@@ -4270,9 +4531,11 @@ function draw() {
   drawAlliedWeapons();
   drawOrbitals();
   drawPlayer();
+  drawV4World(true);
   drawLights();
   drawFx();
   ctx.restore();
+  drawFogVignette();
   drawMinimap();
   if (state === "playing") {
     if (hurtDirTimer > 0) {                         // indicador direccional del golpe
@@ -4403,7 +4666,7 @@ function recordText() {
 
 /* ---------- Flujo de partida ---------- */
 function showScreen(name) {
-  for (const key of ["menu", "level", "pause", "over", "hangar"]) {
+  for (const key of ["menu", "level", "pause", "over", "hangar", "campaign", "merchant"]) {
     els[key].classList.toggle("open", key === name);
   }
   const wipe = $("wipe");                            // transición entre pantallas
@@ -4457,6 +4720,10 @@ function startGame(modeOverride) {
       });
     }
     showBanner("🏰 ASALTO A LA CAPITAL<small>DESTRÚYELA Y LA VICTORIA ES TUYA</small>", 2.2);
+  } else if (run.mode === "campaign") {
+    const sec = sectorCfg(run.sector);
+    for (let i = 0; i < 4 + Math.min(4, run.sector); i++) spawnEnemy(i % 3 === 2 ? "dart" : "chaser");
+    showBanner(`🗺️ SECTOR ${run.sector} · ${sec.name}<small>${sec.waves} OLEADAS · JEFE FINAL: ${bossTypeById(sec.boss).name} · ◈ +${sec.reward}</small>`, 2.4);
   } else if (run.mode === "rush") {
     for (let i = 0; i < 7; i++) spawnEnemy(i % 3 === 2 ? "dart" : "chaser");
     showBanner("⏱️ CONTRARRELOJ<small>3:00 · CADA BAJA VALE MÁS</small>", 2);
@@ -4469,6 +4736,7 @@ function startGame(modeOverride) {
     ? "🕹️ Joystick para moverte · disparas solo · botones para habilidades"
     : "WASD para moverte · ratón para apuntar · ESPACIO dash · E bomba · F escudo";
   els.hint.classList.add("show"); hintTimer = 6;
+  maybeStartTutorial();                              // v4 primera partida
   announce("Partida empezada. Modo " + MODES[run.mode].name + ", dificultad " + diffCfg(run.diff).name + ".");
   updateHud();
 }
@@ -4515,6 +4783,7 @@ function endRun(kind) {                             // death | victory | timeup
     showBanner("⏱️ ¡TIEMPO!<small>FIN DEL CONTRARRELOJ</small>", 2);
     flashFx("rgba(34,230,255,0.45)"); sfx.timeup(); haptic([50, 60, 50]);
   }
+  if (kind === "victory" && run.mode === "campaign") campaignCleared();   // v4 recompensa/desbloqueo
   const finalScore = Math.floor(run.score);
   if (!run.bonusPaid) {                       // botín de fin de partida para la base
     run.bonusPaid = true;
@@ -4547,7 +4816,10 @@ function endRun(kind) {                             // death | victory | timeup
   over.classList.add(kind === "victory" ? "victory" : kind === "timeup" ? "timeup" : "defeat");
   $("overTitle").textContent = kind === "victory" ? "🏆 ¡VICTORIA!"
     : kind === "timeup" ? "⏱️ ¡TIEMPO!" : "💀 HAS CAÍDO";
-  $("overSub").textContent = kind === "victory"
+  $("overSub").textContent = kind === "victory" && run.mode === "campaign"
+    ? `Sector ${run.sector} limpio ${"★".repeat(run.campaignStars || 1)}${"☆".repeat(3 - (run.campaignStars || 1))} · ◈ +${run.campaignReward}` +
+      (run.sector < 12 ? ` · Sector ${run.sector + 1} desbloqueado.` : " · ¡CAMPAÑA COMPLETA, leyenda!")
+    : kind === "victory"
     ? "La capital arde. La arena recuerda tu nombre, " + after.rank + "."
     : kind === "timeup"
     ? "3 minutos de infierno y sigues en pie. Puntuación final abajo."
@@ -4560,7 +4832,7 @@ function endRun(kind) {                             // death | victory | timeup
   $("endCombo").textContent = "x" + run.bestCombo;
   $("endElites").textContent = run.elites;
   $("endCredits").textContent = "◈ " + (run.credits || 0).toLocaleString("es");
-  $("endMode").textContent = MODES[run.mode].ico + " " +
+  $("endMode").textContent = MODES[run.mode].ico + (run.mode === "campaign" ? " S" + run.sector : "") + " " +
     (run.diff === "nightmare" ? "💀" : run.diff === "hard" ? "🔥" : "");
   $("endPilot").innerHTML = `🎖️ Piloto nivel ${after.level} · <b>${after.rank}</b> · +${xpGain} XP` +
     (after.rank !== before.rank ? ` · ⬆ ¡NUEVO RANGO: ${after.rank}!` : "") +
@@ -4595,7 +4867,7 @@ function toggleAutoFire() {
   announce(settings.autoFire ? "Disparo automático activado" : "Disparo manual: mantén el clic");
 }
 function syncSettingsButtons() {
-  const map = { setMusic: "music", setShake: "shake", setFlash: "flash", setFx: "reduceFx", setHaptics: "haptics" };
+  const map = { setMusic: "music", setShake: "shake", setFlash: "flash", setFx: "reduceFx", setHaptics: "haptics", setVignette: "vignette" };
   for (const id in map) { const el = $(id); if (el) el.setAttribute("aria-pressed", String(!!settings[map[id]])); }
   const q = $("setQuality");
   if (q) q.textContent = "🎨 Calidad: " + qualityCfg().label;
@@ -4611,7 +4883,7 @@ function cycleQuality() {
 function toggleSetting(key) {
   settings[key] = !settings[key]; saveSettings(); syncSettingsButtons();
   announce({ music: "Música", shake: "Vibración de pantalla", flash: "Destellos",
-             reduceFx: "Efectos reducidos", haptics: "Vibración móvil" }[key] + (settings[key] ? " activado" : " desactivado"));
+             reduceFx: "Efectos reducidos", haptics: "Vibración móvil", vignette: "Viñeta cinematográfica" }[key] + (settings[key] ? " activado" : " desactivado"));
 }
 function setDifficulty(diff) {
   if (typeof diff === "boolean") diff = diff ? "hard" : "normal";   // compatibilidad
@@ -4627,7 +4899,20 @@ function setDifficulty(diff) {
   announce("Dificultad: " + DIFFS[diff].name);
   return true;
 }
-$("playBtn").addEventListener("click", startGame);
+$("playBtn").addEventListener("click", () => {
+  if (settings.mode === "campaign") { openCampaign(); return; }   // v4: elegir sector en el mapa
+  startGame();
+});
+$("campaignBtn").addEventListener("click", openCampaign);
+$("campaignBackBtn").addEventListener("click", () => { ensureAudio(); sfx.click(); toMenu(); });
+$("merchantCloseBtn").addEventListener("click", closeMerchant);
+$("setHud").addEventListener("click", () => { ensureAudio(); cycleHudSize(); sfx.click(); });
+$("setCb").addEventListener("click", () => { ensureAudio(); cycleColorblind(); sfx.click(); });
+$("setVignette").addEventListener("click", () => { ensureAudio(); toggleSetting("vignette"); sfx.click(); });
+$("setTutorial").addEventListener("click", () => {
+  ensureAudio(); settings.tutorialDone = false; saveSettings();
+  showBanner("🎓 TUTORIAL ACTIVADO<small>EMPEZARÁ EN TU PRÓXIMA PARTIDA</small>", 2); sfx.click();
+});
 $("hangarBtn").addEventListener("click", openHangar);
 $("overHangarBtn").addEventListener("click", openHangar);
 $("hangarBackBtn").addEventListener("click", () => { ensureAudio(); sfx.click(); toMenu(); });
@@ -4726,12 +5011,900 @@ function frame(now) {
   draw();
 }
 
+/* ================================================================
+   v4.0 — Campaña por sectores, personalización, eventos en partida,
+   enemigos nuevos, gráficos y accesibilidad. Todo aditivo.
+   ================================================================ */
+
+/* ---------- Campaña: 12 sectores ---------- */
+const SECTORS = [
+  { name: "DERIVA NEÓN",      waves: 3, boss: "dreadnought", reward: 220,  hue: 190 },
+  { name: "CINTURÓN ROJO",    waves: 3, boss: "carrier",     reward: 300,  hue: 350 },
+  { name: "NIEBLA VIOLETA",   waves: 4, boss: "lancer",      reward: 400,  hue: 265, decal: "bolt" },
+  { name: "PUERTO FANTASMA",  waves: 4, boss: "destructor",  reward: 520,  hue: 160 },
+  { name: "FORJA SOLAR",      waves: 4, boss: "carrier",     reward: 660,  hue: 32 },
+  { name: "ABISMO ÍNDIGO",    waves: 5, boss: "lancer",      reward: 820,  hue: 232, decal: "eye" },
+  { name: "JARDÍN DE CRISTAL",waves: 5, boss: "dreadnought", reward: 1000, hue: 140 },
+  { name: "TORMENTA MAGENTA", waves: 5, boss: "destructor",  reward: 1200, hue: 320 },
+  { name: "CORONA HELADA",    waves: 5, boss: "lancer",      reward: 1450, hue: 205, decal: "crown" },
+  { name: "CEMENTERIO ORBITAL",waves: 6, boss: "dreadnought",reward: 1750, hue: 275 },
+  { name: "PULSO FINAL",      waves: 6, boss: "destructor",  reward: 2100, hue: 12 },
+  { name: "TRONO DEL VACÍO",  waves: 6, boss: "lancer",      reward: 2800, hue: 45, decal: "skull" },
+];
+const sectorCfg = n => SECTORS[clamp(Math.floor(n) || 1, 1, 12) - 1];
+function campaignWaveAdvance() {
+  const sec = sectorCfg(run.sector);
+  if (run.wave === sec.waves - 1 && run.sector >= 4 && !run.sectorMiniSpawned) {
+    run.sectorMiniSpawned = true;
+    const m = spawnEnemy("minicapital");
+    if (m) floater(m.x, m.y - 70, "⚠ MINICAPITAL DE ESCOLTA", "#ff8a5e", true);
+    showBanner(`OLEADA ${run.wave}<small>MINICAPITAL DE ESCOLTA DEL SECTOR</small>`, 1.8);
+    return;
+  }
+  if (run.wave >= sec.waves) {
+    run.wave = sec.waves;
+    if (!run.sectorBossSpawned) {
+      run.sectorBossSpawned = true;
+      spawnBoss(sec.boss);
+      if (boss) {   // jefe final algo más duro según sector
+        const mul = 1 + (run.sector - 1) * 0.16;
+        boss.hp = boss.maxHp = Math.round(boss.maxHp * mul);
+        els.bossName.textContent = `⚠ JEFE DEL SECTOR ${run.sector} · ${bossTypeById(sec.boss).name} ⚠`;
+      }
+    }
+    return;
+  }
+  run.score += run.wave * 25;
+  earnCredits(12 + run.wave * 3, player.x, player.y - 58, "oleada superada");
+  if (run.wave % 5 === 0) { heal(18); floater(player.x, player.y - 44, "+18 ❤️ oleada superada", "#3dff9e", true); }
+  showBanner(`SECTOR ${run.sector} · OLEADA ${run.wave}<small>JEFE FINAL EN LA OLEADA ${sec.waves}</small>`, 1.5);
+  announce(`Sector ${run.sector}, oleada ${run.wave}`);
+  tone(392, 0.18, "triangle", 0.1); tone(587, 0.22, "triangle", 0.1, null, 0.13);
+}
+function campaignCleared() {
+  const sec = sectorCfg(run.sector);
+  const first = !meta.campaign.cleared.includes(run.sector);
+  const hpPct = clamp(player.hp / player.maxHp, 0, 1);
+  run.campaignStars = hpPct > .6 ? 3 : hpPct > .3 ? 2 : 1;
+  run.campaignReward = Math.round(sec.reward * (first ? 1 : .4) * run.creditMul);
+  earnCredits(run.campaignReward, player.x, player.y - 80, "sector limpio");
+  if (first) meta.campaign.cleared.push(run.sector);
+  meta.campaign.stars[run.sector] = Math.max(meta.campaign.stars[run.sector] || 0, run.campaignStars);
+  meta.campaign.unlocked = Math.max(meta.campaign.unlocked, Math.min(12, run.sector + 1));
+  if (sec.decal && !meta.decalsOwned.includes(sec.decal)) {
+    meta.decalsOwned.push(sec.decal);
+    setTimeout(() => showBanner(`🎨 CALCOMANÍA DESBLOQUEADA<small>${decalById(sec.decal).name} · EQUÍPALA EN EL HANGAR</small>`, 2.6), 1600);
+  }
+  saveMeta();
+}
+function openCampaign() {
+  ensureAudio(); sfx.click();
+  state = "campaign"; showScreen("campaign"); renderCampaign();
+  els.lowHp.classList.remove("on");
+  announce(`Campaña. ${meta.campaign.cleared.length} de 12 sectores limpios.`);
+  updateHud();
+}
+function renderCampaign() {
+  const map = $("sectorMap"); if (!map) return;
+  updateCreditLabels();
+  const cc = $("campaignCredits"); if (cc) cc.textContent = `◈ ${meta.credits.toLocaleString("es")} créditos`;
+  const totalStars = Object.values(meta.campaign.stars).reduce((a, b) => a + (+b || 0), 0);
+  $("campaignProgress").textContent =
+    `Sectores limpios: ${meta.campaign.cleared.length}/12 · Estrellas: ${totalStars}/36` +
+    (meta.campaign.cleared.length === 12 ? " · 👑 ¡CAMPAÑA COMPLETA!" : "");
+  map.innerHTML = "";
+  SECTORS.forEach((sec, i) => {
+    const n = i + 1, unlocked = n <= meta.campaign.unlocked;
+    const cleared = meta.campaign.cleared.includes(n);
+    const stars = meta.campaign.stars[n] || 0;
+    const b = document.createElement("button");
+    b.className = "sectorNode" + (cleared ? " cleared" : "") +
+      (unlocked && !cleared && n === meta.campaign.unlocked ? " next" : "");
+    b.disabled = !unlocked;
+    b.style.borderTop = `3px solid hsl(${sec.hue} 90% 62%)`;
+    b.innerHTML = `<span class="snum">${unlocked ? "SECTOR " + n : "🔒 SECTOR " + n}</span>` +
+      `<b>${sec.name}</b>` +
+      `<small>${sec.waves} oleadas · Jefe: ${bossTypeById(sec.boss).name}<br>Recompensa ◈ ${sec.reward}` +
+      (sec.decal ? `<br>🎨 Calcomanía: ${decalById(sec.decal).name}` : "") + `</small>` +
+      `<span class="stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</span>`;
+    b.setAttribute("aria-label", unlocked
+      ? `Jugar sector ${n}, ${sec.name}, ${sec.waves} oleadas, jefe ${bossTypeById(sec.boss).name}`
+      : `Sector ${n} bloqueado: limpia el sector ${n - 1}`);
+    if (unlocked) b.addEventListener("click", () => startSector(n));
+    map.appendChild(b);
+  });
+}
+function startSector(n) {
+  n = clamp(Math.floor(n) || 1, 1, 12);
+  if (n > meta.campaign.unlocked) return false;
+  settings.sector = n; setMode("campaign"); saveSettings();
+  startGame("campaign");
+  return true;
+}
+
+/* ---------- Personalización visual por nave ---------- */
+const PALETTES = {
+  hull:   ["#77828f", "#ff4d5e", "#ff8a3d", "#ffc94d", "#3dff9e", "#22e6ff", "#7d5cff", "#ff2e9a", "#f2f6fa", "#14181f"],
+  trail:  ["#35c8ff", "#ff4d5e", "#ffb03d", "#ffd23d", "#3dff9e", "#22e6ff", "#b06bff", "#ff2e9a"],
+  shield: ["#57c8ff", "#3dff9e", "#ffc94d", "#ff8ae0", "#b06bff", "#ff5e5e"],
+};
+const DECALS = [
+  { id: "none",   ico: "∅",  name: "Sin calcomanía", cost: 0 },
+  { id: "star",   ico: "★",  name: "Estrella",       cost: 150 },
+  { id: "flame",  ico: "🔥", name: "Llama",          cost: 300 },
+  { id: "stripes",ico: "〰️", name: "Franjas",        cost: 450 },
+  { id: "bolt",   ico: "⚡", name: "Rayo (sector 3)",   cost: -1 },
+  { id: "eye",    ico: "👁️", name: "Ojo (sector 6)",    cost: -1 },
+  { id: "crown",  ico: "👑", name: "Corona (sector 9)", cost: -1 },
+  { id: "skull",  ico: "💀", name: "Calavera (sector 12)", cost: -1 },
+];
+const decalById = id => DECALS.find(d => d.id === id) || DECALS[0];
+const customOf = shipId => meta.custom[shipId] || {};
+let customCache = { key: "", skin: null };
+function customizedSkin(skin) {
+  const cst = customOf(skin.id);
+  if (!cst.hull && !cst.trail && !cst.decal) return skin;
+  const key = skin.id + "|" + (cst.hull || "") + "|" + (cst.trail || "") + "|" + (cst.decal || "");
+  if (customCache.key === key) return customCache.skin;
+  const out = Object.assign({}, skin, { hull: skin.hull.slice() });
+  if (cst.hull) { out.hull[1] = cst.hull; out.trim = cst.hull; }
+  if (cst.trail) { out.flame = cst.trail; out.accent = cst.trail; }
+  if (cst.decal) out.decal = cst.decal;
+  customCache = { key, skin: out };
+  return out;
+}
+const customShieldColor = () => customOf(currentSkin().id).shield || "#57c8ff";
+function hexA(hex, a) {
+  const n = parseInt(String(hex).slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+function setCustom(kind, value) {
+  const id = currentSkin().id;
+  if (!meta.custom[id]) meta.custom[id] = {};
+  if (value) meta.custom[id][kind] = value; else delete meta.custom[id][kind];
+  customCache = { key: "", skin: null };
+  saveMeta(); renderCustom(); drawPreview(bgTime);
+  return meta.custom[id];
+}
+function buyDecal(id) {
+  const d = decalById(id);
+  if (meta.decalsOwned.includes(id)) { setCustom("decal", id === "none" ? null : id); return true; }
+  if (d.cost < 0) { announce("Esa calcomanía se gana limpiando su sector de campaña."); return false; }
+  if (meta.credits < d.cost) { announce(`Te faltan créditos: cuesta ◈ ${d.cost}.`); sfx.click(); return false; }
+  meta.credits -= d.cost; meta.decalsOwned.push(id); saveMeta(); updateCreditLabels();
+  setCustom("decal", id);
+  announce(`Calcomanía ${d.name} comprada y equipada.`);
+  return true;
+}
+function renderCustom() {
+  const panel = $("customPanel"); if (!panel) return;
+  const ship = currentSkin(), cst = customOf(ship.id);
+  const rows = [["hull", "CASCO", cst.hull], ["trail", "ESTELA", cst.trail], ["shield", "ESCUDO", cst.shield]];
+  panel.innerHTML = "";
+  for (const [kind, label, cur] of rows) {
+    const row = document.createElement("div"); row.className = "customRow";
+    row.innerHTML = `<span class="clabel">${label}</span>`;
+    const def = document.createElement("button");
+    def.className = "swatch"; def.title = label + " original"; def.textContent = "↺";
+    def.style.background = "rgba(255,255,255,.14)"; def.style.color = "#fff"; def.style.fontSize = "14px";
+    def.setAttribute("aria-pressed", String(!cur));
+    def.setAttribute("aria-label", label + " original de " + ship.name);
+    def.addEventListener("click", () => { ensureAudio(); sfx.click(); setCustom(kind, null); });
+    row.appendChild(def);
+    for (const col of PALETTES[kind]) {
+      const b = document.createElement("button");
+      b.className = "swatch"; b.style.background = col; b.title = col;
+      b.setAttribute("aria-pressed", String(cur === col));
+      b.setAttribute("aria-label", `${label} ${col}`);
+      b.addEventListener("click", () => { ensureAudio(); sfx.click(); haptic(12); setCustom(kind, col); });
+      row.appendChild(b);
+    }
+    panel.appendChild(row);
+  }
+  const row = document.createElement("div"); row.className = "customRow";
+  row.innerHTML = `<span class="clabel">CALCOMANÍA</span>`;
+  for (const d of DECALS) {
+    const owned = meta.decalsOwned.includes(d.id);
+    const active = (cst.decal || "none") === d.id;
+    const b = document.createElement("button");
+    b.className = "decalBtn";
+    b.innerHTML = `${d.ico}<small>${owned ? (active ? "puesta" : "poner") : d.cost < 0 ? "campaña" : "◈ " + d.cost}</small>`;
+    b.title = d.name;
+    b.setAttribute("aria-pressed", String(active));
+    b.setAttribute("aria-label", "Calcomanía " + d.name + (owned ? "" : d.cost < 0 ? ", se gana en campaña" : `, cuesta ${d.cost} créditos`));
+    b.addEventListener("click", () => { ensureAudio(); if (buyDecal(d.id)) sfx.level(); });
+    row.appendChild(b);
+  }
+  panel.appendChild(row);
+}
+function drawDecal(c, id, r, accent, time) {
+  c.save(); c.translate(-r * .05, 0);
+  c.fillStyle = accent; c.strokeStyle = accent; c.globalAlpha = .92;
+  c.shadowColor = accent; c.shadowBlur = r * .35;
+  const s = r * .34;
+  if (id === "star") {
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? s * .45 : s;
+      const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+      i ? c.lineTo(px, py) : c.moveTo(px, py);
+    }
+    c.closePath(); c.fill();
+  } else if (id === "bolt") {
+    c.beginPath();
+    c.moveTo(s * .25, -s); c.lineTo(-s * .45, s * .15); c.lineTo(-s * .02, s * .15);
+    c.lineTo(-s * .25, s); c.lineTo(s * .5, -s * .2); c.lineTo(s * .05, -s * .2);
+    c.closePath(); c.fill();
+  } else if (id === "flame") {
+    c.beginPath();
+    c.moveTo(0, -s);
+    c.bezierCurveTo(s * .8, -s * .2, s * .55, s * .7, 0, s);
+    c.bezierCurveTo(-s * .55, s * .7, -s * .8, -s * .2, 0, -s);
+    c.fill();
+    c.globalAlpha = .85; c.fillStyle = "#fff3cf";
+    c.beginPath(); c.ellipse(0, s * .35, s * .3, s * .45, 0, 0, TAU); c.fill();
+  } else if (id === "stripes") {
+    c.lineWidth = r * .09; c.lineCap = "round";
+    for (const off of [-.5, 0, .5]) {
+      c.beginPath(); c.moveTo(-s, off * s - s * .35); c.lineTo(s, off * s + s * .35); c.stroke();
+    }
+  } else if (id === "eye") {
+    c.lineWidth = r * .07;
+    c.beginPath(); c.ellipse(0, 0, s, s * .55, 0, 0, TAU); c.stroke();
+    c.beginPath(); c.arc(0, 0, s * .32, 0, TAU); c.fill();
+    c.fillStyle = "#0b0d20"; c.beginPath(); c.arc(0, 0, s * .15, 0, TAU); c.fill();
+  } else if (id === "crown") {
+    c.beginPath();
+    c.moveTo(-s, s * .55); c.lineTo(-s, -s * .35); c.lineTo(-s * .45, s * .1);
+    c.lineTo(0, -s * .75); c.lineTo(s * .45, s * .1); c.lineTo(s, -s * .35); c.lineTo(s, s * .55);
+    c.closePath(); c.fill();
+  } else if (id === "skull") {
+    c.beginPath(); c.arc(0, -s * .12, s * .78, 0, TAU); c.fill();
+    c.fillRect(-s * .42, s * .35, s * .84, s * .5);
+    c.fillStyle = "#0b0d20"; c.shadowBlur = 0;
+    for (const sgn of [-1, 1]) { c.beginPath(); c.arc(sgn * s * .32, -s * .15, s * .2, 0, TAU); c.fill(); }
+    c.beginPath(); c.moveTo(0, s * .05); c.lineTo(s * .14, s * .38); c.lineTo(-s * .14, s * .38); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+
+/* ---------- Enemigos nuevos: IA ---------- */
+function kamikazeExplode(e, fromDeath) {
+  const R = 118;
+  explode(e.x, e.y, "#ff7a3d", 1.5);
+  rings.push({ x: e.x, y: e.y, r: 10, maxR: R, life: .38, maxLife: .38, color: "#ff7a3d", width: 6 });
+  shake(6); sfx.bomb && sfx.bomb();
+  const d = Math.hypot(player.x - e.x, player.y - e.y);
+  if (d < R + player.r) damagePlayer(e.dmg * (1 - clamp(d / (R + player.r), 0, .65)),
+    Math.atan2(player.y - e.y, player.x - e.x));
+  for (const o of [...enemies]) {
+    if (o === e || o.dead || o.type === "boss") continue;
+    if (dist2(e.x, e.y, o.x, o.y) < R * R) damageEnemy(o, 34, Math.atan2(o.y - e.y, o.x - e.x), 240, { quiet: true });
+  }
+}
+function updateEnemyV4(e, dt, ux, uy, d) {
+  if (e.type === "hexwing") {          /* orbita a media distancia y dispara */
+    const want = 275;
+    const radial = d > want + 40 ? 1 : d < want - 40 ? -1 : 0;
+    e.vx += ((ux * radial - uy * e.strafe) * e.speed - e.vx) * Math.min(1, dt * 2.2);
+    e.vy += ((uy * radial + ux * e.strafe) * e.speed - e.vy) * Math.min(1, dt * 2.2);
+    e.fireTimer -= dt;
+    if (e.fireTimer <= 0 && d < 520 && e.spawnAge > .5) {
+      e.fireTimer = rand(2.3, 3.1);
+      enemyBullets.push({ x: e.x, y: e.y, vx: ux * 285, vy: uy * 285, r: 5.5, life: 3, dmg: 11 * waveCfg().dmgMul });
+      tone(520, .1, "square", .032, 300);
+    }
+  }
+  if (e.type === "boss" && e.bossKind === "destructor") {   /* andanadas laterales de la cuña */
+    e.spreadTimer -= dt;
+    if (e.spreadTimer <= 0 && d < 760 && e.spawnAge > 1) {
+      e.spreadTimer = rand(3.4, 4.4);
+      const face = Math.atan2(uy, ux);
+      for (const sgn of [-1, 1]) for (let i = 0; i < 4; i++) {
+        const a = face + sgn * (0.55 + i * 0.16);
+        enemyBullets.push({ x: e.x + Math.cos(face + sgn * 1.2) * e.r * .8,
+          y: e.y + Math.sin(face + sgn * 1.2) * e.r * .8,
+          vx: Math.cos(a) * 275, vy: Math.sin(a) * 275, r: 6, life: 3.2, dmg: 14 * waveCfg().dmgMul });
+      }
+      floater(e.x, e.y - e.r - 22, "⚠ ANDANADA LATERAL", "#ff8091", true);
+      tone(180, .3, "sawtooth", .06, 90);
+    }
+  }
+  if (e.type === "kamikaze") {
+    const sway = Math.sin(e.wobble * 3.1) * .3;
+    e.vx += ((ux - uy * sway) * e.speed * (d < 240 ? 1.45 : 1) - e.vx) * Math.min(1, dt * 2.6);
+    e.vy += ((uy + ux * sway) * e.speed * (d < 240 ? 1.45 : 1) - e.vy) * Math.min(1, dt * 2.6);
+    if (d < 300 && run.time >= e.beepAt) {          // pitido de la mecha, cada vez más rápido
+      e.beepAt = run.time + clamp(d / 620, .14, .5);
+      tone(1180, .05, "square", .028);
+    }
+    if (d < 150 && Math.random() < dt * 22 && particles.length < 380)
+      particles.push({ x: e.x, y: e.y, vx: rand(-30, 30), vy: rand(-30, 30), life: .3, maxLife: .3,
+        color: "#ff7a3d", size: rand(1.6, 3), shard: false, rot: 0, vr: 0 });
+  } else if (e.type === "aegis") {
+    /* Escudero: se planta entre tú y su grupo, aura que reduce el daño aliado */
+    let gx = 0, gy = 0, n = 0;
+    for (const o of enemies) if (o !== e && !o.dead && o.type !== "boss") { gx += o.x; gy += o.y; n++; }
+    if (n) {
+      gx /= n; gy /= n;
+      const tx = gx + (player.x - gx) * .28, ty = gy + (player.y - gy) * .28;
+      const dx = tx - e.x, dy = ty - e.y, dd = Math.hypot(dx, dy) || 1;
+      const sp = dd > 60 ? e.speed : e.speed * .3;
+      e.vx += (dx / dd * sp - e.vx) * Math.min(1, dt * 2);
+      e.vy += (dy / dd * sp - e.vy) * Math.min(1, dt * 2);
+    }
+    e.aegisPulse += dt * 3;
+  } else if (e.type === "repairer") {
+    /* Reparador: busca al aliado más dañado (jefe y minicapital primero) y lo suelda */
+    let target = null, worst = 1;
+    for (const o of enemies) {
+      if (o === e || o.dead || o.hp >= o.maxHp) continue;
+      const score = o.hp / o.maxHp - (o.type === "boss" || o.type === "minicapital" ? .45 : 0);
+      if (score < worst) { worst = score; target = o; }
+    }
+    e.repairTarget = target;
+    if (target) {
+      const dx = target.x - e.x, dy = target.y - e.y, dd = Math.hypot(dx, dy) || 1;
+      const want = target.r + 74;
+      const dir = dd > want ? 1 : dd < want - 26 ? -1 : 0;
+      e.vx += ((dx / dd * e.speed * dir) - uy * e.speed * .45 * e.strafe - e.vx) * Math.min(1, dt * 2.4);
+      e.vy += ((dy / dd * e.speed * dir) + ux * e.speed * .45 * e.strafe - e.vy) * Math.min(1, dt * 2.4);
+      e.repairTimer -= dt;
+      if (dd < want + 60 && e.repairTimer <= 0) {
+        e.repairTimer = .5;
+        const amt = (target.type === "boss" ? 9 : target.type === "minicapital" ? 14 : 11) + run.wave * .8;
+        target.hp = Math.min(target.maxHp, target.hp + amt);
+        burst(target.x, target.y, "#ffd76a", 4, 90, .3, 2.2);
+        if (Math.random() < .3) floater(target.x, target.y - target.r - 14, "🔧 +" + Math.round(amt), "#ffd76a", false);
+      }
+    } else if (d < 320) {                            // sin trabajo: huye de ti
+      e.vx += (-ux * e.speed - e.vx) * Math.min(1, dt * 2.4);
+      e.vy += (-uy * e.speed - e.vy) * Math.min(1, dt * 2.4);
+    }
+  } else if (e.type === "minicapital") {
+    /* Minicapital: avanza despacio, torretas en abanico y lanza minis */
+    const want = 330;
+    const dir = d > want ? 1 : d < want - 70 ? -.5 : 0;
+    e.vx += ((ux * e.speed * dir) - uy * e.speed * .35 * e.strafe - e.vx) * Math.min(1, dt * 1.4);
+    e.vy += ((uy * e.speed * dir) + ux * e.speed * .35 * e.strafe - e.vy) * Math.min(1, dt * 1.4);
+    e.turretTimer -= dt;
+    if (e.turretTimer <= 0 && d < 640 && e.spawnAge > .6) {
+      e.turretTimer = rand(2.4, 3.2);
+      const base = Math.atan2(uy, ux);
+      for (const off of [-.22, 0, .22])
+        enemyBullets.push({ x: e.x + Math.cos(base) * e.r, y: e.y + Math.sin(base) * e.r,
+          vx: Math.cos(base + off) * 300, vy: Math.sin(base + off) * 300,
+          r: 6.5, life: 3, dmg: 15 * waveCfg().dmgMul });
+      tone(240, .16, "square", .05, 140);
+    }
+    e.launchMiniTimer -= dt;
+    if (e.launchMiniTimer <= 0 && enemies.length < 120) {
+      e.launchMiniTimer = rand(5.5, 7.5);
+      for (let i = 0; i < 2; i++) {
+        const a = rand(0, TAU);
+        const m = spawnEnemy("mini", { x: clamp(e.x + Math.cos(a) * (e.r + 16), 30, WORLD - 30),
+                                       y: clamp(e.y + Math.sin(a) * (e.r + 16), 30, WORLD - 30) });
+        if (m) { m.vx = Math.cos(a) * 220; m.vy = Math.sin(a) * 220; }
+      }
+      floater(e.x, e.y - e.r - 18, "🛸 LANZA CAZAS", "#ff8a5e", false);
+    }
+    if (e.hp < e.maxHp * .3 && !e.enraged) {
+      e.enraged = true; e.speed *= 1.5;
+      floater(e.x, e.y - e.r - 24, "🔥 MINICAPITAL EN FURIA", "#ff4d5e", true);
+    }
+  }
+}
+
+/* ---------- Eventos en partida v4 ---------- */
+var v4state = null;
+function resetV4() {
+  v4state = { asteroids: [], stormUntil: 0, stormTimer: 0, merchant: null,
+              blackhole: null, allies: [], offers: [] };
+}
+resetV4();
+function triggerEventV4(kind) {
+  if (kind === "asteroidStorm") {
+    v4state.stormUntil = run.time + 14; v4state.stormTimer = 0;
+    showBanner("☄️ TORMENTA DE ASTEROIDES<small>ESQUIVA O ROMPE LAS ROCAS: DAN GEMAS</small>", 2.2);
+    announce("Evento: tormenta de asteroides");
+    shake(5);
+  } else if (kind === "merchant") {
+    const a = rand(0, TAU);
+    v4state.merchant = { x: clamp(player.x + Math.cos(a) * 520, 90, WORLD - 90),
+      y: clamp(player.y + Math.sin(a) * 520, 90, WORLD - 90), vx: 0, vy: 0,
+      until: run.time + 34, angle: 0, visited: false };
+    showBanner("🛸 NAVE MERCANTE<small>ACÉRCATE PARA COMPRAR MEJORAS CON CRÉDITOS</small>", 2.4);
+    announce("Evento: nave mercante cerca. Acércate para comprar.");
+  } else if (kind === "blackhole") {
+    const a = rand(0, TAU), d = rand(300, 430);
+    v4state.blackhole = { x: clamp(player.x + Math.cos(a) * d, 160, WORLD - 160),
+      y: clamp(player.y + Math.sin(a) * d, 160, WORLD - 160),
+      until: run.time + 16, spin: 0 };
+    showBanner("🕳️ AGUJERO NEGRO<small>TE ATRAE A TI Y A ELLOS: ÚSALO O HUYE</small>", 2.4);
+    announce("Evento: agujero negro. Cuidado con la atracción.");
+    shake(7);
+  } else if (kind === "reinforcements") {
+    for (let i = 0; i < 3; i++)
+      v4state.allies.push({ x: player.x + rand(-60, 60), y: player.y + rand(-60, 60),
+        vx: 0, vy: 0, angle: -Math.PI / 2, hp: 90, fireTimer: rand(.2, .7),
+        until: run.time + 24, slot: i, hue: [150, 190, 45][i] });
+    showBanner("🛩️ REFUERZOS ALIADOS<small>TRES CAZAS TE CUBREN 24s</small>", 2.2);
+    announce("Evento: refuerzos aliados");
+  }
+  return kind;
+}
+const MERCHANT_POOL = [
+  { id: "heal",    ico: "❤️", name: "Reparación total", desc: "Recupera toda la vida al instante.", price: 90,
+    apply: () => { heal(player.maxHp); floater(player.x, player.y - 44, "❤️ VIDA AL MÁXIMO", "#3dff9e", true); } },
+  { id: "dmg",     ico: "🔫", name: "Munición X", desc: "+18% de daño para esta partida.", price: 160,
+    apply: () => { player.damage *= 1.18; floater(player.x, player.y - 44, "🔫 DAÑO +18%", "#ffc94d", true); } },
+  { id: "rate",    ico: "⚡", name: "Servos de cadencia", desc: "+15% de cadencia para esta partida.", price: 140,
+    apply: () => { player.fireRate *= 1.15; floater(player.x, player.y - 44, "⚡ CADENCIA +15%", "#ffc94d", true); } },
+  { id: "shield",  ico: "🛡️", name: "Placas de escudo", desc: "+35 de escudo máximo y recarga.", price: 150,
+    apply: () => { player.maxShield += 35; player.shield = player.maxShield; floater(player.x, player.y - 44, "🛡️ ESCUDO +35", "#57c8ff", true); } },
+  { id: "gems",    ico: "💎", name: "Saco de gemas", desc: "12 gemas grandes vuelan hacia ti.", price: 110,
+    apply: () => { for (let i = 0; i < 12; i++) gems.push({ x: player.x + rand(-260, 260), y: player.y + rand(-260, 260),
+      vx: 0, vy: 0, value: 5, r: 9, wobble: rand(0, TAU), homing: true }); } },
+  { id: "ability", ico: "🔋", name: "Baterías", desc: "Dash, bomba y escudo listos ya.", price: 70,
+    apply: () => { for (const k in ABILITIES) ABILITIES[k].readyAt = Math.min(ABILITIES[k].readyAt, run.time);
+      floater(player.x, player.y - 44, "🔋 HABILIDADES LISTAS", "#22e6ff", true); } },
+  { id: "speed",   ico: "🚀", name: "Postquemadores", desc: "+12% de velocidad para esta partida.", price: 120,
+    apply: () => { player.speed *= 1.12; floater(player.x, player.y - 44, "🚀 VELOCIDAD +12%", "#3dff9e", true); } },
+];
+function openMerchant() {
+  const m = v4state.merchant; if (!m) return false;
+  m.visited = true;
+  const pool = MERCHANT_POOL.slice(), picks = [];
+  while (picks.length < 3 && pool.length) picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  v4state.offers = picks.map(o => ({ ...o, sold: false }));
+  state = "merchant"; showScreen("merchant"); renderMerchant();
+  announce(`Nave mercante. Tienes ${meta.credits} créditos.`);
+  return true;
+}
+function renderMerchant() {
+  $("merchantCredits").textContent = `◈ ${meta.credits.toLocaleString("es")} créditos`;
+  const grid = $("offerGrid"); grid.innerHTML = "";
+  v4state.offers.forEach((o, i) => {
+    const card = document.createElement("div"); card.className = "offerCard";
+    card.innerHTML = `<span class="oico">${o.ico}</span><b>${o.name}</b><small>${o.desc}</small>`;
+    const b = document.createElement("button");
+    b.textContent = o.sold ? "VENDIDO ✓" : `Comprar · ◈ ${o.price}`;
+    b.disabled = o.sold || meta.credits < o.price;
+    b.setAttribute("aria-label", `Comprar ${o.name} por ${o.price} créditos`);
+    b.addEventListener("click", () => buyOffer(i));
+    card.appendChild(b); grid.appendChild(card);
+  });
+}
+function buyOffer(i) {
+  const o = v4state.offers[i];
+  if (!o || o.sold || meta.credits < o.price) return false;
+  meta.credits -= o.price; o.sold = true;
+  o.apply(); saveMeta(); updateCreditLabels(); renderMerchant();
+  sfx.level(); haptic(24);
+  announce(`Comprado: ${o.name}. Te quedan ${meta.credits} créditos.`);
+  return true;
+}
+function closeMerchant() {
+  if (state !== "merchant") return;
+  ensureAudio(); sfx.click();
+  if (v4state.merchant) v4state.merchant.until = Math.min(v4state.merchant.until, run.time + 2.5);
+  state = "playing"; showScreen(null);
+  showBanner("🛸 EL MERCANTE SE MARCHA<small>¡BUENA CAZA, PILOTO!</small>", 1.6);
+}
+function updateV4(dt) {
+  const v = v4state; if (!v) return;
+  /* Tormenta de asteroides */
+  if (run.time < v.stormUntil) {
+    v.stormTimer -= dt;
+    if (v.stormTimer <= 0 && v.asteroids.length < 26) {
+      v.stormTimer = rand(.32, .62);
+      const a = rand(0, TAU), d = rand(560, 760);
+      const x = clamp(player.x + Math.cos(a) * d, 30, WORLD - 30);
+      const y = clamp(player.y + Math.sin(a) * d, 30, WORLD - 30);
+      const ta = Math.atan2(player.y + rand(-190, 190) - y, player.x + rand(-190, 190) - x);
+      const sp = rand(190, 330), r = rand(15, 34);
+      v.asteroids.push({ x, y, vx: Math.cos(ta) * sp, vy: Math.sin(ta) * sp,
+        r, hp: r * 1.7, rot: rand(0, TAU), vr: rand(-1.6, 1.6), seed: rand(0, TAU) });
+    }
+  }
+  for (const ast of v.asteroids) {
+    ast.x += ast.vx * dt; ast.y += ast.vy * dt; ast.rot += ast.vr * dt;
+    if (ast.x < 20 || ast.x > WORLD - 20 || ast.y < 20 || ast.y > WORLD - 20) ast.hp = 0;
+    for (const b of bullets) {
+      if (b.life > 0 && dist2(b.x, b.y, ast.x, ast.y) < (ast.r + b.r) ** 2) {
+        ast.hp -= player.damage; b.life = 0;
+        burst(b.x, b.y, "#c9b8a3", 3, 140, .3, 2.4);
+        break;
+      }
+    }
+    if (ast.hp > 0 && dist2(ast.x, ast.y, player.x, player.y) < (ast.r + player.r) ** 2) {
+      ast.hp = 0;
+      damagePlayer(13, Math.atan2(player.y - ast.y, player.x - ast.x));
+      explode(ast.x, ast.y, "#c9b8a3", 1.1); shake(7);
+    }
+    if (ast.hp > 0) for (const e of [...enemies]) {
+      if (!e.dead && e.type !== "boss" && dist2(ast.x, ast.y, e.x, e.y) < (ast.r + e.r) ** 2) {
+        ast.hp = 0;
+        damageEnemy(e, 46, Math.atan2(e.y - ast.y, e.x - ast.x), 260);
+        explode(ast.x, ast.y, "#c9b8a3", 1.1);
+        break;
+      }
+    }
+    if (ast.hp <= 0 && !ast.counted) {
+      ast.counted = true;
+      explode(ast.x, ast.y, "#a89880", .9);
+      if (Math.random() < .65) gems.push({ x: ast.x, y: ast.y, vx: rand(-50, 50), vy: rand(-50, 50),
+        value: ast.r > 26 ? 5 : 1, r: ast.r > 26 ? 9 : 6, wobble: rand(0, TAU) });
+    }
+  }
+  v.asteroids = v.asteroids.filter(a => a.hp > 0);
+  /* Mercante: se acerca, espera y abre tienda al tocarlo */
+  if (v.merchant) {
+    const m = v.merchant;
+    const dx = player.x - m.x, dy = player.y - m.y, d = Math.hypot(dx, dy) || 1;
+    const want = 215;
+    const sp = d > want ? 150 : d < want - 60 ? -70 : 0;
+    m.vx += (dx / d * sp - uySafe(dx, dy) * 34 - m.vx) * Math.min(1, dt * 1.6);
+    m.vy += (dy / d * sp + uxSafe(dx, dy) * 34 - m.vy) * Math.min(1, dt * 1.6);
+    m.x = clamp(m.x + m.vx * dt, 70, WORLD - 70);
+    m.y = clamp(m.y + m.vy * dt, 70, WORLD - 70);
+    m.angle = Math.atan2(m.vy, m.vx);
+    if (!m.visited && d < 105 && state === "playing") openMerchant();
+    if (run.time > m.until) {
+      floater(m.x, m.y - 50, "🛸 ¡HASTA OTRA, PILOTO!", "#ffc94d", true);
+      burst(m.x, m.y, "#ffc94d", 22, 240, .5, 3);
+      v.merchant = null;
+    }
+  }
+  /* Agujero negro: atrae todo, devora enemigos, castiga el centro */
+  if (v.blackhole) {
+    const bh = v.blackhole; bh.spin += dt * 2.6;
+    const pull = (o, strength) => {
+      const dx = bh.x - o.x, dy = bh.y - o.y, d = Math.hypot(dx, dy) || 1;
+      if (d > 620) return d;
+      const f = strength * (1 - d / 620) * (d < 130 ? 2.1 : 1);
+      o.vx += dx / d * f * dt; o.vy += dy / d * f * dt;
+      return d;
+    };
+    const pd = pull(player, 330);
+    if (pd < 74) damagePlayer(26 * dt * 4, Math.atan2(player.y - bh.y, player.x - bh.x));
+    for (const e of [...enemies]) {
+      const d = pull(e, e.type === "boss" || e.type === "minicapital" ? 90 : 430);
+      if (d < 58 && e.type !== "boss") damageEnemy(e, 260 * dt, Math.atan2(e.y - bh.y, e.x - bh.x), 0, { quiet: true });
+    }
+    for (const g of gems) pull(g, 520);
+    for (const ast of v.asteroids) pull(ast, 380);
+    if (Math.random() < dt * 26 && particles.length < 380) {
+      const a = rand(0, TAU), d = rand(90, 260);
+      particles.push({ x: bh.x + Math.cos(a) * d, y: bh.y + Math.sin(a) * d,
+        vx: -Math.sin(a) * 190 - Math.cos(a) * 90, vy: Math.cos(a) * 190 - Math.sin(a) * 90,
+        life: .55, maxLife: .55, color: ["#b06bff", "#ff8ae0", "#57c8ff"][Math.floor(rand(0, 3))],
+        size: rand(1.6, 3.2), shard: false, rot: 0, vr: 0 });
+    }
+    if (run.time > bh.until) {
+      explode(bh.x, bh.y, "#b06bff", 1.8);
+      rings.push({ x: bh.x, y: bh.y, r: 16, maxR: 300, life: .6, maxLife: .6, color: "#b06bff", width: 6 });
+      v.blackhole = null;
+    }
+  }
+  /* Refuerzos aliados */
+  for (const al of v.allies) {
+    const slotA = run.time * .9 + al.slot * TAU / 3;
+    const tx = player.x + Math.cos(slotA) * 118, ty = player.y + Math.sin(slotA) * 118;
+    al.vx += ((tx - al.x) * 3.4 - al.vx) * Math.min(1, dt * 3);
+    al.vy += ((ty - al.y) * 3.4 - al.vy) * Math.min(1, dt * 3);
+    al.x += al.vx * dt; al.y += al.vy * dt;
+    const target = nearestEnemyFrom(al.x, al.y, 560);
+    if (target) al.angle = Math.atan2(target.y - al.y, target.x - al.x);
+    else if (Math.hypot(al.vx, al.vy) > 24) al.angle = Math.atan2(al.vy, al.vx);
+    al.fireTimer -= dt;
+    if (target && al.fireTimer <= 0) {
+      al.fireTimer = .42;
+      alliedShot(al.x, al.y, target, .55, "#3dff9e", 660);
+    }
+  }
+  v.allies = v.allies.filter(al => run.time < al.until);
+}
+const uxSafe = (dx, dy) => dx / (Math.hypot(dx, dy) || 1);
+const uySafe = (dx, dy) => dy / (Math.hypot(dx, dy) || 1);
+
+/* ---------- Dibujo v4: eventos, niebla, viñeta ---------- */
+function drawV4World(front) {
+  const v = v4state; if (!v) return;
+  if (!front) {
+    if (v.blackhole) {
+      const bh = v.blackhole;
+      ctx.save(); ctx.translate(bh.x, bh.y);
+      const glow = ctx.createRadialGradient(0, 0, 30, 0, 0, 300);
+      glow.addColorStop(0, "rgba(125,60,255,.34)"); glow.addColorStop(1, "rgba(60,0,120,0)");
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, 300, 0, TAU); ctx.fill();
+      for (let i = 0; i < 3; i++) {                    // disco de acreción
+        ctx.save(); ctx.rotate(bh.spin * (1 - i * .22) + i * 2.1); ctx.scale(1, .38);
+        ctx.strokeStyle = ["rgba(255,138,224,.85)", "rgba(176,107,255,.8)", "rgba(87,200,255,.75)"][i];
+        ctx.lineWidth = 7 - i * 1.6;
+        ctx.beginPath(); ctx.arc(0, 0, 96 + i * 30, 0, TAU * .82); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = "#000"; ctx.shadowColor = "#b06bff"; ctx.shadowBlur = 42;
+      ctx.beginPath(); ctx.arc(0, 0, 52, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(255,255,255,.92)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 54, bh.spin, bh.spin + TAU * .7); ctx.stroke();
+      ctx.restore();
+    }
+    for (const ast of v.asteroids) {
+      if (!onScreen(ast.x, ast.y, 90)) continue;
+      ctx.save(); ctx.translate(ast.x + 7, ast.y + 11); ctx.rotate(ast.rot);
+      ctx.globalAlpha = .32; ctx.fillStyle = "#000";
+      poly(0, 0, ast.r, 8, ast.seed); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(ast.x, ast.y); ctx.rotate(ast.rot);
+      const g = ctx.createLinearGradient(-ast.r, -ast.r, ast.r, ast.r);
+      g.addColorStop(0, "#5a4a3a"); g.addColorStop(.5, "#8a7a66"); g.addColorStop(1, "#d8c8ae");
+      ctx.fillStyle = g; ctx.strokeStyle = "rgba(255,230,200,.55)"; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i < 9; i++) {
+        const a = i / 9 * TAU, rr = ast.r * (0.78 + .3 * Math.abs(Math.sin(ast.seed + i * 2.7)));
+        i ? ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "rgba(30,22,16,.5)";
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.sin(ast.seed + i * 3.1) * ast.r * .45, Math.cos(ast.seed + i * 2.3) * ast.r * .45,
+          ast.r * (.14 + i * .05), 0, TAU); ctx.fill();
+      }
+      ctx.restore();
+    }
+    for (const e of enemies) {          /* paneles hexagonales del hexwing */
+      if (e.type !== "hexwing" || e.dead || !onScreen(e.x, e.y, 110)) continue;
+      const face = Math.atan2(player.y - e.y, player.x - e.x);
+      ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(face);
+      for (const sgn of [-1, 1]) {
+        ctx.save(); ctx.translate(-e.r * .1, sgn * e.r * 1.25);
+        const pg = ctx.createLinearGradient(-e.r, -e.r, e.r, e.r);
+        pg.addColorStop(0, "#141a24"); pg.addColorStop(.55, "#5c6a7c"); pg.addColorStop(1, "#dfe8f2");
+        ctx.fillStyle = pg; ctx.strokeStyle = cbColor(e.color); ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = i / 6 * TAU + Math.PI / 6;
+          const px = Math.cos(a) * e.r * 1.05, py = Math.sin(a) * e.r * 1.05;
+          i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "rgba(10,14,22,.6)"; ctx.lineWidth = 1;
+        for (let i = 0; i < 6; i++) {
+          const a = i / 6 * TAU + Math.PI / 6;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * e.r * 1.05, Math.sin(a) * e.r * 1.05); ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeStyle = "#5c6a7c"; ctx.lineWidth = 4; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-e.r * .1, sgn * e.r * .35); ctx.lineTo(-e.r * .1, sgn * e.r * 1.15); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    /* Auras: escudero y rayo reparador */
+    for (const e of enemies) {
+      if (e.type === "aegis" && !e.dead) {
+        const pulse = 1 + Math.sin(e.aegisPulse) * .05;
+        ctx.save(); ctx.translate(e.x, e.y);
+        ctx.strokeStyle = "rgba(87,200,255,.5)"; ctx.lineWidth = 2.4;
+        ctx.setLineDash([14, 10]); ctx.lineDashOffset = -bgTime * 46;
+        ctx.beginPath(); ctx.arc(0, 0, 175 * pulse, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+        const g = ctx.createRadialGradient(0, 0, e.r, 0, 0, 175 * pulse);
+        g.addColorStop(0, "rgba(87,200,255,.13)"); g.addColorStop(1, "rgba(87,200,255,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 175 * pulse, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+      if (e.type === "repairer" && e.repairTarget && !e.repairTarget.dead) {
+        const t = e.repairTarget;
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,215,106,.85)"; ctx.lineWidth = 2.6; ctx.lineCap = "round";
+        ctx.setLineDash([7, 7]); ctx.lineDashOffset = -bgTime * 90;
+        ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(t.x, t.y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "#ffd76a";
+        ctx.beginPath(); ctx.arc(t.x, t.y, 5 + Math.sin(bgTime * 9) * 1.6, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+      if (e.type === "kamikaze" && !e.dead) {           // núcleo que parpadea con la mecha
+        const d = Math.hypot(player.x - e.x, player.y - e.y);
+        const blink = Math.sin(bgTime * clamp(620 / Math.max(d, 60), 6, 30)) > 0;
+        ctx.save(); ctx.translate(e.x, e.y);
+        ctx.globalAlpha = blink ? .95 : .25;
+        ctx.fillStyle = "#ff2e2e"; ctx.shadowColor = "#ff2e2e"; ctx.shadowBlur = 16;
+        ctx.beginPath(); ctx.arc(0, 0, e.r * .42, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+      if (e.type === "minicapital" && !e.dead && e.hp < e.maxHp) {   // barra de vida propia
+        const w = 104, pct = clamp(e.hp / e.maxHp, 0, 1);
+        ctx.save(); ctx.translate(e.x - w / 2, e.y - e.r - 26);
+        ctx.fillStyle = "rgba(5,8,24,.72)"; ctx.fillRect(0, 0, w, 9);
+        ctx.fillStyle = pct > .3 ? "#ff8a5e" : "#ff4d5e"; ctx.fillRect(1, 1, (w - 2) * pct, 7);
+        ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = 1; ctx.strokeRect(0, 0, w, 9);
+        ctx.restore();
+      }
+    }
+  } else {
+    if (v.merchant) {
+      const m = v.merchant;
+      ctx.save(); ctx.translate(m.x + 10, m.y + 16); ctx.rotate(m.angle);
+      ctx.globalAlpha = .3; ctx.fillStyle = "#000";
+      ctx.beginPath(); ctx.ellipse(0, 0, 52, 30, 0, 0, TAU); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.angle);
+      const g = ctx.createLinearGradient(-46, -30, 52, 30);
+      g.addColorStop(0, "#3a2c14"); g.addColorStop(.45, "#a68f52"); g.addColorStop(.8, "#f7ecd4"); g.addColorStop(1, "#8a7350");
+      ctx.fillStyle = g; ctx.strokeStyle = "#ffc94d"; ctx.lineWidth = 3;
+      ctx.shadowColor = "#ffc94d"; ctx.shadowBlur = 24;
+      ctx.beginPath();
+      ctx.moveTo(56, 0); ctx.lineTo(28, -26); ctx.lineTo(-30, -34); ctx.lineTo(-52, -14);
+      ctx.lineTo(-52, 14); ctx.lineTo(-30, 34); ctx.lineTo(28, 26); ctx.closePath();
+      ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.fillStyle = "#123a5e";
+      ctx.beginPath(); ctx.ellipse(16, 0, 22, 13, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,.85)";
+      ctx.beginPath(); ctx.ellipse(23, -5, 9, 3.4, -.5, 0, TAU); ctx.fill();
+      for (const sgn of [-1, 1]) {
+        ctx.fillStyle = "#2a2016";
+        ctx.beginPath(); ctx.ellipse(-34, sgn * 30, 24, 9, sgn * .18, 0, TAU); ctx.fill();
+        ctx.strokeStyle = "#ffc94d"; ctx.lineWidth = 1.8; ctx.stroke();
+      }
+      ctx.restore();
+      ctx.save(); ctx.translate(m.x, m.y - 62 + Math.sin(bgTime * 3.2) * 4);
+      ctx.font = "900 15px system-ui"; ctx.textAlign = "center";
+      ctx.fillStyle = "#ffc94d"; ctx.shadowColor = "#000"; ctx.shadowBlur = 7;
+      ctx.fillText("🛸 MERCANTE · ◈", 0, 0);
+      ctx.restore();
+    }
+    for (const al of v.allies) {
+      ctx.save(); ctx.translate(al.x, al.y); ctx.rotate(al.angle);
+      const fade = clamp((al.until - run.time) / 2, 0, 1);
+      ctx.globalAlpha = Math.min(1, fade + .25);
+      ctx.shadowColor = "#3dff9e"; ctx.shadowBlur = 16;
+      drawShipSkin(ctx, skinById("gale"), 16, bgTime, { thrust: .8, simple: false });
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(61,255,158,.75)"; ctx.lineWidth = 1.8;
+      ctx.setLineDash([6, 6]); ctx.lineDashOffset = -bgTime * 40;
+      ctx.beginPath(); ctx.arc(0, 0, 27, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+    }
+  }
+}
+/* Niebla de nebulosa por zonas + viñeta cinematográfica opcional */
+const FOG_ZONES = Array.from({ length: 9 }, (_, i) => ({
+  x: (i % 3) * (WORLD / 3) + WORLD / 6, y: Math.floor(i / 3) * (WORLD / 3) + WORLD / 6,
+  hue: [190, 265, 320, 160, 45, 225, 350, 140, 285][i],
+}));
+function drawFogVignette() {
+  if (settings.quality !== "baja" && !reducedFx()) {
+    const zone = FOG_ZONES[clamp(Math.floor(cam.x / (WORLD / 3)), 0, 2) +
+      clamp(Math.floor(cam.y / (WORLD / 3)), 0, 2) * 3];
+    const hue = run.mode === "campaign" && run.sector ? sectorCfg(run.sector).hue : zone.hue;
+    for (let i = 0; i < 3; i++) {
+      const fx = ((bgTime * (7 + i * 4) + i * view.w * .47) % (view.w * 1.5)) - view.w * .25;
+      const fy = view.h * (.22 + i * .3) + Math.sin(bgTime * .24 + i * 2.1) * 42;
+      const r = Math.max(view.w, view.h) * (.34 + i * .1);
+      const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, r);
+      g.addColorStop(0, `hsla(${hue + i * 26} 92% 66% / .075)`);
+      g.addColorStop(1, "hsla(0 0% 0% / 0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, view.w, view.h);
+    }
+  }
+  if (settings.vignette) {
+    const r = Math.hypot(view.w, view.h) * .62;
+    const g = ctx.createRadialGradient(view.w / 2, view.h / 2, r * .52, view.w / 2, view.h / 2, r);
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(.78, "rgba(2,3,12,.18)");
+    g.addColorStop(1, "rgba(1,2,9,.52)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, view.w, view.h);
+    if (state === "playing") {                          // barras de cine sutiles con jefe
+      const barH = boss && !boss.dead ? Math.min(26, view.h * .045) : 0;
+      if (barH) { ctx.fillStyle = "rgba(0,0,0,.72)"; ctx.fillRect(0, 0, view.w, barH); ctx.fillRect(0, view.h - barH, view.w, barH); }
+    }
+  }
+}
+
+/* ---------- Tutorial interactivo + accesibilidad ---------- */
+var tutState = null;
+const TUT_STEPS = [
+  { title: "🎓 1/5 · MUÉVETE", text: "WASD / flechas o el joystick táctil. Muévete un poco para seguir.",
+    done: () => tutState.moved > 130 },
+  { title: "🎓 2/5 · DISPARA", text: "Disparas solo al enemigo más cercano (apunta con el ratón si quieres). Derriba 2 naves.",
+    done: () => run.kills >= tutState.kills0 + 2 },
+  { title: "🎓 3/5 · GEMAS Y NIVEL", text: "Recoge las gemas verdes: al subir de nivel eliges 1 de 3 mejoras. Recoge 3 gemas.",
+    done: () => tutState.gems >= 3 },
+  { title: "🎓 4/5 · HABILIDADES", text: "ESPACIO dash para esquivar · E bomba que limpia · F escudo. Prueba el dash.",
+    done: () => tutState.dashed },
+  { title: "🎓 5/5 · A POR ELLOS", text: "Cada 4 oleadas viene una nave capital. En el hangar gastas créditos; en campaña, 12 sectores te esperan. ¡Suerte, piloto!",
+    done: () => false },
+];
+function maybeStartTutorial() {
+  if (!settings.tutorialDone && state === "playing") startTutorial();
+}
+function startTutorial() {
+  tutState = { step: 0, moved: 0, gems: 0, dashed: false,
+    kills0: run ? run.kills : 0, lastX: player.x, lastY: player.y, lastXp: player.xp, lastLevel: player.level };
+  showTutStep();
+  return true;
+}
+function showTutStep() {
+  const el = $("tutorial"); if (!el || !tutState) return;
+  const st = TUT_STEPS[tutState.step];
+  $("tutTitle").textContent = st.title;
+  $("tutText").textContent = st.text;
+  $("tutDots").textContent = "●".repeat(tutState.step + 1) + "○".repeat(TUT_STEPS.length - tutState.step - 1);
+  $("tutNext").textContent = tutState.step >= TUT_STEPS.length - 1 ? "¡A volar! 🚀" : "Siguiente ▸";
+  el.classList.add("show");
+  announce(st.title + ". " + st.text);
+}
+function endTutorial() {
+  tutState = null;
+  settings.tutorialDone = true; saveSettings();
+  const el = $("tutorial"); if (el) el.classList.remove("show");
+}
+function updateTutorial(dt) {
+  if (!tutState || state !== "playing") return;
+  tutState.moved += Math.hypot(player.x - tutState.lastX, player.y - tutState.lastY);
+  tutState.lastX = player.x; tutState.lastY = player.y;
+  if (player.level > tutState.lastLevel || player.xp > tutState.lastXp) {
+    tutState.gems += Math.max(1, player.level - tutState.lastLevel);
+    tutState.lastLevel = player.level; tutState.lastXp = player.xp;
+  }
+  if (run.time < player.dashUntil) tutState.dashed = true;
+  const st = TUT_STEPS[tutState.step];
+  if (st && st.done()) {
+    tutState.step++;
+    sfx.level(); haptic(20);
+    if (tutState.step >= TUT_STEPS.length) endTutorial(); else showTutStep();
+  }
+}
+$("tutNext").addEventListener("click", () => {
+  ensureAudio(); sfx.click();
+  if (!tutState) return;
+  tutState.step++;
+  if (tutState.step >= TUT_STEPS.length) endTutorial(); else showTutStep();
+});
+$("tutSkip").addEventListener("click", () => { ensureAudio(); sfx.click(); endTutorial(); });
+
+const CB_MAPS = {
+  deuter: { "#ff2e9a": "#4db8ff", "#ff5ee1": "#4db8ff", "#3dff9e": "#ffd23d", "#8dffc4": "#ffe98a",
+            "#ff4d5e": "#ffb03d", "#ff4d2e": "#ffb03d", "#b06bff": "#57c8ff" },
+  protan: { "#ff2e9a": "#57c8ff", "#ff5ee1": "#57c8ff", "#3dff9e": "#ffd23d", "#8dffc4": "#ffe98a",
+            "#ff4d5e": "#ffd23d", "#ff4d2e": "#ffd23d", "#ff8a3d": "#ffe98a" },
+  tritan: { "#22e6ff": "#3dff9e", "#57c8ff": "#3dff9e", "#b06bff": "#ff5e5e", "#ffc94d": "#ff8ae0",
+            "#ffd76a": "#ff8ae0" },
+};
+function cbColor(hex) {
+  const map = CB_MAPS[settings.colorblind];
+  return map && map[hex] ? map[hex] : hex;
+}
+function applyAccessibility() {
+  document.body.dataset.hud = settings.hudSize;
+  document.body.dataset.cb = settings.colorblind;
+  const hud = $("setHud");
+  if (hud) hud.textContent = "🔎 HUD: " + { normal: "Normal", grande: "Grande", pequeno: "Pequeño" }[settings.hudSize];
+  const cb = $("setCb");
+  if (cb) cb.textContent = "👁️ Daltonismo: " +
+    { normal: "No", deuter: "Deuteranopía", protan: "Protanopía", tritan: "Tritanopía" }[settings.colorblind];
+  syncSettingsButtons();
+}
+function cycleHudSize() {
+  const order = ["normal", "grande", "pequeno"];
+  settings.hudSize = order[(order.indexOf(settings.hudSize) + 1) % order.length];
+  saveSettings(); applyAccessibility();
+  announce("Tamaño del HUD: " + settings.hudSize);
+}
+function cycleColorblind() {
+  const order = ["normal", "deuter", "protan", "tritan"];
+  settings.colorblind = order[(order.indexOf(settings.colorblind) + 1) % order.length];
+  saveSettings(); applyAccessibility();
+  announce("Paleta de daltonismo: " + settings.colorblind);
+}
+
 /* ---------- Arranque ---------- */
 $("muteBtn").textContent = settings.muted ? "🔇" : "🔊";
 $("muteBtn").setAttribute("aria-pressed", String(settings.muted));
 $("autoBtn").setAttribute("aria-pressed", String(settings.autoFire));
 $("autoBtn").textContent = settings.autoFire ? "🎯" : "🖱️";
-setDifficulty(settings.diff); setMode(settings.mode); renderPilot();
+setDifficulty(settings.diff); setMode(settings.mode); renderPilot(); applyAccessibility();
 syncSettingsButtons();
 $("menuRecord").textContent = recordText();
 applyLoadout();
@@ -4761,7 +5934,7 @@ window.__NEON__ = {
   get meta() { return meta; }, get credits() { return meta.credits; },
   earnCredits, selectShip, buyUpgrade, openHangar, renderHangar, applyLoadout,
   shipById: skinById, baseUpgrades: BASE_UPGRADES, shipUpgrades: SHIP_UPGRADES,
-  baseLvl, shipLvl, upCost, skinUnlocked, version: "3.0",
+  baseLvl, shipLvl, upCost, skinUnlocked, version: "4.0",
   get missiles() { return missiles; }, get mines() { return minesArr; },
   get debris() { return debris; }, get bolts() { return bolts; },
   fireMissile, chainLightning, updateWeapons, dailyMissions,
@@ -4771,6 +5944,11 @@ window.__NEON__ = {
   modes: MODES, diffs: DIFFS, bossTypes: BOSS_TYPES, musicIntensity,
   get turrets() { return turrets; }, get drones() { return drones; },
   get laserBeam() { return laserBeam; }, updateAlliedWeapons,
+  sectors: SECTORS, sectorCfg, openCampaign, renderCampaign, startSector, campaignWaveAdvance,
+  decals: DECALS, palettes: PALETTES, renderCustom, setCustom, buyDecal, customOf,
+  get v4() { return v4state; }, updateV4, triggerEventV4, openMerchant, closeMerchant, buyOffer,
+  cycleHudSize, cycleColorblind, applyAccessibility, cbColor,
+  startTutorial, endTutorial, get tutorial() { return tutState; },
 };
 </script>
 </body>
