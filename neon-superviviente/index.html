@@ -608,6 +608,100 @@
   body[data-cb="protan"]{--green:#57c8ff;--red:#ffd23d;--mag:#57c8ff}
   body[data-cb="tritan"]{--cyan:#3dff9e;--mag:#ff5e5e;--gold:#ff8ae0}
 
+
+  /* ===== v5.0: coop, supernova, cinemáticas, carga, progreso ===== */
+  #joy2{position:fixed;width:116px;height:116px;border-radius:50%;display:none;z-index:30;
+    transform:translate(-50%,-50%);pointer-events:none;
+    background:radial-gradient(circle,rgba(61,255,158,.14),rgba(61,255,158,.04) 65%,transparent 72%);
+    border:2px solid rgba(61,255,158,.55);box-shadow:0 0 24px rgba(61,255,158,.35)}
+  #joy2Knob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 35% 30%,#eafff2,#3dff9e 55%,#0d7a44);
+    box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 18px rgba(61,255,158,.6)}
+  #abNova{background:conic-gradient(from -90deg,#ffd76a var(--nova,0%),rgba(70,50,10,.88) 0);
+    border:2px solid rgba(255,215,106,.8);box-shadow:0 0 0 4px rgba(255,215,106,.12),0 12px 30px rgba(0,0,0,.5)}
+  #abNova .novaIco{font-size:26px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,180,60,.9))}
+  #abNova.ready{animation:novaPulse .8s ease-in-out infinite alternate}
+  @keyframes novaPulse{from{box-shadow:0 0 0 4px rgba(255,215,106,.25),0 0 22px rgba(255,180,60,.7)}
+    to{box-shadow:0 0 0 8px rgba(255,215,106,.4),0 0 42px rgba(255,180,60,1)}}
+  .v5Actions{margin-top:2px}
+  #continueBtn{border-color:rgba(61,255,158,.7);color:#c9ffe2}
+  #coopBtn[aria-pressed="true"]{border-color:rgba(61,255,158,.85);color:#c9ffe2;
+    box-shadow:0 0 18px rgba(61,255,158,.35)}
+  #cineScr,#progressScr{z-index:60}
+  #cineScr .card{max-width:640px;text-align:center;background:rgba(4,6,18,.92)}
+  #cineTitle{letter-spacing:.14em;color:var(--gold)}
+  #cineText p{font-size:clamp(16px,2.6vw,20px);line-height:1.55;color:#e8f4ff;margin:12px 0;
+    animation:cineIn .7s ease both}
+  #cineText p:nth-child(2){animation-delay:.25s}#cineText p:nth-child(3){animation-delay:.5s}
+  @keyframes cineIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #progressCode{width:100%;min-height:110px;border-radius:14px;padding:12px;resize:vertical;
+    background:rgba(0,0,0,.45);color:#bffbff;border:1px solid rgba(120,220,255,.4);
+    font:12px/1.5 ui-monospace,monospace;word-break:break-all}
+  #loadScr{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:16px;text-align:center;padding:24px;cursor:pointer;
+    background:radial-gradient(900px 600px at 50% 30%,#16204d,#05060f 70%);
+    transition:opacity .6s ease}
+  #loadScr.done{opacity:0;pointer-events:none}
+  #loadScr h1{margin:0;font-size:clamp(30px,7vw,54px);letter-spacing:.1em;font-weight:900;
+    background:linear-gradient(90deg,#22e6ff,#ff2e9a,#ffc94d);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  #loadBar{width:min(420px,80vw);height:10px;border-radius:99px;overflow:hidden;
+    background:rgba(255,255,255,.12)}
+  #loadBar i{display:block;height:100%;width:40%;border-radius:99px;
+    background:linear-gradient(90deg,#22e6ff,#3dff9e,#ffc94d);animation:loadSlide 1.1s ease-in-out infinite alternate}
+  @keyframes loadSlide{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
+  #loadTip{max-width:560px;color:#cfe8ff;font-size:clamp(14px,2.4vw,17px);line-height:1.5;margin:0}
+  #loadScr small{color:var(--mut);letter-spacing:.18em}
+  @media (prefers-reduced-motion:reduce){#loadBar i,#abNova.ready,#cineText p{animation:none}}
+
+  /* ===== v6.0: editor de piezas, medallas, récords ===== */
+  #partsPanel{display:grid;gap:10px;margin:4px 0 8px}
+  .partsSummary{margin:2px 0;font-size:13px;color:#cfe8ff;line-height:1.5}
+  .partsSummary small{color:var(--mut)}
+  .partsRow{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:start}
+  .partsRow .clabel{font-weight:900;letter-spacing:.06em;color:var(--gold);font-size:12px;padding-top:10px}
+  .partsOpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+  .partBtn{display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;
+    padding:10px 11px;border-radius:14px;color:#e8f4ff;font:inherit;
+    background:linear-gradient(160deg,rgba(34,44,84,.85),rgba(10,14,34,.92));
+    border:1.5px solid rgba(120,180,255,.35);transition:transform .12s,border-color .12s,box-shadow .12s}
+  .partBtn b{font-size:13.5px}
+  .partBtn span{font-size:11.5px;color:#a9c4e4;line-height:1.35}
+  .partBtn .partCost{font-weight:900;color:var(--gold);font-size:12px}
+  .partBtn:hover{transform:translateY(-1px);border-color:rgba(120,220,255,.8)}
+  .partBtn.equipped{border-color:#3dff9e;box-shadow:0 0 0 1px rgba(61,255,158,.5),0 0 18px rgba(61,255,158,.28)}
+  .partBtn.equipped .partCost{color:#3dff9e}
+  .partBtn.locked{opacity:.78}
+  .partBtn.afford{border-color:rgba(255,201,77,.75)}
+  .partsActions{display:flex;gap:10px;flex-wrap:wrap}
+  .recordsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:4px 0 8px}
+  .recordCard{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 13px;border-radius:16px;
+    background:linear-gradient(160deg,rgba(40,32,12,.88),rgba(12,12,30,.94));
+    border:1.5px solid rgba(255,201,77,.35);color:#e8f4ff;font-size:12.5px;line-height:1.45}
+  .recordCard.has{border-color:rgba(255,201,77,.8);box-shadow:0 0 18px rgba(255,180,60,.18)}
+  .recordCard .recScore{font-size:24px;font-weight:900;color:#ffd76a}
+  .recordCard .claim{margin-top:6px}
+  .missionCard.achCard{position:relative;padding-left:56px}
+  .missionCard .medal{position:absolute;left:10px;top:12px;width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:21px;
+    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(120,130,150,.55) 55%,rgba(40,46,64,.9));
+    border:2px solid rgba(255,255,255,.45);filter:grayscale(.85);opacity:.62}
+  .missionCard .medal.ready{filter:none;opacity:1;animation:medalPulse .8s ease-in-out infinite alternate}
+  .missionCard .medal.won{filter:none;opacity:1;box-shadow:0 0 16px rgba(255,201,77,.75)}
+  .missionCard.medal-gold .medal{background:radial-gradient(circle at 35% 30%,#fff3cf,#ffc94d 55%,#8a5a00)}
+  .missionCard.medal-silver .medal{background:radial-gradient(circle at 35% 30%,#ffffff,#c9d6e8 55%,#5c6a7c)}
+  .missionCard.medal-bronze .medal{background:radial-gradient(circle at 35% 30%,#ffe0c2,#d08a4d 55%,#6e3f14)}
+  .missionCard.medal-diamond .medal{background:radial-gradient(circle at 35% 30%,#ffffff,#8ef4ff 45%,#7d5cff)}
+  .missionCard .medalTag{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--gold)}
+  .missionCard.claimed{border-color:rgba(255,201,77,.85)}
+  @keyframes medalPulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+  @media (orientation:portrait){
+    .partsRow{grid-template-columns:1fr}
+    .partsRow .clabel{padding-top:2px}
+    .partsOpts{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){.missionCard .medal.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -662,7 +756,7 @@
       <button class="modeBtn" data-mode="survival" aria-pressed="true"><span class="mi">🛡️</span><b>SUPERVIVENCIA</b><span>Oleadas sin fin, jefe cada 4</span></button>
       <button class="modeBtn" data-mode="assault" aria-pressed="false"><span class="mi">🏰</span><b>ASALTO</b><span>Directo a por la nave capital</span></button>
       <button class="modeBtn" data-mode="rush" aria-pressed="false"><span class="mi">⏱️</span><b>CONTRARRELOJ</b><span>3 minutos, máxima puntuación</span></button>
-      <button class="modeBtn" data-mode="campaign" aria-pressed="false"><span class="mi">🗺️</span><b>CAMPAÑA</b><span>12 sectores con jefe final</span></button>
+      <button class="modeBtn" data-mode="campaign" aria-pressed="false"><span class="mi">🗺️</span><b>CAMPAÑA</b><span>18 sectores con jefe final supremo</span></button>
     </div>
     <p class="modeDesc" id="modeDesc"></p>
     <div class="diffRow" role="group" aria-label="Dificultad">
@@ -789,7 +883,7 @@
 <section class="screen" id="campaignScr" aria-label="Campaña por sectores">
   <div class="card panel">
     <div class="hangarHead">
-      <div><h2>🗺️ CAMPAÑA · 12 SECTORES</h2>
+      <div><h2>🗺️ CAMPAÑA · 18 SECTORES</h2>
       <p class="sub" style="margin:2px 0 0">Limpia cada sector y rompe a su jefe final para desbloquear el siguiente. Recompensas y calcomanías por el camino.</p></div>
       <span class="creditPill" id="campaignCredits">◈ 0 créditos</span>
     </div>
@@ -817,6 +911,41 @@
   <p id="tutText"></p>
   <div class="trow"><span class="tdots" id="tutDots"></span>
     <span><button id="tutSkip">Saltar</button> <button class="next" id="tutNext">Siguiente ▸</button></span></div>
+</div>
+
+
+<div id="joy2" aria-hidden="true"><div id="joy2Knob"></div></div>
+
+<!-- Cinemática de texto entre sectores -->
+<section class="screen" id="cineScr" aria-label="Cinemática" role="dialog">
+  <div class="card panel">
+    <h2 id="cineTitle">SECTOR</h2>
+    <div id="cineText"></div>
+    <button class="bigBtn" id="cineBtn">▶&nbsp; A VOLAR</button>
+  </div>
+</section>
+
+<!-- Exportar / importar progreso -->
+<section class="screen" id="progressScr" aria-label="Exportar e importar progreso" role="dialog">
+  <div class="card panel">
+    <h2 class="screenTitle">⇪ TU PROGRESO</h2>
+    <p class="sub">Copia este código y guárdalo: con él recuperas naves, créditos, campaña y ajustes en cualquier móvil o navegador. Para importar, pega un código y pulsa IMPORTAR.</p>
+    <textarea id="progressCode" aria-label="Código de progreso" spellcheck="false"></textarea>
+    <p class="record" id="progressMsg" aria-live="polite"></p>
+    <div class="menuActions">
+      <button class="hangarBtn" id="progressCopyBtn">📋 COPIAR CÓDIGO</button>
+      <button class="hangarBtn" id="progressImportBtn">⬇ IMPORTAR</button>
+      <button class="ghostBtn" id="progressCloseBtn">⌂ Cerrar</button>
+    </div>
+  </div>
+</section>
+
+<!-- Pantalla de carga con consejos -->
+<div id="loadScr" role="status" aria-label="Cargando NEÓN SUPERVIVIENTE">
+  <h1>NEÓN SUPERVIVIENTE</h1>
+  <div id="loadBar"><i></i></div>
+  <p id="loadTip">Cargando la arena…</p>
+  <small>v6.0 · EDITOR DE NAVE · FACCIONES · ARENA VIVA · TOCA PARA ENTRAR</small>
 </div>
 
 <script>
@@ -978,7 +1107,7 @@ const settings = Object.assign({ muted: false, autoFire: true, hard: false, skin
   vignette: true, tutorialDone: false },
   store.get("neon-superviviente-ajustes-v1", {}));
 if (!["survival", "assault", "rush", "campaign"].includes(settings.mode)) settings.mode = "survival";
-settings.sector = Math.min(12, Math.max(1, Math.floor(settings.sector) || 1));
+settings.sector = Math.min(18, Math.max(1, Math.floor(settings.sector) || 1));
 if (!["normal", "grande", "pequeno"].includes(settings.hudSize)) settings.hudSize = "normal";
 if (!["normal", "deuter", "protan", "tritan"].includes(settings.colorblind)) settings.colorblind = "normal";
 if (!["normal", "hard", "nightmare"].includes(settings.diff))
@@ -993,7 +1122,7 @@ const MODES = {
   rush: { ico: "⏱️", name: "Contrarreloj 3 min", short: "Contrarreloj",
     desc: "⏱️ Contrarreloj: 3 minutos de caos. Cada baja vale más puntos: a por el récord." },
   campaign: { ico: "🗺️", name: "Campaña por sectores", short: "Campaña",
-    desc: "🗺️ Campaña: 12 sectores con jefe final, recompensas y desbloqueo progresivo. Elige sector en el mapa." },
+    desc: "🗺️ Campaña: 18 sectores, cinemáticas, recompensas únicas y EL SUPREMO al final. Elige sector en el mapa." },
 };
 const DIFFS = {
   normal:    { name: "Normal",    hp: 1,    dmg: 1,    score: 1,   credits: 1, spawn: 1,    elite: .045 },
@@ -1176,7 +1305,7 @@ meta.nightmare = !!meta.nightmare;
 if (!Array.isArray(meta.claimedAch)) meta.claimedAch = [];
 /* v4: campaña, personalización y calcomanías */
 if (!meta.campaign || typeof meta.campaign !== "object") meta.campaign = {};
-meta.campaign.unlocked = Math.min(12, Math.max(1, Math.floor(meta.campaign.unlocked) || 1));
+meta.campaign.unlocked = Math.min(18, Math.max(1, Math.floor(meta.campaign.unlocked) || 1));
 if (!Array.isArray(meta.campaign.cleared)) meta.campaign.cleared = [];
 if (!meta.campaign.stars || typeof meta.campaign.stars !== "object") meta.campaign.stars = {};
 if (!meta.custom || typeof meta.custom !== "object") meta.custom = {};
@@ -2165,10 +2294,10 @@ function moveKnob(dx, dy) {
 }
 function moveInput() {
   let x = 0, y = 0;
-  if (keys.has("a") || keys.has("arrowleft")) x -= 1;
-  if (keys.has("d") || keys.has("arrowright")) x += 1;
-  if (keys.has("w") || keys.has("arrowup")) y -= 1;
-  if (keys.has("s") || keys.has("arrowdown")) y += 1;
+  if (keys.has("a") || (!window.__coopOn && keys.has("arrowleft"))) x -= 1;
+  if (keys.has("d") || (!window.__coopOn && keys.has("arrowright"))) x += 1;
+  if (keys.has("w") || (!window.__coopOn && keys.has("arrowup"))) y -= 1;
+  if (keys.has("s") || (!window.__coopOn && keys.has("arrowdown"))) y += 1;
   if (x === 0 && y === 0 && joy.active) { x = joy.dx; y = joy.dy; }
   if (x === 0 && y === 0 && (pad.x || pad.y)) { x = pad.x; y = pad.y; }
   const len = Math.hypot(x, y);
@@ -4523,6 +4652,7 @@ function draw() {
   ctx.scale(zoom, zoom);
   ctx.translate(-cam.x, -cam.y);
   drawBackground();
+  if (window.__drawV6Back) __drawV6Back();
   drawV4World(false);
   drawGemsAndPickups();
   drawWeaponsAndDebris();
@@ -4531,6 +4661,7 @@ function draw() {
   drawAlliedWeapons();
   drawOrbitals();
   drawPlayer();
+  if (window.__drawV6Front) __drawV6Front();
   drawV4World(true);
   drawLights();
   drawFx();
@@ -4818,7 +4949,7 @@ function endRun(kind) {                             // death | victory | timeup
     : kind === "timeup" ? "⏱️ ¡TIEMPO!" : "💀 HAS CAÍDO";
   $("overSub").textContent = kind === "victory" && run.mode === "campaign"
     ? `Sector ${run.sector} limpio ${"★".repeat(run.campaignStars || 1)}${"☆".repeat(3 - (run.campaignStars || 1))} · ◈ +${run.campaignReward}` +
-      (run.sector < 12 ? ` · Sector ${run.sector + 1} desbloqueado.` : " · ¡CAMPAÑA COMPLETA, leyenda!")
+      (run.sector < 18 ? ` · Sector ${run.sector + 1} desbloqueado.` : " · ¡CAMPAÑA COMPLETA, LEYENDA DEL VACÍO!")
     : kind === "victory"
     ? "La capital arde. La arena recuerda tu nombre, " + after.rank + "."
     : kind === "timeup"
@@ -5031,7 +5162,7 @@ const SECTORS = [
   { name: "PULSO FINAL",      waves: 6, boss: "destructor",  reward: 2100, hue: 12 },
   { name: "TRONO DEL VACÍO",  waves: 6, boss: "lancer",      reward: 2800, hue: 45, decal: "skull" },
 ];
-const sectorCfg = n => SECTORS[clamp(Math.floor(n) || 1, 1, 12) - 1];
+const sectorCfg = n => SECTORS[clamp(Math.floor(n) || 1, 1, 18) - 1];
 function campaignWaveAdvance() {
   const sec = sectorCfg(run.sector);
   if (run.wave === sec.waves - 1 && run.sector >= 4 && !run.sectorMiniSpawned) {
@@ -5070,7 +5201,7 @@ function campaignCleared() {
   earnCredits(run.campaignReward, player.x, player.y - 80, "sector limpio");
   if (first) meta.campaign.cleared.push(run.sector);
   meta.campaign.stars[run.sector] = Math.max(meta.campaign.stars[run.sector] || 0, run.campaignStars);
-  meta.campaign.unlocked = Math.max(meta.campaign.unlocked, Math.min(12, run.sector + 1));
+  meta.campaign.unlocked = Math.max(meta.campaign.unlocked, Math.min(18, run.sector + 1));
   if (sec.decal && !meta.decalsOwned.includes(sec.decal)) {
     meta.decalsOwned.push(sec.decal);
     setTimeout(() => showBanner(`🎨 CALCOMANÍA DESBLOQUEADA<small>${decalById(sec.decal).name} · EQUÍPALA EN EL HANGAR</small>`, 2.6), 1600);
@@ -5081,7 +5212,7 @@ function openCampaign() {
   ensureAudio(); sfx.click();
   state = "campaign"; showScreen("campaign"); renderCampaign();
   els.lowHp.classList.remove("on");
-  announce(`Campaña. ${meta.campaign.cleared.length} de 12 sectores limpios.`);
+  announce(`Campaña. ${meta.campaign.cleared.length} de 18 sectores limpios.`);
   updateHud();
 }
 function renderCampaign() {
@@ -5090,8 +5221,8 @@ function renderCampaign() {
   const cc = $("campaignCredits"); if (cc) cc.textContent = `◈ ${meta.credits.toLocaleString("es")} créditos`;
   const totalStars = Object.values(meta.campaign.stars).reduce((a, b) => a + (+b || 0), 0);
   $("campaignProgress").textContent =
-    `Sectores limpios: ${meta.campaign.cleared.length}/12 · Estrellas: ${totalStars}/36` +
-    (meta.campaign.cleared.length === 12 ? " · 👑 ¡CAMPAÑA COMPLETA!" : "");
+    `Sectores limpios: ${meta.campaign.cleared.length}/18 · Estrellas: ${totalStars}/54` +
+    (meta.campaign.cleared.length === 18 ? " · 👑 ¡CAMPAÑA COMPLETA, LEYENDA DEL VACÍO!" : "");
   map.innerHTML = "";
   SECTORS.forEach((sec, i) => {
     const n = i + 1, unlocked = n <= meta.campaign.unlocked;
@@ -5105,7 +5236,8 @@ function renderCampaign() {
     b.innerHTML = `<span class="snum">${unlocked ? "SECTOR " + n : "🔒 SECTOR " + n}</span>` +
       `<b>${sec.name}</b>` +
       `<small>${sec.waves} oleadas · Jefe: ${bossTypeById(sec.boss).name}<br>Recompensa ◈ ${sec.reward}` +
-      (sec.decal ? `<br>🎨 Calcomanía: ${decalById(sec.decal).name}` : "") + `</small>` +
+      (sec.decal ? `<br>🎨 Calcomanía: ${decalById(sec.decal).name}` : "") +
+      (sec.rewardText ? `<br>🎁 ${sec.rewardText}` : "") + `</small>` +
       `<span class="stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</span>`;
     b.setAttribute("aria-label", unlocked
       ? `Jugar sector ${n}, ${sec.name}, ${sec.waves} oleadas, jefe ${bossTypeById(sec.boss).name}`
@@ -5115,7 +5247,7 @@ function renderCampaign() {
   });
 }
 function startSector(n) {
-  n = clamp(Math.floor(n) || 1, 1, 12);
+  n = clamp(Math.floor(n) || 1, 1, 18);
   if (n > meta.campaign.unlocked) return false;
   settings.sector = n; setMode("campaign"); saveSettings();
   startGame("campaign");
@@ -5917,6 +6049,1764 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 }
 requestAnimationFrame(frame);
 
+
+/* ================================================================
+   v5.0 — Cooperativo local 2P, campaña 13-18 + jefe supremo,
+   cinemáticas, armas definitivas, clima espacial, guardado y
+   exportar/importar progreso. Todo aditivo sobre v4.0.
+   ================================================================ */
+if (!meta.v5 || typeof meta.v5 !== "object") meta.v5 = {};
+if (!meta.v5.unlocks || typeof meta.v5.unlocks !== "object") meta.v5.unlocks = {};
+meta.v5.coop = !!meta.v5.coop;
+window.__coopOn = meta.v5.coop;
+
+/* ---------- Campaña 13-18 ---------- */
+SECTORS.push(
+  { name: "FARO DE CENIZA",   waves: 6, boss: "carrier",    reward: 3400, hue: 18,  rewardText: "🔱 Cañón de riel potenciado (+40% daño)" },
+  { name: "RÍO DE IONES",     waves: 6, boss: "lancer",     reward: 4000, hue: 185, rewardText: "🛡️ Núcleo eterno: +15 escudo en cada partida" },
+  { name: "COLMENA NEGRA",    waves: 7, boss: "dreadnought",reward: 4700, hue: 55,  rewardText: "🐝 Enjambre potenciado: +2 drones de asalto" },
+  { name: "ESPEJO ROTO",      waves: 7, boss: "destructor", reward: 5500, hue: 300, rewardText: "❤️ Casco legendario: +20 vida en cada partida" },
+  { name: "UMBRAL SUPREMO",   waves: 7, boss: "carrier",    reward: 6500, hue: 255, decal: "nova", rewardText: "🎨 Calcomanía NOVA + Supernova carga un 35% más rápido" },
+  { name: "CORONA DEL VACÍO", waves: 8, boss: "supremo",    reward: 9000, hue: 45,  rewardText: "👑 Título LEYENDA DEL VACÍO + ◈ 9000" },
+);
+BOSS_TYPES.push({ id: "supremo", name: "EL SUPREMO", sub: "JEFE FINAL · TRES FASES · NO PARPADEES",
+  color: "#ffd76a", hp: 1.85, r: 92, speed: 46,
+  bar: "linear-gradient(90deg,#7d1cff,#ff2e9a,#ffc94d,#fff3cf)" });
+DECALS.push({ id: "nova", ico: "✴️", name: "Nova (sector 17)", cost: -1 });
+const STORY5 = {
+  13: ["El Trono del Vacío cayó… pero su señal sigue viva.", "Un faro de ceniza marca el camino hacia lo que queda del imperio.", "Piloto: lo que viene ahora no perdona."],
+  14: ["El río de iones quema los escudos de quien lo cruza.", "La flota enemiga lo usa como muralla. Tú lo usarás como atajo."],
+  15: ["La Colmena Negra no duerme. Miles de cazas, un solo instinto.", "Rompe el enjambre o sé parte de él."],
+  16: ["El Espejo Roto devuelve tu propia señal… multiplicada.", "Alguien está copiando tu forma de volar."],
+  17: ["El Umbral. Detrás, la Corona del Vacío y su dueño.", "Carga la supernova. La vas a necesitar."],
+  18: ["EL SUPREMO te espera en su corona.", "Tres fases. Sin retirada. Haz historia, leyenda."],
+};
+const OUTRO5 = {
+  12: "El trono arde, pero el faro de ceniza ya parpadea en el horizonte…",
+  13: "El faro se apaga. El río de iones ruge delante.",
+  14: "Cruzaste el río. La colmena ya sabe tu nombre.",
+  15: "Silencio en la colmena. El espejo te está mirando.",
+  16: "El espejo se hizo añicos. Solo queda el umbral.",
+  17: "El umbral se abre. La corona flota al otro lado.",
+  18: "👑 LA CORONA DEL VACÍO ES TUYA. LEYENDA ETERNA, PILOTO.",
+};
+
+/* ---------- Estado v5 por partida ---------- */
+var v5 = null;
+function resetV5() {
+  v5 = { railTimer: 2.2, railBeam: null, swarm: [], swarmTimer: 0,
+         nova: 0, novaFx: 0, ionUntil: 0, ionTimer: rand(38, 55), ionWarned: false,
+         wrecks: [], p2: null, saveTimer: 4, supremoPhase: 0, supremoTimer: 4 };
+  for (let i = 0; i < 26; i++) v5.wrecks.push({
+    x: rand(80, WORLD - 80), y: rand(80, WORLD - 80), r: rand(16, 46),
+    rot: rand(0, TAU), vr: rand(-.12, .12), vx: rand(-7, 7), vy: rand(-7, 7),
+    hue: [210, 18, 265, 45][i % 4], kind: i % 3 });
+  if (meta.v5.coop) spawnP2();
+}
+function spawnP2() {
+  v5.p2 = { x: player.x + 70, y: player.y + 30, vx: 0, vy: 0, r: 16, angle: -Math.PI / 2,
+            hp: 90, maxHp: 90, fireTimer: .3, dashCd: 0, dead: false, reviveAt: 0, invulnUntil: 0 };
+  return v5.p2;
+}
+resetV5();
+const _resetRun5 = resetRun;
+resetRun = function () { _resetRun5(); resetV5(); };
+
+/* ---------- Armas definitivas ---------- */
+const railUnlocked = () => player.level >= 5 || meta.v5.unlocks.rail;
+const swarmUnlocked = () => player.level >= 8 || meta.v5.unlocks.swarm;
+function fireRailgun() {
+  const t = nearestEnemy(760); if (!t) return false;
+  const a = Math.atan2(t.y - player.y, t.x - player.x);
+  const dmg = player.damage * (meta.v5.unlocks.rail ? 15 : 10.5);
+  v5.railBeam = { x: player.x, y: player.y, a, until: run.time + .22, hue: 190 };
+  for (const e of [...enemies]) {
+    if (e.dead) continue;
+    const dx = e.x - player.x, dy = e.y - player.y;
+    const along = dx * Math.cos(a) + dy * Math.sin(a);
+    const perp = Math.abs(-dx * Math.sin(a) + dy * Math.cos(a));
+    if (along > 0 && along < 820 && perp < 34 + e.r * .6)
+      damageEnemy(e, dmg * (e.type === "boss" ? .55 : 1), a, 320, { pierceShield: true });
+  }
+  shake(4); flashFx("rgba(120,230,255,0.20)"); tone(1400, .28, "sawtooth", .09, 180);
+  floater(player.x, player.y - 52, "🔱 CAÑÓN DE RIEL", "#8ef4ff", true);
+  return true;
+}
+function trySupernova() {
+  if (state !== "playing" || !v5 || v5.nova < 100) return false;
+  v5.nova = 0; v5.novaFx = .8;
+  const R = 460;
+  rings.push({ x: player.x, y: player.y, r: 20, maxR: R, life: .8, maxLife: .8, color: "#ffd76a", width: 14 });
+  rings.push({ x: player.x, y: player.y, r: 10, maxR: R * .7, life: .6, maxLife: .6, color: "#ff8ae0", width: 9 });
+  burst(player.x, player.y, "#ffd76a", 70, 520, .9, 3.6);
+  for (const e of [...enemies]) {
+    if (e.dead) continue;
+    const d = Math.hypot(e.x - player.x, e.y - player.y);
+    if (d < R + e.r) damageEnemy(e, player.damage * 22 * (1 - d / (R * 1.6)) * (e.type === "boss" ? .4 : 1),
+      Math.atan2(e.y - player.y, e.x - player.x), 620, { pierceShield: true });
+  }
+  enemyBullets = enemyBullets.filter(b => dist2(b.x, b.y, player.x, player.y) > R * R);
+  shake(14); freeze(.06); flashFx("rgba(255,215,106,0.55)"); haptic([60, 40, 90]);
+  showBanner("☀️ SUPERNOVA<small>LA ARENA ENTERA LO HA NOTADO</small>", 1.8);
+  tone(90, .9, "sawtooth", .16, 30); tone(1200, .5, "triangle", .08, 2400, .05);
+  return true;
+}
+const _killEnemy5 = killEnemy;
+killEnemy = function (e) {
+  const wasDead = e && e.dead;
+  _killEnemy5(e);
+  if (!wasDead && v5 && state === "playing")
+    v5.nova = Math.min(100, v5.nova + (e.type === "boss" ? 55 : e.elite ? 7 : 1.6) * (meta.v5.unlocks.nova ? 1.35 : 1));
+};
+
+/* ---------- Cooperativo local: Jugador 2 ---------- */
+const joy2 = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
+function updateP2(dt) {
+  const p = v5.p2; if (!p) return;
+  if (p.dead) {
+    if (run.time >= p.reviveAt) { p.dead = false; p.hp = p.maxHp * .6;
+      p.x = player.x + 60; p.y = player.y; p.invulnUntil = run.time + 2;
+      floater(p.x, p.y - 40, "🟢 ¡J2 DE VUELTA!", "#3dff9e", true); }
+    return;
+  }
+  let x = 0, y = 0;
+  if (keys.has("arrowleft")) x -= 1;
+  if (keys.has("arrowright")) x += 1;
+  if (keys.has("arrowup")) y -= 1;
+  if (keys.has("arrowdown")) y += 1;
+  if (!x && !y && joy2.active) { x = joy2.dx; y = joy2.dy; }
+  const len = Math.hypot(x, y) || 1;
+  p.dashCd -= dt;
+  if (keys.has(",") && p.dashCd <= 0 && (x || y)) {
+    p.vx += x / len * 760; p.vy += y / len * 760; p.dashCd = 2.2; p.invulnUntil = run.time + .35;
+    burst(p.x, p.y, "#3dff9e", 10, 180, .35, 2.6);
+  }
+  p.vx += (x / len * (x || y ? 252 : 0) - p.vx) * Math.min(1, dt * 6);
+  p.vy += (y / len * (x || y ? 252 : 0) - p.vy) * Math.min(1, dt * 6);
+  p.x = clamp(p.x + p.vx * dt, 24, WORLD - 24);
+  p.y = clamp(p.y + p.vy * dt, 24, WORLD - 24);
+  if (x || y) p.angle = Math.atan2(y, x);
+  p.fireTimer -= dt;
+  const t = nearestEnemyFrom(p.x, p.y, 560);
+  if (t) {
+    p.angle = Math.atan2(t.y - p.y, t.x - p.x);
+    if (p.fireTimer <= 0) {
+      p.fireTimer = .30;
+      bullets.push({ x: p.x + Math.cos(p.angle) * 20, y: p.y + Math.sin(p.angle) * 20,
+        vx: Math.cos(p.angle) * 640 + p.vx * .3, vy: Math.sin(p.angle) * 640 + p.vy * .3,
+        r: 4.5, life: 1.1, dmgMul: .72, pierce: 0, hitSet: new Set(), color: "#3dff9e", p2: true });
+    }
+  }
+  /* daño a J2: balas enemigas y contacto */
+  if (run.time > p.invulnUntil) {
+    for (const b of enemyBullets) {
+      if (dist2(b.x, b.y, p.x, p.y) < (p.r + b.r) ** 2) {
+        b.life = 0; p.hp -= b.dmg; p.invulnUntil = run.time + .45;
+        burst(p.x, p.y, "#3dff9e", 8, 200, .35, 2.6); break;
+      }
+    }
+    for (const e of enemies) {
+      if (!e.dead && e.type !== "boss" && dist2(e.x, e.y, p.x, p.y) < (p.r + e.r * .8) ** 2) {
+        p.hp -= 14; p.invulnUntil = run.time + .8;
+        p.vx += (p.x - e.x) * 4; p.vy += (p.y - e.y) * 4; break;
+      }
+    }
+  }
+  if (p.hp <= 0) {
+    p.dead = true; p.reviveAt = run.time + 8;
+    explode(p.x, p.y, "#3dff9e", 1.6);
+    showBanner("💥 JUGADOR 2 CAÍDO<small>REAPARECE EN 8 SEGUNDOS JUNTO A J1</small>", 2);
+  }
+}
+canvas.addEventListener("pointerdown", e => {
+  if (e.pointerType !== "mouse" && state === "playing" && meta.v5.coop && joy.active && !joy2.active) {
+    joy2.active = true; joy2.id = e.pointerId;
+    joy2.ox = e.clientX; joy2.oy = e.clientY; joy2.dx = joy2.dy = 0;
+    const el = $("joy2"); if (el) { el.style.display = "block"; el.style.left = e.clientX + "px"; el.style.top = e.clientY + "px"; }
+  }
+});
+addEventListener("pointermove", e => {
+  if (joy2.active && e.pointerId === joy2.id) {
+    let dx = e.clientX - joy2.ox, dy = e.clientY - joy2.oy;
+    const len = Math.hypot(dx, dy), max = 52;
+    if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+    joy2.dx = dx / max; joy2.dy = dy / max;
+    if (Math.hypot(joy2.dx, joy2.dy) < .14) { joy2.dx = 0; joy2.dy = 0; }
+    const knob = $("joy2Knob");
+    if (knob) knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+  }
+});
+const endJoy2 = e => { if (joy2.active && e.pointerId === joy2.id) {
+  joy2.active = false; joy2.dx = joy2.dy = 0;
+  const el = $("joy2"); if (el) el.style.display = "none"; } };
+addEventListener("pointerup", endJoy2);
+addEventListener("pointercancel", endJoy2);
+addEventListener("keydown", e => {
+  if (state === "playing" && (e.key.toLowerCase() === "x" || e.key.toLowerCase() === "g")) trySupernova();
+});
+
+/* ---------- Clima espacial + jefe supremo + guardado ---------- */
+function updateV5(dt) {
+  if (!v5) return;
+  /* restos de batallas: deriva lenta */
+  for (const w of v5.wrecks) {
+    w.x += w.vx * dt; w.y += w.vy * dt; w.rot += w.vr * dt;
+    if (w.x < 40 || w.x > WORLD - 40) w.vx *= -1;
+    if (w.y < 40 || w.y > WORLD - 40) w.vy *= -1;
+  }
+  if (state !== "playing") return;
+  /* cañón de riel */
+  if (railUnlocked()) { v5.railTimer -= dt; if (v5.railTimer <= 0) { v5.railTimer = 4.6; fireRailgun(); } }
+  /* enjambre de drones de asalto */
+  const wantSwarm = swarmUnlocked() ? 5 + (meta.v5.unlocks.swarm ? 2 : 0) : 0;
+  while (v5.swarm.length < wantSwarm)
+    v5.swarm.push({ a: rand(0, TAU), r: rand(74, 118), fireTimer: rand(.2, .9), x: player.x, y: player.y });
+  for (let i = 0; i < v5.swarm.length; i++) {
+    const d = v5.swarm[i];
+    d.a += dt * (1.5 + (i % 3) * .22);
+    const tx = player.x + Math.cos(d.a) * d.r, ty = player.y + Math.sin(d.a) * d.r;
+    d.x = lerp(d.x, tx, Math.min(1, dt * 7)); d.y = lerp(d.y, ty, Math.min(1, dt * 7));
+    d.fireTimer -= dt;
+    if (d.fireTimer <= 0) {
+      d.fireTimer = rand(.55, .95);
+      const t = nearestEnemyFrom(d.x, d.y, 520);
+      if (t) { const a = Math.atan2(t.y - d.y, t.x - d.x);
+        bullets.push({ x: d.x, y: d.y, vx: Math.cos(a) * 620, vy: Math.sin(a) * 620,
+          r: 4, life: 1, dmgMul: .55, pierce: 0, hitSet: new Set(), color: "#ffc94d" }); }
+    }
+  }
+  v5.nova = Math.min(100, v5.nova + dt * .55 * (meta.v5.unlocks.nova ? 1.35 : 1));
+  v5.novaFx = Math.max(0, v5.novaFx - dt);
+  /* tormenta de iones: drena escudos (tuyos y de los escuderos) */
+  v5.ionTimer -= dt;
+  if (v5.ionTimer <= 3 && !v5.ionWarned && run.time > 20) {
+    v5.ionWarned = true;
+    showBanner("⚡ TORMENTA DE IONES ENTRANTE<small>LOS ESCUDOS SE DRENARÁN DURANTE 12s</small>", 2.2);
+    announce("Tormenta de iones entrante: los escudos se drenarán.");
+  }
+  if (v5.ionTimer <= 0) { v5.ionTimer = rand(46, 64); v5.ionWarned = false; v5.ionUntil = run.time + 12; shake(5); }
+  if (run.time < v5.ionUntil) {
+    if (player.shield > 0) player.shield = Math.max(0, player.shield - dt * 7);
+    if (Math.random() < dt * 26)
+      particles.push({ x: player.x + rand(-420, 420), y: player.y + rand(-320, 320),
+        vx: rand(-260, 260), vy: rand(120, 320), life: .3, maxLife: .3,
+        color: "#8ef4ff", size: rand(1.2, 2.4), shard: false, rot: 0, vr: 0 });
+    if (Math.random() < dt * 2.2) tone(rand(900, 1600), .08, "square", .018, 500);
+  }
+  updateP2(dt);
+  /* EL SUPREMO: fases */
+  if (boss && !boss.dead && boss.bossKind === "supremo") {
+    const pct = boss.hp / boss.maxHp;
+    const phase = pct > .66 ? 1 : pct > .33 ? 2 : 3;
+    if (phase !== v5.supremoPhase) {
+      v5.supremoPhase = phase;
+      showBanner(`👑 EL SUPREMO · FASE ${phase}<small>${phase === 2 ? "LLAMA A SU GUARDIA Y DISPARA EN ANILLO" : phase === 3 ? "FURIA TOTAL: TELETRANSPORTE Y ANDANADAS" : "SU CORONA BRILLA"}</small>`, 2.4);
+      shake(10); sfx.boss();
+      if (phase >= 2) for (let i = 0; i < 4; i++) {
+        const a = i / 4 * TAU;
+        spawnEnemy(i % 2 ? "hexwing" : "kamikaze",
+          { x: clamp(boss.x + Math.cos(a) * 210, 40, WORLD - 40), y: clamp(boss.y + Math.sin(a) * 210, 40, WORLD - 40) });
+      }
+    }
+    v5.supremoTimer -= dt;
+    if (v5.supremoTimer <= 0 && boss.spawnAge > 1) {
+      v5.supremoTimer = phase === 3 ? 2.6 : 3.8;
+      const n = phase === 1 ? 10 : phase === 2 ? 16 : 22;
+      const base = rand(0, TAU);
+      for (let i = 0; i < n; i++) {
+        const a = base + i / n * TAU;
+        enemyBullets.push({ x: boss.x + Math.cos(a) * boss.r, y: boss.y + Math.sin(a) * boss.r,
+          vx: Math.cos(a) * 245, vy: Math.sin(a) * 245, r: 6.5, life: 3.4, dmg: 15 * waveCfg().dmgMul });
+      }
+      if (phase === 3 && Math.random() < .6) {
+        burst(boss.x, boss.y, "#ffd76a", 26, 300, .5, 3);
+        const a = rand(0, TAU);
+        boss.x = clamp(player.x + Math.cos(a) * 380, 110, WORLD - 110);
+        boss.y = clamp(player.y + Math.sin(a) * 380, 110, WORLD - 110);
+        floater(boss.x, boss.y - boss.r - 24, "👑 ¡SE TELETRANSPORTA!", "#ffd76a", true);
+      }
+    }
+  }
+  /* guardado de partida en curso */
+  v5.saveTimer -= dt;
+  if (v5.saveTimer <= 0) { v5.saveTimer = 5; saveRunInProgress(); }
+  syncNovaBtn();
+}
+const _update5 = update;
+update = function (dt) { _update5(dt); if (state === "playing") updateV5(dt); };
+
+/* ---------- Dibujo v5: aurora, planeta-ciudad, restos, J2, riel ---------- */
+function drawV5Back() {
+  const t = bgTime;
+  /* aurora espacial: cortinas de luz en la parte alta */
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let band = 0; band < 3; band++) {
+    ctx.beginPath();
+    for (let x = -40; x <= view.w + 40; x += 36) {
+      const y = 46 + band * 34 + Math.sin(x * .008 + t * .35 + band * 1.7) * 26;
+      x === -40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = ["rgba(61,255,158,.20)", "rgba(34,230,255,.16)", "rgba(176,107,255,.14)"][band];
+    ctx.lineWidth = 22 - band * 5; ctx.lineCap = "round"; ctx.stroke();
+  }
+  ctx.restore();
+  /* planeta con ciudades iluminadas (parallax) */
+  const px = view.w * .82 - (cam.x - WORLD / 2) * .045, py = view.h * .20 - (cam.y - WORLD / 2) * .045;
+  const pr = Math.min(view.w, view.h) * .17;
+  if (px > -pr && px < view.w + pr && py > -pr && py < view.h + pr) {
+    ctx.save(); ctx.globalAlpha = .62;
+    const g = ctx.createRadialGradient(px - pr * .4, py - pr * .4, pr * .2, px, py, pr);
+    g.addColorStop(0, "rgba(70,110,190,.85)"); g.addColorStop(.7, "rgba(24,36,84,.9)"); g.addColorStop(1, "rgba(8,12,36,.95)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, pr, 0, TAU); ctx.fill();
+    ctx.clip();
+    for (let i = 0; i < 90; i++) {           /* luces de ciudades, fijas por semilla */
+      const sx = Math.sin(i * 127.1) * 43758.5, sy = Math.sin(i * 311.7) * 12543.8;
+      const lx = px + ((sx - Math.floor(sx)) * 2 - 1) * pr * .92;
+      const ly = py + ((sy - Math.floor(sy)) * 2 - 1) * pr * .92;
+      if (Math.hypot(lx - px, ly - py) > pr * .95) continue;
+      const tw = .55 + .45 * Math.sin(t * 2 + i * 1.7);
+      ctx.fillStyle = `rgba(255,214,140,${.75 * tw})`;
+      ctx.fillRect(lx, ly, 2.2, 2.2);
+    }
+    ctx.restore();
+    ctx.save(); ctx.strokeStyle = "rgba(120,200,255,.35)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(px, py, pr + 3, 0, TAU); ctx.stroke(); ctx.restore();
+  }
+  if (v5 && run.time < v5.ionUntil) {        /* velo de la tormenta de iones */
+    ctx.save(); ctx.fillStyle = `rgba(90,200,255,${.05 + .03 * Math.sin(t * 9)})`;
+    ctx.fillRect(0, 0, view.w, view.h); ctx.restore();
+  }
+}
+function drawV5World() {
+  if (!v5) return;
+  /* restos de batallas anteriores */
+  for (const w of v5.wrecks) {
+    if (!onScreen(w.x, w.y, 90)) continue;
+    ctx.save(); ctx.translate(w.x, w.y); ctx.rotate(w.rot); ctx.globalAlpha = .8;
+    ctx.fillStyle = `hsl(${w.hue} 22% 26%)`; ctx.strokeStyle = `hsl(${w.hue} 40% 46%)`; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (w.kind === 0) { ctx.moveTo(w.r, 0); ctx.lineTo(-w.r * .7, w.r * .55); ctx.lineTo(-w.r * .3, 0); ctx.lineTo(-w.r * .7, -w.r * .55); }
+    else if (w.kind === 1) { ctx.rect(-w.r * .8, -w.r * .34, w.r * 1.6, w.r * .68); }
+    else { ctx.arc(0, 0, w.r * .62, .4, TAU - .9); }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,160,80,.5)";
+    ctx.beginPath(); ctx.arc(w.r * .2, 0, 2.4 + Math.sin(bgTime * 3 + w.x) * 1.2, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  /* enjambre */
+  for (const d of v5.swarm) {
+    ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.a + Math.PI / 2);
+    ctx.fillStyle = "#2a2410"; ctx.strokeStyle = "#ffc94d"; ctx.lineWidth = 1.8;
+    ctx.shadowColor = "#ffc94d"; ctx.shadowBlur = 9;
+    ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(-8, 7); ctx.lineTo(-4, 0); ctx.lineTo(-8, -7);
+    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+  /* haz del cañón de riel */
+  if (v5.railBeam && run.time < v5.railBeam.until) {
+    const b = v5.railBeam, fade = clamp((b.until - run.time) / .22, 0, 1);
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+    for (const [wdt, col] of [[16, `rgba(34,230,255,${.30 * fade})`], [6, `rgba(160,245,255,${.8 * fade})`], [2.4, `rgba(255,255,255,${fade})`]]) {
+      ctx.strokeStyle = col; ctx.lineWidth = wdt;
+      ctx.beginPath(); ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x + Math.cos(b.a) * 840, b.y + Math.sin(b.a) * 840); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  /* Jugador 2 */
+  const p = v5.p2;
+  if (p && meta.v5.coop) {
+    if (p.dead) {
+      ctx.save(); ctx.translate(player.x, player.y - 56);
+      ctx.fillStyle = "rgba(61,255,158,.9)"; ctx.font = "800 13px system-ui"; ctx.textAlign = "center";
+      ctx.fillText(`J2 vuelve en ${Math.max(0, Math.ceil(p.reviveAt - run.time))}s`, 0, 0); ctx.restore();
+    } else {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+      if (run.time < p.invulnUntil && Math.floor(run.time * 14) % 2) ctx.globalAlpha = .45;
+      ctx.shadowColor = "#3dff9e"; ctx.shadowBlur = 16;
+      ctx.fillStyle = "#123524"; ctx.strokeStyle = "#3dff9e"; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-14, 13); ctx.lineTo(-8, 0); ctx.lineTo(-14, -13);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#d8ffe9"; ctx.beginPath(); ctx.arc(4, 0, 4.6, 0, TAU); ctx.fill();
+      ctx.restore();
+      ctx.save(); ctx.translate(p.x, p.y - 34);
+      ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(-24, -5, 48, 7);
+      ctx.fillStyle = "#3dff9e"; ctx.fillRect(-23, -4, 46 * clamp(p.hp / p.maxHp, 0, 1), 5);
+      ctx.fillStyle = "#eafff2"; ctx.font = "900 11px system-ui"; ctx.textAlign = "center";
+      ctx.fillText("J2", 0, -10); ctx.restore();
+    }
+  }
+}
+const _draw5 = draw;
+draw = function () {
+  _draw5();
+  if (state === "playing" || state === "paused" || state === "levelup" || state === "over") {
+    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+    drawV5Back();
+    ctx.save();
+    const zoom = 1 + cam.zoomPulse;
+    ctx.translate(view.w / 2, view.h / 2); ctx.scale(zoom, zoom); ctx.translate(-cam.x, -cam.y);
+    drawV5World();
+    ctx.restore();
+  }
+};
+
+/* ---------- Guardar / continuar partida en curso ---------- */
+const RUN_SAVE_KEY = "neon-superviviente-partida-v5";
+function saveRunInProgress() {
+  if (state !== "playing" || run.ended || run.mode === "assault") return false;
+  const data = { at: Date.now(), mode: run.mode, diff: run.diff, sector: run.sector,
+    wave: run.wave, time: run.time, kills: run.kills, score: Math.floor(run.score),
+    credits: run.credits, combo: run.combo, bestCombo: run.bestCombo,
+    player: { hp: player.hp, maxHp: player.maxHp, shield: player.shield, maxShield: player.maxShield,
+      level: player.level, xp: player.xp, damage: player.damage, fireRate: player.fireRate,
+      speed: player.speed, projectiles: player.projectiles, pierce: player.pierce,
+      magnet: player.magnet, area: player.area, crit: player.crit, regen: player.regen,
+      armor: player.armor, xpMul: player.xpMul, lifesteal: player.lifesteal, cdMul: player.cdMul,
+      bulletSpeed: player.bulletSpeed, orbitals: player.orbitals, build: player.build,
+      missiles: player.missiles, chain: player.chain, mines: player.mines,
+      laser: player.laser, shotgun: player.shotgun, turret: player.turret, drone: player.drone },
+    nova: v5 ? v5.nova : 0, coop: meta.v5.coop };
+  store.set(RUN_SAVE_KEY, data);
+  return true;
+}
+function savedRun() { const d = store.get(RUN_SAVE_KEY, null); return d && d.player ? d : null; }
+function clearSavedRun() { try { localStorage.removeItem(RUN_SAVE_KEY); } catch {} syncContinueBtn(); }
+function continueSavedRun() {
+  const d = savedRun(); if (!d) return false;
+  settings.mode = MODES[d.mode] ? d.mode : "survival";
+  if (d.diff) settings.diff = d.diff;
+  if (d.sector) settings.sector = clamp(d.sector, 1, 18);
+  saveSettings();
+  startGame(settings.mode);
+  Object.assign(player, d.player);
+  player.x = WORLD / 2; player.y = WORLD / 2; player.vx = player.vy = 0;
+  player.hp = Math.min(player.hp, player.maxHp);
+  run.wave = Math.max(1, d.wave || 1); run.time = d.time || 0;
+  run.kills = d.kills || 0; run.score = d.score || 0; run.credits = d.credits || 0;
+  run.bestCombo = d.bestCombo || 0;
+  if (run.mode === "campaign") { run.sector = d.sector; run.sectorBossSpawned = false; run.sectorMiniSpawned = false; }
+  if (v5) v5.nova = d.nova || 0;
+  enemies = enemies.filter(e => e.type !== "boss"); boss = null;
+  els.bossWrap.style.display = "none";
+  showBanner(`▶ PARTIDA CONTINUADA<small>OLEADA ${run.wave} · NIVEL ${player.level} · ${fmtTime(run.time)}</small>`, 2.2);
+  announce("Partida continuada en la oleada " + run.wave);
+  updateHud();
+  return true;
+}
+const _endRun5 = endRun;
+endRun = function (kind) {
+  const wasCampaignVictory = kind === "victory" && run.mode === "campaign" && !run.ended;
+  const sector = run.sector;
+  const firstClear = wasCampaignVictory && !meta.campaign.cleared.includes(sector);
+  _endRun5(kind);
+  clearSavedRun();
+  if (firstClear && sector >= 13) {
+    const unlockMap = { 13: "rail", 14: "shieldCore", 15: "swarm", 16: "hullLegend", 17: "nova", 18: "legend" };
+    const key = unlockMap[sector];
+    if (key && !meta.v5.unlocks[key]) {
+      meta.v5.unlocks[key] = true; saveMeta();
+      setTimeout(() => showBanner(`🎁 RECOMPENSA ÚNICA<small>${sectorCfg(sector).rewardText || ""}</small>`, 3), 2600);
+    }
+  }
+  if (wasCampaignVictory && OUTRO5[sector])
+    setTimeout(() => { if (state === "over") showCinematic(`SECTOR ${sector} LIMPIO`, [OUTRO5[sector]], null, "SEGUIR ▸"); }, 3400);
+};
+
+/* ---------- Exportar / importar progreso con código ---------- */
+function exportProgress() {
+  const payload = { app: "neon-superviviente", v: 5, at: new Date().toISOString(),
+    meta, settings, record };
+  const code = "NEON5." + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  return code;
+}
+function importProgress(code) {
+  try {
+    const raw = String(code || "").trim();
+    if (!raw.startsWith("NEON5.")) return false;
+    const payload = JSON.parse(decodeURIComponent(escape(atob(raw.slice(6)))));
+    if (payload.app !== "neon-superviviente" || !payload.meta) return false;
+    meta = payload.meta;
+    if (payload.settings) Object.assign(settings, payload.settings);
+    if (payload.record) { record = payload.record; store.set("neon-superviviente-record-v1", record); }
+    if (!meta.v5) meta.v5 = { coop: false, unlocks: {} };
+    if (!meta.campaign) meta.campaign = { unlocked: 1, cleared: [], stars: {} };
+    meta.campaign.unlocked = clamp(Math.floor(meta.campaign.unlocked) || 1, 1, 18);
+    window.__coopOn = !!meta.v5.coop;
+    saveMeta(); saveSettings();
+    toMenu(); syncV5Buttons();
+    announce("Progreso importado correctamente.");
+    return true;
+  } catch { return false; }
+}
+
+/* ---------- Cinemáticas de texto ---------- */
+let cineCallback = null;
+function showCinematic(title, lines, onDone, btnText) {
+  const el = $("cineScr"); if (!el) { if (onDone) onDone(); return; }
+  $("cineTitle").textContent = title;
+  $("cineText").innerHTML = lines.map(l => `<p>${l}</p>`).join("");
+  $("cineBtn").textContent = btnText || "▶ A VOLAR";
+  cineCallback = onDone || null;
+  el.classList.add("open");
+  $("cineBtn").focus();
+}
+const _startSector5 = startSector;
+startSector = function (n) {
+  n = clamp(Math.floor(n) || 1, 1, 18);
+  if (n > meta.campaign.unlocked) return false;
+  if (STORY5[n]) {
+    showCinematic(`SECTOR ${n} · ${sectorCfg(n).name}`, STORY5[n], () => _startSector5(n));
+    return true;
+  }
+  return _startSector5(n);
+};
+
+/* ---------- UI v5: botones, supernova, carga con consejos ---------- */
+function syncNovaBtn() {
+  const b = $("abNova"); if (!b || !v5) return;
+  const pct = Math.floor(v5.nova);
+  b.style.setProperty("--nova", pct + "%");
+  b.classList.toggle("ready", v5.nova >= 100);
+  const s = b.querySelector("small");
+  if (s) s.textContent = v5.nova >= 100 ? "¡SUPERNOVA!" : "NOVA " + pct + "%";
+}
+function syncContinueBtn() {
+  const b = $("continueBtn"); if (!b) return;
+  const d = savedRun();
+  b.style.display = d ? "" : "none";
+  if (d) b.textContent = `▶ CONTINUAR · Oleada ${d.wave} · Nivel ${d.player.level} · ${fmtTime(d.time || 0)}`;
+}
+function syncV5Buttons() {
+  const c = $("coopBtn");
+  if (c) { c.setAttribute("aria-pressed", String(!!meta.v5.coop));
+    c.textContent = meta.v5.coop ? "👥 COOP 2P: SÍ (J2 flechas / 2º joystick)" : "👤 COOP 2P: NO"; }
+  syncContinueBtn(); syncNovaBtn();
+}
+function toggleCoop() {
+  meta.v5.coop = !meta.v5.coop;
+  window.__coopOn = meta.v5.coop;
+  saveMeta(); syncV5Buttons(); sfx.click(); haptic(14);
+  announce(meta.v5.coop
+    ? "Cooperativo activado: el jugador 2 se mueve con las flechas o un segundo joystick táctil, dispara solo y hace dash con la tecla coma."
+    : "Cooperativo desactivado.");
+  if (meta.v5.coop && state === "playing" && v5 && !v5.p2) spawnP2();
+  if (!meta.v5.coop && v5) v5.p2 = null;
+  return meta.v5.coop;
+}
+const TIPS5 = [
+  "💡 La SUPERNOVA (tecla X) se carga con bajas: guárdala para cuando te rodeen.",
+  "💡 El cañón de riel llega al nivel 5 y atraviesa escudos de escuderos.",
+  "💡 En tormenta de iones tu escudo se drena… y el de los escuderos también.",
+  "💡 Cooperativo: J2 se mueve con flechas o un segundo joystick táctil.",
+  "💡 Tu partida se guarda sola cada 5 segundos: continúa desde el menú.",
+  "💡 El enjambre de drones de asalto llega al nivel 8.🐝",
+  "💡 Exporta tu progreso con código desde el menú y llévalo a otro móvil.",
+  "💡 EL SUPREMO cambia de fase al 66% y al 33% de vida. Reserva la supernova.",
+];
+function initV5Ui() {
+  const actions = document.querySelector("#menuScr .menuActions");
+  if (actions && !$("coopBtn")) {
+    const wrap = document.createElement("div");
+    wrap.className = "menuActions v5Actions";
+    wrap.innerHTML =
+      `<button class="hangarBtn" id="continueBtn" style="display:none">▶ CONTINUAR</button>` +
+      `<button class="hangarBtn" id="coopBtn" aria-pressed="false">👤 COOP 2P: NO</button>` +
+      `<button class="hangarBtn" id="exportBtn">⇪ PROGRESO</button>`;
+    actions.after(wrap);
+    $("coopBtn").addEventListener("click", () => { ensureAudio(); toggleCoop(); });
+    $("continueBtn").addEventListener("click", () => { ensureAudio(); continueSavedRun(); });
+    $("exportBtn").addEventListener("click", () => { ensureAudio(); sfx.click(); openProgressPanel(); });
+  }
+  const abilities = $("abilities");
+  if (abilities && !$("abNova")) {
+    const b = document.createElement("button");
+    b.className = "ab"; b.id = "abNova";
+    b.setAttribute("aria-label", "Supernova: habilidad definitiva cargable (tecla X)");
+    b.innerHTML = `<span class="abRing"></span><span class="abKey">X</span><span class="novaIco">☀️</span><small>NOVA 0%</small>`;
+    b.addEventListener("click", () => { ensureAudio(); trySupernova(); });
+    abilities.prepend(b);
+  }
+  const cineBtn = $("cineBtn");
+  if (cineBtn) cineBtn.addEventListener("click", () => {
+    ensureAudio(); sfx.click();
+    $("cineScr").classList.remove("open");
+    const cb = cineCallback; cineCallback = null;
+    if (cb) cb();
+  });
+  const progClose = $("progressCloseBtn");
+  if (progClose) progClose.addEventListener("click", () => $("progressScr").classList.remove("open"));
+  const copyBtn = $("progressCopyBtn");
+  if (copyBtn) copyBtn.addEventListener("click", async () => {
+    const code = exportProgress();
+    $("progressCode").value = code;
+    try { await navigator.clipboard.writeText(code); $("progressMsg").textContent = "✅ Código copiado. Guárdalo donde quieras."; }
+    catch { $("progressCode").select(); $("progressMsg").textContent = "Selecciona y copia el código manualmente."; }
+  });
+  const importBtn = $("progressImportBtn");
+  if (importBtn) importBtn.addEventListener("click", () => {
+    const ok = importProgress($("progressCode").value);
+    $("progressMsg").textContent = ok ? "✅ Progreso importado. ¡A volar!" : "❌ Ese código no es válido.";
+    if (ok) setTimeout(() => $("progressScr").classList.remove("open"), 900);
+  });
+  /* pantalla de carga con consejos */
+  const load = $("loadScr");
+  if (load) {
+    $("loadTip").textContent = TIPS5[Math.floor(Math.random() * TIPS5.length)];
+    let tipI = 0;
+    const tipTimer = setInterval(() => { tipI++; const el = $("loadTip");
+      if (el) el.textContent = TIPS5[tipI % TIPS5.length]; }, 1600);
+    setTimeout(() => { clearInterval(tipTimer); load.classList.add("done");
+      setTimeout(() => load.remove(), 650); }, 1500);
+    load.addEventListener("click", () => { clearInterval(tipTimer); load.classList.add("done");
+      setTimeout(() => load.remove(), 400); });
+  }
+  const _toMenu5 = toMenu;
+  toMenu = function () { _toMenu5(); syncV5Buttons(); };
+  const _pause5 = pauseGame;
+  pauseGame = function () { _pause5(); if (state === "paused") saveRunInProgress(); };
+  const _startGame5 = startGame;
+  startGame = function (modeOverride) {
+    _startGame5(modeOverride);
+    if (state === "playing") {
+      if (meta.v5.unlocks.shieldCore) { player.maxShield += 15; player.shield = player.maxShield; }
+      if (meta.v5.unlocks.hullLegend) { player.maxHp += 20; player.hp = player.maxHp; }
+      if (meta.v5.coop && v5 && !v5.p2) spawnP2();
+      syncNovaBtn();
+    }
+  };
+  syncV5Buttons();
+}
+function openProgressPanel() {
+  $("progressCode").value = exportProgress();
+  $("progressMsg").textContent = "Copia tu código para guardarlo, o pega uno para importar.";
+  $("progressScr").classList.add("open");
+}
+initV5Ui();
+
+
+/* ================================================================
+   v6.0 — Editor de nave por piezas, facciones enemigas, arena con
+   obstáculos (estaciones, asteroides grandes, portales), medallas,
+   récords por modo + imagen para compartir, y gráficos (reflejos
+   de explosiones, estelas de humo, cometas). Todo aditivo.
+   ================================================================ */
+if (!meta.v6 || typeof meta.v6 !== "object") meta.v6 = {};
+for (const k of ["portalUses", "asteroidsBroken", "partsBought", "factionKills"])
+  meta.v6[k] = Math.max(0, Math.floor(+meta.v6[k] || 0));
+if (!meta.parts || typeof meta.parts !== "object") meta.parts = {};          // por nave
+if (!Array.isArray(meta.partsOwned)) meta.partsOwned = [];                   // piezas compradas (global)
+if (!meta.records || typeof meta.records !== "object") meta.records = {};    // récord por modo
+if (!meta.records.survival && record && record.score > 0)
+  meta.records.survival = { score: record.score, time: record.time, wave: record.wave,
+    kills: record.kills, level: record.level || 1, bestCombo: record.bestCombo || 0,
+    diff: "normal", ship: settings.skin, date: null };
+
+/* ---------- Editor de nave: piezas intercambiables ---------- */
+const PART_CATS = [
+  { id: "wings",   ico: "🪽", name: "ALAS" },
+  { id: "canopy",  ico: "🫧", name: "CABINA" },
+  { id: "engines", ico: "🔥", name: "MOTORES" },
+  { id: "cannons", ico: "🎯", name: "CAÑONES" },
+];
+const PARTS = {
+  wings: [
+    { id: "std",     name: "Estándar",      desc: "Las de serie. Sin sorpresas.", cost: 0,   mod: {} },
+    { id: "delta",   name: "Delta afilada", desc: "+7% velocidad · −4% casco",    cost: 350, mod: { spd: 1.07, hull: .96 } },
+    { id: "blindada",name: "Blindada",      desc: "+12% casco · +2% blindaje · −5% velocidad", cost: 550, mod: { hull: 1.12, armor: .02, spd: .95 } },
+    { id: "cuchilla",name: "Cuchilla",      desc: "+6% daño · +3% crítico · −3% casco", cost: 650, mod: { dmg: 1.06, crit: .03, hull: .97 } },
+    { id: "solar",   name: "Solar",         desc: "+35% imán · +18 escudo · −3% daño", cost: 500, mod: { magnet: 1.35, shield: 18, dmg: .97 } },
+  ],
+  canopy: [
+    { id: "std",     name: "Estándar",      desc: "Cristal de serie.", cost: 0, mod: {} },
+    { id: "cristal", name: "Cristal puro",  desc: "+5% crítico · +20% imán · −5% casco", cost: 450, mod: { crit: .05, magnet: 1.2, hull: .95 } },
+    { id: "blindada",name: "Blindada",      desc: "+9% casco · +3% blindaje · −4% velocidad", cost: 550, mod: { hull: 1.09, armor: .03, spd: .96 } },
+    { id: "nucleo",  name: "Núcleo vivo",   desc: "+22 escudo · +5% cadencia · −3% daño", cost: 700, mod: { shield: 22, rate: 1.05, dmg: .97 } },
+  ],
+  engines: [
+    { id: "std",     name: "Estándar",      desc: "Empuje de serie.", cost: 0, mod: {} },
+    { id: "ionicos", name: "Iónicos",       desc: "+9% velocidad · dash +18% · −4% casco", cost: 500, mod: { spd: 1.09, dash: 1.18, hull: .96 } },
+    { id: "pesados", name: "Pesados",       desc: "+4% velocidad · +7% casco · −4% cadencia", cost: 450, mod: { spd: 1.04, hull: 1.07, rate: .96 } },
+    { id: "gemelos", name: "Gemelos X",     desc: "+6% velocidad · +6% cadencia · −5% daño", cost: 800, mod: { spd: 1.06, rate: 1.06, dmg: .95 } },
+  ],
+  cannons: [
+    { id: "std",     name: "Estándar",      desc: "Calibre de serie.", cost: 0, mod: {} },
+    { id: "largos",  name: "Largos",        desc: "+11% daño · balas +22% rápidas · −6% cadencia", cost: 600, mod: { dmg: 1.11, bspeed: 1.22, rate: .94 } },
+    { id: "rotativos",name:"Rotativos",     desc: "+14% cadencia · −7% daño", cost: 600, mod: { rate: 1.14, dmg: .93 } },
+    { id: "pesados", name: "Pesados",       desc: "+16% daño · +2% crítico · −6% velocidad · −8% cadencia", cost: 900, mod: { dmg: 1.16, crit: .02, spd: .94, rate: .92 } },
+  ],
+};
+const partById = (cat, id) => (PARTS[cat] || []).find(p => p.id === id) || PARTS[cat][0];
+const partsOf = shipId => {
+  const p = meta.parts[shipId] || {};
+  return { wings: p.wings || "std", canopy: p.canopy || "std",
+           engines: p.engines || "std", cannons: p.cannons || "std" };
+};
+const partOwned = (cat, id) => id === "std" || meta.partsOwned.includes(cat + ":" + id);
+function partsMods(shipId) {
+  const eq = partsOf(shipId);
+  const m = { spd: 1, hull: 1, dmg: 1, rate: 1, crit: 0, armor: 0, shield: 0, magnet: 1, bspeed: 1, dash: 1 };
+  for (const cat of PART_CATS) {
+    const mod = partById(cat.id, eq[cat.id]).mod;
+    for (const k in mod) {
+      if (k === "crit" || k === "armor" || k === "shield") m[k] += mod[k];
+      else m[k] *= mod[k];
+    }
+  }
+  return m;
+}
+function equipPart(cat, id) {
+  const ship = currentSkin();
+  const part = partById(cat, id);
+  if (!partOwned(cat, id)) {
+    if (meta.credits < part.cost) {
+      sfx.click(); announce(`Te faltan ${part.cost - meta.credits} créditos para ${part.name}.`);
+      return false;
+    }
+    meta.credits -= part.cost;
+    meta.partsOwned.push(cat + ":" + id);
+    meta.v6.partsBought++;
+    announce(`Pieza ${part.name} comprada por ${part.cost} créditos. Ya es tuya para toda la flota.`);
+  }
+  if (!meta.parts[ship.id]) meta.parts[ship.id] = {};
+  meta.parts[ship.id][cat] = id;
+  saveMeta(); applyLoadout(); renderHangar(); renderSkinPicker();
+  haptic(16); sfx.level();
+  announce(`${part.name} equipada en ${ship.name}. ${part.desc}`);
+  return true;
+}
+function resetParts() {
+  const ship = currentSkin();
+  delete meta.parts[ship.id];
+  saveMeta(); applyLoadout(); renderHangar(); renderSkinPicker();
+  announce(ship.name + " vuelve a piezas de serie.");
+  return true;
+}
+function randomParts() {
+  const ship = currentSkin();
+  if (!meta.parts[ship.id]) meta.parts[ship.id] = {};
+  for (const cat of PART_CATS) {
+    const owned = PARTS[cat.id].filter(p => partOwned(cat.id, p.id));
+    meta.parts[ship.id][cat.id] = owned[Math.floor(Math.random() * owned.length)].id;
+  }
+  saveMeta(); applyLoadout(); renderHangar(); renderSkinPicker();
+  announce("Piezas al azar equipadas en " + ship.name + " (solo de las que ya tienes).");
+  return partsOf(ship.id);
+}
+const _applyLoadout6 = applyLoadout;
+applyLoadout = function () {
+  const ship = _applyLoadout6();
+  const m = partsMods(ship.id);
+  player.parts = partsOf(ship.id);
+  player.speed *= m.spd;
+  player.maxHp = Math.round(player.maxHp * m.hull);
+  player.damage *= m.dmg;
+  player.fireRate *= m.rate;
+  player.crit = Math.min(.65, player.crit + m.crit);
+  player.armor = Math.min(.55, player.armor + m.armor);
+  player.maxShield += m.shield;
+  player.magnet *= m.magnet;
+  player.bulletSpeed *= m.bspeed;
+  player.dashPower *= m.dash;
+  if (state !== "playing") { player.hp = player.maxHp; player.shield = player.maxShield; }
+  else { player.hp = Math.min(player.hp, player.maxHp); player.shield = Math.min(player.shield, player.maxShield); }
+  return ship;
+};
+/* Silueta según piezas: alas detrás del casco, resto encima */
+const _drawShipSkin6 = drawShipSkin;
+drawShipSkin = function (c, skin, r, time = 0, opts = {}) {
+  const eq = partsOf(skin.id);
+  const accent = skin.accent || skin.trim;
+  if (eq.wings !== "std") {
+    c.save();
+    for (const sgn of [-1, 1]) {
+      const g = c.createLinearGradient(0, 0, -r, sgn * r * 1.6);
+      g.addColorStop(0, skin.hull[1]); g.addColorStop(1, skin.hull[0]);
+      c.fillStyle = g; c.strokeStyle = accent; c.lineWidth = Math.max(1, r * .05); c.lineJoin = "round";
+      c.beginPath();
+      if (eq.wings === "delta") {
+        c.moveTo(r * .55, sgn * r * .30); c.lineTo(-r * .95, sgn * r * 1.55);
+        c.lineTo(-r * 1.12, sgn * r * .72); c.lineTo(-r * .45, sgn * r * .28);
+      } else if (eq.wings === "blindada") {
+        c.moveTo(r * .45, sgn * r * .26); c.lineTo(-r * .15, sgn * r * 1.30);
+        c.lineTo(-r * .95, sgn * r * 1.22); c.lineTo(-r * .92, sgn * r * .34);
+      } else if (eq.wings === "cuchilla") {
+        c.moveTo(r * .85, sgn * r * .34); c.lineTo(-r * .55, sgn * r * 1.72);
+        c.lineTo(-r * .72, sgn * r * 1.30); c.lineTo(-r * .15, sgn * r * .30);
+      } else { /* solar: paneles */
+        c.moveTo(r * .05, sgn * r * .42); c.lineTo(r * .05, sgn * r * 1.62);
+        c.lineTo(-r * .62, sgn * r * 1.62); c.lineTo(-r * .62, sgn * r * .42);
+      }
+      c.closePath(); c.fill(); c.stroke();
+      if (eq.wings === "solar") {
+        c.strokeStyle = "rgba(87,200,255,.75)"; c.lineWidth = Math.max(.8, r * .035);
+        for (let i = 1; i < 4; i++) {
+          c.beginPath(); c.moveTo(r * .05, sgn * r * (.42 + i * .3));
+          c.lineTo(-r * .62, sgn * r * (.42 + i * .3)); c.stroke();
+        }
+        c.fillStyle = "#57c8ff";
+        c.beginPath(); c.arc(-r * .28, sgn * r * 1.62, Math.max(1.2, r * .06), 0, TAU); c.fill();
+      }
+      if (eq.wings === "blindada") {
+        c.fillStyle = accent; c.globalAlpha = .85;
+        c.fillRect(-r * .88, sgn * r * 1.02 - r * .05, r * .62, r * .1);
+        c.globalAlpha = 1;
+      }
+      if (eq.wings === "cuchilla" || eq.wings === "delta") {
+        c.fillStyle = accent;
+        c.beginPath();
+        c.arc(eq.wings === "delta" ? -r * .95 : -r * .55,
+              sgn * r * (eq.wings === "delta" ? 1.55 : 1.72), Math.max(1.3, r * .065), 0, TAU);
+        c.fill();
+      }
+    }
+    c.restore();
+  }
+  _drawShipSkin6(c, skin, r, time, opts);
+  if (opts.simple) return;
+  c.save();
+  if (eq.engines !== "std") {
+    const offs = eq.engines === "gemelos" ? [-.62, -.21, .21, .62]
+      : eq.engines === "ionicos" ? [-.55, .55] : [-.5, .5];
+    for (const off of offs) {
+      const ex = -r * (eq.engines === "pesados" ? .98 : .9), ey = r * off;
+      const rad = r * (eq.engines === "pesados" ? .24 : eq.engines === "gemelos" ? .13 : .17);
+      const fl = r * (eq.engines === "ionicos" ? .95 : .6) * (0.7 + (opts.thrust ?? .55) * .6)
+        * (.9 + .18 * Math.sin(time * 31 + off * 8));
+      const fg = c.createLinearGradient(ex, ey, ex - fl, ey);
+      fg.addColorStop(0, "rgba(255,255,255,.95)"); fg.addColorStop(.35, skin.flame);
+      fg.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = fg;
+      c.beginPath(); c.moveTo(ex, ey + rad * .8); c.lineTo(ex - fl, ey);
+      c.lineTo(ex, ey - rad * .8); c.closePath(); c.fill();
+      c.fillStyle = "#14181f"; c.strokeStyle = accent; c.lineWidth = Math.max(1, r * .045);
+      c.beginPath(); c.ellipse(ex + r * .06, ey, rad * 1.15, rad, 0, 0, TAU); c.fill(); c.stroke();
+      c.fillStyle = "#fff";
+      c.beginPath(); c.ellipse(ex, ey, rad * .5, rad * .4, 0, 0, TAU); c.fill();
+    }
+  }
+  if (eq.cannons !== "std") {
+    c.lineCap = "round";
+    const conf = { largos: { len: 2.15, off: .40, w: .085 },
+                   rotativos: { len: 1.5, off: .52, w: .17 },
+                   pesados: { len: 1.78, off: .46, w: .21 } }[eq.cannons];
+    for (const sgn of [-1, 1]) {
+      const oy = sgn * r * conf.off;
+      c.strokeStyle = "#1c2028"; c.lineWidth = Math.max(1.8, r * conf.w);
+      c.beginPath(); c.moveTo(r * .45, oy); c.lineTo(r * conf.len, oy); c.stroke();
+      c.strokeStyle = "rgba(230,240,250,.8)"; c.lineWidth = Math.max(.8, r * .04);
+      c.beginPath(); c.moveTo(r * .5, oy - r * .04); c.lineTo(r * conf.len, oy - r * .04); c.stroke();
+      if (eq.cannons === "rotativos") {
+        c.strokeStyle = accent; c.lineWidth = Math.max(1.2, r * .06);
+        for (let i = 0; i < 3; i++) {
+          c.beginPath(); c.arc(r * (1.02 + i * .2), oy, r * .13, 0, TAU); c.stroke();
+        }
+      }
+      if (eq.cannons === "pesados") {
+        c.fillStyle = accent;
+        c.fillRect(r * 1.55, oy - r * .13, r * .26, r * .26);
+      }
+      c.fillStyle = accent;
+      c.beginPath(); c.arc(r * conf.len, oy, Math.max(1.5, r * .07), 0, TAU); c.fill();
+      if (opts.muzzle > 0) {
+        const ms = r * .4 * opts.muzzle;
+        const mg = c.createRadialGradient(r * conf.len, oy, 0, r * conf.len, oy, ms);
+        mg.addColorStop(0, "rgba(255,255,255,.98)"); mg.addColorStop(.4, "#ffe9a8");
+        mg.addColorStop(1, "rgba(255,150,60,0)");
+        c.fillStyle = mg; c.beginPath(); c.arc(r * conf.len, oy, ms, 0, TAU); c.fill();
+      }
+    }
+  }
+  if (eq.canopy !== "std") {
+    const cx = r * (skin.canopy || .32);
+    if (eq.canopy === "cristal") {
+      const g = c.createRadialGradient(cx + r * .18, -r * .16, 1, cx, 0, r * .62);
+      g.addColorStop(0, "rgba(255,255,255,.98)"); g.addColorStop(.45, "rgba(140,240,255,.85)");
+      g.addColorStop(1, "rgba(20,90,160,.9)");
+      c.fillStyle = g;
+      c.beginPath(); c.ellipse(cx, 0, r * .60, r * .36, 0, 0, TAU); c.fill();
+      c.strokeStyle = "#dff8ff"; c.lineWidth = Math.max(1.2, r * .06); c.stroke();
+      c.fillStyle = "rgba(255,255,255,.95)";
+      c.beginPath(); c.ellipse(cx + r * .26, -r * .18, r * .22, r * .07, -.5, 0, TAU); c.fill();
+    } else if (eq.canopy === "blindada") {
+      c.fillStyle = skin.hull[0]; c.strokeStyle = accent; c.lineWidth = Math.max(1.2, r * .06);
+      c.beginPath(); c.ellipse(cx, 0, r * .56, r * .37, 0, 0, TAU); c.fill(); c.stroke();
+      c.fillStyle = skin.core;
+      c.beginPath(); c.ellipse(cx + r * .16, 0, r * .30, r * .13, 0, 0, TAU); c.fill();
+      c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = Math.max(1, r * .045);
+      for (const dx of [-.34, -.08, .42]) {
+        c.beginPath(); c.moveTo(cx + r * dx, -r * .34); c.lineTo(cx + r * dx, r * .34); c.stroke();
+      }
+    } else { /* núcleo vivo: orbe pulsante */
+      const pulse = .85 + .15 * Math.sin(time * 5);
+      const g = c.createRadialGradient(cx, 0, 1, cx, 0, r * .5 * pulse);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(.4, accent); g.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = g;
+      c.beginPath(); c.arc(cx, 0, r * .5 * pulse, 0, TAU); c.fill();
+      c.strokeStyle = accent; c.lineWidth = Math.max(1.2, r * .055);
+      c.beginPath(); c.arc(cx, 0, r * .34, time * 2.2, time * 2.2 + TAU * .75); c.stroke();
+      c.fillStyle = "#fff";
+      c.beginPath(); c.arc(cx, 0, r * .13, 0, TAU); c.fill();
+    }
+  }
+  c.restore();
+};
+
+
+/* ---------- Facciones enemigas por sector / oleada ---------- */
+const FACTIONS = [
+  { id: "enjambre", name: "ENJAMBRE ÁMBAR", ico: "🐝", color: "#ffb03d", sectors: "1–3",
+    desc: "Rápidos y frágiles: te rodean en masa.",
+    story: ["El Enjambre Ámbar no conoce el miedo: conoce el número.",
+            "Cada caza que derribas, tres ocupan su sitio. Aguanta la marea."] },
+  { id: "legion", name: "LEGIÓN ROJA", ico: "🛡️", color: "#ff4d5e", sectors: "4–6",
+    desc: "Blindados y disciplinados: avanzan en línea, sin flanquear.",
+    story: ["La Legión Roja marcha en formación perfecta.",
+            "No esquivan. No dudan. Solo avanzan… hasta que tú los paras."] },
+  { id: "espectros", name: "ESPECTROS VIOLETA", ico: "👻", color: "#b06bff", sectors: "7–9",
+    desc: "Se teletransportan de lado en pleno combate.",
+    story: ["Los Espectros Violeta aparecen donde no miras.",
+            "Si una nave parpadea, no es tu vista: es su salto cuántico."] },
+  { id: "forja", name: "FORJA SOLAR", ico: "🔥", color: "#ff7a3d", sectors: "10–12",
+    desc: "Al caer dejan charcos de fuego que queman.",
+    story: ["La Forja Solar convierte cada derrota en una trampa de fuego.",
+            "Derriba y muévete: el suelo también mata."] },
+  { id: "cristal", name: "PACTO DE CRISTAL", ico: "💠", color: "#57c8ff", sectors: "13–15",
+    desc: "Regeneran el casco si dejas de dispararles.",
+    story: ["El Pacto de Cristal se repara a sí mismo, nave a nave.",
+            "Concentra el fuego: un enemigo a medias es un enemigo entero."] },
+  { id: "vacio", name: "CORO DEL VACÍO", ico: "👑", color: "#ff2e9a", sectors: "16–18",
+    desc: "Al perder vida entran en furia: más rápidos y letales.",
+    story: ["El Coro del Vacío canta más fuerte cuando sangra.",
+            "Remátalos rápido… o escucha su última estrofa."] },
+];
+function factionForRun() {
+  if (run && run.mode === "campaign" && run.sector)
+    return FACTIONS[clamp(Math.ceil(run.sector / 3) - 1, 0, 5)];
+  const wave = run ? run.wave : 1;
+  return FACTIONS[Math.floor(Math.max(0, wave - 1) / 4) % FACTIONS.length];
+}
+const factionById = id => FACTIONS.find(f => f.id === id) || FACTIONS[0];
+function mixHex(a, b, t) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const ch = s => Math.round(((pa >> s) & 255) * (1 - t) + ((pb >> s) & 255) * t);
+  return "#" + [16, 8, 0].map(s => ch(s).toString(16).padStart(2, "0")).join("");
+}
+const KEEP_COLOR = ["healer", "kamikaze", "aegis", "repairer", "boss", "minicapital"];
+const _spawnEnemy6 = spawnEnemy;
+spawnEnemy = function (type, at) {
+  const e = _spawnEnemy6(type, at);
+  if (!e) return e;
+  const f = factionForRun();
+  e.faction = f.id; e.factionColor = f.color;
+  e.phaseTimer = rand(2.2, 3.8); e.lastHitAt = -99; e.fury = false;
+  if (type !== "boss") {
+    if (!KEEP_COLOR.includes(type) && !e.elite) e.color = mixHex(e.color, f.color, .55);
+    if (f.id === "enjambre") { e.speed *= 1.09; e.hp = e.maxHp = e.hp * .92; }
+    if (f.id === "legion")    { e.speed *= .94;  e.hp = e.maxHp = e.hp * 1.16; }
+    if (f.id === "espectros") { e.speed *= 1.05; e.hp = e.maxHp = e.hp * .90; }
+    if (f.id === "forja")     { e.speed *= .96;  e.hp = e.maxHp = e.hp * 1.10; e.dmg *= 1.10; }
+    if (f.id === "cristal")   { e.hp = e.maxHp = e.hp * 1.06; }
+    if (f.id === "vacio")     { e.hp = e.maxHp = e.hp * 1.12; e.dmg *= 1.12; }
+  }
+  return e;
+};
+const _damageEnemy6 = damageEnemy;
+damageEnemy = function (e, raw, angle, knock, opts) {
+  if (e) e.lastHitAt = run ? run.time : 0;
+  return _damageEnemy6(e, raw, angle, knock, opts);
+};
+const _killEnemy6 = killEnemy;
+killEnemy = function (e) {
+  const wasDead = !e || e.dead;
+  _killEnemy6(e);
+  if (!wasDead && e.faction) {
+    meta.v6.factionKills++;
+    if (e.faction === "forja" && e.type !== "boss" && v6 && state === "playing")
+      v6.fires.push({ x: e.x, y: e.y, r: rand(38, 56), until: run.time + 3.2, seed: rand(0, TAU) });
+  }
+};
+
+/* ---------- Arena con obstáculos: estaciones, asteroides, portales ---------- */
+var v6 = null;
+function resetV6() {
+  const cx = WORLD / 2, cy = WORLD / 2;
+  const far = (x, y, d) => Math.hypot(x - cx, y - cy) > d;
+  const place = (minD, margin) => {
+    for (let i = 0; i < 60; i++) {
+      const x = rand(margin, WORLD - margin), y = rand(margin, WORLD - margin);
+      if (far(x, y, minD)) return { x, y };
+    }
+    return { x: margin + 80, y: margin + 80 };
+  };
+  const stations = [], rocks = [];
+  for (let i = 0; i < 2; i++) {
+    const p = place(560, 260);
+    stations.push({ x: p.x, y: p.y, r: rand(66, 84), rot: rand(0, TAU),
+      vr: (i ? -1 : 1) * rand(.08, .16), charge: 60, hue: [190, 45][i] });
+  }
+  for (let i = 0; i < 7; i++) {
+    const p = place(430, 200);
+    const r = rand(46, 78);
+    rocks.push({ x: p.x, y: p.y, r, hp: r * 5, maxHp: r * 5,
+      rot: rand(0, TAU), vr: rand(-.14, .14), seed: rand(0, TAU), dead: false });
+  }
+  const pa = place(620, 300), pb = place(620, 300);
+  v6 = { stations, rocks, fires: [], portalCd: 0, lastFaction: null, bossFactionShown: false,
+         portals: [{ x: pa.x, y: pa.y, r: 44, hue: 190 }, { x: pb.x, y: pb.y, r: 44, hue: 320 }],
+         cometTimer: rand(4, 9) };
+  return v6;
+}
+resetV6();
+const _resetRun6 = resetRun;
+resetRun = function () { _resetRun6(); resetV6(); };
+function obstacles() {
+  if (!v6) return [];
+  return v6.stations.concat(v6.rocks.filter(rk => !rk.dead));
+}
+function pushOutOfObstacles(o, strength = 1, obs = null) {
+  for (const ob of (obs || obstacles())) {
+    let dx = o.x - ob.x, dy = o.y - ob.y;
+    const min = ob.r + (o.r || 16) * .92;
+    let d2 = dx * dx + dy * dy;
+    if (d2 < min * min) {
+      if (d2 < .01) { dx = min; dy = 0; d2 = min * min; }
+      const d = Math.sqrt(d2), ux = dx / d, uy = dy / d;
+      o.x = ob.x + ux * min; o.y = ob.y + uy * min;
+      const vn = (o.vx || 0) * ux + (o.vy || 0) * uy;
+      if (vn < 0) { o.vx -= vn * ux * (1 + .35 * strength); o.vy -= vn * uy * (1 + .35 * strength); }
+    }
+  }
+  o.x = clamp(o.x, 24, WORLD - 24); o.y = clamp(o.y, 24, WORLD - 24);
+}
+function breakRock(rk) {
+  if (rk.dead) return;
+  rk.dead = true; meta.v6.asteroidsBroken++; saveMeta();
+  explode(rk.x, rk.y, "#c9b8a3", 1.7);
+  shake(6); haptic(24);
+  run.score += 90 * run.scoreMul;
+  for (let i = 0; i < 5; i++)
+    gems.push({ x: rk.x + rand(-40, 40), y: rk.y + rand(-40, 40),
+      vx: rand(-70, 70), vy: rand(-70, 70), value: i ? 1 : 5,
+      r: i ? 6 : 9, wobble: rand(0, TAU) });
+  floater(rk.x, rk.y - rk.r - 14, "☄️ ASTEROIDE ROTO +90", "#e8dcc4", true);
+  earnCredits(14, rk.x, rk.y - rk.r - 36, "mineral");
+}
+function usePortal(from, to, who) {
+  who.x = clamp(to.x + (who.x - from.x) * .4, 40, WORLD - 40);
+  who.y = clamp(to.y + (who.y - from.y) * .4, 40, WORLD - 40);
+  burst(from.x, from.y, from.hue === 190 ? "#22e6ff" : "#ff2e9a", 22, 260, .5, 3);
+  burst(to.x, to.y, to.hue === 190 ? "#22e6ff" : "#ff2e9a", 22, 260, .5, 3);
+  rings.push({ x: to.x, y: to.y, r: 10, maxR: 92, life: .45, maxLife: .45,
+    color: to.hue === 190 ? "#22e6ff" : "#ff2e9a", width: 5 });
+  tone(520, .3, "sine", .1, 1560); haptic(20);
+}
+function updateV6(dt) {
+  if (!v6 || state !== "playing") return;
+  const f = factionForRun();
+  if (v6.lastFaction !== f.id) {
+    const first = v6.lastFaction === null;
+    v6.lastFaction = f.id;
+    if (!first || run.time > 2)
+      showBanner(`${f.ico} ${f.name}<small>${f.desc.toUpperCase()}</small>`, 2.4);
+    announce(`Facción enemiga: ${f.name}. ${f.desc}`);
+  }
+  if (boss && !boss.dead && !v6.bossFactionShown) {
+    v6.bossFactionShown = true;
+    const sub = $("bossSub");
+    if (sub && !sub.textContent.includes(f.name))
+      sub.textContent = sub.textContent + " · " + f.ico + " " + f.name;
+  }
+  if (!boss || boss.dead) v6.bossFactionShown = false;
+  /* comportamiento por facción + estelas de humo en dañados */
+  for (const e of enemies) {
+    if (e.dead) continue;
+    const dx = player.x - e.x, dy = player.y - e.y, d = Math.hypot(dx, dy) || 1;
+    if (e.faction === "legion" && e.type !== "boss" && d > 70) {
+      const k = Math.min(1, dt * 1.7);
+      e.vx += (dx / d * e.speed - e.vx) * k * .55;
+      e.vy += (dy / d * e.speed - e.vy) * k * .55;
+    } else if (e.faction === "espectros" && e.type !== "boss" && e.spawnAge > 1) {
+      e.phaseTimer -= dt;
+      if (e.phaseTimer <= 0) {
+        e.phaseTimer = rand(2.8, 4.2);
+        burst(e.x, e.y, "#b06bff", 10, 170, .35, 2.6);
+        const side = Math.random() < .5 ? -1 : 1;
+        e.x = clamp(e.x + (-dy / d) * side * rand(80, 130), e.r, WORLD - e.r);
+        e.y = clamp(e.y + (dx / d) * side * rand(80, 130), e.r, WORLD - e.r);
+        burst(e.x, e.y, "#b06bff", 10, 170, .35, 2.6);
+      }
+    } else if (e.faction === "cristal" && e.hp > 0 && e.hp < e.maxHp
+               && run.time - (e.lastHitAt ?? -99) > 2.6) {
+      e.hp = Math.min(e.maxHp, e.hp + e.maxHp * .022 * dt);
+      if (Math.random() < dt * 5) burst(e.x, e.y, "#57c8ff", 2, 70, .4, 2.2);
+    } else if (e.faction === "vacio" && !e.fury && e.hp < e.maxHp * .4 && e.type !== "boss") {
+      e.fury = true; e.speed *= 1.32; e.dmg *= 1.25;
+      floater(e.x, e.y - e.r - 14, "👑 ¡FURIA DEL VACÍO!", "#ff2e9a", true);
+      burst(e.x, e.y, "#ff2e9a", 14, 230, .45, 3);
+    }
+    /* estela de humo: enemigos dañados dejan rastro tras de sí */
+    const hpPct = e.hp / e.maxHp;
+    if (hpPct < .55 && particles.length < particleCap()
+        && Math.random() < dt * (hpPct < .28 ? 30 : 15) * qualityFx() * fxScale) {
+      const ba = Math.atan2(e.vy, e.vx) + Math.PI;
+      particles.push({ x: e.x + Math.cos(ba) * e.r * .7, y: e.y + Math.sin(ba) * e.r * .7,
+        vx: Math.cos(ba) * 46 + rand(-16, 16), vy: Math.sin(ba) * 46 - 22,
+        life: rand(.7, 1.3), maxLife: 1.3,
+        color: hpPct < .28 ? "rgba(40,30,28,0.62)" : "rgba(140,145,160,0.45)",
+        size: rand(5, 10), shard: false, rot: rand(0, TAU), vr: rand(-1, 1),
+        kind: "smoke", grow: rand(10, 20) });
+      if (hpPct < .28 && Math.random() < .4)
+        burst(e.x, e.y, "#ff7a3d", 1, 70, .3, 2.2);
+    }
+  }
+  /* charcos de fuego de la Forja */
+  for (const fire of v6.fires) {
+    if (dist2(player.x, player.y, fire.x, fire.y) < fire.r * fire.r)
+      damagePlayer(9 * dt * 4, Math.atan2(player.y - fire.y, player.x - fire.x));
+    if (Math.random() < dt * 14 && particles.length < particleCap())
+      particles.push({ x: fire.x + rand(-fire.r, fire.r) * .7, y: fire.y + rand(-fire.r, fire.r) * .7,
+        vx: rand(-14, 14), vy: rand(-70, -34), life: rand(.4, .8), maxLife: .8,
+        color: Math.random() < .5 ? "#ff7a3d" : "#ffb03d", size: rand(3, 6),
+        shard: false, rot: 0, vr: 0, kind: "trail" });
+  }
+  v6.fires = v6.fires.filter(fr => run.time < fr.until);
+  /* obstáculos: colisión de naves y balas (cobertura real) */
+  const obs = obstacles();
+  pushOutOfObstacles(player, 1, obs);
+  if (v5 && v5.p2 && !v5.p2.dead) pushOutOfObstacles(v5.p2, 1, obs);
+  for (const e of enemies) if (!e.dead) pushOutOfObstacles(e, e.type === "boss" ? .3 : 1, obs);
+  for (const st of v6.stations) {
+    st.rot += st.vr * dt;
+    const d = Math.hypot(player.x - st.x, player.y - st.y);
+    if (d < st.r + 130 && st.charge > 0 && player.hp < player.maxHp) {
+      const healAmt = Math.min(2.2 * dt, st.charge, player.maxHp - player.hp);
+      if (healAmt > 0) {
+        player.hp += healAmt; st.charge -= healAmt;
+        if (Math.random() < dt * 8)
+          burst(player.x, player.y - 18, "#3dff9e", 2, 60, .5, 2.4);
+        if (st.charge <= 0) floater(st.x, st.y - st.r - 20, "🛰️ ESTACIÓN SIN CARGA", "#8fb8d8", true);
+      }
+    }
+    st.charge = Math.min(60, st.charge + dt * .55);   // recarga lenta
+  }
+  for (const rk of v6.rocks) if (!rk.dead) rk.rot += rk.vr * dt;
+  for (const b of bullets) {
+    if (b.life <= 0) continue;
+    for (const ob of obs) {
+      if (Math.abs(b.x - ob.x) > ob.r + 12 || Math.abs(b.y - ob.y) > ob.r + 12) continue;
+      if (dist2(b.x, b.y, ob.x, ob.y) < (ob.r * .94 + b.r) ** 2) {
+        b.life = 0;
+        if (ob.hp !== undefined && !ob.dead) {
+          ob.hp -= player.damage * (b.dmgMul || 1);
+          burst(b.x, b.y, "#c9b8a3", 4, 150, .3, 2.4);
+          if (ob.hp <= 0) breakRock(ob);
+        } else burst(b.x, b.y, "#9fd8ff", 3, 130, .28, 2.2);
+        break;
+      }
+    }
+  }
+  for (const b of enemyBullets) {
+    if (b.life <= 0) continue;
+    for (const ob of obs) {
+      if (Math.abs(b.x - ob.x) > ob.r + 12 || Math.abs(b.y - ob.y) > ob.r + 12) continue;
+      if (dist2(b.x, b.y, ob.x, ob.y) < (ob.r * .94 + b.r) ** 2) {
+        b.life = 0; burst(b.x, b.y, "#ff9ecb", 3, 120, .28, 2.2);
+        if (ob.hp !== undefined && !ob.dead) { ob.hp -= b.dmg * .6; if (ob.hp <= 0) breakRock(ob); }
+        break;
+      }
+    }
+  }
+  /* portales */
+  v6.portalCd -= dt;
+  if (v6.portalCd <= 0) {
+    const [pA, pB] = v6.portals;
+    for (const [from, to] of [[pA, pB], [pB, pA]]) {
+      if (dist2(player.x, player.y, from.x, from.y) < (from.r * .72) ** 2) {
+        usePortal(from, to, player);
+        v6.portalCd = 2.6; meta.v6.portalUses++; saveMeta();
+        floater(player.x, player.y - 46, "🌀 ¡PORTAL!", "#8ef4ff", true);
+        break;
+      }
+      if (v5 && v5.p2 && !v5.p2.dead
+          && dist2(v5.p2.x, v5.p2.y, from.x, from.y) < (from.r * .72) ** 2) {
+        usePortal(from, to, v5.p2); v6.portalCd = 2.6; break;
+      }
+    }
+  }
+}
+const _update6 = update;
+update = function (dt) { _update6(dt); if (state === "playing") updateV6(dt); };
+
+
+/* ---------- Dibujo v6: cometas, obstáculos, insignias, reflejos ---------- */
+function drawComets() {
+  if (reducedFx() || settings.quality === "baja") return;
+  const span = WORLD + 900;
+  for (let i = 0; i < 3; i++) {
+    const speed = 150 + i * 55, off = i * 1730;
+    const t = (bgTime * speed + off) % span;
+    const x = -450 + t, y = 260 + i * 820 + Math.sin(bgTime * .3 + i * 2.1) * 130 + t * .16;
+    if (!onScreen(x, y, 340)) continue;
+    const a = Math.atan2(.16, 1), tail = 300 + i * 70;
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+    for (const [w, col] of [[17, "rgba(87,200,255,.10)"], [8, "rgba(140,230,255,.20)"], [3, "rgba(255,255,255,.55)"]]) {
+      ctx.strokeStyle = col; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(x, y);
+      ctx.lineTo(x - Math.cos(a) * tail, y - Math.sin(a) * tail - Math.sin(bgTime * 2 + i) * 14);
+      ctx.stroke();
+    }
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 30);
+    g.addColorStop(0, "rgba(255,255,255,.98)"); g.addColorStop(.35, "rgba(160,235,255,.8)");
+    g.addColorStop(1, "rgba(87,200,255,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 30, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+}
+function drawStation(st) {
+  ctx.save(); ctx.translate(st.x, st.y);
+  const glow = ctx.createRadialGradient(0, 0, st.r * .4, 0, 0, st.r * 2.1);
+  glow.addColorStop(0, `hsla(${st.hue},90%,65%,.20)`); glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, st.r * 2.1, 0, TAU); ctx.fill();
+  /* aura de reparación */
+  ctx.strokeStyle = `hsla(${st.hue},90%,72%,${.16 + .08 * Math.sin(bgTime * 2.4)})`;
+  ctx.lineWidth = 2; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -bgTime * 30;
+  ctx.beginPath(); ctx.arc(0, 0, st.r + 130, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  ctx.rotate(st.rot);
+  ctx.strokeStyle = "#8fa5c4"; ctx.lineWidth = st.r * .17;
+  ctx.beginPath(); ctx.arc(0, 0, st.r * .86, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = `hsl(${st.hue} 90% 68%)`; ctx.lineWidth = 3;
+  ctx.setLineDash([st.r * .5, st.r * .34]); ctx.lineDashOffset = -bgTime * 22;
+  ctx.beginPath(); ctx.arc(0, 0, st.r * .86, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * TAU;
+    ctx.save(); ctx.rotate(a); ctx.translate(st.r * .86, 0);
+    const g = ctx.createLinearGradient(-14, -12, 14, 12);
+    g.addColorStop(0, "#dfe8f2"); g.addColorStop(.5, "#5c6a7c"); g.addColorStop(1, "#232b3e");
+    ctx.fillStyle = g; ctx.strokeStyle = "rgba(200,225,255,.8)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.rect(-15, -11, 30, 22); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = Math.sin(bgTime * 3.4 + i * 1.6) > 0 ? "#ffe9ad" : "#7d5a18";
+    ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  ctx.strokeStyle = "#5c6a7c"; ctx.lineWidth = 7; ctx.lineCap = "round";
+  for (let i = 0; i < 3; i++) {
+    const a = i / 3 * TAU + .5;
+    ctx.beginPath(); ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * st.r * .86, Math.sin(a) * st.r * .86); ctx.stroke();
+  }
+  const core = ctx.createRadialGradient(-st.r * .14, -st.r * .14, 2, 0, 0, st.r * .42);
+  core.addColorStop(0, "#ffffff"); core.addColorStop(.4, `hsl(${st.hue} 90% 70%)`);
+  core.addColorStop(1, "#101a30");
+  ctx.fillStyle = core; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(0, 0, st.r * .40, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  /* carga de reparación */
+  ctx.save(); ctx.translate(st.x - 34, st.y - st.r - 26);
+  ctx.fillStyle = "rgba(5,8,24,.72)"; ctx.fillRect(0, 0, 68, 8);
+  ctx.fillStyle = st.charge > 12 ? "#3dff9e" : "#ffb03d";
+  ctx.fillRect(1, 1, 66 * clamp(st.charge / 60, 0, 1), 6);
+  ctx.font = "800 10px system-ui"; ctx.textAlign = "center"; ctx.fillStyle = "#cfe8ff";
+  ctx.fillText("🛰️ REPARA", 34, -5);
+  ctx.restore();
+}
+function drawBigRock(rk) {
+  ctx.save(); ctx.translate(rk.x + 9, rk.y + 14); ctx.rotate(rk.rot);
+  ctx.globalAlpha = .34; ctx.fillStyle = "#000";
+  poly(0, 0, rk.r, 9, rk.seed); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(rk.x, rk.y); ctx.rotate(rk.rot);
+  const g = ctx.createLinearGradient(-rk.r, -rk.r, rk.r, rk.r);
+  g.addColorStop(0, "#4a3e32"); g.addColorStop(.45, "#8a7a66"); g.addColorStop(.8, "#c9b8a3");
+  g.addColorStop(1, "#6a5c4c");
+  ctx.fillStyle = g; ctx.strokeStyle = "rgba(255,230,200,.6)"; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  for (let i = 0; i < 11; i++) {
+    const a = i / 11 * TAU, rr = rk.r * (0.80 + .26 * Math.abs(Math.sin(rk.seed + i * 2.7)));
+    i ? ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "rgba(28,20,14,.55)";
+  for (let i = 0; i < 5; i++) {
+    ctx.beginPath();
+    ctx.arc(Math.sin(rk.seed + i * 3.1) * rk.r * .48, Math.cos(rk.seed + i * 2.3) * rk.r * .48,
+      rk.r * (.10 + i * .035), 0, TAU); ctx.fill();
+  }
+  ctx.strokeStyle = "rgba(255,240,215,.4)"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(0, 0, rk.r * .88, -2.5, -.6); ctx.stroke();
+  const dmgPct = 1 - rk.hp / rk.maxHp;
+  if (dmgPct > .25) {
+    ctx.strokeStyle = `rgba(255,140,70,${.35 + dmgPct * .55})`; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-rk.r * .6, -rk.r * .3); ctx.lineTo(-rk.r * .15, 0); ctx.lineTo(rk.r * .3, -rk.r * .35);
+    ctx.moveTo(-rk.r * .1, rk.r * .55); ctx.lineTo(rk.r * .25, rk.r * .1); ctx.lineTo(rk.r * .62, rk.r * .3);
+    ctx.stroke();
+  }
+  ctx.restore();
+  if (rk.hp < rk.maxHp) {
+    ctx.save(); ctx.translate(rk.x - 30, rk.y - rk.r - 18);
+    ctx.fillStyle = "rgba(5,8,24,.72)"; ctx.fillRect(0, 0, 60, 7);
+    ctx.fillStyle = "#e8dcc4"; ctx.fillRect(1, 1, 58 * clamp(rk.hp / rk.maxHp, 0, 1), 5);
+    ctx.restore();
+  }
+}
+function drawPortal(p) {
+  ctx.save(); ctx.translate(p.x, p.y);
+  const pulse = 1 + Math.sin(bgTime * 3.2 + p.hue) * .06;
+  const g = ctx.createRadialGradient(0, 0, 4, 0, 0, p.r * 1.9 * pulse);
+  g.addColorStop(0, `hsla(${p.hue},100%,82%,.85)`);
+  g.addColorStop(.4, `hsla(${p.hue},100%,62%,.42)`);
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, p.r * 1.9 * pulse, 0, TAU); ctx.fill();
+  for (let i = 0; i < 3; i++) {
+    ctx.save(); ctx.rotate(bgTime * (1.1 - i * .28) * (p.hue === 190 ? 1 : -1) + i * 2.1);
+    ctx.strokeStyle = `hsla(${p.hue},100%,${78 - i * 10}%,${.9 - i * .2})`;
+    ctx.lineWidth = 5 - i * 1.2; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0, 0, p.r * (1 - i * .2) * pulse, 0, TAU * .78); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.fillStyle = "rgba(255,255,255,.95)";
+  ctx.beginPath(); ctx.arc(0, 0, 5 + Math.sin(bgTime * 5) * 1.4, 0, TAU); ctx.fill();
+  ctx.font = "900 13px system-ui"; ctx.textAlign = "center";
+  ctx.fillStyle = `hsl(${p.hue} 100% 84%)`; ctx.shadowColor = "#000"; ctx.shadowBlur = 6;
+  ctx.fillText("🌀 PORTAL", 0, -p.r - 16);
+  ctx.restore();
+}
+window.__drawV6Back = function () {
+  drawComets();
+  if (!v6) return;
+  for (const fire of v6.fires) {
+    if (!onScreen(fire.x, fire.y, 120)) continue;
+    const fade = clamp((fire.until - run.time) / 1.2, 0, 1);
+    ctx.save(); ctx.translate(fire.x, fire.y);
+    ctx.globalCompositeOperation = "lighter";
+    const g = ctx.createRadialGradient(0, 0, 2, 0, 0, fire.r);
+    g.addColorStop(0, `rgba(255,220,150,${.75 * fade})`);
+    g.addColorStop(.55, `rgba(255,110,50,${.5 * fade})`);
+    g.addColorStop(1, "rgba(255,60,30,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, fire.r, 0, TAU); ctx.fill();
+    for (let i = 0; i < 5; i++) {
+      const a = fire.seed + i * 1.7 + bgTime * 2.6;
+      const fx = Math.cos(a) * fire.r * .55, fy = Math.sin(a) * fire.r * .55;
+      ctx.fillStyle = `rgba(255,${150 + i * 16},70,${.55 * fade})`;
+      ctx.beginPath();
+      ctx.ellipse(fx, fy - 8 - Math.sin(bgTime * 7 + i) * 5, 7, 15, Math.sin(a) * .4, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  for (const p of v6.portals) if (onScreen(p.x, p.y, 170)) drawPortal(p);
+  for (const rk of v6.rocks) if (!rk.dead && onScreen(rk.x, rk.y, 190)) drawBigRock(rk);
+  for (const st of v6.stations) if (onScreen(st.x, st.y, 330)) drawStation(st);
+};
+window.__drawV6Front = function () {
+  /* insignia de facción sobre cada enemigo */
+  for (const e of enemies) {
+    if (e.dead || !e.factionColor || !onScreen(e.x, e.y, 110)) continue;
+    ctx.save(); ctx.translate(e.x, e.y - e.r - 11);
+    ctx.fillStyle = e.factionColor; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(0, 5); ctx.lineTo(-5.5, -3.5); ctx.lineTo(5.5, -3.5);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    if (e.faction === "cristal" && e.hp < e.maxHp && run.time - (e.lastHitAt ?? -99) > 2.6) {
+      ctx.save(); ctx.translate(e.x, e.y);
+      ctx.strokeStyle = `rgba(87,200,255,${.5 + .3 * Math.sin(bgTime * 6)})`; ctx.lineWidth = 2;
+      ctx.setLineDash([7, 7]); ctx.lineDashOffset = -bgTime * 40;
+      ctx.beginPath(); ctx.arc(0, 0, e.r * 1.35, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+    }
+  }
+  /* reflejo de explosiones en los cascos: arco de luz orientado al destello */
+  if (lights.length && settings.quality !== "baja" && !reducedFx()) {
+    const ships = [{ x: player.x, y: player.y, r: 21 }];
+    for (const e of enemies) {
+      if (ships.length >= 26) break;
+      if (!e.dead && onScreen(e.x, e.y, 130)) ships.push(e);
+    }
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+    for (const s of ships) {
+      let best = null, bestI = 0;
+      for (const l of lights) {
+        const d = Math.hypot(l.x - s.x, l.y - s.y);
+        const inten = clamp(l.life / l.maxLife, 0, 1) * clamp(1 - d / (l.r * 2.6), 0, 1);
+        if (inten > bestI) { bestI = inten; best = l; }
+      }
+      if (!best || bestI < .06) continue;
+      const a = Math.atan2(best.y - s.y, best.x - s.x);
+      ctx.globalAlpha = Math.min(.95, bestI * 1.15);
+      ctx.strokeStyle = best.color; ctx.lineWidth = Math.max(2, s.r * .16);
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 1.06, a - .85, a + .85); ctx.stroke();
+      ctx.globalAlpha = Math.min(.8, bestI);
+      ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = Math.max(1.2, s.r * .07);
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * .92, a - .5, a + .5); ctx.stroke();
+      const hx = s.x + Math.cos(a) * s.r * .62, hy = s.y + Math.sin(a) * s.r * .62;
+      const hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, s.r * .85);
+      hg.addColorStop(0, `rgba(255,246,220,${.5 * bestI})`); hg.addColorStop(1, "rgba(255,180,90,0)");
+      ctx.globalAlpha = 1; ctx.fillStyle = hg;
+      ctx.beginPath(); ctx.arc(hx, hy, s.r * .85, 0, TAU); ctx.fill();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+};
+
+/* ---------- Logros nuevos + medallas ---------- */
+ACHIEVEMENTS.push(
+  { id: "k10000", ico: "☠️", name: "10.000 bajas", desc: "Destruye 10.000 naves en total.", stat: "kills", goal: 10000, reward: 2000 },
+  { id: "b15", ico: "🏰", name: "15 capitales", desc: "Destruye 15 naves capital.", stat: "bosses", goal: 15, reward: 1500 },
+  { id: "elite50", ico: "⭐", name: "50 élites", desc: "Derriba 50 élites.", stat: "elites", goal: 50, reward: 1200 },
+  { id: "wins10", ico: "🏆", name: "10 victorias", desc: "Gana 10 partidas (asalto o campaña).", stat: "wins", goal: 10, reward: 1000 },
+  { id: "earn25k", ico: "◈", name: "25.000 créditos", desc: "Gana 25.000 créditos en total.", stat: "earned", goal: 25000, reward: 2500 },
+  { id: "portal10", ico: "🌀", name: "Viajero de portales", desc: "Usa los portales de la arena 10 veces.", stat: "portalUses", goal: 10, reward: 400 },
+  { id: "rock15", ico: "☄️", name: "Minero espacial", desc: "Rompe 15 asteroides grandes de la arena.", stat: "asteroidsBroken", goal: 15, reward: 600 },
+  { id: "parts8", ico: "🔧", name: "Ingeniero de hangar", desc: "Compra 8 piezas del editor de nave.", stat: "partsBought", goal: 8, reward: 800 },
+  { id: "faction1000", ico: "⚔️", name: "Azote de facciones", desc: "Destruye 1.000 naves de las facciones.", stat: "factionKills", goal: 1000, reward: 900 },
+);
+const _achValue6 = achValue;
+achValue = function (a) {
+  if (["portalUses", "asteroidsBroken", "partsBought", "factionKills"].includes(a.stat))
+    return meta.v6[a.stat] || 0;
+  return _achValue6(a);
+};
+const medalFor = a => a.reward >= 1500 ? ["💎", "DIAMANTE", "medal-diamond"]
+  : a.reward >= 800 ? ["🥇", "ORO", "medal-gold"]
+  : a.reward >= 400 ? ["🥈", "PLATA", "medal-silver"]
+  : ["🥉", "BRONCE", "medal-bronze"];
+const medalsEarned = () => ACHIEVEMENTS.filter(a => meta.claimedAch.includes(a.id)).length;
+const _renderMissions6 = renderMissions;
+renderMissions = function () {
+  _renderMissions6();
+  const grid = $("missionGrid"); if (!grid) return;
+  const cards = grid.querySelectorAll(".missionCard");
+  ACHIEVEMENTS.forEach((a, i) => {
+    const card = cards[3 + i]; if (!card) return;
+    const [ico, tier, cls] = medalFor(a);
+    const claimed = meta.claimedAch.includes(a.id);
+    const done = achValue(a) >= a.goal;
+    card.classList.add("achCard", cls);
+    if (claimed) card.classList.add("claimed");
+    const medal = document.createElement("span");
+    medal.className = "medal" + (claimed ? " won" : done ? " ready" : "");
+    medal.textContent = ico;
+    medal.title = `Medalla de ${tier}${claimed ? " · conseguida" : done ? " · lista para cobrar" : ""}`;
+    card.prepend(medal);
+    const tag = document.createElement("span");
+    tag.className = "medalTag";
+    tag.textContent = claimed ? `🏅 MEDALLA DE ${tier} CONSEGUIDA`
+      : done ? `🏅 MEDALLA DE ${tier} LISTA` : `Medalla de ${tier}`;
+    card.appendChild(tag);
+  });
+};
+
+/* ---------- Récords locales por modo + imagen para compartir ---------- */
+function recordFor(mode) { return meta.records[mode] || null; }
+function updateModeRecord() {
+  const mode = run.mode, score = Math.floor(run.score);
+  const prev = meta.records[mode];
+  const entry = { score, time: Math.floor(run.time), wave: run.wave, kills: run.kills,
+    level: player.level, bestCombo: run.bestCombo, diff: run.diff, ship: player.shipId,
+    sector: run.sector || 0, victory: !!run.victory, date: new Date().toISOString().slice(0, 10) };
+  const better = !prev || score > prev.score
+    || (mode === "campaign" && (entry.sector > (prev.sector || 0)
+        || (entry.sector === prev.sector && score > prev.score)));
+  if (better) { meta.records[mode] = entry; saveMeta(); }
+  return better;
+}
+const _endRun6 = endRun;
+endRun = function (kind) {
+  const wasEnded = run.ended;
+  _endRun6(kind);
+  if (!wasEnded) {
+    const isModeRecord = updateModeRecord();
+    const el = $("endRecord");
+    if (el) {
+      const rec = recordFor(run.mode);
+      el.textContent += ` · ${MODES[run.mode].ico} Récord ${MODES[run.mode].name}: ` +
+        `${rec.score.toLocaleString("es")} pts` + (isModeRecord ? " 🏆 ¡NUEVO!" : "");
+    }
+    if (isModeRecord) $("newRecord").style.display = "block";
+    renderRecords();
+  }
+};
+const _recordText6 = recordText;
+recordText = function () {
+  const parts = Object.keys(MODES)
+    .filter(m => meta.records[m])
+    .map(m => `${MODES[m].ico} ${meta.records[m].score.toLocaleString("es")}`);
+  return _recordText6() + (parts.length ? ` · Récords por modo: ${parts.join(" · ")}` : "");
+};
+function renderRecords() {
+  const panel = $("recordsPanel"); if (!panel) return;
+  panel.innerHTML = "";
+  for (const mode of Object.keys(MODES)) {
+    const rec = meta.records[mode];
+    const d = document.createElement("div");
+    d.className = "recordCard" + (rec ? " has" : "");
+    d.innerHTML = `<b>${MODES[mode].ico} ${MODES[mode].name.toUpperCase()}</b>` +
+      (rec
+        ? `<span class="recScore">${rec.score.toLocaleString("es")} pts</span>` +
+          `<span>${fmtTime(rec.time)} · Oleada ${rec.wave} · ${rec.kills} bajas · Nv ${rec.level}` +
+          `${mode === "campaign" && rec.sector ? " · Sector " + rec.sector : ""}` +
+          ` · ${diffCfg(rec.diff).name}${rec.date ? " · " + rec.date : ""}</span>`
+        : `<span>Sin récord todavía. La arena te espera.</span>`);
+    if (rec) {
+      const btn = document.createElement("button");
+      btn.className = "claim"; btn.textContent = "📸 Compartir imagen";
+      btn.addEventListener("click", () => shareRecordImage(mode));
+      d.appendChild(btn);
+    }
+    panel.appendChild(d);
+  }
+}
+function makeRecordImage(mode) {
+  mode = MODES[mode] ? mode : (run ? run.mode : "survival");
+  const rec = meta.records[mode] || { score: Math.floor(run ? run.score : 0),
+    time: Math.floor(run ? run.time : 0), wave: run ? run.wave : 1,
+    kills: run ? run.kills : 0, level: player ? player.level : 1,
+    bestCombo: run ? run.bestCombo : 0, diff: settings.diff, ship: settings.skin };
+  const ship = skinById(rec.ship || settings.skin);
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350;
+  const c = cv.getContext("2d");
+  const bg = c.createLinearGradient(0, 0, 0, 1350);
+  bg.addColorStop(0, "#10142e"); bg.addColorStop(.55, "#070812"); bg.addColorStop(1, "#02030c");
+  c.fillStyle = bg; c.fillRect(0, 0, 1080, 1350);
+  for (let i = 0; i < 220; i++) {
+    const sx = (Math.sin(i * 127.1) * 43758.5 % 1 + 1) % 1 * 1080;
+    const sy = (Math.sin(i * 311.7) * 12543.8 % 1 + 1) % 1 * 1350;
+    c.globalAlpha = .3 + .7 * Math.abs(Math.sin(i * 1.7));
+    c.fillStyle = i % 6 ? "#cfe8ff" : "#ffe9ad";
+    c.beginPath(); c.arc(sx, sy, i % 9 ? 2 : 3.6, 0, TAU); c.fill();
+  }
+  c.globalAlpha = 1;
+  const neb = c.createRadialGradient(540, 430, 40, 540, 430, 560);
+  neb.addColorStop(0, "rgba(125,92,255,.38)"); neb.addColorStop(.6, "rgba(34,230,255,.14)");
+  neb.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = neb; c.fillRect(0, 0, 1080, 1000);
+  c.strokeStyle = "rgba(255,201,77,.85)"; c.lineWidth = 5;
+  if (c.roundRect) { c.beginPath(); c.roundRect(34, 34, 1012, 1282, 42); c.stroke(); }
+  else c.strokeRect(34, 34, 1012, 1282);
+  c.textAlign = "center";
+  const title = c.createLinearGradient(140, 0, 940, 0);
+  title.addColorStop(0, "#22e6ff"); title.addColorStop(.5, "#ff2e9a"); title.addColorStop(1, "#ffc94d");
+  c.fillStyle = title; c.font = "900 92px system-ui";
+  c.fillText("NEÓN", 540, 168);
+  c.fillText("SUPERVIVIENTE", 540, 262);
+  c.fillStyle = "#cfe8ff"; c.font = "700 40px system-ui";
+  c.fillText(`${MODES[mode].ico} RÉCORD · ${MODES[mode].name.toUpperCase()} · ${diffCfg(rec.diff).name.toUpperCase()}`, 540, 336);
+  c.save(); c.translate(540, 560); c.rotate(-Math.PI / 2);
+  c.shadowColor = ship.flame; c.shadowBlur = 46;
+  drawShipSkin(c, customizedSkin(ship), 128, 2.4, { thrust: .9 });
+  c.restore();
+  c.fillStyle = "#e8f4ff"; c.font = "900 44px system-ui";
+  c.fillText(ship.name, 540, 782);
+  const eq = partsOf(ship.id);
+  c.fillStyle = "#9fb8d8"; c.font = "600 30px system-ui";
+  c.fillText(PART_CATS.map(cat => partById(cat.id, eq[cat.id]).name).join(" · "), 540, 830);
+  c.fillStyle = "#ffd76a"; c.font = "900 150px system-ui";
+  c.shadowColor = "rgba(255,180,60,.8)"; c.shadowBlur = 34;
+  c.fillText(rec.score.toLocaleString("es"), 540, 990);
+  c.shadowBlur = 0;
+  c.fillStyle = "#cfe8ff"; c.font = "700 36px system-ui";
+  c.fillText("PUNTOS", 540, 1042);
+  const stats = [[fmtTime(rec.time), "TIEMPO"], [String(rec.wave), "OLEADA"],
+    [String(rec.kills), "BAJAS"], ["Nv " + rec.level, "NIVEL"],
+    ["x" + (rec.bestCombo || 0), "COMBO"], [medalsEarned() + "/" + ACHIEVEMENTS.length, "MEDALLAS"]];
+  stats.forEach(([v, label], i) => {
+    const x = 210 + (i % 3) * 330, y = 1130 + Math.floor(i / 3) * 108;
+    c.fillStyle = "rgba(20,26,54,.82)";
+    if (c.roundRect) { c.beginPath(); c.roundRect(x - 140, y - 58, 280, 92, 20); c.fill(); }
+    else c.fillRect(x - 140, y - 58, 280, 92);
+    c.fillStyle = "#ffffff"; c.font = "900 42px system-ui"; c.fillText(v, x, y - 4);
+    c.fillStyle = "#8fb8d8"; c.font = "700 24px system-ui"; c.fillText(label, x, y + 28);
+  });
+  c.fillStyle = "#7d94b8"; c.font = "600 27px system-ui";
+  c.fillText(`Piloto ${pilotInfo().rank} · v6.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
+  return cv;
+}
+async function shareRecordImage(mode) {
+  ensureAudio(); sfx.click();
+  const cv = makeRecordImage(mode);
+  const name = "neon-superviviente-record-" + (mode || run.mode) + ".png";
+  try {
+    const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+    if (blob && navigator.canShare) {
+      const file = new File([blob], name, { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "NEÓN SUPERVIVIENTE",
+          text: "🏆 Mi récord en NEÓN SUPERVIVIENTE. ¿Lo superas?" });
+        announce("Imagen de récord compartida.");
+        return true;
+      }
+    }
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png"); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    announce("Imagen de récord descargada: " + name);
+    return true;
+  } catch {
+    announce("No se pudo compartir la imagen en este dispositivo.");
+    return false;
+  }
+}
+
+
+/* ---------- UI v6: editor en el hangar, récords, compartir ---------- */
+function renderParts() {
+  const panel = $("partsPanel"); if (!panel) return;
+  const ship = currentSkin(), eq = partsOf(ship.id), m = partsMods(ship.id);
+  panel.innerHTML = "";
+  const summary = document.createElement("p");
+  summary.className = "partsSummary";
+  const pct = v => (v >= 1 ? "+" : "") + Math.round((v - 1) * 100) + "%";
+  summary.innerHTML = `🧩 <b>${ship.name}</b> · Velocidad ${pct(m.spd)} · Casco ${pct(m.hull)} · ` +
+    `Daño ${pct(m.dmg)} · Cadencia ${pct(m.rate)}` +
+    (m.crit ? ` · Crítico +${Math.round(m.crit * 100)}%` : "") +
+    (m.armor ? ` · Blindaje +${Math.round(m.armor * 100)}%` : "") +
+    (m.shield ? ` · Escudo +${m.shield}` : "") +
+    `<br><small>La pieza se compra una vez y vale para toda la flota; la elección se guarda por nave.</small>`;
+  panel.appendChild(summary);
+  for (const cat of PART_CATS) {
+    const row = document.createElement("div"); row.className = "partsRow";
+    const label = document.createElement("span"); label.className = "clabel";
+    label.textContent = cat.ico + " " + cat.name;
+    row.appendChild(label);
+    const opts = document.createElement("div"); opts.className = "partsOpts";
+    for (const part of PARTS[cat.id]) {
+      const owned = partOwned(cat.id, part.id);
+      const equipped = eq[cat.id] === part.id;
+      const b = document.createElement("button");
+      b.className = "partBtn" + (equipped ? " equipped" : "") + (!owned ? " locked" : "")
+        + (!owned && meta.credits >= part.cost ? " afford" : "");
+      b.dataset.cat = cat.id; b.dataset.part = part.id;
+      b.setAttribute("aria-pressed", String(equipped));
+      b.innerHTML = `<b>${equipped ? "✓ " : ""}${part.name}</b><span>${part.desc}</span>` +
+        `<span class="partCost">${equipped ? "EQUIPADA" : owned ? "Equipar" : "◈ " + part.cost.toLocaleString("es")}</span>`;
+      b.setAttribute("aria-label", `${cat.name}: ${part.name}. ${part.desc}. ` +
+        (equipped ? "Equipada" : owned ? "Toca para equipar" : "Cuesta " + part.cost + " créditos"));
+      b.addEventListener("click", () => { ensureAudio(); equipPart(cat.id, part.id); });
+      opts.appendChild(b);
+    }
+    row.appendChild(opts);
+    panel.appendChild(row);
+  }
+  const actions = document.createElement("div"); actions.className = "partsActions";
+  const rnd = document.createElement("button");
+  rnd.className = "ghostBtn"; rnd.textContent = "🎲 Piezas al azar";
+  rnd.addEventListener("click", () => { ensureAudio(); sfx.click(); randomParts(); });
+  const rst = document.createElement("button");
+  rst.className = "ghostBtn"; rst.textContent = "↺ De serie";
+  rst.addEventListener("click", () => { ensureAudio(); sfx.click(); resetParts(); });
+  actions.append(rnd, rst);
+  panel.appendChild(actions);
+}
+const _renderHangar6 = renderHangar;
+renderHangar = function () {
+  _renderHangar6();
+  renderParts(); renderRecords();
+  const ship = currentSkin(), m = partsMods(ship.id);
+  const stats = $("previewStats");
+  if (stats) {
+    const p = document.createElement("p");
+    p.className = "partsSummary";
+    p.textContent = "🧩 Piezas: " + PART_CATS
+      .map(cat => partById(cat.id, partsOf(ship.id)[cat.id]).name).join(" · ") +
+      ` (daño ${m.dmg >= 1 ? "+" : ""}${Math.round((m.dmg - 1) * 100)}%, casco ${m.hull >= 1 ? "+" : ""}${Math.round((m.hull - 1) * 100)}%)`;
+    stats.appendChild(p);
+  }
+  drawPreview(bgTime);
+};
+const _renderCampaign6 = renderCampaign;
+renderCampaign = function () {
+  _renderCampaign6();
+  document.querySelectorAll(".sectorNode").forEach((node, i) => {
+    const f = FACTIONS[clamp(Math.ceil((i + 1) / 3) - 1, 0, 5)];
+    const small = node.querySelector("small");
+    if (small && !small.textContent.includes(f.name))
+      small.innerHTML += `<br>${f.ico} ${f.name} · ${f.desc}`;
+    node.style.boxShadow = `inset 0 -3px 0 ${f.color}`;
+  });
+};
+/* Mini-historia: cinemática de facción al entrar en su territorio */
+const _startSector6 = startSector;
+startSector = function (n) {
+  n = clamp(Math.floor(n) || 1, 1, 18);
+  if (n > meta.campaign.unlocked) return false;
+  if ([1, 4, 7, 10].includes(n)) {
+    const f = FACTIONS[clamp(Math.ceil(n / 3) - 1, 0, 5)];
+    showCinematic(`${f.ico} ${f.name} · SECTOR ${n} · ${sectorCfg(n).name}`,
+      f.story.concat([`⚔️ ${f.desc}`]), () => _startSector6(n));
+    return true;
+  }
+  return _startSector6(n);
+};
+const _startGame6 = startGame;
+startGame = function (modeOverride) {
+  _startGame6(modeOverride);
+  if (state === "playing") {
+    const f = factionForRun();
+    if (v6) v6.lastFaction = f.id;
+    setTimeout(() => {
+      if (state === "playing")
+        showBanner(`${f.ico} ${f.name}<small>${f.desc.toUpperCase()} · BUSCA ESTACIONES, ASTEROIDES Y PORTALES</small>`, 2.6);
+    }, 3400);
+  }
+};
+/* Progreso: código NEON6 (acepta también NEON5) */
+const _exportProgress6 = exportProgress;
+exportProgress = function () {
+  return _exportProgress6().replace(/^NEON5\./, "NEON6.");
+};
+const _importProgress6 = importProgress;
+importProgress = function (code) {
+  const raw = String(code || "").trim();
+  const ok = _importProgress6(raw.replace(/^NEON6\./, "NEON5."));
+  if (ok) {
+    if (!meta.v6) meta.v6 = { portalUses: 0, asteroidsBroken: 0, partsBought: 0, factionKills: 0 };
+    if (!meta.parts) meta.parts = {};
+    if (!Array.isArray(meta.partsOwned)) meta.partsOwned = [];
+    if (!meta.records) meta.records = {};
+    saveMeta(); applyLoadout(); renderSkinPicker();
+  }
+  return ok;
+};
+function initV6Ui() {
+  const custom = $("customPanel");
+  if (custom && !$("partsPanel")) {
+    const title = document.createElement("p");
+    title.className = "upTitle";
+    title.textContent = "🧩 EDITOR DE NAVE · PIEZAS QUE CAMBIAN SILUETA Y ESTADÍSTICAS";
+    const panel = document.createElement("div");
+    panel.id = "partsPanel";
+    panel.setAttribute("aria-label", "Editor de piezas de tu nave");
+    custom.after(panel); panel.before(title);
+  }
+  const missions = $("missionGrid");
+  if (missions && !$("recordsPanel")) {
+    const title = document.createElement("p");
+    title.className = "upTitle";
+    title.textContent = "🏆 RÉCORDS LOCALES POR MODO · COMPARTE TU MARCA COMO IMAGEN";
+    const panel = document.createElement("div");
+    panel.id = "recordsPanel"; panel.className = "recordsGrid";
+    panel.setAttribute("aria-label", "Récords locales por modo");
+    missions.after(panel); panel.before(title);
+  }
+  const overActions = document.querySelector("#overScr .menuActions");
+  if (overActions && !$("shareRecordBtn")) {
+    const b = document.createElement("button");
+    b.className = "hangarBtn"; b.id = "shareRecordBtn";
+    b.textContent = "📸 COMPARTIR RÉCORD";
+    b.addEventListener("click", () => shareRecordImage(run.mode));
+    overActions.appendChild(b);
+  }
+  const how = document.querySelector("#menuScr .how");
+  if (how && !$("howV6")) {
+    const d = document.createElement("div"); d.id = "howV6";
+    d.innerHTML = "<b>🧩 Editor + facciones</b><span>En el hangar cambia alas, cabina, motores y cañones (silueta y stats, guardado por nave). Cada sector manda una facción con su color y su truco; la arena tiene estaciones que reparan, asteroides grandes como cobertura y portales.</span>";
+    how.appendChild(d);
+  }
+  renderParts(); renderRecords();
+}
+initV6Ui();
+applyLoadout();
+
+
 /* API mínima de verificación (consola / pruebas automáticas). */
 window.__NEON__ = {
   get state() { return state; },
@@ -5934,7 +7824,7 @@ window.__NEON__ = {
   get meta() { return meta; }, get credits() { return meta.credits; },
   earnCredits, selectShip, buyUpgrade, openHangar, renderHangar, applyLoadout,
   shipById: skinById, baseUpgrades: BASE_UPGRADES, shipUpgrades: SHIP_UPGRADES,
-  baseLvl, shipLvl, upCost, skinUnlocked, version: "4.0",
+  baseLvl, shipLvl, upCost, skinUnlocked, version: "6.0",
   get missiles() { return missiles; }, get mines() { return minesArr; },
   get debris() { return debris; }, get bolts() { return bolts; },
   fireMissile, chainLightning, updateWeapons, dailyMissions,
@@ -5949,6 +7839,13 @@ window.__NEON__ = {
   get v4() { return v4state; }, updateV4, triggerEventV4, openMerchant, closeMerchant, buyOffer,
   cycleHudSize, cycleColorblind, applyAccessibility, cbColor,
   startTutorial, endTutorial, get tutorial() { return tutState; },
+  get v5() { return v5; }, toggleCoop, spawnP2, trySupernova, fireRailgun,
+  railUnlocked, swarmUnlocked, saveRunInProgress, savedRun, continueSavedRun, clearSavedRun,
+  exportProgress, importProgress, showCinematic, story5: STORY5, outro5: OUTRO5,
+  get v6() { return v6; }, parts: PARTS, partCats: PART_CATS, partsOf, partsMods,
+  equipPart, resetParts, randomParts, partOwned, factions: FACTIONS, factionForRun,
+  obstacles, breakRock, recordFor, renderRecords, renderParts, makeRecordImage,
+  shareRecordImage, medalsEarned, medalFor,
 };
 </script>
 </body>
