@@ -707,6 +707,23 @@
 
 
 
+
+  /* ===== v12.0: astillero, dique seco y grúa pórtico ===== */
+  .astilleroGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:11px;margin:4px 0 12px}
+  .astilleroCard{display:flex;flex-direction:column;gap:7px;padding:13px 14px;
+    border-radius:16px 21px 15px 20px;color:#fff3e2;
+    background:linear-gradient(160deg,rgba(66,40,18,.92),rgba(30,19,10,.95));
+    border:1px solid rgba(255,176,61,.42)}
+  .astilleroCard p{margin:0;line-height:1.55}
+  .astilleroCard small{color:#f3ddba;line-height:1.5}
+  .astilleroCard .miniBtn{margin-top:auto}
+  .astilleroCard .miniBtn:disabled{opacity:.55}
+  .astilleroPips{color:#ffb03d;letter-spacing:2px;font-size:12px}
+  @media (orientation:portrait){
+    .astilleroGrid{grid-template-columns:1fr}
+  }
+
   /* ===== v11.0: feria del muelle y mercado nocturno ===== */
   .feriaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
     gap:11px;margin:4px 0 12px}
@@ -1204,7 +1221,7 @@
   <h1>NEÓN SUPERVIVIENTE</h1>
   <div id="loadBar"><i></i></div>
   <p id="loadTip">Cargando la arena…</p>
-  <small>v11.0 · LA FERIA DEL MUELLE · NOCHE DE FERIA · TOCA PARA ENTRAR</small>
+  <small>v12.0 · EL ASTILLERO DE LA PEREGRINA · DÍA DE BOTADURA · TOCA PARA ENTRAR</small>
 </div>
 
 <script>
@@ -7879,7 +7896,7 @@ function makeRecordImage(mode) {
     c.fillStyle = "#8fb8d8"; c.font = "700 24px system-ui"; c.fillText(label, x, y + 28);
   });
   c.fillStyle = "#7d94b8"; c.font = "600 27px system-ui";
-  c.fillText(`Piloto ${pilotInfo().rank} · v11.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
+  c.fillText(`Piloto ${pilotInfo().rank} · v12.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
   return cv;
 }
 async function shareRecordImage(mode) {
@@ -14553,6 +14570,1027 @@ importProgress = function (code) {
 };
 initV11Ui();
 
+/* ================================================================
+   v12.0 — El astillero de la Peregrina.
+   La feria trajo gente, la gente trajo encargos y los encargos
+   trajeron a Bruno, calafate de los de antes, que miró el casco
+   de la Peregrina, dio dos golpes con los nudillos y dijo: «Esto
+   ya no es un carguero. Es un pueblo. Y un pueblo necesita su
+   astillero». Dique seco en la bodega cuatro, grúa pórtico que
+   canta al girar y una fragua pequeña que nunca se apaga del
+   todo. Capítulos 29-32; dos enemigos nuevos (el remachador, que
+   te cose a remaches en ráfaga, y el desguazador, cuya garra
+   magnética te tira hacia su chatarra); dos armas nuevas
+   (soplete de astillero y drones remachadores); y la botadura:
+   botellas de cava flotando y planchas de casco cayendo donde
+   Bruno marca con tiza. Todo aditivo sobre la v11: las 29 naves
+   ni se tocan, solo se les suelda una placa con su costura.
+   ================================================================ */
+function ensureV12() {
+  if (!meta.v12 || typeof meta.v12 !== "object") meta.v12 = {};
+  const m = meta.v12;
+  for (const k of ["dique", "grua", "fragua"])
+    m[k] = clamp(Math.floor(+m[k] || 0), 0, 5);
+  for (const k of ["botaduras", "remachadores", "desguazadores", "botellas",
+                   "remaches", "tirones", "planchas", "soldaduras"])
+    m[k] = Math.max(0, Math.floor(+m[k] || 0));
+  return m;
+}
+ensureV12();
+
+/* ---------- El astillero: tres mejoras con lo que produces ----------
+   Dique seco: casco repasado placa a placa (+3% daño).
+   Grúa pórtico: todo lo que entra y sale pasa por Bruno (+4% créditos).
+   Fragua de a bordo: nunca fría, siempre reparando (regeneración e imán). */
+const ASTILLERO12 = [
+  { id: "dique", ico: "🏗️", name: "Dique seco de la bodega cuatro", who: "Bruno golpea el casco y escucha como quien escucha un pecho",
+    desc: "Andamios, focos de trabajo y el casco de tu nave repasado placa a placa. Lo que sale del dique pega más fuerte, porque sale bien hecho.",
+    fx: lvl => `⚔ daño +${lvl * 3}%`,
+    base: { creditos: 340, mineral: 70, energia: 40 } },
+  { id: "grua", ico: "🪝", name: "Grúa pórtico «La Cantora»", who: "chirría en si bemol; Bruno jura que es a propósito",
+    desc: "La grúa mueve contenedores, encargos y favores por todo el muelle. Cada crédito que ganas pasa por sus ganchos y deja un poco más.",
+    fx: lvl => `◈ créditos ganados +${lvl * 4}%`,
+    base: { creditos: 330, mineral: 55, energia: 55 } },
+  { id: "fragua", ico: "🔥", name: "Fragua de a bordo", who: "huele a carbón, a café y a domingo en casa de la abuela",
+    desc: "Una fragua pequeña que nunca se apaga del todo. Repara tu casco sobre la marcha y su imán recoge lo que dejas atrás.",
+    fx: lvl => `✚ regeneración +${(lvl * .35).toFixed(2)}/s · imán +${lvl * 6}%`,
+    base: { creditos: 300, mineral: 45, energia: 65 } },
+];
+function astilleroCost12(id) {
+  const f = ASTILLERO12.find(x => x.id === id);
+  ensureV12();
+  if (!f || meta.v12[id] >= 5) return null;
+  const mul = Math.pow(1.62, meta.v12[id]);
+  return { creditos: Math.round(f.base.creditos * mul / 5) * 5,
+           mineral: Math.round(f.base.mineral * mul),
+           energia: Math.round(f.base.energia * mul) };
+}
+function astilleroBlock12(id) {
+  const c = astilleroCost12(id);
+  if (!c) return "Nivel máximo";
+  if (meta.credits < c.creditos) return "Faltan créditos";
+  if (meta.v7.resources.mineral < c.mineral) return "Falta mineral";
+  if (meta.v7.resources.energia < c.energia) return "Falta energía";
+  return "";
+}
+function buyAstillero12(id) {
+  const block = astilleroBlock12(id);
+  if (block) { announce(block); return false; }
+  const c = astilleroCost12(id), f = ASTILLERO12.find(x => x.id === id);
+  meta.credits -= c.creditos;
+  meta.v7.resources.mineral -= c.mineral;
+  meta.v7.resources.energia -= c.energia;
+  meta.v12[id]++;
+  saveMeta(); updateCreditLabels(); applyLoadout();
+  sfx.buy(); haptic([30, 40, 60]);
+  announce(`${f.name} a nivel ${meta.v12[id]}. ${f.fx(meta.v12[id])}.`);
+  if (id === "dique" && meta.v12.dique === 1)
+    addMorale8(3, "Se abrió el dique seco. Bruno colgó su martillo en la puerta, como quien cuelga un cartel de «abierto».");
+  if (id === "fragua" && meta.v12.fragua === 1)
+    addMorale8(3, "La fragua ardió por primera vez y media tripulación apareció «a mirar», con tazas en la mano.");
+  checkChapters7(true);
+  renderBase7();
+  return true;
+}
+/* La Cantora cobra su parte en cada crédito que entra */
+const _earn12 = earnCredits;
+earnCredits = function (n, x, y, label) {
+  ensureV12();
+  if (n > 0 && meta.v12.grua > 0)
+    n = Math.round(n * (1 + .04 * meta.v12.grua));
+  return _earn12(n, x, y, label);
+};
+const _applyLoadout12 = applyLoadout;
+applyLoadout = function () {
+  const ship = _applyLoadout12();
+  ensureV12();
+  /* damage no se reinicia siempre en applyLoadout: se deshace el factor anterior */
+  const prev = player._dique12 || 1;
+  const next = 1 + .03 * meta.v12.dique;
+  player.damage = player.damage / prev * next;
+  player._dique12 = next;
+  player.regen = (player.regen || 0) + .35 * meta.v12.fragua;
+  player.magnet = (player.magnet || 90) * (1 + .06 * meta.v12.fragua);
+  return ship;
+};
+
+/* ---------- Bruno, el calafate que se quedó ---------- */
+if (!CREW8.some(c => c.id === "bruno")) CREW8.push({
+  id: "bruno", name: "Bruno", role: "calafate y jefe del astillero", color: "#ffb03d", room: "astillero",
+  mission: "«Este casco tiene más remiendos que mi chaqueta. Abre el dique seco (nivel 1) y te enseño a escuchar una nave.»",
+  goal: () => [meta.v12 ? meta.v12.dique : 0, 1],
+  reward: { creditos: 360, mineral: 60, morale: 7 },
+  lines: ["Una nave no se rompe de golpe. Se rompe de no mirarla. Aquí se mira todo, todos los días.",
+          "La grúa canta en si bemol. Si un día canta en do, salid corriendo.",
+          "Soldar es coser con fuego. Mi madre cosía; yo heredé la paciencia y cambié la aguja."],
+});
+
+/* ---------- El astillero: la sala nueva de la Peregrina ---------- */
+if (!ROOMS8.some(r => r.id === "astillero")) ROOMS8.push({
+  id: "astillero", name: "Astillero", who: "bruno", color: "#ffb03d",
+  desc: "Andamios en la bodega cuatro, la grúa pórtico cruzando sobre un casco a medio nacer y la fragua respirando en un rincón. Huele a metal caliente, a café y a trabajo bien hecho.",
+});
+
+/* ---------- Diario, capítulos 29-32 ---------- */
+const CHAPTERS12 = [
+  { id: "c29", title: "Dos golpes con los nudillos", need: "Abre el dique seco (nivel 1)",
+    test: () => meta.v12 && meta.v12.dique >= 1,
+    text: "Bruno llegó a reparar una compuerta y se quedó a construir un astillero. Dio dos golpes al casco de la Peregrina, escuchó con la oreja pegada y sentenció: «Esto ya no es un carguero, es un pueblo. Y un pueblo necesita su astillero». Nadie discutió. Tenía razón y además traía herramientas." },
+  { id: "c30", title: "La botadura", need: "Sobrevive a 1 botadura",
+    test: () => meta.v12 && meta.v12.botaduras >= 1,
+    text: "Botamos el primer casco salido de nuestro dique entre botellas de cava flotando y planchas cayendo donde Bruno marcaba con tiza. Candela lloró, Roque brindó con especias y Luna pintó una estrellita en la proa nueva. La Peregrina ya no solo lleva cosas: ahora también las hace nacer." },
+  { id: "c31", title: "Remaches y garras", need: "Derriba 6 remachadores y 6 desguazadores",
+    test: () => meta.v12 && meta.v12.remachadores >= 6 && meta.v12.desguazadores >= 6,
+    text: "Nos han salido imitadores del astillero: el remachador te cose a remaches en ráfaga y el desguazador te tira con su garra magnética hacia su montaña de chatarra, a ver si cuelas como pieza. Bruno está ofendido. Dice que un astillero de verdad construye; el suyo, como mucho, desmonta." },
+  { id: "c32", title: "El pueblo que construye", need: "12 niveles entre dique, grúa y fragua, y moral al 98",
+    test: () => meta.v12 && meta.v12.dique + meta.v12.grua + meta.v12.fragua >= 12 && meta.v8.morale >= 98,
+    text: "Desde lejos, la Peregrina se ve como un pueblo que trabaja: el faro barriendo, la noria girando y la grúa cruzando despacio sobre el dique, cantando en si bemol. Bruno lo miró con las manos en los bolsillos y dijo lo que todos pensábamos: «Ya no estamos de paso. Estamos en casa, y la casa crece»." },
+];
+for (const ch of CHAPTERS12)
+  if (!FREIGHTER_CHAPTERS7.some(x => x.id === ch.id)) FREIGHTER_CHAPTERS7.push(ch);
+
+/* ---------- Enemigos nuevos: remachador y desguazador ---------- */
+ENEMY_TYPES.remachador = { hp: 130, speed: 66, dmg: 14, xp: 7, r: 24, score: 140, color: "#ff8a5c" };
+ENEMY_TYPES.desguazador = { hp: 190, speed: 52, dmg: 18, xp: 8, r: 29, score: 160, color: "#b8c4d4" };
+const _killEnemy12 = killEnemy;
+killEnemy = function (e) {
+  const wasAlive = e && !e.dead && e.hp <= 0;
+  _killEnemy12(e);
+  if (wasAlive && (e.type === "remachador" || e.type === "desguazador")) {
+    ensureV12();
+    if (e.type === "remachador") {
+      meta.v12.remachadores++;
+      const r = Math.round(rand(5, 10));
+      gainResource7("mineral", r, e.x, e.y - 30);
+    } else {
+      meta.v12.desguazadores++;
+      /* El desguazador llevaba media bodega encima. Ahora es tuya. */
+      earnCredits(44 + run.wave * 4, e.x, e.y - 30, "chatarra buena");
+    }
+    saveMeta(); checkChapters7(true);
+  }
+};
+
+/* ---------- Armas nuevas en la ruleta de nivel ---------- */
+if (!UPGRADES.some(u => u.id === "soplete12")) UPGRADES.push(
+  { id: "soplete12", ico: "🔥", name: "Soplete de astillero",
+    desc: "El soplete de Bruno, a lo grande: un cono de fuego que funde lo que tengas delante (máx. 3).",
+    rare: true, max: p => (p.soplete12 || 0) >= 3,
+    apply: p => p.soplete12 = (p.soplete12 || 0) + 1 },
+  { id: "drones12", ico: "🛠️", name: "Drones remachadores",
+    desc: "Drones de astillero orbitan tu nave y remachan a distancia al enemigo más cercano (máx. 3).",
+    rare: true, max: p => (p.drones12 || 0) >= 3,
+    apply: p => p.drones12 = (p.drones12 || 0) + 1 },
+);
+
+/* ---------- Botellas de cava: brindis que vale créditos y casco ---------- */
+const _collectPickup12 = collectPickup;
+collectPickup = function (p) {
+  if (p.kind !== "botella12") return _collectPickup12(p);
+  ensureV12(); meta.v12.botellas++;
+  const n = Math.round(rand(26, 52) + run.wave * 3);
+  earnCredits(n, p.x, p.y - 20, "botella de botadura");
+  if (player.hp < player.maxHp) {
+    player.hp = Math.min(player.maxHp, player.hp + 6);
+    floater(player.x, player.y - 46, "🍾 ¡salud! +6", "#ffe9ad", false);
+  }
+  burst(p.x, p.y, "#ffe9ad", 14, 230, .55, 2.8);
+  tone(1174, .14, "triangle", .07, 1760);
+  saveMeta(); checkChapters7(true);
+};
+
+/* ---------- Estado de partida v12 ---------- */
+var v12run = null;
+function resetV12Run() {
+  v12run = { spawnTimer: 14, remaches: [], zaps: [], droneAngle: 0,
+             droneTimer: .6, sopleteTick: 0,
+             botadura: null, botaduraTimer: rand(90, 125),
+             botellaTimer: 0, planchaTimer: 0, planchas: [] };
+  return v12run;
+}
+resetV12Run();
+const _resetRun12 = resetRun;
+resetRun = function () { _resetRun12(); resetV12Run(); };
+
+/* ---------- La botadura: cava flotando y planchas con tiza ---------- */
+function triggerBotadura12() {
+  if (state !== "playing" || !v12run || v12run.botadura) return false;
+  if (v8run && v8run.defense && !v8run.defense.ended) return false;
+  if (v9run && v9run.storm) return false;
+  if (v10run && v10run.drift) return false;
+  if (v11run && v11run.feria) return false;
+  v12run.botadura = { t: 26 };
+  v12run.botellaTimer = .5; v12run.planchaTimer = 2.4;
+  showBanner("¡BOTADURA!<small>BRUNO MARCA CON TIZA · RECOGE LAS BOTELLAS</small>", 3);
+  announce("Botadura: caen botellas de cava que valen créditos y reparan, y las planchas de casco caen donde Bruno marca con tiza. No te quedes bajo la tiza.");
+  sfx.event(); haptic([40, 30, 40, 30, 60]);
+  return true;
+}
+function updateBotadura12(dt) {
+  const bo = v12run.botadura;
+  if (!bo) {
+    if (run.wave >= 6 && !(boss && !boss.dead) &&
+        !(v8run && v8run.defense && !v8run.defense.ended) &&
+        !(v9run && v9run.storm) && !(v10run && v10run.drift) &&
+        !(v11run && v11run.feria)) {
+      v12run.botaduraTimer -= dt;
+      if (v12run.botaduraTimer <= 0) { v12run.botaduraTimer = rand(110, 155); triggerBotadura12(); }
+    }
+    return;
+  }
+  bo.t -= dt;
+  /* Chispas de soldadura y papelillos alrededor, según calidad */
+  if (Math.random() < dt * 18 * qualityFx()) {
+    const cols = ["#ffb03d", "#ffe9ad", "#ff8a5c", "#7ddcff", "#fdf3da"];
+    particles.push({ x: player.x + rand(-480, 480), y: player.y + rand(-380, 380),
+      vx: rand(-30, 30), vy: rand(30, 80), life: rand(.6, 1.2), maxLife: 1.2,
+      color: cols[Math.floor(Math.random() * cols.length)],
+      size: rand(1.5, 2.6), shard: true, rot: rand(0, TAU), vr: rand(-4, 4) });
+  }
+  v12run.botellaTimer -= dt;
+  const botellasAlive = pickups.filter(p => p.kind === "botella12").length;
+  if (v12run.botellaTimer <= 0 && botellasAlive < 7) {
+    v12run.botellaTimer = rand(1.6, 2.4);
+    pickups.push({ x: clamp(player.x + rand(-420, 420), 50, WORLD - 50),
+                   y: clamp(player.y + rand(-340, 340), 50, WORLD - 50),
+                   kind: "botella12", r: 14, life: 16, wobble: rand(0, TAU) });
+  }
+  /* Planchas de casco: Bruno marca con tiza y la grúa suelta */
+  v12run.planchaTimer -= dt;
+  if (v12run.planchaTimer <= 0) {
+    v12run.planchaTimer = rand(2.4, 3.4);
+    const near = enemies.filter(e => !e.dead && e.type !== "boss" &&
+      dist2(e.x, e.y, player.x, player.y) < 580 * 580);
+    const at = near.length
+      ? near[Math.floor(Math.random() * near.length)]
+      : { x: player.x + rand(-320, 320), y: player.y + rand(-260, 260) };
+    v12run.planchas.push({ x: clamp(at.x, 60, WORLD - 60),
+                           y: clamp(at.y, 60, WORLD - 60),
+                           r: 104, t: .95, rot: rand(-.4, .4) });
+    tone(520, .2, "square", .03, 780);
+  }
+  for (const pl of v12run.planchas) {
+    pl.t -= dt;
+    if (pl.t <= 0 && !pl.caida) {
+      pl.caida = true;
+      burst(pl.x, pl.y, "#ffb03d", 30, 320, .7, 3);
+      burst(pl.x, pl.y, "#ffe9ad", 16, 200, .9, 2.4);
+      rings.push({ x: pl.x, y: pl.y, r: 14, maxR: pl.r, life: .5, maxLife: .5, color: "#ffb03d", width: 5 });
+      tone(196, .35, "sawtooth", .06, 98);
+      haptic(35);
+      explodeAoE(pl.x, pl.y, pl.r, player.damage * 1.35, "#ffb03d");
+      enemies = enemies.filter(e => !e.dead);
+      ensureV12(); meta.v12.planchas++;
+    }
+  }
+  v12run.planchas = v12run.planchas.filter(pl => !pl.caida);
+  if (bo.t <= 0) {
+    v12run.botadura = null;
+    ensureV12(); meta.v12.botaduras++; saveMeta(); checkChapters7(true);
+    earnCredits(150 + run.wave * 13, player.x, player.y - 60, "botadura");
+    addMorale8(2, "Botadura superada. Bruno ya está marcando el siguiente casco con tiza.");
+    showBanner("EL CASCO FLOTA<small>BRUNO ASIENTE, QUE ES SU FORMA DE APLAUDIR</small>", 2.6);
+  }
+}
+
+/* ---------- Comportamiento y armas en combate ---------- */
+function updateV12(dt) {
+  if (!v12run || !player || !run) return;
+  /* Aparición de remachadores y desguazadores según la oleada, con cupo */
+  if (!(v8run && v8run.defense && !v8run.defense.ended) && run.wave >= 6 &&
+      !(boss && !boss.dead) && enemies.length < 48) {
+    v12run.spawnTimer -= dt;
+    if (v12run.spawnTimer <= 0) {
+      v12run.spawnTimer = Math.max(7, 16 - run.wave * .7);
+      const remachadores = enemies.filter(e => e.type === "remachador" && !e.dead).length;
+      const desguazadores = enemies.filter(e => e.type === "desguazador" && !e.dead).length;
+      let kind = null;
+      if (run.wave >= 7 && desguazadores < 2 && Math.random() < .4) kind = "desguazador";
+      else if (remachadores < 4) kind = "remachador";
+      if (kind) {
+        const e = spawnEnemy(kind);
+        if (e) floater(e.x, e.y - e.r - 16,
+          kind === "remachador" ? "🔩 ¡REMACHADOR!" : "🧲 DESGUAZADOR",
+          kind === "remachador" ? "#ffb03d" : "#b8c4d4", true);
+      }
+    }
+  }
+  for (const e of enemies) {
+    if (e.dead) continue;
+    const dx = player.x - e.x, dy = player.y - e.y;
+    const d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    if (e.type === "remachador") {
+      /* Se planta a media distancia y cose en ráfaga de tres */
+      const radial = clamp((d - 340) * 1.6, -e.speed * 1.3, e.speed * 1.3);
+      const strafe = Math.sin(run.time * .9 + e.wobble * 3) * e.speed * .5;
+      e.vx = ux * radial - uy * strafe;
+      e.vy = uy * radial + ux * strafe;
+      e.rivetTimer = (e.rivetTimer === undefined ? rand(1.8, 2.8) : e.rivetTimer) - dt;
+      e.rivetBurst = e.rivetBurst || 0;
+      if (e.rivetBurst > 0) {
+        e.rivetGap = (e.rivetGap || 0) - dt;
+        if (e.rivetGap <= 0 && d < 640) {
+          e.rivetGap = .16; e.rivetBurst--;
+          const spread = rand(-.09, .09);
+          const ca = Math.cos(spread), sa = Math.sin(spread);
+          v12run.remaches.push({ x: e.x + ux * e.r, y: e.y + uy * e.r,
+            vx: (ux * ca - uy * sa) * 430, vy: (ux * sa + uy * ca) * 430,
+            r: 7, life: 2.2, rot: rand(0, TAU) });
+          tone(1568, .08, "square", .025, 1046);
+          ensureV12(); meta.v12.remaches++;
+        }
+      } else if (e.rivetTimer <= 0 && d < 560) {
+        e.rivetTimer = rand(3.4, 4.8);
+        e.rivetBurst = 3; e.rivetGap = 0;
+        floater(e.x, e.y - e.r - 18, "🔩 ¡a coser!", "#ffb03d", false);
+      }
+    }
+    if (e.type === "desguazador") {
+      /* Orbita despacio, como una grúa con hambre de chatarra */
+      const radial = clamp((d - 300) * 1.5, -e.speed * 1.25, e.speed * 1.25);
+      const strafe = e.speed * .55;
+      e.vx = ux * radial - uy * strafe;
+      e.vy = uy * radial + ux * strafe;
+      e.garraState = e.garraState || "idle";
+      e.garraTimer = (e.garraTimer === undefined ? rand(2.6, 3.8) : e.garraTimer) - dt;
+      if (e.garraState === "idle" && e.garraTimer <= 0 && d < 470) {
+        e.garraState = "aim"; e.garraTimer = .9;
+        tone(392, .3, "sine", .04, 587);
+        floater(e.x, e.y - e.r - 18, "🧲 ¡GARRA!", "#b8c4d4", true);
+      } else if (e.garraState === "aim" && e.garraTimer <= 0) {
+        e.garraState = "idle"; e.garraTimer = rand(3.8, 5.2);
+        const R = 330;
+        rings.push({ x: e.x, y: e.y, r: 24, maxR: R, life: .6, maxLife: .6, color: "#b8c4d4", width: 5 });
+        tone(294, .35, "sawtooth", .05, 147);
+        if (d < R) {
+          /* La garra tira de ti hacia su chatarra: pelea contra el tirón */
+          player.vx -= ux * 520; player.vy -= uy * 520;
+          damagePlayer(10 + run.wave * .6, Math.atan2(dy, dx));
+          floater(player.x, player.y - 44, "🧲 ¡te tira la garra!", "#b8c4d4", true);
+          ensureV12(); meta.v12.tirones++; saveMeta();
+        } else {
+          floater(e.x, e.y - e.r - 18, "garra vacía 😤", "#dfe8f2", false);
+        }
+      }
+    }
+  }
+  /* Remaches en vuelo: rápidos, rectos y con mala leche */
+  for (const r of v12run.remaches) {
+    r.life -= dt;
+    r.x += r.vx * dt; r.y += r.vy * dt; r.rot += dt * 14;
+    const dx = player.x - r.x, dy = player.y - r.y;
+    if (dx * dx + dy * dy < (r.r + player.r) * (r.r + player.r)) {
+      r.life = 0;
+      burst(r.x, r.y, "#ffb03d", 10, 220, .4, 2.4);
+      tone(880, .12, "square", .04, 440);
+      damagePlayer(11 + run.wave * .55, Math.atan2(r.vy, r.vx));
+    }
+  }
+  v12run.remaches = v12run.remaches.filter(r => r.life > 0 &&
+    r.x > 10 && r.x < WORLD - 10 && r.y > 10 && r.y < WORLD - 10);
+  /* Soplete de astillero: cono de fuego delante de la nave */
+  if (player.soplete12 > 0) {
+    v12run.sopleteTick -= dt;
+    if (v12run.sopleteTick <= 0) {
+      v12run.sopleteTick = .22;
+      const range = 210 + player.soplete12 * 45;
+      const half = .5 + player.soplete12 * .07;
+      const face = player.angle || 0;
+      let hits = 0;
+      for (const e of enemies.slice()) {
+        if (e.dead) continue;
+        const dx = e.x - player.x, dy = e.y - player.y;
+        const d = Math.hypot(dx, dy);
+        if (d > range + e.r) continue;
+        let da = Math.atan2(dy, dx) - face;
+        while (da > Math.PI) da -= TAU;
+        while (da < -Math.PI) da += TAU;
+        if (Math.abs(da) < half) {
+          hits++;
+          burst(e.x, e.y, "#ff8a5c", 3, 170, .35, 2.4);
+          damageEnemy(e, player.damage * (.5 + player.soplete12 * .3),
+            Math.atan2(dy, dx), 60);
+        }
+      }
+      if (hits) {
+        ensureV12(); meta.v12.soldaduras += hits;
+        if (meta.v12.soldaduras % 15 < hits) saveMeta();
+        enemies = enemies.filter(e => !e.dead);
+      }
+    }
+  }
+  /* Drones remachadores: orbitan y remachan al más cercano */
+  v12run.zaps = v12run.zaps.filter(z => (z.t -= dt) > 0);
+  if (player.drones12 > 0) {
+    v12run.droneAngle += dt * 1.9;
+    v12run.droneTimer -= dt;
+    if (v12run.droneTimer <= 0) {
+      v12run.droneTimer = Math.max(.45, .95 - player.drones12 * .16);
+      const count = 1 + player.drones12;
+      let hits = 0;
+      for (let i = 0; i < count; i++) {
+        const a = v12run.droneAngle + i / count * TAU;
+        const dx0 = player.x + Math.cos(a) * 86, dy0 = player.y + Math.sin(a) * 86;
+        let best = null, bestD = 380 * 380;
+        for (const e of enemies) {
+          if (e.dead) continue;
+          const dd = dist2(e.x, e.y, dx0, dy0);
+          if (dd < bestD) { bestD = dd; best = e; }
+        }
+        if (!best) continue;
+        hits++;
+        v12run.zaps.push({ x1: dx0, y1: dy0, x2: best.x, y2: best.y, t: .16 });
+        burst(best.x, best.y, "#ffb03d", 4, 160, .3, 2.2);
+        damageEnemy(best, player.damage * (.45 + player.drones12 * .22),
+          Math.atan2(best.y - dy0, best.x - dx0), 70);
+      }
+      if (hits) {
+        tone(1760, .1, "triangle", .03, 1318);
+        enemies = enemies.filter(e => !e.dead);
+      }
+    }
+  }
+  updateBotadura12(dt);
+}
+const _update12 = update;
+update = function (dt) {
+  _update12(dt);
+  if (state === "playing" && v12run && run && !run.ended) updateV12(dt);
+};
+
+/* ---------- Dibujo v12 ---------- */
+function drawEnemy12(e) {
+  const born = clamp(e.spawnAge / .35, 0, 1);
+  const alpha = born < 1 ? .35 + born * .65 : 1;
+  const face = Math.atan2(player.y - e.y, player.x - e.x);
+  const flash = e.flash > 0;
+  ctx.save(); ctx.translate(e.x + 8, e.y + 11); ctx.rotate(face);
+  ctx.globalAlpha = .32 * alpha; ctx.fillStyle = "#000";
+  ctx.beginPath(); ctx.ellipse(0, 0, e.r * 1.25, e.r * .8, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+  /* Anillo de la garra: se llena mientras apunta, sal de ahí */
+  if (e.type === "desguazador" && e.garraState === "aim") {
+    const k = 1 - clamp(e.garraTimer / .9, 0, 1);
+    ctx.save();
+    ctx.strokeStyle = "rgba(184,196,212,.9)"; ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]); ctx.lineDashOffset = -bgTime * 90;
+    ctx.beginPath(); ctx.arc(e.x, e.y, 330, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = `rgba(150,170,200,${.04 + k * .1})`;
+    ctx.beginPath(); ctx.arc(e.x, e.y, 330 * k, 0, TAU); ctx.fill();
+    /* Líneas de campo magnético hacia ti */
+    ctx.strokeStyle = `rgba(184,196,212,${.25 + k * .4})`; ctx.lineWidth = 2;
+    for (let i = -1; i <= 1; i++) {
+      ctx.beginPath(); ctx.moveTo(e.x, e.y);
+      ctx.quadraticCurveTo((e.x + player.x) / 2 - (player.y - e.y) * .12 * i,
+        (e.y + player.y) / 2 + (player.x - e.x) * .12 * i, player.x, player.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(face); ctx.globalAlpha = alpha;
+  const flame = 15 + Math.sin(run.time * 26 + e.wobble * 4) * 4;
+  const fg = ctx.createLinearGradient(-e.r * .7, 0, -e.r * .7 - flame, 0);
+  fg.addColorStop(0, "rgba(255,255,255,.95)");
+  fg.addColorStop(.35, e.color); fg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = fg;
+  ctx.beginPath();
+  ctx.moveTo(-e.r * .72, e.r * .2); ctx.lineTo(-e.r * .72 - flame, 0);
+  ctx.lineTo(-e.r * .72, -e.r * .2); ctx.closePath(); ctx.fill();
+  if (e.type === "desguazador") {
+    /* Montaña de chatarra a la espalda: placas, tubos y una antena torcida */
+    const junk = [["#5a6675", -.95, -.55, .5, .34, .4], ["#7a8798", -1.1, .1, .55, .4, -.3],
+                  ["#46505e", -.9, .6, .46, .3, .7], ["#93a5ba", -1.25, -.2, .4, .28, .15]];
+    for (const [col, jx, jy, jw, jh, jr] of junk) {
+      ctx.save(); ctx.translate(jx * e.r, jy * e.r); ctx.rotate(jr);
+      ctx.fillStyle = col;
+      ctx.fillRect(-jw * e.r / 2, -jh * e.r / 2, jw * e.r, jh * e.r);
+      ctx.strokeStyle = "rgba(8,10,16,.6)"; ctx.lineWidth = 1.6;
+      ctx.strokeRect(-jw * e.r / 2, -jh * e.r / 2, jw * e.r, jh * e.r);
+      ctx.restore();
+    }
+    ctx.strokeStyle = "#b8c4d4"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(-e.r * .5, -e.r * .5);
+    ctx.lineTo(-e.r * 1.15, -e.r * 1.05); ctx.stroke();
+    ctx.fillStyle = Math.sin(run.time * 6 + e.wobble) > 0 ? "#ff5c5c" : "#7a2020";
+    ctx.beginPath(); ctx.arc(-e.r * 1.15, -e.r * 1.05, 3.4, 0, TAU); ctx.fill();
+  }
+  const hull = ctx.createLinearGradient(-e.r, -e.r, e.r * 1.4, e.r);
+  hull.addColorStop(0, "#14171d"); hull.addColorStop(.4, "#4a5566");
+  hull.addColorStop(.62, e.color); hull.addColorStop(.85, "#e8dcc3");
+  hull.addColorStop(1, "#fffaf0");
+  ctx.fillStyle = flash ? "#fff" : hull;
+  ctx.strokeStyle = e.color; ctx.lineWidth = 3; ctx.lineJoin = "round";
+  ctx.beginPath();
+  const P = e.type === "remachador"
+    ? [[1.3, 0], [.7, -.62], [-.2, -.85], [-.95, -.5], [-.75, 0],
+       [-.95, .5], [-.2, .85], [.7, .62]]
+    : [[1.0, 0], [.95, -.6], [.35, -.95], [-.65, -.95], [-1.05, -.35], [-.9, 0],
+       [-1.05, .35], [-.65, .95], [.35, .95], [.95, .6]];
+  P.forEach(([x, y], i) => i ? ctx.lineTo(x * e.r, y * e.r) : ctx.moveTo(x * e.r, y * e.r));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  const shade = ctx.createLinearGradient(0, -e.r, 0, e.r);
+  shade.addColorStop(0, "rgba(255,255,255,.4)"); shade.addColorStop(.45, "rgba(255,255,255,.03)");
+  shade.addColorStop(1, "rgba(0,0,0,.5)");
+  ctx.fillStyle = shade; ctx.fill();
+  ctx.strokeStyle = "rgba(8,10,16,.55)"; ctx.lineWidth = Math.max(.8, e.r * .045);
+  ctx.beginPath();
+  for (const px of [-.45, -.08, .3]) {
+    ctx.moveTo(e.r * px, -e.r * .8); ctx.lineTo(e.r * px + e.r * .1, e.r * .8);
+  }
+  ctx.stroke();
+  if (e.type === "remachador") {
+    /* La pistola de remaches: tambor girando y bocacha caliente */
+    ctx.save(); ctx.translate(e.r * .35, 0); ctx.rotate(run.time * 3.2 + e.wobble);
+    ctx.fillStyle = "#2c333e";
+    ctx.beginPath(); ctx.arc(0, 0, e.r * .34, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#ffb03d";
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * TAU;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * e.r * .2, Math.sin(a) * e.r * .2, e.r * .07, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+    const hot = e.rivetBurst > 0;
+    ctx.fillStyle = hot ? "#ffd76a" : "#8a5a10";
+    ctx.beginPath();
+    ctx.moveTo(e.r * .95, -e.r * .13); ctx.lineTo(e.r * 1.45, 0);
+    ctx.lineTo(e.r * .95, e.r * .13); ctx.closePath(); ctx.fill();
+    if (hot) {
+      ctx.fillStyle = "rgba(255,215,106,.5)";
+      ctx.beginPath(); ctx.arc(e.r * 1.45, 0, e.r * .2, 0, TAU); ctx.fill();
+    }
+  } else {
+    /* La garra magnética: herradura enorme mirando hacia ti */
+    ctx.save(); ctx.translate(e.r * .55, 0);
+    ctx.strokeStyle = "#dfe8f2"; ctx.lineWidth = e.r * .3; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0, 0, e.r * .42, Math.PI * .45, Math.PI * 1.55); ctx.stroke();
+    ctx.strokeStyle = "#ff5c5c"; ctx.lineWidth = e.r * .3;
+    ctx.beginPath(); ctx.arc(0, 0, e.r * .42, Math.PI * .45, Math.PI * .8); ctx.stroke();
+    ctx.strokeStyle = "#57c8ff";
+    ctx.beginPath(); ctx.arc(0, 0, e.r * .42, Math.PI * 1.2, Math.PI * 1.55); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "rgba(190,230,255,.9)";
+    ctx.beginPath(); ctx.ellipse(-e.r * .3, 0, e.r * .3, e.r * .16, 0, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+  if (e.elite) {
+    ctx.save(); ctx.translate(e.x, e.y - e.r - 16);
+    ctx.font = "15px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("⭐", 0, 0); ctx.restore();
+  }
+}
+const _drawEnemy12 = drawEnemy;
+drawEnemy = function (e) {
+  if (e.type === "remachador" || e.type === "desguazador") return drawEnemy12(e);
+  return _drawEnemy12(e);
+};
+/* Astilleros orbitales en algunos planetas: anillo de dique con luces */
+const _drawPlanet12 = drawPlanet;
+drawPlanet = function (pl, left, top) {
+  _drawPlanet12(pl, left, top);
+  if (settings.quality === "baja") return;
+  let seed = Math.floor(pl.x * 17 + pl.y * 11) >>> 0;
+  if (seed % 10 >= 3) return;
+  const px = pl.x + (cam.x - WORLD / 2) * .72;
+  const py = pl.y + (cam.y - WORLD / 2) * .72;
+  if (px + pl.r * 2.4 < left || px - pl.r * 2.4 > left + view.w ||
+      py + pl.r * 2.4 < top || py - pl.r * 2.4 > top + view.h) return;
+  ctx.save(); ctx.translate(px, py); ctx.rotate(-.18);
+  ctx.strokeStyle = "rgba(184,196,212,.55)"; ctx.lineWidth = Math.max(2, pl.r * .05);
+  ctx.beginPath(); ctx.ellipse(0, 0, pl.r * 1.45, pl.r * .42, 0, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,176,61,.4)"; ctx.lineWidth = Math.max(1.4, pl.r * .03);
+  ctx.beginPath(); ctx.ellipse(0, 0, pl.r * 1.58, pl.r * .47, 0, 0, TAU); ctx.stroke();
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * TAU + bgTime * .05;
+    const lx = Math.cos(a) * pl.r * 1.45, ly = Math.sin(a) * pl.r * .42;
+    const on = Math.sin(bgTime * 3 + i * 2.1) > -.2;
+    ctx.fillStyle = on ? "#ffe9ad" : "rgba(255,233,173,.25)";
+    ctx.beginPath(); ctx.arc(lx, ly, Math.max(1.6, pl.r * .035), 0, TAU); ctx.fill();
+  }
+  /* Un casco a medio nacer amarrado al anillo */
+  const ha = bgTime * .05 + 2.2;
+  ctx.save();
+  ctx.translate(Math.cos(ha) * pl.r * 1.45, Math.sin(ha) * pl.r * .42);
+  ctx.rotate(ha + Math.PI / 2);
+  ctx.fillStyle = "rgba(90,102,117,.9)";
+  ctx.beginPath();
+  ctx.moveTo(pl.r * .22, 0); ctx.lineTo(-pl.r * .16, -pl.r * .09);
+  ctx.lineTo(-pl.r * .16, pl.r * .09); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.restore();
+};
+/* Placa soldada en cada nave, con su costura de puntos: reparada con cariño */
+const _drawShipSkin12 = drawShipSkin;
+drawShipSkin = function (c, skin, r, time = 0, opts = {}) {
+  _drawShipSkin12(c, skin, r, time, opts);
+  if (opts.simple || settings.quality === "baja" || r < 15) return;
+  let seed = 0; for (const ch of skin.id) seed = (seed * 41 + ch.charCodeAt(0)) >>> 0;
+  const tilt = ((seed % 7) - 3) * .02;
+  c.save(); shipOutline(c, skin.shape, r); c.clip();
+  c.translate(-r * .38, -r * .42); c.rotate(tilt);
+  c.fillStyle = "rgba(120,135,155,.55)";
+  c.fillRect(-r * .3, -r * .2, r * .6, r * .4);
+  c.fillStyle = "rgba(255,255,255,.18)";
+  c.fillRect(-r * .3, -r * .2, r * .6, r * .1);
+  c.strokeStyle = "rgba(20,24,32,.65)"; c.lineWidth = Math.max(1, r * .035);
+  c.setLineDash([r * .09, r * .07]);
+  c.strokeRect(-r * .3, -r * .2, r * .6, r * .4);
+  c.setLineDash([]);
+  c.fillStyle = "rgba(255,233,173,.95)";
+  for (const [rx, ry] of [[-.24, -.14], [.24, -.14], [-.24, .14], [.24, .14]]) {
+    c.beginPath(); c.arc(rx * r, ry * r, Math.max(1.2, r * .045), 0, TAU); c.fill();
+  }
+  c.restore();
+};
+/* El astillero por dentro: dique, casco naciendo, grúa y fragua */
+const _drawInterior12 = drawInterior8;
+drawInterior8 = function () {
+  _drawInterior12();
+  if (room8 !== "astillero") return;
+  const cv = $("interiorCanvas");
+  if (!cv || !$("baseScr").classList.contains("open")) return;
+  const w = cv.clientWidth || 760, h = cv.clientHeight || 300;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const c = cv.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const gy = h * .82;
+  /* Fragua a la izquierda, respirando */
+  const fx = w * .1, fy = gy - h * .3;
+  const flick = .75 + .25 * Math.sin(bgTime * 9) * Math.sin(bgTime * 5.3);
+  const fg2 = c.createRadialGradient(fx, fy + h * .16, 2, fx, fy + h * .16, h * .3);
+  fg2.addColorStop(0, `rgba(255,215,106,${.85 * flick})`);
+  fg2.addColorStop(.4, `rgba(255,138,92,${.45 * flick})`);
+  fg2.addColorStop(1, "rgba(255,92,60,0)");
+  c.fillStyle = fg2;
+  c.beginPath(); c.arc(fx, fy + h * .16, h * .3, 0, TAU); c.fill();
+  c.fillStyle = "#3a2c28";
+  c.fillRect(fx - w * .045, fy, w * .09, gy - fy);
+  c.fillStyle = "#241a16";
+  c.beginPath();
+  if (c.roundRect) c.roundRect(fx - w * .03, fy + h * .08, w * .06, h * .17, 8);
+  else c.rect(fx - w * .03, fy + h * .08, w * .06, h * .17);
+  c.fill();
+  c.fillStyle = `rgba(255,176,61,${.8 * flick})`;
+  c.beginPath(); c.ellipse(fx, fy + h * .19, w * .018, h * .05 * flick, 0, 0, TAU); c.fill();
+  c.fillStyle = "#5a463c";
+  c.fillRect(fx - w * .012, fy - h * .16, w * .024, h * .16);
+  for (let i = 0; i < 4; i++) {
+    const t = (bgTime * .25 + i * .25) % 1;
+    c.globalAlpha = (1 - t) * .35;
+    c.fillStyle = "#cfd8e4";
+    c.beginPath();
+    c.arc(fx + Math.sin(t * 6 + i) * 8, fy - h * .16 - t * h * .2, 4 + t * 9, 0, TAU);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+  /* Casco a medio nacer en el centro, sobre puntales */
+  const hx = w * .48, hy = gy - h * .3, hr = Math.min(w, h) * .34;
+  c.strokeStyle = "rgba(184,196,212,.7)"; c.lineWidth = 3;
+  for (const sx of [-.55, -.18, .2, .55]) {
+    c.beginPath();
+    c.moveTo(hx + sx * hr * 1.6, gy);
+    c.lineTo(hx + sx * hr * 1.25, hy + hr * .52);
+    c.stroke();
+  }
+  const hullG = c.createLinearGradient(hx - hr * 1.6, hy - hr, hx + hr * 1.7, hy + hr);
+  hullG.addColorStop(0, "#2c333e"); hullG.addColorStop(.45, "#5a6675");
+  hullG.addColorStop(.75, "#93a5ba"); hullG.addColorStop(1, "#e8dcc3");
+  c.fillStyle = hullG; c.strokeStyle = "#ffb03d"; c.lineWidth = 3; c.lineJoin = "round";
+  c.beginPath();
+  c.moveTo(hx + hr * 1.7, hy);
+  c.lineTo(hx + hr * .8, hy - hr * .62);
+  c.lineTo(hx - hr * .7, hy - hr * .78);
+  c.lineTo(hx - hr * 1.55, hy - hr * .3);
+  c.lineTo(hx - hr * 1.35, hy);
+  c.lineTo(hx - hr * 1.55, hy + hr * .3);
+  c.lineTo(hx - hr * .7, hy + hr * .78);
+  c.lineTo(hx + hr * .8, hy + hr * .62);
+  c.closePath(); c.fill(); c.stroke();
+  /* Costillas sin cerrar: aún se le ve el esqueleto */
+  c.strokeStyle = "rgba(8,10,16,.55)"; c.lineWidth = 2.4;
+  for (const px of [-.9, -.45, 0, .45, .9]) {
+    c.beginPath();
+    c.moveTo(hx + px * hr, hy - hr * .72);
+    c.quadraticCurveTo(hx + px * hr + hr * .12, hy, hx + px * hr, hy + hr * .72);
+    c.stroke();
+  }
+  c.setLineDash([7, 6]); c.strokeStyle = "rgba(255,233,173,.8)"; c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(hx - hr * 1.3, hy - hr * .1); c.lineTo(hx + hr * 1.3, hy - hr * .1);
+  c.stroke(); c.setLineDash([]);
+  c.fillStyle = "rgba(190,230,255,.9)";
+  c.beginPath(); c.ellipse(hx + hr * .95, hy - hr * .18, hr * .3, hr * .15, 0, 0, TAU); c.fill();
+  /* Estrellita de Luna ya pintada en la proa, antes de nacer */
+  c.save(); c.translate(hx + hr * 1.25, hy + hr * .3); c.rotate(-.12);
+  c.fillStyle = "rgba(255,233,173,.95)";
+  c.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * TAU - Math.PI / 2;
+    const rr = (i % 2 ? .45 : 1) * hr * .13;
+    const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+    i ? c.lineTo(x, y) : c.moveTo(x, y);
+  }
+  c.closePath(); c.fill(); c.restore();
+  /* Andamios a ambos lados del casco */
+  c.strokeStyle = "rgba(255,176,61,.65)"; c.lineWidth = 2.6;
+  for (const ax of [hx - hr * 1.85, hx + hr * 1.95]) {
+    for (let lvl = 0; lvl < 3; lvl++) {
+      const ay = gy - lvl * h * .17;
+      c.beginPath(); c.moveTo(ax - 26, ay); c.lineTo(ax + 26, ay); c.stroke();
+      c.beginPath(); c.moveTo(ax - 26, ay); c.lineTo(ax + 26, ay - h * .17); c.stroke();
+    }
+    c.beginPath(); c.moveTo(ax - 26, gy); c.lineTo(ax - 26, gy - h * .51); c.stroke();
+    c.beginPath(); c.moveTo(ax + 26, gy); c.lineTo(ax + 26, gy - h * .51); c.stroke();
+  }
+  /* Chispas de soldadura saltando del casco */
+  for (let i = 0; i < 14; i++) {
+    const t = (bgTime * .9 + i * .37) % 1;
+    const sx = hx - hr * .2 + Math.sin(i * 7.3) * hr * .5;
+    const sy = hy - hr * .55;
+    c.globalAlpha = 1 - t;
+    c.fillStyle = i % 3 ? "#ffd76a" : "#fff3da";
+    c.beginPath();
+    c.arc(sx + Math.cos(i * 2.4) * t * 46, sy + t * t * 60 - t * 26, 2.2 - t * 1.2, 0, TAU);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+  const weld = c.createRadialGradient(hx - hr * .2, hy - hr * .55, 1, hx - hr * .2, hy - hr * .55, 26);
+  weld.addColorStop(0, "rgba(255,255,255,.95)");
+  weld.addColorStop(.35, "rgba(125,220,255,.7)");
+  weld.addColorStop(1, "rgba(125,220,255,0)");
+  c.fillStyle = weld;
+  c.beginPath(); c.arc(hx - hr * .2, hy - hr * .55, 26, 0, TAU); c.fill();
+  /* La Cantora: grúa pórtico cruzando por arriba con su carga */
+  const craneX = w * (.5 + Math.sin(bgTime * .16) * .22);
+  const beamY = h * .13;
+  c.strokeStyle = "rgba(255,176,61,.9)"; c.lineWidth = 5; c.lineCap = "round";
+  c.beginPath(); c.moveTo(w * .04, beamY); c.lineTo(w * .96, beamY); c.stroke();
+  c.lineWidth = 3.4;
+  c.beginPath(); c.moveTo(w * .04, beamY); c.lineTo(w * .04, gy); c.stroke();
+  c.beginPath(); c.moveTo(w * .96, beamY); c.lineTo(w * .96, gy); c.stroke();
+  c.strokeStyle = "rgba(255,233,173,.45)"; c.lineWidth = 1.8;
+  for (let i = 0; i < 12; i++) {
+    const bx = w * .04 + (w * .92) * i / 12;
+    c.beginPath(); c.moveTo(bx, beamY - 7); c.lineTo(bx + w * .038, beamY + 7); c.stroke();
+  }
+  const sway = Math.sin(bgTime * .8) * 10;
+  const loadY = beamY + h * .3 + Math.sin(bgTime * .5) * 6;
+  c.fillStyle = "#2c333e";
+  c.fillRect(craneX - 17, beamY - 11, 34, 20);
+  c.strokeStyle = "rgba(255,233,173,.85)"; c.lineWidth = 2.2;
+  c.beginPath(); c.moveTo(craneX, beamY + 9); c.lineTo(craneX + sway, loadY); c.stroke();
+  c.save(); c.translate(craneX + sway, loadY + 14); c.rotate(sway * .004);
+  const plateG = c.createLinearGradient(-34, -12, 34, 12);
+  plateG.addColorStop(0, "#46505e"); plateG.addColorStop(.6, "#93a5ba"); plateG.addColorStop(1, "#e8dcc3");
+  c.fillStyle = plateG; c.strokeStyle = "#ffb03d"; c.lineWidth = 2.4;
+  c.beginPath();
+  if (c.roundRect) c.roundRect(-36, -13, 72, 26, 5); else c.rect(-36, -13, 72, 26);
+  c.fill(); c.stroke();
+  c.fillStyle = "rgba(255,233,173,.95)";
+  for (const rx of [-28, -10, 10, 28]) {
+    c.beginPath(); c.arc(rx, 0, 2.6, 0, TAU); c.fill();
+  }
+  c.restore();
+  c.fillStyle = Math.sin(bgTime * 4) > 0 ? "#ff5c5c" : "#7a2020";
+  c.beginPath(); c.arc(craneX, beamY - 16, 4, 0, TAU); c.fill();
+  c.save(); c.translate(w * .5, h * .96); c.rotate(-.01);
+  c.font = "italic 700 13px Georgia, serif"; c.textAlign = "center";
+  c.fillStyle = "rgba(255,176,61,.95)"; c.shadowColor = "#000"; c.shadowBlur = 6;
+  c.fillText("«aquí se construye despacio y bien» — Bruno", 0, 0);
+  c.restore();
+};
+/* Botellas, remaches, planchas, soplete y drones en primer plano */
+const _drawFront12 = window.__drawV7Front;
+window.__drawV7Front = function () {
+  if (_drawFront12) _drawFront12();
+  if (!v12run || state !== "playing") return;
+  for (const p of pickups) {
+    if (p.kind !== "botella12") continue;
+    const bob = Math.sin(p.wobble) * 3;
+    ctx.save(); ctx.translate(p.x, p.y + bob); ctx.rotate(Math.sin(p.wobble * .6) * .5 - .6);
+    ctx.fillStyle = "#1d4d33"; ctx.strokeStyle = "#ffe9ad"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-7, -16, 14, 30, 6); else ctx.rect(-7, -16, 14, 30);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fdf3da";
+    ctx.fillRect(-7, -2, 14, 10);
+    ctx.fillStyle = "#c2187a"; ctx.font = "900 9px system-ui";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("◈", 0, 3);
+    ctx.fillStyle = "#ffd76a";
+    ctx.fillRect(-4, -21, 8, 6);
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(-3 + i * 3, -12 + ((bgTime * 22 + i * 7) % 20), 1.4, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  for (const r of v12run.remaches) {
+    ctx.save(); ctx.translate(r.x, r.y); ctx.rotate(r.rot);
+    const rg = ctx.createRadialGradient(-2, -2, 1, 0, 0, r.r + 3);
+    rg.addColorStop(0, "#fff3da"); rg.addColorStop(.45, "#ffb03d"); rg.addColorStop(1, "#7a4d08");
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(0, 0, r.r, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "rgba(20,24,32,.7)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-r.r * .6, 0); ctx.lineTo(r.r * .6, 0); ctx.stroke();
+    ctx.restore();
+  }
+  /* Marcas de tiza: la plancha caerá ahí, no te quedes mirando */
+  for (const pl of v12run.planchas) {
+    const k = 1 - clamp(pl.t / .95, 0, 1);
+    ctx.save(); ctx.translate(pl.x, pl.y); ctx.rotate(pl.rot);
+    ctx.strokeStyle = "rgba(253,243,218,.9)"; ctx.lineWidth = 3;
+    ctx.setLineDash([14, 10]); ctx.lineDashOffset = -bgTime * 70;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-pl.r * .85, -pl.r * .55, pl.r * 1.7, pl.r * 1.1, 10);
+    else ctx.rect(-pl.r * .85, -pl.r * .55, pl.r * 1.7, pl.r * 1.1);
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = `rgba(255,176,61,${.05 + k * .14})`;
+    ctx.beginPath(); ctx.arc(0, 0, pl.r * k, 0, TAU); ctx.fill();
+    ctx.fillStyle = "rgba(253,243,218,.95)";
+    ctx.font = "italic 700 13px Georgia, serif"; ctx.textAlign = "center";
+    ctx.fillText("✕ aquí — Bruno", 0, 4);
+    /* La plancha bajando desde la grúa, cada vez más cerca */
+    const drop = (1 - k) * 190;
+    ctx.save(); ctx.translate(0, -drop); ctx.globalAlpha = .35 + k * .65;
+    const pg = ctx.createLinearGradient(-pl.r, -16, pl.r, 16);
+    pg.addColorStop(0, "#46505e"); pg.addColorStop(.6, "#93a5ba"); pg.addColorStop(1, "#e8dcc3");
+    ctx.fillStyle = pg; ctx.strokeStyle = "#ffb03d"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-pl.r * .85, -17, pl.r * 1.7, 34, 6);
+    else ctx.rect(-pl.r * .85, -17, pl.r * 1.7, 34);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,233,173,.95)";
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.arc(-pl.r * .68 + i * pl.r * .27, 0, 3.4, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.restore();
+  }
+  /* Soplete: cono de fuego con corazón blanco */
+  if (player && player.soplete12 > 0) {
+    const range = 210 + player.soplete12 * 45;
+    const half = .5 + player.soplete12 * .07;
+    const face = player.angle || 0;
+    const flick = .92 + Math.sin(bgTime * 31) * .08;
+    ctx.save(); ctx.translate(player.x, player.y); ctx.rotate(face);
+    for (const [len, wid, col] of [[1, 1, "rgba(255,92,60,.34)"],
+                                   [.78, .68, "rgba(255,138,92,.5)"],
+                                   [.52, .4, "rgba(255,215,106,.75)"],
+                                   [.3, .2, "rgba(255,255,255,.9)"]]) {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(player.r * .7, 0);
+      ctx.quadraticCurveTo(range * len * .55 * flick, -range * Math.sin(half * wid) * .8,
+        range * len * flick, 0);
+      ctx.quadraticCurveTo(range * len * .55 * flick, range * Math.sin(half * wid) * .8,
+        player.r * .7, 0);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+  /* Drones remachadores orbitando, con su chispa */
+  if (player && player.drones12 > 0) {
+    const count = 1 + player.drones12;
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,176,61,.22)"; ctx.lineWidth = 1.6;
+    ctx.setLineDash([5, 9]); ctx.lineDashOffset = bgTime * 40;
+    ctx.beginPath(); ctx.arc(player.x, player.y, 86, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    for (let i = 0; i < count; i++) {
+      const a = v12run.droneAngle + i / count * TAU;
+      const ex = player.x + Math.cos(a) * 86, ey = player.y + Math.sin(a) * 86 + Math.sin(bgTime * 5 + i * 2) * 3;
+      ctx.save(); ctx.translate(ex, ey); ctx.rotate(a + Math.PI / 2);
+      const dg = ctx.createLinearGradient(-13, -13, 13, 13);
+      dg.addColorStop(0, "#2c333e"); dg.addColorStop(.55, "#ffb03d"); dg.addColorStop(1, "#fff3da");
+      ctx.fillStyle = dg; ctx.strokeStyle = "#ffb03d"; ctx.lineWidth = 2; ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(15, 0); ctx.lineTo(4, -9); ctx.lineTo(-11, -12);
+      ctx.lineTo(-7, 0); ctx.lineTo(-11, 12); ctx.lineTo(4, 9);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "rgba(190,230,255,.95)";
+      ctx.beginPath(); ctx.ellipse(5, 0, 5, 3, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = Math.sin(bgTime * 7 + i * 2.4) > 0 ? "#ff5c5c" : "#7a2020";
+      ctx.beginPath(); ctx.arc(-8, 0, 2.6, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  for (const z of v12run.zaps) {
+    const a = clamp(z.t / .16, 0, 1);
+    ctx.save();
+    ctx.strokeStyle = `rgba(255,176,61,${.9 * a})`; ctx.lineWidth = 2.6 * a + .7;
+    ctx.lineCap = "round"; ctx.shadowColor = "#ffb03d"; ctx.shadowBlur = 9 * a;
+    ctx.beginPath(); ctx.moveTo(z.x1, z.y1); ctx.lineTo(z.x2, z.y2); ctx.stroke();
+    ctx.fillStyle = `rgba(255,243,218,${a})`;
+    ctx.beginPath(); ctx.arc(z.x2, z.y2, 4 * a + 1, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+};
+const _drawScreen12 = window.__drawV7Screen;
+window.__drawV7Screen = function () {
+  if (_drawScreen12) _drawScreen12();
+  if (!v12run || !v12run.botadura || state !== "playing") return;
+  ctx.save();
+  ctx.translate(view.w / 2, view.h > view.w ? 284 : 144);
+  ctx.font = "900 12px system-ui"; ctx.textAlign = "center";
+  ctx.fillStyle = "#ffb03d"; ctx.shadowColor = "#000"; ctx.shadowBlur = 7;
+  ctx.fillText(`🍾 BOTADURA · ${Math.ceil(v12run.botadura.t)}s`, 0, 0);
+  ctx.restore();
+};
+
+/* ---------- Interfaz v12 en la Peregrina y el menú ---------- */
+function renderV12() {
+  ensureV12();
+  const body = $("astilleroBody");
+  if (!body) return;
+  body.innerHTML = "";
+  for (const f of ASTILLERO12) {
+    const lvl = meta.v12[f.id], c = astilleroCost12(f.id), block = astilleroBlock12(f.id);
+    const card = document.createElement("div");
+    card.className = "astilleroCard";
+    const pips = "●".repeat(lvl) + "○".repeat(5 - lvl);
+    card.innerHTML = `<b>${f.ico} ${f.name} <span class="astilleroPips">${pips}</span></b>` +
+      `<p>${f.desc}</p><small>${f.who}.<br>Ahora: ${f.fx(lvl)}` +
+      (c ? `<br>Al subir: ${f.fx(lvl + 1)}` : "<br>Como nuevo, pero con historia.") + `</small>`;
+    const btn = document.createElement("button");
+    btn.className = "hangarBtn miniBtn";
+    btn.disabled = !!block;
+    btn.textContent = c
+      ? (block || `Mejorar · ◈ ${c.creditos} · ⬢ ${c.mineral} · ◎ ${c.energia}`)
+      : "Nivel máximo";
+    btn.addEventListener("click", () => { ensureAudio(); buyAstillero12(f.id); });
+    card.appendChild(btn);
+    body.appendChild(card);
+  }
+  const note = $("cuaderno12");
+  if (note) note.innerHTML =
+    `Cuaderno de a bordo · botaduras <b>${meta.v12.botaduras}</b> · ` +
+    `remachadores derribados <b>${meta.v12.remachadores}</b> · desguazadores <b>${meta.v12.desguazadores}</b> · ` +
+    `botellas recogidas <b>${meta.v12.botellas}</b> · tirones de garra sufridos <b>${meta.v12.tirones}</b>` +
+    `<br><span class="sub">El remachador te cose en ráfaga de tres: muévete en zigzag. ` +
+    `El desguazador te tira con su garra magnética: sal del anillo antes de que cierre. ` +
+    `Y en la botadura, recoge las botellas y no te quedes bajo la marca de tiza de Bruno.</span>`;
+}
+function initV12Ui() {
+  ensureV12();
+  const anchor = $("feriaPanel") || $("faroPanel") || $("epiloguePanel") || $("defensePanel");
+  if (anchor && !$("astilleroPanel")) {
+    const panel = document.createElement("div");
+    panel.id = "astilleroPanel";
+    panel.innerHTML =
+      `<p class="upTitle">El astillero de la Peregrina · Bruno, el dique y la grúa</p>` +
+      `<p class="sub">Bruno el calafate se quedó y montó su astillero en la bodega cuatro. Mejora el dique seco, ` +
+      `la grúa pórtico y la fragua con lo que producen tu mina y tu reactor: se nota en tu daño, ` +
+      `en tus créditos y en cómo se repara tu casco.</p>` +
+      `<div id="astilleroBody" class="astilleroGrid"></div>` +
+      `<div id="cuaderno12" class="cuadernoCard"></div>`;
+    anchor.after(panel);
+  }
+  const roomBtns = $("roomBtns");
+  if (roomBtns && !roomBtns.querySelector('[data-room="astillero"]')) {
+    const b = document.createElement("button");
+    b.className = "hangarBtn miniBtn roomBtn";
+    b.dataset.room = "astillero";
+    b.textContent = "Astillero";
+    b.addEventListener("click", () => { ensureAudio(); sfx.click(); setRoom8("astillero"); });
+    roomBtns.appendChild(b);
+  }
+  const how = document.querySelector("#menuScr .how");
+  if (how && !$("howV12")) {
+    const d = document.createElement("div"); d.id = "howV12";
+    d.innerHTML = "<b>El astillero de la Peregrina</b><span>Bruno el calafate se queda y monta dique seco, " +
+      "grúa pórtico, fragua de a bordo y sala del astillero. Ahí fuera el remachador te cose en ráfaga, " +
+      "el desguazador te tira con su garra magnética y, de vez en cuando, hay botadura: botellas de cava " +
+      "flotando y planchas de casco cayendo donde Bruno marca con tiza. En la ruleta de nivel: soplete " +
+      "de astillero y drones remachadores.</span>";
+    how.appendChild(d);
+  }
+}
+const _renderBase12 = renderBase7;
+renderBase7 = function () {
+  _renderBase12();
+  renderV12();
+};
+const _exportProgress12 = exportProgress;
+exportProgress = function () {
+  return _exportProgress12().replace(/^NEON11\./, "NEON12.");
+};
+const _importProgress12 = importProgress;
+importProgress = function (code) {
+  const raw = String(code || "").trim();
+  const ok = _importProgress12(raw.replace(/^NEON12\./, "NEON11."));
+  if (ok) { ensureV12(); saveMeta(); }
+  return ok;
+};
+initV12Ui();
+
 /* API mínima de verificación (consola / pruebas automáticas). */
 window.__NEON__ = {
   get state() { return state; },
@@ -14570,7 +15608,7 @@ window.__NEON__ = {
   get meta() { return meta; }, get credits() { return meta.credits; },
   earnCredits, selectShip, buyUpgrade, openHangar, renderHangar, applyLoadout,
   shipById: skinById, baseUpgrades: BASE_UPGRADES, shipUpgrades: SHIP_UPGRADES,
-  baseLvl, shipLvl, upCost, skinUnlocked, version: "11.0",
+  baseLvl, shipLvl, upCost, skinUnlocked, version: "12.0",
   get missiles() { return missiles; }, get mines() { return minesArr; },
   get debris() { return debris; }, get bolts() { return bolts; },
   fireMissile, chainLightning, updateWeapons, dailyMissions,
@@ -14615,6 +15653,8 @@ window.__NEON__ = {
   chapters10: CHAPTERS10, triggerDrift10, renderV10,
   get v11() { return v11run; }, feria11: FERIA11, feriaCost11, buyFeria11,
   chapters11: CHAPTERS11, triggerFeria11, renderV11,
+  get v12() { return v12run; }, astillero12: ASTILLERO12, astilleroCost12, buyAstillero12,
+  chapters12: CHAPTERS12, triggerBotadura12, renderV12,
 };
 </script>
 </body>
