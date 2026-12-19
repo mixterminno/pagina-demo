@@ -10632,6 +10632,68 @@ try{
    if(window.requestIdleCallback)requestIdleCallback(polish36,{timeout:1500});
    else setTimeout(polish36,40);}
  };
+
+ // ===== assets reales alta resolucion (solo APK file://): modelos Tripo originales,
+ // texturas HD, cielo NASA y audio ambiental. En web/iOS se usa la version ligera. =====
+ V36.assets={modelos:0,texturas:0,audio:0,mb:0};
+ if(location.protocol==='file:'){
+  document.body.style.backgroundImage="url('texturas/carina.jpg')";
+  document.body.style.backgroundSize='cover';
+  const tl=new THREE.TextureLoader();const hdTex={};
+  for(const n of ['nave','caza','dron']){
+   hdTex[n]=tl.load('texturas/'+n+'-hd.jpg',t=>{V36.assets.texturas++;V36.assets.mb+=1;});
+   hdTex[n].colorSpace=THREE.SRGBColorSpace;hdTex[n].anisotropy=V36.anisotropy||8;
+   hdTex[n].generateMipmaps=true;
+  }
+  const hdGeo={};
+  function parseGLB(buf){
+   const dv=new DataView(buf);const ln=dv.getUint32(12,true);
+   const j=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,ln)));
+   const off=20+ln,bln=dv.getUint32(off,true),bin=new Uint8Array(buf,off+8,bln);
+   const acc=i=>{const a=j.accessors[i],bv=j.bufferViews[a.bufferView];
+    const start=(bv.byteOffset||0)+(a.byteOffset||0);
+    const types={5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array};
+    const comp={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type];
+    return new types[a.componentType](bin.buffer,bin.byteOffset+start,a.count*comp);};
+   const prim=j.meshes[0].primitives[0],g=new THREE.BufferGeometry();
+   g.setAttribute('position',new THREE.BufferAttribute(acc(prim.attributes.POSITION),3));
+   if(prim.attributes.NORMAL!==undefined)g.setAttribute('normal',new THREE.BufferAttribute(acc(prim.attributes.NORMAL),3));
+   if(prim.attributes.TEXCOORD_0!==undefined)g.setAttribute('uv',new THREE.BufferAttribute(acc(prim.attributes.TEXCOORD_0),2));
+   if(prim.indices!==undefined)g.setIndex(new THREE.BufferAttribute(acc(prim.indices),1));
+   if(!g.attributes.normal)g.computeVertexNormals();
+   g.computeBoundingBox();const sz=new THREE.Vector3();g.boundingBox.getSize(sz);
+   const ctr=new THREE.Vector3();g.boundingBox.getCenter(ctr);g.translate(-ctr.x,-ctr.y,-ctr.z);
+   return {geo:g,size:sz};
+  }
+  for(const n of ['nave','caza','dron']){
+   const xhr=new XMLHttpRequest();xhr.open('GET','modelos/'+n+'.glb',true);xhr.responseType='arraybuffer';
+   xhr.onload=()=>{try{hdGeo[n]=parseGLB(xhr.response);V36.assets.modelos++;
+    V36.assets.mb+=Math.round(xhr.response.byteLength/1048576);}catch(e){console.warn('glb',n,e);}};
+   xhr.onerror=()=>{};xhr.send();
+  }
+  // aplica geometria/textura HD a naves ya creadas y futuras
+  setInterval(()=>{
+   if(!scene)return;
+   scene.traverse(o=>{
+    if(o.userData&&o.userData.model&&!o.userData.hdDone){
+     const n=o.userData.model,mesh=o.children.find(c=>c.isMesh);
+     if(mesh&&hdTex[n]){mesh.material.map=hdTex[n];mesh.material.emissiveMap=hdTex[n];mesh.material.needsUpdate=true;}
+     if(mesh&&hdGeo[n]){const len=mesh.scale.x*(MODELS[n]?MODELS[n].size[2]:1);
+      mesh.geometry=hdGeo[n].geo;mesh.scale.setScalar(len/Math.max(hdGeo[n].size.z,.001));
+      o.userData.hdDone=true;}
+    }});
+  },1500);
+  // audio ambiental real en bucle, tras primer toque, respeta silencio
+  let ambStarted=false;
+  addEventListener('pointerdown',()=>{
+   if(ambStarted)return;ambStarted=true;
+   for(const [f,v] of [['audio/espacio.wav',.16],['audio/viento.wav',.07]]){
+    const a=new Audio(f);a.loop=true;a.volume=(typeof muted!=='undefined'&&muted)?0:v;
+    a.play().then(()=>{V36.assets.audio++;V36.assets.mb+=7;}).catch(()=>{});
+    setInterval(()=>{a.volume=(typeof muted!=='undefined'&&muted)?0:v;},1000);
+   }
+  },{once:false});
+ }
  setTimeout(polish36,900);
 }catch(e){console.warn('v36',e);}
 
