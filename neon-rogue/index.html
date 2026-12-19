@@ -3185,6 +3185,152 @@ try{
  refreshEcon();
 }catch(e){console.warn('v14c',e);}
 
+
+// ===== v15: realismo visible + animaciones + sonido ambiente (sin HUD nuevo) =====
+const V15={version:'15.0',comet:0,twinkle:0,pollen:0,detail:0,faunaAnim:0,minervaAnim:0,ambience:0,chirps:0,steps:0};
+window.__NEON_V15__=V15;
+try{
+ renderer.toneMappingExposure=1.5;
+ renderer.domElement.style.filter='saturate(1.3) contrast(1.14) brightness(1.04)';
+ // --- Espacio: cometa con cola + estrellas que titilan + halo del sol ---
+ const comet=new THREE.Group();
+ const cometHead=new THREE.Mesh(new THREE.SphereGeometry(2.2,16,12),
+  new THREE.MeshBasicMaterial({color:0xe0f2fe}));
+ comet.add(cometHead);
+ for(let i=0;i<26;i++){
+  const s=new THREE.Mesh(new THREE.SphereGeometry(1.9-i*.06,8,6),
+   new THREE.MeshBasicMaterial({color:i%2?0x7dd3fc:0xa5f3fc,transparent:true,opacity:.5-i*.017}));
+  s.position.set(i*3.4,i*1.15,0);comet.add(s);}
+ comet.position.set(-900,420,-1100);scene.add(comet);V15.comet=1;
+ const twGeo=new THREE.BufferGeometry();const twN=LOWEND?350:800;const twPos=new Float32Array(twN*3);
+ for(let i=0;i<twN;i++){const a=Math.random()*6.283,b=Math.acos(rand(-1,1)),r=rand(1500,2400);
+  twPos[i*3]=r*Math.sin(b)*Math.cos(a);twPos[i*3+1]=r*Math.cos(b);twPos[i*3+2]=r*Math.sin(b)*Math.sin(a);}
+ twGeo.setAttribute('position',new THREE.BufferAttribute(twPos,3));
+ const twMat=new THREE.PointsMaterial({color:0xffffff,size:2.6,sizeAttenuation:false,transparent:true,opacity:.85});
+ const twinkle=new THREE.Points(twGeo,twMat);scene.add(twinkle);V15.twinkle=twN;
+ // --- Superficie: polen/luciérnagas, flores, rocas con musgo, hierba alta que se mece ---
+ let pollen=null,pollenBase=null,grass=null;
+ const _v15Build=buildSurface;
+ buildSurface=function(p){
+  _v15Build(p);
+  try{
+   const bio=(typeof BIOMES!=='undefined'&&BIOMES[p.name])||{};
+   const warm=p.name==='VEYRA'||p.name==='VIOLETA';
+   const n=LOWEND?220:520,pos=new Float32Array(n*3);pollenBase=new Float32Array(n*3);
+   for(let i=0;i<n;i++){const x=rand(-130,130),z=rand(-130,130);
+    pos[i*3]=x;pos[i*3+1]=surfHeight(x,z)+rand(.4,5);pos[i*3+2]=z;
+    pollenBase.set([pos[i*3],pos[i*3+1],pos[i*3+2]],i*3);}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+   pollen=new THREE.Points(g,new THREE.PointsMaterial({
+    color:p.name==='BRASA'?0xffb36b:p.name==='GLACIAR'?0xdbeafe:warm?0xfde68a:0xfda4af,
+    size:.32,transparent:true,opacity:.9}));
+   surfGroup.add(pollen);V15.pollen=n;
+   // flores y rocas detalladas
+   const flowerGeo=new THREE.SphereGeometry(.16,8,6);
+   const rockGeo=new THREE.DodecahedronGeometry(.7,0);
+   const cols=[0xf472b6,0xfacc15,0xa78bfa,0xffffff,0xfb923c];
+   for(let i=0;i<(LOWEND?40:110);i++){
+    const x=rand(-125,125),z=rand(-125,125),y=surfHeight(x,z);
+    if(i%3===0){const r=new THREE.Mesh(rockGeo,new THREE.MeshStandardMaterial({color:0x6b7280,roughness:.95,flatShading:true}));
+     r.position.set(x,y+.25,z);r.scale.set(rand(.6,2.2),rand(.5,1.4),rand(.6,2.2));
+     r.rotation.set(rand(0,3),rand(0,3),rand(0,3));r.castShadow=true;r.receiveShadow=true;surfGroup.add(r);}
+    else if(warm){const f=new THREE.Mesh(flowerGeo,new THREE.MeshStandardMaterial({color:cols[i%5],roughness:.6,emissive:cols[i%5],emissiveIntensity:.25}));
+     f.position.set(x,y+rand(.35,.7),z);surfGroup.add(f);}
+    V15.detail++;}
+   // hierba alta instanciada
+   const gn=LOWEND?300:900;
+   grass=new THREE.InstancedMesh(new THREE.ConeGeometry(.09,1.1,5),
+    new THREE.MeshStandardMaterial({color:p.name==='KARSA'?0xb45309:p.name==='GLACIAR'?0xe0f2fe:p.name==='BRASA'?0x7f1d1d:0x22c55e,roughness:.9}),gn);
+   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3();
+   for(let i=0;i<gn;i++){const x=rand(-130,130),z=rand(-130,130);
+    e.set(rand(-.25,.25),rand(0,6.28),rand(-.25,.25));q.setFromEuler(e);
+    const s=rand(.7,1.9);sc.set(s,s,s);
+    m4.compose(new THREE.Vector3(x,surfHeight(x,z)+.45*s,z),q,sc);grass.setMatrixAt(i,m4);}
+   grass.instanceMatrix.needsUpdate=true;surfGroup.add(grass);
+  }catch(err){console.warn('v15 surf',err);}
+ };
+ // --- Sonido ambiente procedural: viento, agua, pájaros, fauna, pasos, mercado ---
+ let amb=null,chirpT=2,callT=7,stepPhase=0;
+ function startAmbience(){
+  if(amb||!AC||muted)return;
+  try{
+   const windSrc=AC.createBufferSource();windSrc.buffer=NBUF;windSrc.loop=true;
+   const windF=AC.createBiquadFilter();windF.type='bandpass';windF.frequency.value=420;windF.Q.value=.6;
+   const windG=AC.createGain();windG.gain.value=0;
+   const lfo=AC.createOscillator();lfo.frequency.value=.13;
+   const lfoG=AC.createGain();lfoG.gain.value=190;lfo.connect(lfoG);lfoG.connect(windF.frequency);
+   windSrc.connect(windF);windF.connect(windG);windG.connect(MG);windSrc.start();lfo.start();
+   const watSrc=AC.createBufferSource();watSrc.buffer=NBUF;watSrc.loop=true;watSrc.playbackRate.value=.7;
+   const watF=AC.createBiquadFilter();watF.type='lowpass';watF.frequency.value=780;
+   const watG=AC.createGain();watG.gain.value=0;
+   watSrc.connect(watF);watF.connect(watG);watG.connect(MG);watSrc.start();
+   amb={windG,watG};V15.ambience=1;
+  }catch(err){}
+ }
+ const _v15place=SFX.place,_v15remove=SFX.remove;
+ SFX.place=()=>{_v15place&&_v15place();tone('triangle',90,55,.18,.3);noiseS(.12,.2,500);};
+ SFX.remove=()=>{_v15remove&&_v15remove();noiseS(.18,.18,700);};
+ if(window.__NEON_ECON__){
+  const om=window.__NEON_ECON__.openMarket;
+  window.__NEON_ECON__.openMarket=function(){tone('sine',880,1320,.14,.08);
+   setTimeout(()=>tone('sine',1174,1568,.16,.07),110);return om&&om.apply(this,arguments);};
+ }
+ const _v15Animate=animate;let _v15Last=performance.now(),_v15T=0;
+ animate=function(){
+  _v15Animate();
+  const now=performance.now(),dt=Math.min((now-_v15Last)/1000,.05);_v15Last=now;_v15T+=dt;
+  // cometa cruzando y estrellas titilando
+  comet.position.x+=dt*46;comet.position.y-=dt*15;
+  if(comet.position.x>1100)comet.position.set(-1100,rand(260,560),rand(-1300,-700));
+  comet.rotation.z=.32;twMat.opacity=.62+Math.sin(_v15T*2.4)*.28;
+  twinkle.rotation.y+=dt*.004;
+  if(mode==='planet'){
+   // polen a la deriva con el viento
+   if(pollen&&pollen.parent===surfGroup){
+    const a=pollen.geometry.attributes.position;
+    for(let i=0;i<a.count;i++){
+     a.array[i*3]=pollenBase[i*3]+Math.sin(_v15T*.7+i)*1.6+Math.sin(_v15T*.23+i*.4)*2.4;
+     a.array[i*3+1]=pollenBase[i*3+1]+Math.sin(_v15T*1.3+i*1.7)*.55;
+     a.array[i*3+2]=pollenBase[i*3+2]+Math.cos(_v15T*.55+i*.8)*1.6;}
+    a.needsUpdate=true;}
+   if(grass&&grass.parent===surfGroup)grass.rotation.z=Math.sin(_v15T*1.15)*.012;
+   // fauna: respiración, balanceo, cola/orejas (hijos del mesh)
+   surfAnimals.forEach((an,i)=>{
+    if(!an.mesh)return;V15.faunaAnim++;
+    const sp=an.state==='huir'?9:an.state==='pastar'?1.2:3.2;
+    an.mesh.position.y+=Math.sin(_v15T*sp+i*2.1)*.0035;
+    an.mesh.rotation.z=Math.sin(_v15T*sp*.6+i)*.035;
+    const br=1+Math.sin(_v15T*2.2+i*1.3)*.018;
+    an.mesh.scale.set(br,2-br>0?1/Math.sqrt(br):1,br);
+    an.mesh.children.forEach((c,ci)=>{
+     if(ci>2)c.rotation.x+=Math.sin(_v15T*sp+ci*1.4+i)*.004;});});
+   // Minerva: respiración, balanceo de brazos y pasos con sonido
+   if(onFoot&&avatarParts){
+    V15.minervaAnim++;
+    if(avatarParts.torso)avatarParts.torso.rotation.x=Math.sin(_v15T*2)*.02;
+    if(avatarParts.head)avatarParts.head.rotation.y=Math.sin(_v15T*.7)*.14;
+    if(avatarParts.antLight&&avatarParts.antLight.material)
+     avatarParts.antLight.material.emissiveIntensity=1.4+Math.sin(_v15T*4)*.9;
+    const ph=foot.phase||0;
+    if(Math.abs(ph-stepPhase)>Math.PI){stepPhase=ph;V15.steps++;
+     noiseS(.07,.05,900);tone('sine',95,60,.07,.04);}}
+   // ambiente sonoro según planeta
+   startAmbience();
+   if(amb){const wet=currentPlanet.name==='VEYRA'||currentPlanet.name==='VIOLETA'||currentPlanet.name==='GLACIAR';
+    amb.windG.gain.value+= ((muted?0:.028)-amb.windG.gain.value)*dt*2;
+    amb.watG.gain.value+= ((muted||!wet?0:.02)-amb.watG.gain.value)*dt*2;}
+   chirpT-=dt;
+   if(chirpT<=0){chirpT=rand(2.5,7);
+    if(AC&&!muted&&(currentPlanet.name==='VEYRA'||currentPlanet.name==='VIOLETA')){
+     V15.chirps++;const f=rand(2400,3800);
+     tone('sine',f,f*1.35,.09,.035);setTimeout(()=>tone('sine',f*1.2,f*.9,.08,.03),120);}}
+   callT-=dt;
+   if(callT<=0){callT=rand(6,14);
+    if(AC&&!muted&&surfAnimals.length){tone('triangle',rand(320,520),rand(220,340),.5,.045);}}
+  }else if(amb){amb.windG.gain.value*=.96;amb.watG.gain.value*=.96;}
+ };
+}catch(e){console.warn('v15',e);}
+
 animate();
 
 </script></body></html>
