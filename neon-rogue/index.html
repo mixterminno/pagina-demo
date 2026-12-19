@@ -10739,119 +10739,17 @@ try{
 }catch(e){console.warn('v36',e);}
 
 
-// ===== v46: resolucion + rendimiento + fisicas (silencio) =====
-// Una sola capa: gobernador por p95/p99, solver barrido anti-tunel, cero wrappers extra.
-try{
- window.V46={fps:0,ratio:0,mp:0,budgetMB:500,physics:{substeps:0,corrections:0,tunnelStops:0,slides:0,clamps:0,refinements:0,skipped:0}};
- const ring=new Float32Array(900),hist=new Uint16Array(120);
- let head=0,count=0,last=performance.now(),frame=0,cool=0,shadowEvery=2,prevF=null,prevS=null;
- let ratio=Math.min(devicePixelRatio||1,4.2),applied=0;
- const cap=()=>Math.max(1,Math.min(4.6,Math.sqrt(22000000/Math.max(1,innerWidth*innerHeight))));
- // anisotropia maxima una vez: nitidez en angulos sin coste por frame
- setTimeout(()=>{try{if(typeof renderer!=='undefined'&&renderer){
-   const maxA=renderer.capabilities.getMaxAnisotropy();
-   renderer.toneMappingExposure=Math.max(renderer.toneMappingExposure||1,1.5);
-   if(typeof scene!=='undefined'&&scene)scene.traverse(o=>{
-     const m=o.material;if(!m)return;
-     (Array.isArray(m)?m:[m]).forEach(mm=>{if(mm.map&&mm.map.anisotropy<maxA){mm.map.anisotropy=maxA;mm.map.needsUpdate=true;}});
-   });
- }}catch(e){}},1500);
- setInterval(()=>{try{
-  if(typeof renderer==='undefined'||!renderer||document.hidden||count<50)return;
-  hist.fill(0);
-  for(let i=0;i<count;i++){const v=ring[i];hist[v>=120?119:(v|0)]++;}
-  const pct=q=>{let need=count*q,acc=0;for(let b=0;b<120;b++){acc+=hist[b];if(acc>=need)return b+1;}return 120;};
-  const p50=pct(.5),p95=pct(.95),p99=pct(.99);
-  const t=(screen&&screen.refreshRate>=100)?8.3:16.7,c=cap();
-  if(cool>0)cool--;
-  if(p95<t*.78&&p99<t*.92&&cool===0)ratio=Math.min(c,ratio+.06);
-  else if(p95>t*1.35||p99>t*2.1){ratio=Math.max(1,ratio-.32);cool=7;}
-  else if(p95>t*1.10)ratio=Math.max(1,ratio-.09);
-  ratio=Math.min(ratio,c);
-  shadowEvery=p95>t*1.10?4:(p95>t*.88?3:2);
-  if(Math.abs(ratio-applied)>=.02){renderer.setPixelRatio(ratio);applied=ratio;renderer.setSize(innerWidth,innerHeight,false);}
-  V46.ratio=+applied.toFixed(2);V46.mp=+((innerWidth*innerHeight*applied*applied)/1e6).toFixed(2);
-  V46.fps=Math.round(1000/Math.max(p50,1));V46.p95=p95;V46.p99=p99;count=0;head=0;
- }catch(e){}},550);
- const probe={x:0,z:0};
- const hit=(x,z,r)=>{probe.x=x;probe.z=z;window.__push27(probe,r);
-  return Math.hypot(probe.x-x,probe.z-z)>.003;};
- const swept=(o,r,prev)=>{
-  if(!prev||!window.__push27)return;
-  const dx=o.x-prev.x,dz=o.z-prev.z,d=Math.hypot(dx,dz);
-  if(d<.002){V46.physics.skipped++;return;}
-  const n=Math.min(128,Math.max(1,Math.ceil(d/.06)));
-  V46.physics.substeps+=n;
-  let free=0;
-  for(let i=1;i<=n;i++){
-   const f=i/n;
-   if(hit(prev.x+dx*f,prev.z+dz*f,r)){
-    let lo=free,hi=f;
-    for(let k=0;k<8;k++){const mid=(lo+hi)/2;V46.physics.refinements++;
-     if(hit(prev.x+dx*mid,prev.z+dz*mid,r))hi=mid;else lo=mid;}
-    const cx=prev.x+dx*lo,cz=prev.z+dz*lo;
-    probe.x=prev.x+dx*hi;probe.z=prev.z+dz*hi;window.__push27(probe,r);
-    let nx=probe.x-(prev.x+dx*hi),nz=probe.z-(prev.z+dz*hi);
-    const nl=Math.hypot(nx,nz);
-    if(nl>.0001){nx/=nl;nz/=nl;
-     const rx=dx*(1-lo),rz=dz*(1-lo),dot=rx*nx+rz*nz;
-     o.x=cx+(rx-dot*nx)*.94;o.z=cz+(rz-dot*nz)*.94;
-     V46.physics.slides++;
-    }else{o.x=cx;o.z=cz;}
-    V46.physics.tunnelStops++;return;
-   }
-   free=f;
-  }
- };
- const solve=(o,r)=>{
-  for(let i=0;i<14;i++){
-   const bx=o.x,bz=o.z;window.__push27(o,r);
-   if(o.x===bx&&o.z===bz)break;
-   V46.physics.corrections++;
-  }
- };
- const _a46=animate;
- animate=function(){
-  const now=performance.now();
-  ring[head]=Math.min(now-last,120);head=(head+1)%900;if(count<900)count++;
-  last=now;_a46();frame++;
-  try{
-   if(renderer&&renderer.shadowMap){renderer.shadowMap.autoUpdate=false;
-    if(frame%shadowEvery===0)renderer.shadowMap.needsUpdate=true;}
-   if(typeof mode!=='undefined'&&mode==='planet'&&window.__push27){
-    if(typeof onFoot!=='undefined'&&onFoot&&typeof foot!=='undefined'){
-     swept(foot,.55,prevF);solve(foot,.55);
-     const cx=Math.max(-240,Math.min(240,foot.x)),cz=Math.max(-240,Math.min(240,foot.z));
-     if(cx!==foot.x||cz!==foot.z)V46.physics.clamps++;
-     foot.x=cx;foot.z=cz;
-     if(!prevF)prevF={x:0,z:0};prevF.x=foot.x;prevF.z=foot.z;
-    }else prevF=null;
-    if(typeof player!=='undefined'&&player.mesh&&player.mesh.position.y<46){
-     const pos=player.mesh.position;swept(pos,2.6,prevS);
-     const bx=pos.x,bz=pos.z;solve(pos,2.6);
-     const cx=pos.x-bx,cz=pos.z-bz,cl=Math.hypot(cx,cz);
-     if(cl>.008&&player.vel){
-      const nx=cx/cl,nz=cz/cl,dot=player.vel.x*nx+player.vel.z*nz;
-      if(dot<0){player.vel.x-=dot*nx;player.vel.z-=dot*nz;V46.physics.slides++;}
-      player.vel.multiplyScalar(.955);
-     }
-     if(!prevS)prevS={x:0,z:0};prevS.x=pos.x;prevS.z=pos.z;
-    }else prevS=null;
-   }
-  }catch(e){}
- };
-}catch(e){console.warn('v46',e);}
 
-// ===== v47: resolucion + rendimiento + fisicas (silencio) =====
+// ===== v48: resolucion + rendimiento + fisicas (silencio) =====
 try{
- window.V47={fps:0,ratio:0,mp:0,budgetMB:500,physics:{substeps:0,corrections:0,tunnelStops:0,slides:0,clamps:0,refinements:0}};
+ window.V48={fps:0,ratio:0,mp:0,budgetMB:500,physics:{substeps:0,corrections:0,tunnelStops:0,slides:0,clamps:0,refinements:0}};
  const ring=new Float32Array(1200),hist=new Uint16Array(160);
  let head=0,count=0,last=performance.now(),frame=0,cool=0,shadowEvery=2,prevF=null,prevS=null,applied=0;
- let ratio=Math.min(devicePixelRatio||1,4.4);
- const cap=()=>Math.max(1,Math.min(4.8,Math.sqrt(24000000/Math.max(1,innerWidth*innerHeight))));
+ let ratio=Math.min(devicePixelRatio||1,4.6);
+ const cap=()=>Math.max(1,Math.min(5.0,Math.sqrt(26000000/Math.max(1,innerWidth*innerHeight))));
  setTimeout(()=>{try{if(typeof renderer!=='undefined'&&renderer){
    const maxA=renderer.capabilities.getMaxAnisotropy();
-   renderer.toneMappingExposure=Math.max(renderer.toneMappingExposure||1,1.52);
+   renderer.toneMappingExposure=Math.max(renderer.toneMappingExposure||1,1.54);
    if(typeof scene!=='undefined'&&scene)scene.traverse(o=>{
      const m=o.material;if(!m)return;
      (Array.isArray(m)?m:[m]).forEach(mm=>{if(mm.map&&mm.map.anisotropy<maxA){mm.map.anisotropy=maxA;mm.map.needsUpdate=true;}});
@@ -10865,15 +10763,15 @@ try{
   const p50=pct(.5),p95=pct(.95),p99=pct(.99);
   const t=(screen&&screen.refreshRate>=100)?8.3:16.7,c=cap();
   if(cool>0)cool--;
-  if(p95<t*.76&&p99<t*.90&&cool===0)ratio=Math.min(c,ratio+.05);
-  else if(p95>t*1.32||p99>t*2.0){ratio=Math.max(1,ratio-.30);cool=8;}
+  if(p95<t*.76&&p99<t*.90&&cool===0)ratio=Math.min(c,ratio+.04);
+  else if(p95>t*1.32||p99>t*2.0){ratio=Math.max(1,ratio-.26);cool=8;}
   else if(p95>t*1.08)ratio=Math.max(1,ratio-.08);
   ratio=Math.min(ratio,c);
   shadowEvery=p95>t*1.08?4:(p95>t*.86?3:2);
   if(Math.abs(ratio-applied)>=.02){renderer.setPixelRatio(ratio);applied=ratio;renderer.setSize(innerWidth,innerHeight,false);}
-  V47.ratio=+applied.toFixed(2);V47.mp=+((innerWidth*innerHeight*applied*applied)/1e6).toFixed(2);
-  V47.fps=Math.round(1000/Math.max(p50,1));V47.p95=p95;V47.p99=p99;count=0;head=0;
- }catch(e){}},500);
+  V48.ratio=+applied.toFixed(2);V48.mp=+((innerWidth*innerHeight*applied*applied)/1e6).toFixed(2);
+  V48.fps=Math.round(1000/Math.max(p50,1));V48.p95=p95;V48.p99=p99;count=0;head=0;
+ }catch(e){}},450);
  const probe={x:0,z:0};
  const hit=(x,z,r)=>{probe.x=x;probe.z=z;window.__push27(probe,r);
   return Math.hypot(probe.x-x,probe.z-z)>.003;};
@@ -10881,14 +10779,14 @@ try{
   if(!prev||!window.__push27)return;
   const dx=o.x-prev.x,dz=o.z-prev.z,d=Math.hypot(dx,dz);
   if(d<.002)return;
-  const n=Math.min(160,Math.max(1,Math.ceil(d/.05)));
-  V47.physics.substeps+=n;
+  const n=Math.min(192,Math.max(1,Math.ceil(d/.045)));
+  V48.physics.substeps+=n;
   let free=0;
   for(let i=1;i<=n;i++){
    const f=i/n;
    if(hit(prev.x+dx*f,prev.z+dz*f,r)){
     let lo=free,hi=f;
-    for(let k=0;k<10;k++){const mid=(lo+hi)/2;V47.physics.refinements++;
+    for(let k=0;k<11;k++){const mid=(lo+hi)/2;V48.physics.refinements++;
      if(hit(prev.x+dx*mid,prev.z+dz*mid,r))hi=mid;else lo=mid;}
     const cx=prev.x+dx*lo,cz=prev.z+dz*lo;
     probe.x=prev.x+dx*hi;probe.z=prev.z+dz*hi;window.__push27(probe,r);
@@ -10896,26 +10794,26 @@ try{
     const nl=Math.hypot(nx,nz);
     if(nl>.0001){nx/=nl;nz/=nl;
      const rx=dx*(1-lo),rz=dz*(1-lo),dot=rx*nx+rz*nz;
-     o.x=cx+(rx-dot*nx)*.95;o.z=cz+(rz-dot*nz)*.95;
-     V47.physics.slides++;
+     o.x=cx+(rx-dot*nx)*.96;o.z=cz+(rz-dot*nz)*.96;
+     V48.physics.slides++;
     }else{o.x=cx;o.z=cz;}
-    V47.physics.tunnelStops++;return;
+    V48.physics.tunnelStops++;return;
    }
    free=f;
   }
  };
  const solve=(o,r)=>{
-  for(let i=0;i<16;i++){
+  for(let i=0;i<18;i++){
    const bx=o.x,bz=o.z;window.__push27(o,r);
    if(o.x===bx&&o.z===bz)break;
-   V47.physics.corrections++;
+   V48.physics.corrections++;
   }
  };
- const _a47=animate;
+ const _a48=animate;
  animate=function(){
   const now=performance.now();
   ring[head]=Math.min(now-last,160);head=(head+1)%1200;if(count<1200)count++;
-  last=now;_a47();frame++;
+  last=now;_a48();frame++;
   try{
    if(renderer&&renderer.shadowMap){renderer.shadowMap.autoUpdate=false;
     if(frame%shadowEvery===0)renderer.shadowMap.needsUpdate=true;}
@@ -10923,17 +10821,17 @@ try{
     if(typeof onFoot!=='undefined'&&onFoot&&typeof foot!=='undefined'){
      swept(foot,.55,prevF);solve(foot,.55);
      const cx=Math.max(-240,Math.min(240,foot.x)),cz=Math.max(-240,Math.min(240,foot.z));
-     if(cx!==foot.x||cz!==foot.z)V47.physics.clamps++;
+     if(cx!==foot.x||cz!==foot.z)V48.physics.clamps++;
      foot.x=cx;foot.z=cz;
      if(!prevF)prevF={x:0,z:0};prevF.x=foot.x;prevF.z=foot.z;
     }else prevF=null;
-    if(typeof player!=='undefined'&&player.mesh&&player.mesh.position.y<46){
-     const pos=player.mesh.position;swept(pos,2.6,prevS);
-     const bx=pos.x,bz=pos.z;solve(pos,2.6);
+    if(typeof player!=='undefined'&&player.mesh&&player.mesh.position.y<52){
+     const pos=player.mesh.position;swept(pos,2.7,prevS);
+     const bx=pos.x,bz=pos.z;solve(pos,2.7);
      const cx=pos.x-bx,cz=pos.z-bz,cl=Math.hypot(cx,cz);
      if(cl>.008&&player.vel){
       const nx=cx/cl,nz=cz/cl,dot=player.vel.x*nx+player.vel.z*nz;
-      if(dot<0){player.vel.x-=dot*nx;player.vel.z-=dot*nz;V47.physics.slides++;}
+      if(dot<0){player.vel.x-=dot*nx;player.vel.z-=dot*nz;V48.physics.slides++;}
       player.vel.multiplyScalar(.955);
      }
      if(!prevS)prevS={x:0,z:0};prevS.x=pos.x;prevS.z=pos.z;
@@ -10941,7 +10839,7 @@ try{
    }
   }catch(e){}
  };
-}catch(e){console.warn('v47',e);}
+}catch(e){console.warn('v48',e);}
 
 animate();
 
