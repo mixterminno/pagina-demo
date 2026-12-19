@@ -705,6 +705,40 @@
 
 
 
+
+
+  /* ===== v11.0: feria del muelle y mercado nocturno ===== */
+  .feriaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:11px;margin:4px 0 12px}
+  .feriaCard{display:flex;flex-direction:column;gap:7px;padding:13px 14px;
+    border-radius:20px 15px 21px 16px;color:#ffeef7;
+    background:linear-gradient(160deg,rgba(64,22,52,.92),rgba(28,10,26,.95));
+    border:1px solid rgba(255,157,226,.4)}
+  .feriaCard p{margin:0;line-height:1.55}
+  .feriaCard small{color:#f3cbe4;line-height:1.5}
+  .feriaCard .miniBtn{margin-top:auto}
+  .feriaCard .miniBtn:disabled{opacity:.55}
+  .feriaPips{color:#ff9de2;letter-spacing:2px;font-size:12px}
+  @media (orientation:portrait){
+    .feriaGrid{grid-template-columns:1fr}
+  }
+
+  /* ===== v10.0: faro, mirador y casa abierta ===== */
+  .faroGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:11px;margin:4px 0 12px}
+  .faroCard{display:flex;flex-direction:column;gap:7px;padding:13px 14px;
+    border-radius:16px 20px 15px 21px;color:#fdf3da;
+    background:linear-gradient(160deg,rgba(58,44,18,.92),rgba(24,17,7,.95));
+    border:1px solid rgba(255,201,77,.38)}
+  .faroCard p{margin:0;line-height:1.55}
+  .faroCard small{color:#e8d5a8;line-height:1.5}
+  .faroCard .miniBtn{margin-top:auto}
+  .faroCard .miniBtn:disabled{opacity:.55}
+  .faroPips{color:#ffc94d;letter-spacing:2px;font-size:12px}
+  @media (orientation:portrait){
+    .faroGrid{grid-template-columns:1fr}
+  }
+
   /* ===== v9.0: invernadero, última página y cuaderno ===== */
   .epilogueGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
     gap:11px;margin:4px 0 12px}
@@ -1170,7 +1204,7 @@
   <h1>NEÓN SUPERVIVIENTE</h1>
   <div id="loadBar"><i></i></div>
   <p id="loadTip">Cargando la arena…</p>
-  <small>v9.0 · INVERNADERO · ÚLTIMA PÁGINA · TORMENTA DE IONES · TOCA PARA ENTRAR</small>
+  <small>v11.0 · LA FERIA DEL MUELLE · NOCHE DE FERIA · TOCA PARA ENTRAR</small>
 </div>
 
 <script>
@@ -7845,7 +7879,7 @@ function makeRecordImage(mode) {
     c.fillStyle = "#8fb8d8"; c.font = "700 24px system-ui"; c.fillText(label, x, y + 28);
   });
   c.fillStyle = "#7d94b8"; c.font = "600 27px system-ui";
-  c.fillText(`Piloto ${pilotInfo().rank} · v9.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
+  c.fillText(`Piloto ${pilotInfo().rank} · v11.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
   return cv;
 }
 async function shareRecordImage(mode) {
@@ -12784,6 +12818,1741 @@ importProgress = function (code) {
 initV9Ui();
 
 
+/* ================================================================
+   v10.0 — La Peregrina enciende el faro.
+   Tomás, el farero que dormía en el mirador, por fin con tarjeta;
+   tres mejoras de casa (lente, muelle y taller de Luna) que se
+   pagan con lo que produces; capítulos 21-24; dos enemigos nuevos
+   (el farolero que te marca con su haz y la polilla que orbita);
+   dos armas nuevas (farol de a bordo y ancla gravitatoria); la
+   deriva de chatarra, que empuja a todos y deja mineral flotando;
+   anillos en algunos planetas y luces de navegación en las naves.
+   Todo aditivo sobre la v9: las 29 naves ni se tocan.
+   ================================================================ */
+function ensureV10() {
+  if (!meta.v10 || typeof meta.v10 !== "object") meta.v10 = {};
+  const m = meta.v10;
+  for (const k of ["lente", "muelle", "taller"])
+    m[k] = clamp(Math.floor(+m[k] || 0), 0, 5);
+  for (const k of ["drifts", "faroleros", "polillas", "anchors", "lanternHits", "scrap"])
+    m[k] = Math.max(0, Math.floor(+m[k] || 0));
+  return m;
+}
+ensureV10();
+
+/* ---------- El faro y la casa abierta: tres mejoras con recursos ----------
+   Lente: la luz atrae clientes (+5% créditos) y tu imán llega más lejos.
+   Muelle de invitados: quien atraca deja mineral y energía (+5% producción).
+   Taller de Luna: escudo y regeneración, cosidos a mano entre oleadas. */
+const FARO10 = [
+  { id: "lente", ico: "🔭", name: "Lente del faro", who: "Tomás la pule cada noche con la manga",
+    desc: "La Peregrina se ve desde tres sectores. Llegan clientes, llegan rutas y tu imán de gemas llega más lejos.",
+    fx: lvl => `◈ créditos +${lvl * 5}% · imán +${lvl * 7}%`,
+    base: { creditos: 260, mineral: 30, energia: 55 } },
+  { id: "muelle", ico: "⚓", name: "Muelle de invitados", who: "Roque cobra en café y en especias",
+    desc: "Dos amarres nuevos y una pasarela que ya no cruje. Quien atraca paga en mineral, en energía o en historias.",
+    fx: lvl => `⬢◎ producción de mineral y energía +${lvl * 5}%`,
+    base: { creditos: 300, mineral: 55, energia: 30 } },
+  { id: "taller", ico: "🧵", name: "Taller de Luna", who: "huele a antiséptico y a soldadura",
+    desc: "Luna cose cascos como cose personas: con paciencia. Tu escudo crece y tu nave se repara sola, despacio.",
+    fx: lvl => `⬡ escudo máximo +${lvl * 7} · regeneración +${(lvl * .14).toFixed(2)}/s`,
+    base: { creditos: 240, mineral: 45, energia: 40 } },
+];
+function faroCost10(id) {
+  const f = FARO10.find(x => x.id === id);
+  ensureV10();
+  if (!f || meta.v10[id] >= 5) return null;
+  const mul = Math.pow(1.62, meta.v10[id]);
+  return { creditos: Math.round(f.base.creditos * mul / 5) * 5,
+           mineral: Math.round(f.base.mineral * mul),
+           energia: Math.round(f.base.energia * mul) };
+}
+function faroBlock10(id) {
+  const c = faroCost10(id);
+  if (!c) return "Nivel máximo";
+  if (meta.credits < c.creditos) return "Faltan créditos";
+  if (meta.v7.resources.mineral < c.mineral) return "Falta mineral";
+  if (meta.v7.resources.energia < c.energia) return "Falta energía";
+  return "";
+}
+function buyFaro10(id) {
+  const block = faroBlock10(id);
+  if (block) { announce(block); return false; }
+  const c = faroCost10(id), f = FARO10.find(x => x.id === id);
+  meta.credits -= c.creditos;
+  meta.v7.resources.mineral -= c.mineral;
+  meta.v7.resources.energia -= c.energia;
+  meta.v10[id]++;
+  saveMeta(); updateCreditLabels(); applyLoadout();
+  sfx.buy(); haptic([30, 40, 60]);
+  announce(`${f.name} a nivel ${meta.v10[id]}. ${f.fx(meta.v10[id])}.`);
+  if (id === "lente" && meta.v10.lente === 1)
+    addMorale8(3, "La lente se encendió y la Peregrina se vio desde lejos. Tomás lloró un poco.");
+  checkChapters7(true);
+  renderBase7();
+  return true;
+}
+const _production10 = production7;
+production7 = function () {
+  const p = _production10();
+  ensureV10();
+  const mul = 1 + .05 * meta.v10.muelle;
+  p.mineralPerHour = Math.round(p.mineralPerHour * mul);
+  p.energiaPerHour = Math.round(p.energiaPerHour * mul);
+  return p;
+};
+const _earnCredits10 = earnCredits;
+earnCredits = function (n, x, y, label) {
+  ensureV10();
+  return _earnCredits10(n * (1 + .05 * meta.v10.lente), x, y, label);
+};
+const _applyLoadout10 = applyLoadout;
+applyLoadout = function () {
+  const ship = _applyLoadout10();
+  ensureV10();
+  player.magnet *= 1 + .07 * meta.v10.lente;
+  player.maxShield += 7 * meta.v10.taller;
+  player.regen += .14 * meta.v10.taller;
+  if (state !== "playing") player.shield = player.maxShield;
+  else player.shield = Math.min(player.shield, player.maxShield);
+  return ship;
+};
+
+/* ---------- Tomás, el farero, por fin con tarjeta propia ---------- */
+if (!CREW8.some(c => c.id === "tomas")) CREW8.push({
+  id: "tomas", name: "Tomás", role: "farero y mirador", color: "#ffe9ad", room: "mirador",
+  mission: "«Llevo años durmiendo en el mirador sin salir en el rol. Enciende la lente del faro (nivel 1) y te enseño a mirar lejos.»",
+  goal: () => [meta.v10 ? meta.v10.lente : 0, 1],
+  reward: { creditos: 300, energia: 50, morale: 7 },
+  lines: ["La luz no espanta a nadie. Solo dice: aquí hay alguien. A veces basta.",
+          "Cuento naves de paso como quien cuenta ovejas. Las capitales no cuentan, esas despiertan.",
+          "Vega dice que el mirador es mío. Roque dice que es de todos. Los dos tienen razón."],
+});
+
+/* ---------- El mirador: la sala nueva de la Peregrina ---------- */
+if (!ROOMS8.some(r => r.id === "mirador")) ROOMS8.push({
+  id: "mirador", name: "Mirador y faro", who: "tomas", color: "#ffe9ad",
+  desc: "Un ventanal enorme, un sillón con la forma de Tomás y la lente girando despacio. Aquí se viene a mirar lejos y a no decir nada un rato.",
+});
+
+/* ---------- Diario, capítulos 21-24 ---------- */
+const CHAPTERS10 = [
+  { id: "c21", title: "Se enciende la lente", need: "Sube la lente del faro a nivel 1",
+    test: () => meta.v10 && meta.v10.lente >= 1,
+    text: "Tomás pulió la lente con la manga, como siempre, y al encenderla se quedó mirando el haz sin decir nada. Vega le puso la tarjeta de tripulación en el bolsillo. Llevaba años en la casa; ahora también está en el papel." },
+  { id: "c22", title: "La deriva", need: "Sobrevive a 1 deriva de chatarra",
+    test: () => meta.v10 && meta.v10.drifts >= 1,
+    text: "La corriente nos empujó a todos, enemigos incluidos, y durante un rato la batalla fue de lado. Mara pescó dos planchas buenas con un gancho. «Esto no es chatarra», dijo. «Esto es inventario.»" },
+  { id: "c23", title: "Faroleros y polillas", need: "Derriba 6 faroleros y 10 polillas",
+    test: () => meta.v10 && meta.v10.faroleros >= 6 && meta.v10.polillas >= 10,
+    text: "Nos han copiado el faro: el farolero marca con su haz antes de disparar, como un Tomás con mala intención. Y las polillas giran alrededor de tu nave buscando la luz. Iker dice que es un halago. Luna dice que es una plaga." },
+  { id: "c24", title: "Casa abierta", need: "12 niveles entre lente, muelle y taller, y moral al 95",
+    test: () => meta.v10 && meta.v10.lente + meta.v10.muelle + meta.v10.taller >= 12 && meta.v8.morale >= 95,
+    text: "Anoche atracaron dos naves de paso solo a cenar. Roque hizo guiso para once y sobró. De lejos, la Peregrina ya no parece un carguero: parece un puerto con las luces encendidas y sitio para quien llegue." },
+];
+for (const ch of CHAPTERS10)
+  if (!FREIGHTER_CHAPTERS7.some(x => x.id === ch.id)) FREIGHTER_CHAPTERS7.push(ch);
+
+/* ---------- Enemigos nuevos: farolero y polilla ---------- */
+ENEMY_TYPES.farolero = { hp: 125, speed: 66, dmg: 14, xp: 6, r: 24, score: 115, color: "#ffd76a" };
+ENEMY_TYPES.polilla = { hp: 30, speed: 132, dmg: 10, xp: 3, r: 15, score: 55, color: "#ff9de2" };
+const _killEnemy10 = killEnemy;
+killEnemy = function (e) {
+  const wasAlive = e && !e.dead && e.hp <= 0;
+  _killEnemy10(e);
+  if (wasAlive && (e.type === "farolero" || e.type === "polilla")) {
+    ensureV10();
+    if (e.type === "farolero") meta.v10.faroleros++; else meta.v10.polillas++;
+    saveMeta(); checkChapters7(true);
+  }
+};
+
+/* ---------- Armas nuevas en la ruleta de nivel ---------- */
+if (!UPGRADES.some(u => u.id === "farol10")) UPGRADES.push(
+  { id: "farol10", ico: "🏮", name: "Farol de a bordo",
+    desc: "Un farolito de la Peregrina orbita tu nave y quema lo que toca al pasar (máx. 3 faroles).",
+    rare: true, max: p => (p.farol10 || 0) >= 3,
+    apply: p => p.farol10 = (p.farol10 || 0) + 1 },
+  { id: "ancla10", ico: "⚓", name: "Ancla gravitatoria",
+    desc: "Cada pocos segundos un ancla cae sobre el grupo más denso: los arrastra al centro y los muele (máx. 3).",
+    rare: true, max: p => (p.ancla10 || 0) >= 3,
+    apply: p => p.ancla10 = (p.ancla10 || 0) + 1 },
+);
+
+/* ---------- Chatarra de la deriva: mineral que flota ---------- */
+const _collectPickup10 = collectPickup;
+collectPickup = function (p) {
+  if (p.kind !== "chatarra10") return _collectPickup10(p);
+  ensureV10(); meta.v10.scrap++;
+  if (Math.random() < .62) {
+    const n = Math.round(rand(6, 14));
+    gainResource7("mineral", n, p.x, p.y - 20);
+    floater(player.x, player.y - 38, `⬢ chatarra buena +${n}`, "#ffb03d", true);
+  } else {
+    const n = Math.round(rand(5, 11));
+    gainResource7("energia", n, p.x, p.y - 20);
+    floater(player.x, player.y - 38, `◎ célula viva +${n}`, "#7ddcff", true);
+  }
+  burst(p.x, p.y, "#ffb03d", 14, 210, .5, 3);
+  tone(880, .14, "triangle", .08, 1320);
+  saveMeta(); checkChapters7(true);
+};
+
+/* ---------- Estado de partida v10 ---------- */
+var v10run = null;
+function resetV10Run() {
+  v10run = { spawnTimer: 11, farolAngle: 0, farolTick: 0,
+             anchorTimer: 5, anchor: null, anchorTick: 0,
+             drift: null, driftTimer: rand(75, 110), scrapTimer: 0, beams: [] };
+  return v10run;
+}
+resetV10Run();
+const _resetRun10 = resetRun;
+resetRun = function () { _resetRun10(); resetV10Run(); };
+
+/* ---------- Deriva de chatarra: la corriente empuja a todos ---------- */
+function triggerDrift10() {
+  if (state !== "playing" || !v10run || v10run.drift) return false;
+  if (v8run && v8run.defense && !v8run.defense.ended) return false;
+  if (v9run && v9run.storm) return false;
+  const a = rand(0, TAU);
+  v10run.drift = { t: 24, angle: a, vx: Math.cos(a), vy: Math.sin(a) };
+  v10run.scrapTimer = .6;
+  showBanner("DERIVA DE CHATARRA<small>LA CORRIENTE EMPUJA A TODOS · PESCA LO QUE FLOTA</small>", 3);
+  announce("Deriva de chatarra: una corriente empuja tu nave, a los enemigos y a las gemas. Recoge la chatarra que flota.");
+  sfx.event(); haptic([40, 30, 40]);
+  return true;
+}
+function updateDrift10(dt) {
+  const dr = v10run.drift;
+  if (!dr) {
+    if (run.wave >= 4 && !(boss && !boss.dead) &&
+        !(v8run && v8run.defense && !v8run.defense.ended) &&
+        !(v9run && v9run.storm)) {
+      v10run.driftTimer -= dt;
+      if (v10run.driftTimer <= 0) { v10run.driftTimer = rand(95, 140); triggerDrift10(); }
+    }
+    return;
+  }
+  dr.t -= dt;
+  const push = 92;
+  player.x = clamp(player.x + dr.vx * push * dt, 30, WORLD - 30);
+  player.y = clamp(player.y + dr.vy * push * dt, 30, WORLD - 30);
+  for (const e of enemies) {
+    if (e.dead) continue;
+    e.x = clamp(e.x + dr.vx * push * .82 * dt, 24, WORLD - 24);
+    e.y = clamp(e.y + dr.vy * push * .82 * dt, 24, WORLD - 24);
+  }
+  for (const g of gems) { g.x += dr.vx * 58 * dt; g.y += dr.vy * 58 * dt; }
+  for (const p of pickups) { p.x += dr.vx * 66 * dt; p.y += dr.vy * 66 * dt; }
+  /* Estelas de la corriente, baratas y según calidad */
+  if (Math.random() < dt * 26 * qualityFx()) {
+    const sx = player.x + rand(-520, 520), sy = player.y + rand(-420, 420);
+    particles.push({ x: sx, y: sy, vx: dr.vx * 340, vy: dr.vy * 340,
+      life: rand(.35, .7), maxLife: .7, color: "rgba(255,201,77,.55)",
+      size: rand(1.4, 2.6), shard: true, rot: dr.angle, vr: 0 });
+  }
+  v10run.scrapTimer -= dt;
+  const scrapAlive = pickups.filter(p => p.kind === "chatarra10").length;
+  if (v10run.scrapTimer <= 0 && scrapAlive < 8) {
+    v10run.scrapTimer = rand(1.7, 2.6);
+    const px = clamp(player.x - dr.vx * rand(300, 460) + rand(-190, 190), 50, WORLD - 50);
+    const py = clamp(player.y - dr.vy * rand(300, 460) + rand(-190, 190), 50, WORLD - 50);
+    pickups.push({ x: px, y: py, kind: "chatarra10", r: 15, life: 17, wobble: rand(0, TAU) });
+  }
+  if (dr.t <= 0) {
+    v10run.drift = null;
+    ensureV10(); meta.v10.drifts++; saveMeta(); checkChapters7(true);
+    earnCredits(110 + run.wave * 11, player.x, player.y - 60, "deriva pescada");
+    addMorale8(2, "Deriva superada. Mara ya está clasificando la chatarra.");
+    showBanner("AGUAS QUIETAS<small>MARA YA ESTÁ CLASIFICANDO LO PESCADO</small>", 2.6);
+  }
+}
+
+/* ---------- Comportamiento y armas en combate ---------- */
+function segDist10(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1, len2 = dx * dx + dy * dy || 1;
+  const t = clamp(((px - x1) * dx + (py - y1) * dy) / len2, 0, 1);
+  return Math.hypot(px - (x1 + dx * t), py - (y1 + dy * t));
+}
+function updateV10(dt) {
+  if (!v10run || !player || !run) return;
+  /* Aparición de faroleros y polillas según la oleada, con cupo */
+  if (!(v8run && v8run.defense && !v8run.defense.ended) && run.wave >= 4 &&
+      !(boss && !boss.dead) && enemies.length < 48) {
+    v10run.spawnTimer -= dt;
+    if (v10run.spawnTimer <= 0) {
+      v10run.spawnTimer = Math.max(6.5, 15 - run.wave * .7);
+      const faroleros = enemies.filter(e => e.type === "farolero" && !e.dead).length;
+      const polillas = enemies.filter(e => e.type === "polilla" && !e.dead).length;
+      let kind = null;
+      if (run.wave >= 5 && faroleros < 3 && Math.random() < .42) kind = "farolero";
+      else if (polillas < 6) kind = "polilla";
+      if (kind) {
+        const e = spawnEnemy(kind);
+        if (e) floater(e.x, e.y - e.r - 16,
+          kind === "farolero" ? "🔦 FAROLERO" : "🦋 POLILLA",
+          kind === "farolero" ? "#ffe9ad" : "#ff9de2", true);
+      }
+    }
+  }
+  for (const e of enemies) {
+    if (e.dead) continue;
+    const dx = player.x - e.x, dy = player.y - e.y;
+    const d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    if (e.type === "farolero") {
+      /* Mantiene su distancia, como un faro que no quiere mojarse */
+      const radial = clamp((d - 405) * 1.7, -e.speed * 1.35, e.speed * 1.35);
+      const strafe = Math.sin(run.time * .9 + e.wobble * 3) * e.speed * .55;
+      e.vx = ux * radial - uy * strafe;
+      e.vy = uy * radial + ux * strafe;
+      e.beamState = e.beamState || "idle";
+      e.beamTimer = (e.beamTimer === undefined ? rand(2.2, 3.8) : e.beamTimer) - dt;
+      if (e.beamState === "idle" && e.beamTimer <= 0 && d < 640 && d > 150) {
+        e.beamState = "aim"; e.beamTimer = .85;
+        e.beamAngle = Math.atan2(dy, dx);
+        tone(980, .3, "sine", .03, 1470);
+      } else if (e.beamState === "aim") {
+        /* El haz te sigue, pero despacio: se puede salir de la línea */
+        const want = Math.atan2(dy, dx);
+        let diff = want - e.beamAngle;
+        while (diff > Math.PI) diff -= TAU;
+        while (diff < -Math.PI) diff += TAU;
+        e.beamAngle += clamp(diff, -1.55 * dt, 1.55 * dt);
+        if (e.beamTimer <= 0) {
+          e.beamState = "idle"; e.beamTimer = rand(2.8, 4.2);
+          const len = 660, ex = e.x + Math.cos(e.beamAngle) * len,
+                ey = e.y + Math.sin(e.beamAngle) * len;
+          v10run.beams.push({ x: e.x, y: e.y, ex, ey, t: .2 });
+          burst(e.x + Math.cos(e.beamAngle) * e.r, e.y + Math.sin(e.beamAngle) * e.r,
+                "#ffe9ad", 10, 260, .35, 2.6);
+          tone(1560, .22, "sawtooth", .05, 520);
+          if (segDist10(player.x, player.y, e.x, e.y, ex, ey) < 30)
+            damagePlayer(15 + run.wave * .8, e.beamAngle);
+        }
+      }
+    }
+    if (e.type === "polilla") {
+      /* Orbita buscando la luz y se acerca en espiral, a pulsos */
+      const wantR = 128 + Math.sin(run.time * 1.7 + e.wobble * 5) * 62;
+      const radial = clamp((d - wantR) * 2.1, -e.speed * 1.5, e.speed * 1.5);
+      const orbit = e.speed * (e.wobble > 3 ? -1 : 1) * 1.25;
+      e.vx = ux * radial - uy * orbit;
+      e.vy = uy * radial + ux * orbit;
+      if (Math.random() < dt * 7 * qualityFx())
+        burst(e.x, e.y, "#ff9de2", 1, 26, .45, 1.8);
+    }
+  }
+  v10run.beams = v10run.beams.filter(b => (b.t -= dt) > 0);
+  /* Farol de a bordo: orbita y quema al pasar */
+  if (player.farol10 > 0) {
+    v10run.farolAngle += dt * 2.35;
+    v10run.farolTick -= dt;
+    if (v10run.farolTick <= 0) {
+      v10run.farolTick = .22;
+      const R = 84 + player.farol10 * 9;
+      let hits = 0;
+      for (let i = 0; i < player.farol10; i++) {
+        const a = v10run.farolAngle + i / player.farol10 * TAU;
+        const ox = player.x + Math.cos(a) * R, oy = player.y + Math.sin(a) * R;
+        for (const e of enemies.slice()) {
+          if (e.dead) continue;
+          if (Math.hypot(e.x - ox, e.y - oy) < 46 + e.r) {
+            hits++;
+            burst(e.x, e.y, "#ffd76a", 3, 150, .3, 2.2);
+            damageEnemy(e, player.damage * (.5 + player.farol10 * .3),
+              Math.atan2(e.y - player.y, e.x - player.x), 130);
+          }
+        }
+      }
+      if (hits) {
+        ensureV10(); meta.v10.lanternHits += hits;
+        if (meta.v10.lanternHits % 12 < hits) saveMeta();
+        enemies = enemies.filter(e => !e.dead);
+      }
+    }
+  }
+  /* Ancla gravitatoria: cae, arrastra y muele */
+  if (player.ancla10 > 0 && !v10run.anchor) {
+    v10run.anchorTimer -= dt;
+    if (v10run.anchorTimer <= 0 && enemies.length) {
+      v10run.anchorTimer = Math.max(4.6, 9 - player.ancla10 * 1.4);
+      let best = null, bestScore = -1;
+      for (const e of enemies) {
+        if (e.dead) continue;
+        let n = 0;
+        for (const o of enemies)
+          if (!o.dead && dist2(e.x, e.y, o.x, o.y) < 170 * 170) n++;
+        if (n > bestScore) { bestScore = n; best = e; }
+      }
+      if (best) {
+        v10run.anchor = { x: best.x, y: best.y, t: 2.5 + player.ancla10 * .55,
+                          r: 168 + player.ancla10 * 30 };
+        v10run.anchorTick = 0;
+        ensureV10(); meta.v10.anchors++; saveMeta();
+        tone(196, .5, "sine", .07, 98);
+        floater(best.x, best.y - 64, "⚓ ¡ANCLA!", "#aee9ff", true);
+        rings.push({ x: best.x, y: best.y, r: 16, maxR: v10run.anchor.r,
+                     life: .6, maxLife: .6, color: "#57c8ff", width: 5 });
+      }
+    }
+  }
+  if (v10run.anchor) {
+    const an = v10run.anchor;
+    an.t -= dt; v10run.anchorTick -= dt;
+    const doDmg = v10run.anchorTick <= 0;
+    if (doDmg) v10run.anchorTick = .5;
+    for (const e of enemies.slice()) {
+      if (e.dead || e.type === "boss") continue;
+      const dx = an.x - e.x, dy = an.y - e.y, d = Math.hypot(dx, dy) || 1;
+      if (d < an.r + e.r) {
+        const pull = 560 * (1 - clamp(d / an.r, 0, 1)) + 130;
+        e.vx += dx / d * pull * dt * 3.2;
+        e.vy += dy / d * pull * dt * 3.2;
+        e.vx *= Math.max(0, 1 - dt * 1.6); e.vy *= Math.max(0, 1 - dt * 1.6);
+        if (doDmg && d > 26)
+          damageEnemy(e, player.damage * .85, Math.atan2(-dy, -dx), 40);
+      }
+    }
+    if (doDmg) enemies = enemies.filter(e => !e.dead);
+    if (Math.random() < dt * 18 * qualityFx()) {
+      const a = rand(0, TAU);
+      particles.push({ x: an.x + Math.cos(a) * an.r, y: an.y + Math.sin(a) * an.r,
+        vx: -Math.cos(a) * 240, vy: -Math.sin(a) * 240, life: .5, maxLife: .5,
+        color: "rgba(120,200,255,.7)", size: 2.2, shard: true, rot: a, vr: 0 });
+    }
+    if (an.t <= 0) {
+      explodeAoE(an.x, an.y, an.r * .62, player.damage * (1.6 + player.ancla10 * .8), "#57c8ff");
+      v10run.anchor = null;
+    }
+  }
+  updateDrift10(dt);
+}
+const _update10 = update;
+update = function (dt) {
+  _update10(dt);
+  if (state === "playing" && v10run && run && !run.ended) updateV10(dt);
+};
+
+/* ---------- Dibujo v10 ---------- */
+function drawEnemy10(e) {
+  const born = clamp(e.spawnAge / .35, 0, 1);
+  const alpha = born < 1 ? .35 + born * .65 : 1;
+  const face = Math.atan2(player.y - e.y, player.x - e.x);
+  const velA = Math.hypot(e.vx, e.vy) > 24 ? Math.atan2(e.vy, e.vx) : face;
+  const rot = e.type === "farolero" ? face : velA;
+  const flash = e.flash > 0;
+  ctx.save(); ctx.translate(e.x + 8, e.y + 11); ctx.rotate(rot);
+  ctx.globalAlpha = .32 * alpha; ctx.fillStyle = "#000";
+  ctx.beginPath(); ctx.ellipse(0, 0, e.r * 1.25, e.r * .8, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+  /* Línea de aviso del farolero: fina, honesta, sal de ahí */
+  if (e.type === "farolero" && e.beamState === "aim") {
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,233,173,.6)"; ctx.lineWidth = 2;
+    ctx.setLineDash([10, 8]); ctx.lineDashOffset = -bgTime * 70;
+    ctx.beginPath(); ctx.moveTo(e.x, e.y);
+    ctx.lineTo(e.x + Math.cos(e.beamAngle) * 660, e.y + Math.sin(e.beamAngle) * 660);
+    ctx.stroke(); ctx.restore();
+  }
+  ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+  const flame = 15 + Math.sin(run.time * 26 + e.wobble * 4) * 4;
+  const fg = ctx.createLinearGradient(-e.r * .7, 0, -e.r * .7 - flame, 0);
+  fg.addColorStop(0, "rgba(255,255,255,.95)");
+  fg.addColorStop(.35, e.color); fg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = fg;
+  ctx.beginPath();
+  ctx.moveTo(-e.r * .72, e.r * .2); ctx.lineTo(-e.r * .72 - flame, 0);
+  ctx.lineTo(-e.r * .72, -e.r * .2); ctx.closePath(); ctx.fill();
+  if (e.type === "polilla") {
+    /* Alas que baten: dos velas translúcidas a cada lado */
+    const flap = Math.sin(run.time * 21 + e.wobble * 6) * .5;
+    for (const sgn of [-1, 1]) {
+      ctx.save(); ctx.rotate(sgn * (.55 + flap * .4));
+      const wg = ctx.createRadialGradient(0, 0, 2, 0, 0, e.r * 1.9);
+      wg.addColorStop(0, "rgba(255,205,240,.75)");
+      wg.addColorStop(.6, "rgba(255,120,210,.32)");
+      wg.addColorStop(1, "rgba(255,120,210,0)");
+      ctx.fillStyle = wg;
+      ctx.beginPath();
+      ctx.ellipse(-e.r * .2, sgn * e.r * 1.05, e.r * 1.05, e.r * .62, sgn * .5, 0, TAU);
+      ctx.fill(); ctx.restore();
+    }
+  }
+  const hull = ctx.createLinearGradient(-e.r, -e.r, e.r * 1.4, e.r);
+  hull.addColorStop(0, "#14171d"); hull.addColorStop(.4, "#4a5566");
+  hull.addColorStop(.62, e.color); hull.addColorStop(.85, "#e8dcc3");
+  hull.addColorStop(1, "#fffaf0");
+  ctx.fillStyle = flash ? "#fff" : hull;
+  ctx.strokeStyle = e.color; ctx.lineWidth = 3; ctx.lineJoin = "round";
+  ctx.beginPath();
+  const P = e.type === "farolero"
+    ? [[1.15, 0], [.8, -.5], [.25, -.95], [-.6, -1.05], [-1, -.45], [-.82, 0],
+       [-1, .45], [-.6, 1.05], [.25, .95], [.8, .5]]
+    : [[1.5, 0], [.55, -.42], [-.1, -.72], [-.85, -.5], [-.65, 0],
+       [-.85, .5], [-.1, .72], [.55, .42]];
+  P.forEach(([x, y], i) => i ? ctx.lineTo(x * e.r, y * e.r) : ctx.moveTo(x * e.r, y * e.r));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  const shade = ctx.createLinearGradient(0, -e.r, 0, e.r);
+  shade.addColorStop(0, "rgba(255,255,255,.4)"); shade.addColorStop(.45, "rgba(255,255,255,.03)");
+  shade.addColorStop(1, "rgba(0,0,0,.5)");
+  ctx.fillStyle = shade; ctx.fill();
+  ctx.strokeStyle = "rgba(8,10,16,.55)"; ctx.lineWidth = Math.max(.8, e.r * .045);
+  ctx.beginPath();
+  for (const px of [-.45, -.08, .3]) {
+    ctx.moveTo(e.r * px, -e.r * .8); ctx.lineTo(e.r * px + e.r * .1, e.r * .8);
+  }
+  ctx.stroke();
+  if (e.type === "farolero") {
+    /* La lente: un ojo de luz que se carga antes de disparar */
+    const charge = e.beamState === "aim" ? 1 - clamp(e.beamTimer / .85, 0, 1) : .25;
+    const lg = ctx.createRadialGradient(e.r * .55, 0, 1, e.r * .55, 0, e.r * .62);
+    lg.addColorStop(0, "#ffffff");
+    lg.addColorStop(.45, `rgba(255,215,106,${.55 + charge * .45})`);
+    lg.addColorStop(1, "rgba(255,150,40,0)");
+    ctx.fillStyle = lg;
+    ctx.beginPath(); ctx.arc(e.r * .55, 0, e.r * (.34 + charge * .3), 0, TAU); ctx.fill();
+    ctx.strokeStyle = "rgba(255,233,173,.9)"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(e.r * .55, 0, e.r * .36, 0, TAU); ctx.stroke();
+    ctx.fillStyle = "#ffe9ad";
+    for (const sgn of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(-e.r * .35, sgn * e.r * .55, Math.max(1, e.r * .06), 0, TAU);
+      ctx.fill();
+    }
+  } else {
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.beginPath(); ctx.ellipse(e.r * .55, 0, e.r * .34, e.r * .16, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#ff9de2";
+    for (const sgn of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(-e.r * .3, sgn * e.r * .3, Math.max(1, e.r * .07), 0, TAU);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+  if (e.elite) {
+    ctx.save(); ctx.translate(e.x, e.y - e.r - 16);
+    ctx.font = "15px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("⭐", 0, 0); ctx.restore();
+  }
+}
+const _drawEnemy10 = drawEnemy;
+drawEnemy = function (e) {
+  if (e.type === "farolero" || e.type === "polilla") return drawEnemy10(e);
+  return _drawEnemy10(e);
+};
+/* Anillos en algunos planetas: hielo, polvo y la sombra del propio planeta */
+const _drawPlanet10 = drawPlanet;
+drawPlanet = function (pl, left, top) {
+  _drawPlanet10(pl, left, top);
+  if (settings.quality === "baja") return;
+  let seed = Math.floor(pl.x * 11 + pl.y * 17) >>> 0;
+  if (seed % 10 >= 4) return;
+  const px = pl.x + (cam.x - WORLD / 2) * .72;
+  const py = pl.y + (cam.y - WORLD / 2) * .72;
+  if (px + pl.r * 2.4 < left || px - pl.r * 2.4 > left + view.w ||
+      py + pl.r * 2.4 < top || py - pl.r * 2.4 > top + view.h) return;
+  ctx.save(); ctx.translate(px, py); ctx.rotate(-.3 + (seed % 5) * .05);
+  for (let band = 0; band < 3; band++) {
+    const rr = pl.r * (1.42 + band * .17);
+    ctx.strokeStyle = `hsla(${pl.hue},70%,${82 - band * 9}%,${.34 - band * .08})`;
+    ctx.lineWidth = Math.max(2, pl.r * (.075 - band * .016));
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rr, rr * .3, 0, .12, Math.PI - .12);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = "rgba(2,4,16,.35)";
+  ctx.lineWidth = Math.max(2, pl.r * .05);
+  ctx.beginPath();
+  ctx.ellipse(0, pl.r * .05, pl.r * 1.55, pl.r * .46, 0, .3, Math.PI - .3);
+  ctx.stroke();
+  ctx.restore();
+};
+/* Luces de navegación y luz de borde en las naves: dentro hay alguien */
+const _drawShipSkin10 = drawShipSkin;
+drawShipSkin = function (c, skin, r, time = 0, opts = {}) {
+  _drawShipSkin10(c, skin, r, time, opts);
+  if (opts.simple || settings.quality === "baja" || r < 15) return;
+  let seed = 0; for (const ch of skin.id) seed = (seed * 41 + ch.charCodeAt(0)) >>> 0;
+  c.save(); shipOutline(c, skin.shape, r); c.clip();
+  const rim = c.createLinearGradient(0, -r * 1.2, 0, r * .4);
+  rim.addColorStop(0, "rgba(190,225,255,.4)");
+  rim.addColorStop(.35, "rgba(190,225,255,.05)");
+  rim.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = rim; c.fillRect(-r * 1.4, -r * 1.3, r * 2.8, r * 2.6);
+  c.restore();
+  const blink = .35 + .65 * Math.max(0, Math.sin(time * 3.1 + seed % 7));
+  const nav = [[-r * .18, -r * .8, `rgba(255,80,95,${blink})`],
+               [-r * .18, r * .8, `rgba(80,255,160,${blink})`]];
+  for (const [nx, ny, col] of nav) {
+    c.fillStyle = col;
+    c.beginPath(); c.arc(nx, ny, Math.max(1.4, r * .055), 0, TAU); c.fill();
+  }
+  if (Math.sin(time * 5.2 + seed % 5) > .93) {
+    c.fillStyle = "rgba(255,255,255,.95)";
+    c.beginPath(); c.arc(-r * .92, 0, Math.max(1.6, r * .07), 0, TAU); c.fill();
+  }
+};
+/* El mirador por dentro: ventanal, lente girando y el sillón de Tomás */
+const _drawInterior10 = drawInterior8;
+drawInterior8 = function () {
+  _drawInterior10();
+  if (room8 !== "mirador") return;
+  const cv = $("interiorCanvas");
+  if (!cv || !$("baseScr").classList.contains("open")) return;
+  const w = cv.clientWidth || 760, h = cv.clientHeight || 300;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const c = cv.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const gy = h * .78;
+  /* Ventanal enorme a la izquierda: estrellas y un planeta con anillo */
+  const wx = w * .05, wy = h * .17, ww = w * .52, wh = gy - wy - 8;
+  c.save();
+  c.beginPath();
+  if (c.roundRect) c.roundRect(wx, wy, ww, wh, 22); else c.rect(wx, wy, ww, wh);
+  c.clip();
+  const sky = c.createLinearGradient(0, wy, 0, wy + wh);
+  sky.addColorStop(0, "#04061a"); sky.addColorStop(.65, "#0d1030"); sky.addColorStop(1, "#1a1440");
+  c.fillStyle = sky; c.fillRect(wx, wy, ww, wh);
+  let seed = 4242;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed % 10000) / 10000; };
+  for (let i = 0; i < 90; i++) {
+    c.globalAlpha = .35 + rnd() * .65;
+    c.fillStyle = "#eaf4ff";
+    c.beginPath();
+    c.arc(wx + rnd() * ww, wy + rnd() * wh, rnd() * 1.5 + .4, 0, TAU);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+  const plx = wx + ww * .68, ply = wy + wh * .38, plr = Math.min(ww, wh) * .21;
+  const pg = c.createRadialGradient(plx - plr * .5, ply - plr * .55, 2, plx, ply, plr * 1.25);
+  pg.addColorStop(0, "#cfe6ff"); pg.addColorStop(.45, "#6f9fd8");
+  pg.addColorStop(.8, "#2c4a7e"); pg.addColorStop(1, "#101c38");
+  c.fillStyle = pg;
+  c.beginPath(); c.arc(plx, ply, plr, 0, TAU); c.fill();
+  c.save(); c.translate(plx, ply); c.rotate(-.3);
+  c.strokeStyle = "rgba(210,230,255,.55)"; c.lineWidth = 4;
+  c.beginPath(); c.ellipse(0, 0, plr * 1.55, plr * .46, 0, .1, Math.PI - .1); c.stroke();
+  c.strokeStyle = "rgba(210,230,255,.28)"; c.lineWidth = 7;
+  c.beginPath(); c.ellipse(0, 0, plr * 1.78, plr * .53, 0, .1, Math.PI - .1); c.stroke();
+  c.restore();
+  c.restore();
+  c.strokeStyle = "rgba(255,233,173,.55)"; c.lineWidth = 3;
+  c.beginPath();
+  if (c.roundRect) c.roundRect(wx, wy, ww, wh, 22); else c.rect(wx, wy, ww, wh);
+  c.stroke();
+  c.strokeStyle = "rgba(160,190,230,.3)"; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh); c.stroke();
+  /* La lente a la derecha, girando despacio y barriendo la sala */
+  const lx = w * .8, ly = h * .3;
+  const sweep = Math.sin(bgTime * .45) * .9;
+  const beam = c.createLinearGradient(lx, ly, lx + Math.cos(sweep) * w * .45, ly + Math.sin(sweep) * w * .45);
+  beam.addColorStop(0, "rgba(255,233,173,.4)"); beam.addColorStop(1, "rgba(255,233,173,0)");
+  c.fillStyle = beam;
+  c.beginPath();
+  c.moveTo(lx, ly);
+  c.lineTo(lx + Math.cos(sweep - .13) * w * .48, ly + Math.sin(sweep - .13) * w * .48);
+  c.lineTo(lx + Math.cos(sweep + .13) * w * .48, ly + Math.sin(sweep + .13) * w * .48);
+  c.closePath(); c.fill();
+  c.fillStyle = "#2a3242"; c.fillRect(lx - 5, ly, 10, gy - ly);
+  const lens = c.createRadialGradient(lx - 6, ly - 8, 2, lx, ly, 30);
+  lens.addColorStop(0, "#ffffff"); lens.addColorStop(.5, "#ffd76a"); lens.addColorStop(1, "#8a5a10");
+  c.fillStyle = lens;
+  c.beginPath(); c.arc(lx, ly, 24, 0, TAU); c.fill();
+  c.strokeStyle = "rgba(255,233,173,.9)"; c.lineWidth = 3;
+  c.beginPath(); c.arc(lx, ly, 24, 0, TAU); c.stroke();
+  c.strokeStyle = "rgba(90,60,10,.7)"; c.lineWidth = 2;
+  for (const rr of [9, 16]) { c.beginPath(); c.arc(lx, ly, rr, 0, TAU); c.stroke(); }
+  /* El sillón de Tomás y su termo, que no se tocan */
+  const ax = w * .66, ay = gy;
+  c.fillStyle = "#4a3428";
+  c.beginPath();
+  if (c.roundRect) c.roundRect(ax - 34, ay - 74, 68, 74, 16); else c.rect(ax - 34, ay - 74, 68, 74);
+  c.fill();
+  c.fillStyle = "#5d4232";
+  c.beginPath();
+  if (c.roundRect) c.roundRect(ax - 40, ay - 34, 80, 30, 12); else c.rect(ax - 40, ay - 34, 80, 30);
+  c.fill();
+  c.fillStyle = "#c8d6e4"; c.fillRect(ax + 48, ay - 26, 12, 26);
+  c.fillStyle = "#8a2f3a"; c.fillRect(ax + 48, ay - 30, 12, 6);
+  c.save(); c.translate(w * .3, h * .9); c.rotate(-.012);
+  c.font = "italic 700 13px Georgia, serif"; c.textAlign = "center";
+  c.fillStyle = "rgba(255,233,173,.92)"; c.shadowColor = "#000"; c.shadowBlur = 6;
+  c.fillText("«aquí se mira lejos» — Tomás", 0, 0);
+  c.restore();
+};
+/* Haces, ancla, faroles y chatarra en primer plano */
+const _drawFront10 = window.__drawV7Front;
+window.__drawV7Front = function () {
+  if (_drawFront10) _drawFront10();
+  if (!v10run || state !== "playing") return;
+  for (const p of pickups) {
+    if (p.kind !== "chatarra10") continue;
+    const bob = Math.sin(p.wobble) * 3;
+    ctx.save(); ctx.translate(p.x, p.y + bob); ctx.rotate(Math.sin(p.wobble * .7) * .35);
+    ctx.fillStyle = "#3a4048"; ctx.strokeStyle = "#ffb03d"; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-13, 6); ctx.lineTo(-6, -11); ctx.lineTo(8, -8); ctx.lineTo(14, 4); ctx.lineTo(4, 12);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,233,173,.85)"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(-6, -11); ctx.lineTo(2, 2); ctx.lineTo(14, 4); ctx.stroke();
+    ctx.restore();
+  }
+  for (const b of v10run.beams) {
+    const a = clamp(b.t / .2, 0, 1);
+    ctx.save();
+    ctx.strokeStyle = `rgba(255,215,106,${.85 * a})`; ctx.lineWidth = 7 * a + 1;
+    ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.ex, b.ey); ctx.stroke();
+    ctx.strokeStyle = `rgba(255,255,255,${.95 * a})`; ctx.lineWidth = 2.6 * a + .6;
+    ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.ex, b.ey); ctx.stroke();
+    ctx.restore();
+  }
+  if (v10run.anchor) {
+    const an = v10run.anchor;
+    ctx.save(); ctx.translate(an.x, an.y);
+    const ag = ctx.createRadialGradient(0, 0, 4, 0, 0, an.r);
+    ag.addColorStop(0, "rgba(87,200,255,.3)");
+    ag.addColorStop(.75, "rgba(87,200,255,.1)");
+    ag.addColorStop(1, "rgba(87,200,255,0)");
+    ctx.fillStyle = ag;
+    ctx.beginPath(); ctx.arc(0, 0, an.r, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "rgba(140,220,255,.75)"; ctx.lineWidth = 2.6;
+    ctx.setLineDash([14, 10]); ctx.lineDashOffset = bgTime * 90;
+    ctx.beginPath(); ctx.arc(0, 0, an.r, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.rotate(Math.sin(bgTime * 2.2) * .18);
+    ctx.font = "34px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.shadowColor = "#57c8ff"; ctx.shadowBlur = 16;
+    ctx.fillText("⚓", 0, 2);
+    ctx.restore();
+  }
+  if (player && player.farol10 > 0) {
+    const R = 84 + player.farol10 * 9;
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,215,106,.22)"; ctx.lineWidth = 1.6;
+    ctx.setLineDash([5, 9]); ctx.lineDashOffset = -bgTime * 40;
+    ctx.beginPath(); ctx.arc(player.x, player.y, R, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    for (let i = 0; i < player.farol10; i++) {
+      const a = v10run.farolAngle + i / player.farol10 * TAU;
+      const ox = player.x + Math.cos(a) * R, oy = player.y + Math.sin(a) * R;
+      const og = ctx.createRadialGradient(ox, oy, 1, ox, oy, 34);
+      og.addColorStop(0, "rgba(255,244,200,.95)");
+      og.addColorStop(.4, "rgba(255,190,70,.5)");
+      og.addColorStop(1, "rgba(255,150,40,0)");
+      ctx.fillStyle = og;
+      ctx.beginPath(); ctx.arc(ox, oy, 34, 0, TAU); ctx.fill();
+      ctx.font = "21px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("🏮", ox, oy + Math.sin(bgTime * 4 + i * 2) * 2);
+    }
+    ctx.restore();
+  }
+};
+const _drawScreen10 = window.__drawV7Screen;
+window.__drawV7Screen = function () {
+  if (_drawScreen10) _drawScreen10();
+  if (!v10run || !v10run.drift || state !== "playing") return;
+  const dr = v10run.drift;
+  ctx.save();
+  ctx.translate(view.w / 2, view.h > view.w ? 192 : 96);
+  ctx.font = "900 12px system-ui"; ctx.textAlign = "center";
+  ctx.fillStyle = "#ffd76a"; ctx.shadowColor = "#000"; ctx.shadowBlur = 7;
+  ctx.fillText(`⬢ DERIVA DE CHATARRA · ${Math.ceil(dr.t)}s`, 0, 0);
+  ctx.rotate(dr.angle);
+  ctx.fillStyle = "#ffd76a";
+  ctx.beginPath();
+  ctx.moveTo(86, 0); ctx.lineTo(66, -8); ctx.lineTo(70, 0); ctx.lineTo(66, 8);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+};
+
+/* ---------- Interfaz v10 en la Peregrina y el menú ---------- */
+function renderV10() {
+  ensureV10();
+  const body = $("faroBody");
+  if (!body) return;
+  body.innerHTML = "";
+  for (const f of FARO10) {
+    const lvl = meta.v10[f.id], c = faroCost10(f.id), block = faroBlock10(f.id);
+    const card = document.createElement("div");
+    card.className = "faroCard";
+    const pips = "●".repeat(lvl) + "○".repeat(5 - lvl);
+    card.innerHTML = `<b>${f.ico} ${f.name} <span class="faroPips">${pips}</span></b>` +
+      `<p>${f.desc}</p><small>${f.who}.<br>Ahora: ${f.fx(lvl)}` +
+      (c ? `<br>Al subir: ${f.fx(lvl + 1)}` : "<br>Como nueva, pero con historia.") + `</small>`;
+    const btn = document.createElement("button");
+    btn.className = "hangarBtn miniBtn";
+    btn.disabled = !!block;
+    btn.textContent = c
+      ? (block || `Mejorar · ◈ ${c.creditos} · ⬢ ${c.mineral} · ◎ ${c.energia}`)
+      : "Nivel máximo";
+    btn.addEventListener("click", () => { ensureAudio(); buyFaro10(f.id); });
+    card.appendChild(btn);
+    body.appendChild(card);
+  }
+  const note = $("cuaderno10");
+  if (note) note.innerHTML =
+    `Cuaderno de a bordo · derivas pescadas <b>${meta.v10.drifts}</b> · ` +
+    `faroleros derribados <b>${meta.v10.faroleros}</b> · polillas <b>${meta.v10.polillas}</b> · ` +
+    `anclas lanzadas <b>${meta.v10.anchors}</b> · chatarra recogida <b>${meta.v10.scrap}</b>` +
+    `<br><span class="sub">El farolero te marca con una línea dorada antes de disparar: sal de la línea. ` +
+    `La polilla orbita buscando tu luz. Y cuando venga la deriva, deja que la corriente trabaje y pesca lo que flota.</span>`;
+}
+function initV10Ui() {
+  ensureV10();
+  const anchor = $("epiloguePanel") || $("defensePanel");
+  if (anchor && !$("faroPanel")) {
+    const panel = document.createElement("div");
+    panel.id = "faroPanel";
+    panel.innerHTML =
+      `<p class="upTitle">El faro y la casa abierta · Tomás, Luna y el muelle</p>` +
+      `<p class="sub">La Peregrina ya se ve desde lejos. Mejora la lente, el muelle y el taller ` +
+      `con lo que producen tu mina y tu reactor: se nota en los créditos, en la producción y en tu nave.</p>` +
+      `<div id="faroBody" class="faroGrid"></div>` +
+      `<div id="cuaderno10" class="cuadernoCard"></div>`;
+    anchor.after(panel);
+  }
+  const roomBtns = $("roomBtns");
+  if (roomBtns && !roomBtns.querySelector('[data-room="mirador"]')) {
+    const b = document.createElement("button");
+    b.className = "hangarBtn miniBtn roomBtn";
+    b.dataset.room = "mirador";
+    b.textContent = "Mirador";
+    b.addEventListener("click", () => { ensureAudio(); sfx.click(); setRoom8("mirador"); });
+    roomBtns.appendChild(b);
+  }
+  const how = document.querySelector("#menuScr .how");
+  if (how && !$("howV10")) {
+    const d = document.createElement("div"); d.id = "howV10";
+    d.innerHTML = "<b>El faro encendido</b><span>Tomás el farero se suma a la tripulación y la Peregrina " +
+      "gana mirador, lente, muelle de invitados y el taller de Luna. Ahí fuera te marcan los faroleros " +
+      "con su haz, las polillas orbitan tu luz y la deriva de chatarra empuja a todos mientras deja " +
+      "mineral flotando. En la ruleta de nivel: farol de a bordo y ancla gravitatoria.</span>";
+    how.appendChild(d);
+  }
+}
+const _renderBase10 = renderBase7;
+renderBase7 = function () {
+  _renderBase10();
+  renderV10();
+};
+const _exportProgress10 = exportProgress;
+exportProgress = function () {
+  return _exportProgress10().replace(/^NEON9\./, "NEON10.");
+};
+const _importProgress10 = importProgress;
+importProgress = function (code) {
+  const raw = String(code || "").trim();
+  const ok = _importProgress10(raw.replace(/^NEON10\./, "NEON9."));
+  if (ok) { ensureV10(); saveMeta(); }
+  return ok;
+};
+initV10Ui();
+
+/* ================================================================
+   v11.0 — La feria del muelle.
+   Con el faro encendido y el muelle abierto, la gente ya no solo
+   atraca a cenar: se queda. Candela monta su feria en la bodega
+   tres, con puestos, archivo vivo y una noria pequeña que carga
+   baterías y ánimos. Capítulos 25-28; dos enemigos nuevos (el
+   cobrador, que cobra peaje con un anillo que hay que abandonar,
+   y el globero, que suelta globos que te buscan despacio); dos
+   armas nuevas (guirnalda de luces y tiovivo); y la noche de
+   feria: vales flotando y fuegos artificiales que también muerden.
+   Todo aditivo sobre la v10: las 29 naves ni se tocan, solo se
+   les pinta una raya a mano, un poco torcida, como debe ser.
+   ================================================================ */
+function ensureV11() {
+  if (!meta.v11 || typeof meta.v11 !== "object") meta.v11 = {};
+  const m = meta.v11;
+  for (const k of ["puestos", "archivo", "noria"])
+    m[k] = clamp(Math.floor(+m[k] || 0), 0, 5);
+  for (const k of ["ferias", "cobradores", "globeros", "vales", "globos", "zaps", "vueltas"])
+    m[k] = Math.max(0, Math.floor(+m[k] || 0));
+  return m;
+}
+ensureV11();
+
+/* ---------- La feria: tres mejoras con lo que produces ----------
+   Puestos: Roque y Candela venden mejor que nadie (+4% al vender).
+   Archivo vivo: Candela guarda cada ruta y cada error (+4% XP).
+   Noria: gira, carga baterías y despeja la cabeza (velocidad y crítico). */
+const FERIA11 = [
+  { id: "puestos", ico: "🎪", name: "Puestos del muelle", who: "Candela regatea, Roque cobra en especias",
+    desc: "Tres toldos de colores, una báscula honesta y el mejor sitio del muelle. Lo que vendas en el mercado se vende como en feria: mejor.",
+    fx: lvl => `◈ precio de venta en el mercado +${lvl * 4}%`,
+    base: { creditos: 300, mineral: 40, energia: 35 } },
+  { id: "archivo", ico: "📚", name: "Archivo vivo de Candela", who: "cada mapa tiene una nota al margen, con letra pequeña",
+    desc: "Candela guarda rutas, precios, nombres y errores en cajas de galletas. Aprendes de cada oleada un poco más que antes.",
+    fx: lvl => `✦ experiencia ganada +${lvl * 4}%`,
+    base: { creditos: 270, mineral: 30, energia: 50 } },
+  { id: "noria", ico: "🎡", name: "Noria pequeña", who: "Tomás dice que desde arriba se ve el faro mejor",
+    desc: "Una noria de feria montada sobre el casco, con dinamo. Gira despacio, carga baterías y a la tripulación le cambia la cara.",
+    fx: lvl => `➤ velocidad +${(lvl * 1.6).toFixed(1)}% · crítico +${(lvl * .4).toFixed(1)}%`,
+    base: { creditos: 320, mineral: 60, energia: 45 } },
+];
+function feriaCost11(id) {
+  const f = FERIA11.find(x => x.id === id);
+  ensureV11();
+  if (!f || meta.v11[id] >= 5) return null;
+  const mul = Math.pow(1.62, meta.v11[id]);
+  return { creditos: Math.round(f.base.creditos * mul / 5) * 5,
+           mineral: Math.round(f.base.mineral * mul),
+           energia: Math.round(f.base.energia * mul) };
+}
+function feriaBlock11(id) {
+  const c = feriaCost11(id);
+  if (!c) return "Nivel máximo";
+  if (meta.credits < c.creditos) return "Faltan créditos";
+  if (meta.v7.resources.mineral < c.mineral) return "Falta mineral";
+  if (meta.v7.resources.energia < c.energia) return "Falta energía";
+  return "";
+}
+function buyFeria11(id) {
+  const block = feriaBlock11(id);
+  if (block) { announce(block); return false; }
+  const c = feriaCost11(id), f = FERIA11.find(x => x.id === id);
+  meta.credits -= c.creditos;
+  meta.v7.resources.mineral -= c.mineral;
+  meta.v7.resources.energia -= c.energia;
+  meta.v11[id]++;
+  saveMeta(); updateCreditLabels(); applyLoadout();
+  sfx.buy(); haptic([30, 40, 60]);
+  announce(`${f.name} a nivel ${meta.v11[id]}. ${f.fx(meta.v11[id])}.`);
+  if (id === "puestos" && meta.v11.puestos === 1)
+    addMorale8(3, "Se abrieron los puestos del muelle. Candela ya tiene clientela y apodos para todos.");
+  if (id === "noria" && meta.v11.noria === 1)
+    addMorale8(3, "La noria giró por primera vez y toda la Peregrina salió a mirar, en pijama algunos.");
+  checkChapters7(true);
+  renderBase7();
+  return true;
+}
+/* Los puestos venden mejor: prima de feria sobre cada venta del mercado */
+const _sell11 = sell8;
+sell8 = function (kind, qty) {
+  const gain = _sell11(kind, qty);
+  ensureV11();
+  if (gain > 0 && meta.v11.puestos > 0) {
+    const bonus = Math.round(gain * .04 * meta.v11.puestos);
+    if (bonus > 0) {
+      meta.credits += bonus;
+      saveMeta(); updateCreditLabels();
+      announce(`Vendidos por ${gain} créditos, y ${bonus} más de prima de feria. Candela guiña un ojo.`);
+      renderBase7();
+      return gain + bonus;
+    }
+  }
+  return gain;
+};
+const _applyLoadout11 = applyLoadout;
+applyLoadout = function () {
+  const ship = _applyLoadout11();
+  ensureV11();
+  /* xpMul no se reinicia en applyLoadout: se deshace el factor anterior */
+  const prev = player._archivo11 || 1;
+  const next = 1 + .04 * meta.v11.archivo;
+  player.xpMul = player.xpMul / prev * next;
+  player._archivo11 = next;
+  player.speed *= 1 + .016 * meta.v11.noria;
+  player.crit = Math.min(.65, player.crit + .004 * meta.v11.noria);
+  return ship;
+};
+
+/* ---------- Candela, la feriante que se quedó ---------- */
+if (!CREW8.some(c => c.id === "candela")) CREW8.push({
+  id: "candela", name: "Candela", role: "feriante y archivista", color: "#ff9de2", room: "feria",
+  mission: "«Llegué a vender tres días y llevo meses. Abre los puestos del muelle (nivel 1) y te enseño a regatear con una capital.»",
+  goal: () => [meta.v11 ? meta.v11.puestos : 0, 1],
+  reward: { creditos: 320, mineral: 40, morale: 7 },
+  lines: ["Todo el mundo tiene un precio. La Peregrina es la primera casa que no quiero vender.",
+          "Guardo los mapas en cajas de galletas. Los importantes, en la de chocolate.",
+          "La noria no es un lujo. Es una promesa que gira. Y además carga las baterías."],
+});
+
+/* ---------- El mercado nocturno: la sala nueva de la Peregrina ---------- */
+if (!ROOMS8.some(r => r.id === "feria")) ROOMS8.push({
+  id: "feria", name: "Mercado nocturno", who: "candela", color: "#ff9de2",
+  desc: "Toldos de colores en la bodega tres, guirnaldas de bombillas y la noria pequeña girando sobre el casco. Huele a especias, a metal caliente y a fiesta que no molesta a nadie.",
+});
+
+/* ---------- Diario, capítulos 25-28 ---------- */
+const CHAPTERS11 = [
+  { id: "c25", title: "Llegó la feria", need: "Abre los puestos del muelle (nivel 1)",
+    test: () => meta.v11 && meta.v11.puestos >= 1,
+    text: "Candela llegó con tres toldos, una báscula y la intención de quedarse tres días. Al cuarto, Roque ya le guardaba sitio en la mesa y Vega le había hecho una tarjeta. Hay gente que atraca y gente que echa raíces sin darse cuenta." },
+  { id: "c26", title: "Noche de feria", need: "Sobrevive a 1 noche de feria",
+    test: () => meta.v11 && meta.v11.ferias >= 1,
+    text: "Los fuegos artificiales de Candela resultaron ser también artillería, cosa que nadie le preguntó y todos agradecieron. Entre vale y vale flotando, Iker dijo la frase de la noche: «Esto ya no es una batalla, es una verbena con enemigos.»" },
+  { id: "c27", title: "Peajes y globos", need: "Derriba 6 cobradores y 8 globeros",
+    test: () => meta.v11 && meta.v11.cobradores >= 6 && meta.v11.globeros >= 8,
+    text: "Nos han salido imitadores de feria: el cobrador te encierra en su anillo y cobra peaje si te quedas, y el globero suelta globos que te buscan como niños a un puesto de algodón. Candela está ofendida. Dice que la feria de verdad no cobra por existir." },
+  { id: "c28", title: "La casa que gira", need: "12 niveles entre puestos, archivo y noria, y moral al 97",
+    test: () => meta.v11 && meta.v11.puestos + meta.v11.archivo + meta.v11.noria >= 12 && meta.v8.morale >= 97,
+    text: "Desde lejos, la Peregrina se ve como un pueblo pequeño en fiesta: el faro barriendo, la noria girando, las guirnaldas encendidas. Tomás lo miró desde el mirador y dijo lo que todos pensábamos: «Ya no estamos de paso.»" },
+];
+for (const ch of CHAPTERS11)
+  if (!FREIGHTER_CHAPTERS7.some(x => x.id === ch.id)) FREIGHTER_CHAPTERS7.push(ch);
+
+/* ---------- Enemigos nuevos: cobrador y globero ---------- */
+ENEMY_TYPES.cobrador = { hp: 150, speed: 58, dmg: 16, xp: 7, r: 26, score: 135, color: "#ffb03d" };
+ENEMY_TYPES.globero = { hp: 85, speed: 74, dmg: 12, xp: 5, r: 22, score: 105, color: "#ff6ec7" };
+const _killEnemy11 = killEnemy;
+killEnemy = function (e) {
+  const wasAlive = e && !e.dead && e.hp <= 0;
+  _killEnemy11(e);
+  if (wasAlive && (e.type === "cobrador" || e.type === "globero")) {
+    ensureV11();
+    if (e.type === "cobrador") {
+      meta.v11.cobradores++;
+      /* El cobrador llevaba la caja del peaje encima. Ahora es tuya. */
+      earnCredits(38 + run.wave * 4, e.x, e.y - 30, "caja del peaje");
+    } else meta.v11.globeros++;
+    saveMeta(); checkChapters7(true);
+  }
+};
+
+/* ---------- Armas nuevas en la ruleta de nivel ---------- */
+if (!UPGRADES.some(u => u.id === "guirnalda11")) UPGRADES.push(
+  { id: "guirnalda11", ico: "🎉", name: "Guirnalda de luces",
+    desc: "Una guirnalda de bombillas de feria salta de enemigo en enemigo quemando al pasar (máx. 3).",
+    rare: true, max: p => (p.guirnalda11 || 0) >= 3,
+    apply: p => p.guirnalda11 = (p.guirnalda11 || 0) + 1 },
+  { id: "tiovivo11", ico: "🎠", name: "Tiovivo de a bordo",
+    desc: "Brazos de tiovivo giran alrededor de tu nave y apartan a empujones lo que tocan (máx. 3).",
+    rare: true, max: p => (p.tiovivo11 || 0) >= 3,
+    apply: p => p.tiovivo11 = (p.tiovivo11 || 0) + 1 },
+);
+
+/* ---------- Vales de feria: papel que vale créditos ---------- */
+const _collectPickup11 = collectPickup;
+collectPickup = function (p) {
+  if (p.kind !== "vale11") return _collectPickup11(p);
+  ensureV11(); meta.v11.vales++;
+  const n = Math.round(rand(22, 46) + run.wave * 3);
+  earnCredits(n, p.x, p.y - 20, "vale de feria");
+  if (Math.random() < .3) {
+    const r = Math.round(rand(4, 9));
+    gainResource7(Math.random() < .5 ? "mineral" : "energia", r, p.x, p.y - 34);
+  }
+  burst(p.x, p.y, "#ff9de2", 12, 200, .5, 2.8);
+  tone(1046, .12, "triangle", .07, 1568);
+  saveMeta(); checkChapters7(true);
+};
+
+/* ---------- Estado de partida v11 ---------- */
+var v11run = null;
+function resetV11Run() {
+  v11run = { spawnTimer: 13, zapTimer: 1.6, zaps: [], tioAngle: 0, tioTick: 0,
+             globos: [], feria: null, feriaTimer: rand(85, 120),
+             valeTimer: 0, fireTimer: 0 };
+  return v11run;
+}
+resetV11Run();
+const _resetRun11 = resetRun;
+resetRun = function () { _resetRun11(); resetV11Run(); };
+
+/* ---------- Noche de feria: vales flotando y fuegos que muerden ---------- */
+function triggerFeria11() {
+  if (state !== "playing" || !v11run || v11run.feria) return false;
+  if (v8run && v8run.defense && !v8run.defense.ended) return false;
+  if (v9run && v9run.storm) return false;
+  if (v10run && v10run.drift) return false;
+  v11run.feria = { t: 26 };
+  v11run.valeTimer = .5; v11run.fireTimer = 2.2;
+  showBanner("NOCHE DE FERIA<small>CANDELA ENCIENDE LAS GUIRNALDAS · RECOGE LOS VALES</small>", 3);
+  announce("Noche de feria: caen vales que valen créditos y los fuegos artificiales de Candela dañan a los enemigos cercanos.");
+  sfx.event(); haptic([40, 30, 40, 30, 60]);
+  return true;
+}
+function updateFeria11(dt) {
+  const fe = v11run.feria;
+  if (!fe) {
+    if (run.wave >= 5 && !(boss && !boss.dead) &&
+        !(v8run && v8run.defense && !v8run.defense.ended) &&
+        !(v9run && v9run.storm) && !(v10run && v10run.drift)) {
+      v11run.feriaTimer -= dt;
+      if (v11run.feriaTimer <= 0) { v11run.feriaTimer = rand(105, 150); triggerFeria11(); }
+    }
+    return;
+  }
+  fe.t -= dt;
+  /* Confeti barato cayendo alrededor, según calidad */
+  if (Math.random() < dt * 20 * qualityFx()) {
+    const cols = ["#ff9de2", "#ffd76a", "#7ddcff", "#3dff9e", "#ff8a5c"];
+    particles.push({ x: player.x + rand(-480, 480), y: player.y + rand(-380, 380),
+      vx: rand(-26, 26), vy: rand(38, 84), life: rand(.7, 1.3), maxLife: 1.3,
+      color: cols[Math.floor(Math.random() * cols.length)],
+      size: rand(1.6, 2.8), shard: true, rot: rand(0, TAU), vr: rand(-4, 4) });
+  }
+  v11run.valeTimer -= dt;
+  const valesAlive = pickups.filter(p => p.kind === "vale11").length;
+  if (v11run.valeTimer <= 0 && valesAlive < 7) {
+    v11run.valeTimer = rand(1.6, 2.4);
+    pickups.push({ x: clamp(player.x + rand(-420, 420), 50, WORLD - 50),
+                   y: clamp(player.y + rand(-340, 340), 50, WORLD - 50),
+                   kind: "vale11", r: 14, life: 16, wobble: rand(0, TAU) });
+  }
+  /* Fuegos artificiales: bonitos y, de paso, artillería */
+  v11run.fireTimer -= dt;
+  if (v11run.fireTimer <= 0) {
+    v11run.fireTimer = rand(2.6, 3.8);
+    const near = enemies.filter(e => !e.dead && e.type !== "boss" &&
+      dist2(e.x, e.y, player.x, player.y) < 560 * 560);
+    const at = near.length
+      ? near[Math.floor(Math.random() * near.length)]
+      : { x: player.x + rand(-300, 300), y: player.y + rand(-240, 240) };
+    const cols = ["#ff9de2", "#ffd76a", "#7ddcff", "#3dff9e"];
+    const col = cols[Math.floor(Math.random() * cols.length)];
+    burst(at.x, at.y, col, 34, 340, .8, 3);
+    rings.push({ x: at.x, y: at.y, r: 12, maxR: 118, life: .5, maxLife: .5, color: col, width: 4 });
+    tone(rand(700, 1100), .3, "triangle", .05, 240);
+    explodeAoE(at.x, at.y, 118, player.damage * 1.15, col);
+    enemies = enemies.filter(e => !e.dead);
+  }
+  if (fe.t <= 0) {
+    v11run.feria = null;
+    ensureV11(); meta.v11.ferias++; saveMeta(); checkChapters7(true);
+    earnCredits(130 + run.wave * 12, player.x, player.y - 60, "noche de feria");
+    addMorale8(2, "Noche de feria superada. Candela ya está contando vales y sonriendo.");
+    showBanner("SE APAGAN LAS GUIRNALDAS<small>CANDELA CUENTA LOS VALES Y SONRÍE</small>", 2.6);
+  }
+}
+
+/* ---------- Comportamiento y armas en combate ---------- */
+function segDist11(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1, len2 = dx * dx + dy * dy || 1;
+  const t = clamp(((px - x1) * dx + (py - y1) * dy) / len2, 0, 1);
+  return Math.hypot(px - (x1 + dx * t), py - (y1 + dy * t));
+}
+function updateV11(dt) {
+  if (!v11run || !player || !run) return;
+  /* Aparición de cobradores y globeros según la oleada, con cupo */
+  if (!(v8run && v8run.defense && !v8run.defense.ended) && run.wave >= 5 &&
+      !(boss && !boss.dead) && enemies.length < 48) {
+    v11run.spawnTimer -= dt;
+    if (v11run.spawnTimer <= 0) {
+      v11run.spawnTimer = Math.max(7, 16 - run.wave * .7);
+      const cobradores = enemies.filter(e => e.type === "cobrador" && !e.dead).length;
+      const globeros = enemies.filter(e => e.type === "globero" && !e.dead).length;
+      let kind = null;
+      if (run.wave >= 6 && cobradores < 3 && Math.random() < .45) kind = "cobrador";
+      else if (globeros < 4) kind = "globero";
+      if (kind) {
+        const e = spawnEnemy(kind);
+        if (e) floater(e.x, e.y - e.r - 16,
+          kind === "cobrador" ? "🧾 ¡PEAJE!" : "🎈 GLOBERO",
+          kind === "cobrador" ? "#ffd76a" : "#ff9de2", true);
+      }
+    }
+  }
+  for (const e of enemies) {
+    if (e.dead) continue;
+    const dx = player.x - e.x, dy = player.y - e.y;
+    const d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    if (e.type === "cobrador") {
+      /* Se planta a media distancia, como una garita con patas */
+      const radial = clamp((d - 300) * 1.6, -e.speed * 1.3, e.speed * 1.3);
+      const strafe = Math.sin(run.time * .7 + e.wobble * 3) * e.speed * .4;
+      e.vx = ux * radial - uy * strafe;
+      e.vy = uy * radial + ux * strafe;
+      e.tollState = e.tollState || "idle";
+      e.tollTimer = (e.tollTimer === undefined ? rand(2.4, 3.6) : e.tollTimer) - dt;
+      if (e.tollState === "idle" && e.tollTimer <= 0 && d < 430) {
+        e.tollState = "aim"; e.tollTimer = .95;
+        tone(660, .25, "square", .025, 880);
+        floater(e.x, e.y - e.r - 18, "🧾 ¡PEAJE!", "#ffd76a", true);
+      } else if (e.tollState === "aim" && e.tollTimer <= 0) {
+        e.tollState = "idle"; e.tollTimer = rand(3.2, 4.6);
+        const R = 196;
+        rings.push({ x: e.x, y: e.y, r: 20, maxR: R, life: .55, maxLife: .55, color: "#ffb03d", width: 6 });
+        burst(e.x, e.y, "#ffb03d", 22, 300, .5, 3);
+        tone(392, .3, "sawtooth", .05, 196);
+        if (d < R) {
+          damagePlayer(14 + run.wave * .8, Math.atan2(dy, dx));
+          player.vx += ux * 260; player.vy += uy * 260;
+          floater(player.x, player.y - 44, "🧾 peaje cobrado", "#ffb03d", true);
+        } else {
+          floater(e.x, e.y - e.r - 18, "sin pagar 😤", "#ffe9ad", false);
+        }
+      }
+    }
+    if (e.type === "globero") {
+      /* Mantiene distancia de feria y suelta globos que te buscan */
+      const radial = clamp((d - 360) * 1.7, -e.speed * 1.35, e.speed * 1.35);
+      const strafe = Math.sin(run.time * 1.1 + e.wobble * 4) * e.speed * .65;
+      e.vx = ux * radial - uy * strafe;
+      e.vy = uy * radial + ux * strafe;
+      e.balloonTimer = (e.balloonTimer === undefined ? rand(1.6, 2.6) : e.balloonTimer) - dt;
+      if (e.balloonTimer <= 0 && d < 620 && v11run.globos.length < 14) {
+        e.balloonTimer = rand(2.8, 4);
+        const cols = ["#ff6ec7", "#7ddcff", "#ffd76a", "#3dff9e", "#ff8a5c"];
+        v11run.globos.push({ x: e.x, y: e.y - e.r, vx: ux * 40, vy: uy * 40 - 30,
+          r: 15, life: 9, wobble: rand(0, TAU),
+          color: cols[Math.floor(Math.random() * cols.length)] });
+        ensureV11(); meta.v11.globos++;
+        tone(880, .15, "sine", .03, 1174);
+      }
+    }
+  }
+  /* Globos: derivan hacia ti, despacio y con mala intención */
+  for (const g of v11run.globos) {
+    g.life -= dt;
+    const dx = player.x - g.x, dy = player.y - g.y;
+    const d = Math.hypot(dx, dy) || 1;
+    g.vx += dx / d * 46 * dt; g.vy += dy / d * 46 * dt;
+    const sp = Math.hypot(g.vx, g.vy), maxSp = 92;
+    if (sp > maxSp) { g.vx *= maxSp / sp; g.vy *= maxSp / sp; }
+    g.x = clamp(g.x + g.vx * dt, 24, WORLD - 24);
+    g.y = clamp(g.y + g.vy * dt + Math.sin(run.time * 2.4 + g.wobble) * 12 * dt, 24, WORLD - 24);
+    if (d < g.r + player.r + 6) {
+      g.life = 0;
+      burst(g.x, g.y, g.color, 20, 280, .5, 3);
+      tone(520, .2, "square", .05, 180);
+      damagePlayer(12 + run.wave * .6, Math.atan2(dy, dx));
+    } else if (g.life <= 0) {
+      burst(g.x, g.y, g.color, 8, 140, .4, 2.2);
+    }
+  }
+  v11run.globos = v11run.globos.filter(g => g.life > 0);
+  /* Guirnalda de luces: salta de enemigo en enemigo */
+  v11run.zaps = v11run.zaps.filter(z => (z.t -= dt) > 0);
+  if (player.guirnalda11 > 0) {
+    v11run.zapTimer -= dt;
+    if (v11run.zapTimer <= 0) {
+      v11run.zapTimer = Math.max(1.5, 2.9 - player.guirnalda11 * .45);
+      const chain = 2 + player.guirnalda11 * 2;
+      let from = { x: player.x, y: player.y };
+      const hitSet = new Set();
+      let hits = 0;
+      for (let i = 0; i < chain; i++) {
+        let best = null, bestD = 300 * 300;
+        for (const e of enemies) {
+          if (e.dead || hitSet.has(e)) continue;
+          const dd = dist2(e.x, e.y, from.x, from.y);
+          if (dd < bestD) { bestD = dd; best = e; }
+        }
+        if (!best) break;
+        hitSet.add(best); hits++;
+        v11run.zaps.push({ x1: from.x, y1: from.y, x2: best.x, y2: best.y, t: .22,
+                           seed: rand(0, TAU) });
+        burst(best.x, best.y, "#ffd76a", 5, 180, .35, 2.4);
+        damageEnemy(best, player.damage * (.75 + player.guirnalda11 * .3),
+          Math.atan2(best.y - from.y, best.x - from.x), 90);
+        from = best;
+      }
+      if (hits) {
+        ensureV11(); meta.v11.zaps += hits;
+        if (meta.v11.zaps % 15 < hits) saveMeta();
+        tone(1320, .16, "triangle", .045, 880);
+        enemies = enemies.filter(e => !e.dead);
+      }
+    }
+  }
+  /* Tiovivo de a bordo: brazos que giran y apartan a empujones */
+  if (player.tiovivo11 > 0) {
+    v11run.tioAngle += dt * 2.7;
+    v11run.tioTick -= dt;
+    if (v11run.tioTick <= 0) {
+      v11run.tioTick = .24;
+      const arms = 2 + player.tiovivo11;
+      const R = 118 + player.tiovivo11 * 22;
+      let hits = 0;
+      for (let i = 0; i < arms; i++) {
+        const a = v11run.tioAngle + i / arms * TAU;
+        const ex = player.x + Math.cos(a) * R, ey = player.y + Math.sin(a) * R;
+        for (const e of enemies.slice()) {
+          if (e.dead || e.type === "boss") continue;
+          if (segDist11(e.x, e.y, player.x, player.y, ex, ey) < 30 + e.r) {
+            hits++;
+            const pushA = a + Math.PI / 2;
+            e.vx += Math.cos(pushA) * 340; e.vy += Math.sin(pushA) * 340;
+            burst(e.x, e.y, "#ff9de2", 3, 160, .3, 2.2);
+            damageEnemy(e, player.damage * (.55 + player.tiovivo11 * .28), pushA, 220);
+          }
+        }
+      }
+      if (hits) {
+        ensureV11(); meta.v11.vueltas += hits;
+        if (meta.v11.vueltas % 15 < hits) saveMeta();
+        enemies = enemies.filter(e => !e.dead);
+      }
+    }
+  }
+  updateFeria11(dt);
+}
+const _update11 = update;
+update = function (dt) {
+  _update11(dt);
+  if (state === "playing" && v11run && run && !run.ended) updateV11(dt);
+};
+
+/* ---------- Dibujo v11 ---------- */
+function drawEnemy11(e) {
+  const born = clamp(e.spawnAge / .35, 0, 1);
+  const alpha = born < 1 ? .35 + born * .65 : 1;
+  const face = Math.atan2(player.y - e.y, player.x - e.x);
+  const flash = e.flash > 0;
+  ctx.save(); ctx.translate(e.x + 8, e.y + 11); ctx.rotate(face);
+  ctx.globalAlpha = .32 * alpha; ctx.fillStyle = "#000";
+  ctx.beginPath(); ctx.ellipse(0, 0, e.r * 1.25, e.r * .8, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+  /* Anillo del peaje: se llena mientras cobra, sal de ahí */
+  if (e.type === "cobrador" && e.tollState === "aim") {
+    const k = 1 - clamp(e.tollTimer / .95, 0, 1);
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,176,61,.85)"; ctx.lineWidth = 3;
+    ctx.setLineDash([12, 9]); ctx.lineDashOffset = -bgTime * 80;
+    ctx.beginPath(); ctx.arc(e.x, e.y, 196, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = `rgba(255,150,40,${.05 + k * .13})`;
+    ctx.beginPath(); ctx.arc(e.x, e.y, 196 * k, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(face); ctx.globalAlpha = alpha;
+  const flame = 15 + Math.sin(run.time * 26 + e.wobble * 4) * 4;
+  const fg = ctx.createLinearGradient(-e.r * .7, 0, -e.r * .7 - flame, 0);
+  fg.addColorStop(0, "rgba(255,255,255,.95)");
+  fg.addColorStop(.35, e.color); fg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = fg;
+  ctx.beginPath();
+  ctx.moveTo(-e.r * .72, e.r * .2); ctx.lineTo(-e.r * .72 - flame, 0);
+  ctx.lineTo(-e.r * .72, -e.r * .2); ctx.closePath(); ctx.fill();
+  if (e.type === "globero") {
+    /* Racimo de globos atados a la popa, bamboleándose */
+    const cols = ["#ff6ec7", "#7ddcff", "#ffd76a", "#3dff9e"];
+    for (let i = 0; i < 4; i++) {
+      const bx = -e.r * (1.05 + (i % 2) * .35) + Math.sin(run.time * 2.2 + i * 1.7 + e.wobble) * 3;
+      const by = (i - 1.5) * e.r * .52 + Math.cos(run.time * 1.9 + i) * 3;
+      ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(-e.r * .6, 0); ctx.lineTo(bx, by); ctx.stroke();
+      const bg2 = ctx.createRadialGradient(bx - 4, by - 5, 1, bx, by, e.r * .52);
+      bg2.addColorStop(0, "#ffffff"); bg2.addColorStop(.35, cols[i]); bg2.addColorStop(1, "rgba(20,10,30,.85)");
+      ctx.fillStyle = bg2;
+      ctx.beginPath(); ctx.ellipse(bx, by, e.r * .42, e.r * .52, .3, 0, TAU); ctx.fill();
+    }
+  }
+  const hull = ctx.createLinearGradient(-e.r, -e.r, e.r * 1.4, e.r);
+  hull.addColorStop(0, "#14171d"); hull.addColorStop(.4, "#4a5566");
+  hull.addColorStop(.62, e.color); hull.addColorStop(.85, "#e8dcc3");
+  hull.addColorStop(1, "#fffaf0");
+  ctx.fillStyle = flash ? "#fff" : hull;
+  ctx.strokeStyle = e.color; ctx.lineWidth = 3; ctx.lineJoin = "round";
+  ctx.beginPath();
+  const P = e.type === "cobrador"
+    ? [[1.05, 0], [.95, -.55], [.3, -.9], [-.7, -.95], [-1, -.4], [-.85, 0],
+       [-1, .4], [-.7, .95], [.3, .9], [.95, .55]]
+    : [[1.35, 0], [.6, -.5], [-.15, -.8], [-.9, -.55], [-.7, 0],
+       [-.9, .55], [-.15, .8], [.6, .5]];
+  P.forEach(([x, y], i) => i ? ctx.lineTo(x * e.r, y * e.r) : ctx.moveTo(x * e.r, y * e.r));
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  const shade = ctx.createLinearGradient(0, -e.r, 0, e.r);
+  shade.addColorStop(0, "rgba(255,255,255,.4)"); shade.addColorStop(.45, "rgba(255,255,255,.03)");
+  shade.addColorStop(1, "rgba(0,0,0,.5)");
+  ctx.fillStyle = shade; ctx.fill();
+  ctx.strokeStyle = "rgba(8,10,16,.55)"; ctx.lineWidth = Math.max(.8, e.r * .045);
+  ctx.beginPath();
+  for (const px of [-.45, -.08, .3]) {
+    ctx.moveTo(e.r * px, -e.r * .8); ctx.lineTo(e.r * px + e.r * .1, e.r * .8);
+  }
+  ctx.stroke();
+  if (e.type === "cobrador") {
+    /* La garita: ventanilla, barrera a rayas y caja del peaje */
+    ctx.fillStyle = "rgba(190,230,255,.9)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(e.r * .18, -e.r * .34, e.r * .5, e.r * .68, 5);
+    else ctx.rect(e.r * .18, -e.r * .34, e.r * .5, e.r * .68);
+    ctx.fill();
+    ctx.save(); ctx.translate(e.r * .1, e.r * .62); ctx.rotate(-.5 + Math.sin(run.time * 1.4 + e.wobble) * .12);
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = i % 2 ? "#fff" : "#ff5c5c";
+      ctx.fillRect(i * e.r * .34, -3, e.r * .34, 6);
+    }
+    ctx.restore();
+    ctx.fillStyle = "#ffd76a";
+    ctx.beginPath(); ctx.arc(-e.r * .42, 0, e.r * .2, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#7a4d08"; ctx.font = `900 ${Math.round(e.r * .3)}px system-ui`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("◈", -e.r * .42, 1);
+  } else {
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.beginPath(); ctx.ellipse(e.r * .55, 0, e.r * .34, e.r * .17, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#ff6ec7";
+    for (const sgn of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(-e.r * .28, sgn * e.r * .34, Math.max(1, e.r * .08), 0, TAU);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+  if (e.elite) {
+    ctx.save(); ctx.translate(e.x, e.y - e.r - 16);
+    ctx.font = "15px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("⭐", 0, 0); ctx.restore();
+  }
+}
+const _drawEnemy11 = drawEnemy;
+drawEnemy = function (e) {
+  if (e.type === "cobrador" || e.type === "globero") return drawEnemy11(e);
+  return _drawEnemy11(e);
+};
+/* Auroras en algunos planetas: cortinas de luz que respiran */
+const _drawPlanet11 = drawPlanet;
+drawPlanet = function (pl, left, top) {
+  _drawPlanet11(pl, left, top);
+  if (settings.quality === "baja") return;
+  let seed = Math.floor(pl.x * 13 + pl.y * 7) >>> 0;
+  if (seed % 10 >= 3) return;
+  const px = pl.x + (cam.x - WORLD / 2) * .72;
+  const py = pl.y + (cam.y - WORLD / 2) * .72;
+  if (px + pl.r * 2.2 < left || px - pl.r * 2.2 > left + view.w ||
+      py + pl.r * 2.2 < top || py - pl.r * 2.2 > top + view.h) return;
+  ctx.save(); ctx.translate(px, py);
+  for (let band = 0; band < 3; band++) {
+    const rr = pl.r * (1.08 + band * .13);
+    const wob = Math.sin(bgTime * .5 + band * 1.3 + seed % 5) * .06;
+    ctx.strokeStyle = `hsla(${150 + band * 38},95%,72%,${.3 - band * .08})`;
+    ctx.lineWidth = Math.max(2, pl.r * (.06 - band * .012));
+    ctx.beginPath();
+    ctx.ellipse(0, -pl.r * .12, rr, rr * .82, wob, Math.PI * 1.08, Math.PI * 1.92);
+    ctx.stroke();
+  }
+  ctx.restore();
+};
+/* Raya pintada a mano en cada nave, un poco torcida: dentro hay alguien */
+const _drawShipSkin11 = drawShipSkin;
+drawShipSkin = function (c, skin, r, time = 0, opts = {}) {
+  _drawShipSkin11(c, skin, r, time, opts);
+  if (opts.simple || settings.quality === "baja" || r < 15) return;
+  let seed = 0; for (const ch of skin.id) seed = (seed * 53 + ch.charCodeAt(0)) >>> 0;
+  const tilt = ((seed % 9) - 4) * .012;
+  c.save(); shipOutline(c, skin.shape, r); c.clip();
+  c.translate(0, r * .34); c.rotate(tilt);
+  c.globalAlpha = .5;
+  c.fillStyle = skin.accent || skin.trim || "#ffd76a";
+  c.fillRect(-r * 1.3, -r * .07, r * 2.6, r * .13);
+  c.globalAlpha = .28; c.fillStyle = "#fff";
+  c.fillRect(-r * 1.3, -r * .07, r * 2.6, r * .04);
+  c.restore();
+  /* Estrellita de la suerte junto a la cabina, pintada por Luna */
+  c.save(); c.translate(r * .42, -r * .3); c.rotate(tilt * 3);
+  c.fillStyle = "rgba(255,233,173,.9)";
+  c.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * TAU - Math.PI / 2;
+    const rr = (i % 2 ? .45 : 1) * r * .11;
+    const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+    i ? c.lineTo(x, y) : c.moveTo(x, y);
+  }
+  c.closePath(); c.fill(); c.restore();
+};
+/* El mercado nocturno por dentro: toldos, guirnaldas y la noria */
+const _drawInterior11 = drawInterior8;
+drawInterior8 = function () {
+  _drawInterior11();
+  if (room8 !== "feria") return;
+  const cv = $("interiorCanvas");
+  if (!cv || !$("baseScr").classList.contains("open")) return;
+  const w = cv.clientWidth || 760, h = cv.clientHeight || 300;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const c = cv.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const gy = h * .8;
+  /* Noria pequeña a la derecha, girando despacio sobre el casco */
+  const nx = w * .82, ny = h * .42, nr = Math.min(w, h) * .27;
+  c.strokeStyle = "rgba(255,157,226,.75)"; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(nx - nr * .55, gy); c.lineTo(nx, ny);
+  c.lineTo(nx + nr * .55, gy); c.stroke();
+  c.save(); c.translate(nx, ny); c.rotate(bgTime * .22);
+  c.strokeStyle = "rgba(255,215,106,.9)"; c.lineWidth = 3.4;
+  c.beginPath(); c.arc(0, 0, nr, 0, TAU); c.stroke();
+  c.strokeStyle = "rgba(255,157,226,.55)"; c.lineWidth = 2;
+  c.beginPath(); c.arc(0, 0, nr * .72, 0, TAU); c.stroke();
+  const cabinCols = ["#ff6ec7", "#7ddcff", "#ffd76a", "#3dff9e", "#ff8a5c", "#c39bff", "#ff5c5c", "#57c8ff"];
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * TAU;
+    const cx = Math.cos(a) * nr, cy = Math.sin(a) * nr;
+    c.strokeStyle = "rgba(255,233,173,.6)"; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(cx, cy); c.stroke();
+    c.fillStyle = cabinCols[i];
+    c.beginPath();
+    if (c.roundRect) c.roundRect(cx - 9, cy - 2, 18, 15, 5); else c.rect(cx - 9, cy - 2, 18, 15);
+    c.fill();
+    c.fillStyle = "rgba(255,255,255,.85)";
+    c.fillRect(cx - 5, cy + 1, 10, 5);
+  }
+  c.restore();
+  const hub = c.createRadialGradient(nx - 4, ny - 5, 1, nx, ny, 15);
+  hub.addColorStop(0, "#fff"); hub.addColorStop(.5, "#ffd76a"); hub.addColorStop(1, "#8a5a10");
+  c.fillStyle = hub;
+  c.beginPath(); c.arc(nx, ny, 13, 0, TAU); c.fill();
+  /* Puestos con toldo a rayas a la izquierda */
+  const stalls = [["#ff6ec7", "especias"], ["#57c8ff", "mapas"], ["#ffb03d", "chatarra buena"]];
+  stalls.forEach(([col, label], i) => {
+    const sx = w * (.06 + i * .2), sw = w * .17, sy = gy - h * .34;
+    const stallG = c.createLinearGradient(sx, sy, sx, gy);
+    stallG.addColorStop(0, "#4a2c44"); stallG.addColorStop(1, "#241426");
+    c.fillStyle = stallG;
+    c.fillRect(sx, sy + 26, sw, gy - sy - 26);
+    c.fillStyle = "rgba(255,214,150,.28)";
+    c.fillRect(sx + 6, sy + 40, sw - 12, gy - sy - 58);
+    c.strokeStyle = "rgba(255,233,173,.45)"; c.lineWidth = 2;
+    for (const fy of [.45, .68]) {
+      c.beginPath();
+      c.moveTo(sx + 8, sy + (gy - sy) * fy);
+      c.lineTo(sx + sw - 8, sy + (gy - sy) * fy);
+      c.stroke();
+    }
+    for (let j = 0; j < 5; j++) {
+      c.fillStyle = ["#ffd76a", "#ff9de2", "#7ddcff", "#3dff9e", "#ff8a5c"][(j + i) % 5];
+      const jx = sx + 14 + j * (sw - 26) / 4;
+      c.beginPath();
+      if (c.roundRect) c.roundRect(jx - 5, sy + (gy - sy) * .45 - 15, 10, 15, 3);
+      else c.rect(jx - 5, sy + (gy - sy) * .45 - 15, 10, 15);
+      c.fill();
+    }
+    for (let sIdx = 0; sIdx < 6; sIdx++) {
+      c.fillStyle = sIdx % 2 ? "#fdf3da" : col;
+      c.beginPath();
+      c.moveTo(sx - 6 + sIdx * (sw + 12) / 6, sy + 28);
+      c.lineTo(sx - 2 + sIdx * (sw + 12) / 6, sy);
+      c.lineTo(sx + 2 + (sIdx + 1) * (sw + 12) / 6, sy);
+      c.lineTo(sx - 6 + (sIdx + 1) * (sw + 12) / 6, sy + 28);
+      c.closePath(); c.fill();
+    }
+    c.fillStyle = col;
+    for (let bIdx = 0; bIdx < 4; bIdx++) {
+      c.beginPath();
+      c.arc(sx + 14 + bIdx * (sw - 24) / 3, gy - 16 - (bIdx % 2) * 9, 6, 0, TAU);
+      c.fill();
+    }
+    c.save(); c.translate(sx + sw / 2, gy + 16); c.rotate(-.02 + i * .015);
+    c.font = "italic 700 12px Georgia, serif"; c.textAlign = "center";
+    c.fillStyle = "rgba(255,233,173,.92)"; c.shadowColor = "#000"; c.shadowBlur = 5;
+    c.fillText(label, 0, 0);
+    c.restore();
+  });
+  /* Guirnaldas de bombillas cruzando la sala, con su comba */
+  const bulbCols = ["#ffd76a", "#ff9de2", "#7ddcff", "#3dff9e", "#ff8a5c"];
+  for (let row = 0; row < 2; row++) {
+    const y0 = h * (.1 + row * .13), sag = h * .09;
+    c.strokeStyle = "rgba(255,233,173,.4)"; c.lineWidth = 1.6;
+    c.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const x = w * .03 + (w * .94) * i / 24;
+      const y = y0 + Math.sin(i / 24 * Math.PI) * sag;
+      i ? c.lineTo(x, y) : c.moveTo(x, y);
+    }
+    c.stroke();
+    for (let i = 0; i <= 16; i++) {
+      const x = w * .03 + (w * .94) * i / 16;
+      const y = y0 + Math.sin(i / 16 * Math.PI) * sag + 5;
+      const tw = .55 + .45 * Math.sin(bgTime * 3 + i * 1.7 + row * 2);
+      c.globalAlpha = tw;
+      c.fillStyle = bulbCols[(i + row * 2) % bulbCols.length];
+      c.shadowColor = bulbCols[(i + row * 2) % bulbCols.length]; c.shadowBlur = 9;
+      c.beginPath(); c.arc(x, y, 3.4, 0, TAU); c.fill();
+    }
+    c.globalAlpha = 1; c.shadowBlur = 0;
+  }
+  c.save(); c.translate(w * .34, h * .95); c.rotate(-.01);
+  c.font = "italic 700 13px Georgia, serif"; c.textAlign = "center";
+  c.fillStyle = "rgba(255,157,226,.95)"; c.shadowColor = "#000"; c.shadowBlur = 6;
+  c.fillText("«aquí nadie paga peaje» — Candela", 0, 0);
+  c.restore();
+};
+/* Vales, globos, guirnalda y tiovivo en primer plano */
+const _drawFront11 = window.__drawV7Front;
+window.__drawV7Front = function () {
+  if (_drawFront11) _drawFront11();
+  if (!v11run || state !== "playing") return;
+  for (const p of pickups) {
+    if (p.kind !== "vale11") continue;
+    const bob = Math.sin(p.wobble) * 3;
+    ctx.save(); ctx.translate(p.x, p.y + bob); ctx.rotate(Math.sin(p.wobble * .6) * .3);
+    ctx.fillStyle = "#fdf3da"; ctx.strokeStyle = "#ff6ec7"; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-15, -9, 30, 18, 4); else ctx.rect(-15, -9, 30, 18);
+    ctx.fill(); ctx.stroke();
+    ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(255,110,199,.7)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(6, -9); ctx.lineTo(6, 9); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#c2187a"; ctx.font = "900 11px system-ui";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("◈", -4, 1);
+    ctx.restore();
+  }
+  for (const g of v11run.globos) {
+    const bob = Math.sin(run.time * 2.4 + g.wobble) * 3;
+    ctx.save(); ctx.translate(g.x, g.y + bob);
+    ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(0, g.r * .95);
+    ctx.quadraticCurveTo(4, g.r * 1.5, -2, g.r * 2); ctx.stroke();
+    const gg = ctx.createRadialGradient(-5, -6, 1, 0, 0, g.r * 1.25);
+    gg.addColorStop(0, "#ffffff"); gg.addColorStop(.35, g.color); gg.addColorStop(1, "rgba(20,10,30,.85)");
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.ellipse(0, 0, g.r * .85, g.r, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = g.color;
+    ctx.beginPath();
+    ctx.moveTo(-3, g.r * .95); ctx.lineTo(3, g.r * .95); ctx.lineTo(0, g.r * 1.18);
+    ctx.closePath(); ctx.fill();
+    if (g.life < 1.2 && Math.sin(run.time * 18) > 0) {
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 0, g.r * .95, g.r * 1.1, 0, 0, TAU); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  for (const z of v11run.zaps) {
+    const a = clamp(z.t / .22, 0, 1);
+    ctx.save();
+    ctx.strokeStyle = `rgba(255,215,106,${.9 * a})`; ctx.lineWidth = 3 * a + .8;
+    ctx.lineCap = "round"; ctx.shadowColor = "#ffd76a"; ctx.shadowBlur = 10 * a;
+    ctx.beginPath(); ctx.moveTo(z.x1, z.y1);
+    const segs = 6;
+    for (let i = 1; i < segs; i++) {
+      const t = i / segs;
+      const mx = z.x1 + (z.x2 - z.x1) * t + Math.sin(z.seed + i * 2.4) * 13;
+      const my = z.y1 + (z.y2 - z.y1) * t + Math.cos(z.seed + i * 1.9) * 13;
+      ctx.lineTo(mx, my);
+    }
+    ctx.lineTo(z.x2, z.y2); ctx.stroke();
+    const cols = ["#ff9de2", "#7ddcff", "#3dff9e", "#ffd76a"];
+    for (let i = 1; i < segs; i++) {
+      const t = i / segs;
+      ctx.fillStyle = cols[i % cols.length];
+      ctx.beginPath();
+      ctx.arc(z.x1 + (z.x2 - z.x1) * t, z.y1 + (z.y2 - z.y1) * t, 3.2 * a + 1, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  if (player && player.tiovivo11 > 0) {
+    const arms = 2 + player.tiovivo11;
+    const R = 118 + player.tiovivo11 * 22;
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,157,226,.2)"; ctx.lineWidth = 1.6;
+    ctx.setLineDash([5, 9]); ctx.lineDashOffset = bgTime * 40;
+    ctx.beginPath(); ctx.arc(player.x, player.y, R, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    const cols = ["#ff6ec7", "#7ddcff", "#ffd76a", "#3dff9e", "#ff8a5c"];
+    for (let i = 0; i < arms; i++) {
+      const a = v11run.tioAngle + i / arms * TAU;
+      const ex = player.x + Math.cos(a) * R, ey = player.y + Math.sin(a) * R;
+      const lg = ctx.createLinearGradient(player.x, player.y, ex, ey);
+      lg.addColorStop(0, "rgba(255,233,173,.15)");
+      lg.addColorStop(1, cols[i % cols.length]);
+      ctx.strokeStyle = lg; ctx.lineWidth = 4; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(player.x, player.y); ctx.lineTo(ex, ey); ctx.stroke();
+      const og = ctx.createRadialGradient(ex, ey, 1, ex, ey, 30);
+      og.addColorStop(0, "rgba(255,255,255,.95)");
+      og.addColorStop(.4, cols[i % cols.length]);
+      og.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = og;
+      ctx.beginPath(); ctx.arc(ex, ey, 30, 0, TAU); ctx.fill();
+      ctx.font = "20px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("🎠", ex, ey + Math.sin(bgTime * 4 + i * 2) * 2);
+    }
+    ctx.restore();
+  }
+};
+const _drawScreen11 = window.__drawV7Screen;
+window.__drawV7Screen = function () {
+  if (_drawScreen11) _drawScreen11();
+  if (!v11run || !v11run.feria || state !== "playing") return;
+  ctx.save();
+  ctx.translate(view.w / 2, view.h > view.w ? 216 : 120);
+  ctx.font = "900 12px system-ui"; ctx.textAlign = "center";
+  ctx.fillStyle = "#ff9de2"; ctx.shadowColor = "#000"; ctx.shadowBlur = 7;
+  ctx.fillText(`🎪 NOCHE DE FERIA · ${Math.ceil(v11run.feria.t)}s`, 0, 0);
+  ctx.restore();
+};
+
+/* ---------- Interfaz v11 en la Peregrina y el menú ---------- */
+function renderV11() {
+  ensureV11();
+  const body = $("feriaBody");
+  if (!body) return;
+  body.innerHTML = "";
+  for (const f of FERIA11) {
+    const lvl = meta.v11[f.id], c = feriaCost11(f.id), block = feriaBlock11(f.id);
+    const card = document.createElement("div");
+    card.className = "feriaCard";
+    const pips = "●".repeat(lvl) + "○".repeat(5 - lvl);
+    card.innerHTML = `<b>${f.ico} ${f.name} <span class="feriaPips">${pips}</span></b>` +
+      `<p>${f.desc}</p><small>${f.who}.<br>Ahora: ${f.fx(lvl)}` +
+      (c ? `<br>Al subir: ${f.fx(lvl + 1)}` : "<br>Como nueva, pero con historia.") + `</small>`;
+    const btn = document.createElement("button");
+    btn.className = "hangarBtn miniBtn";
+    btn.disabled = !!block;
+    btn.textContent = c
+      ? (block || `Mejorar · ◈ ${c.creditos} · ⬢ ${c.mineral} · ◎ ${c.energia}`)
+      : "Nivel máximo";
+    btn.addEventListener("click", () => { ensureAudio(); buyFeria11(f.id); });
+    card.appendChild(btn);
+    body.appendChild(card);
+  }
+  const note = $("cuaderno11");
+  if (note) note.innerHTML =
+    `Cuaderno de a bordo · noches de feria <b>${meta.v11.ferias}</b> · ` +
+    `cobradores derribados <b>${meta.v11.cobradores}</b> · globeros <b>${meta.v11.globeros}</b> · ` +
+    `vales recogidos <b>${meta.v11.vales}</b> · globos soltados contra ti <b>${meta.v11.globos}</b>` +
+    `<br><span class="sub">El cobrador te encierra en un anillo dorado: sal antes de que cobre. ` +
+    `El globero suelta globos que te buscan despacio: no los abraces. Y en noche de feria, ` +
+    `recoge los vales y deja que los fuegos de Candela trabajen.</span>`;
+}
+function initV11Ui() {
+  ensureV11();
+  const anchor = $("faroPanel") || $("epiloguePanel") || $("defensePanel");
+  if (anchor && !$("feriaPanel")) {
+    const panel = document.createElement("div");
+    panel.id = "feriaPanel";
+    panel.innerHTML =
+      `<p class="upTitle">La feria del muelle · Candela, los puestos y la noria</p>` +
+      `<p class="sub">La gente ya no solo atraca a cenar: se queda. Mejora los puestos, el archivo vivo ` +
+      `y la noria pequeña con lo que producen tu mina y tu reactor: se nota en el mercado, ` +
+      `en lo que aprendes y en cómo vuela tu nave.</p>` +
+      `<div id="feriaBody" class="feriaGrid"></div>` +
+      `<div id="cuaderno11" class="cuadernoCard"></div>`;
+    anchor.after(panel);
+  }
+  const roomBtns = $("roomBtns");
+  if (roomBtns && !roomBtns.querySelector('[data-room="feria"]')) {
+    const b = document.createElement("button");
+    b.className = "hangarBtn miniBtn roomBtn";
+    b.dataset.room = "feria";
+    b.textContent = "Feria";
+    b.addEventListener("click", () => { ensureAudio(); sfx.click(); setRoom8("feria"); });
+    roomBtns.appendChild(b);
+  }
+  const how = document.querySelector("#menuScr .how");
+  if (how && !$("howV11")) {
+    const d = document.createElement("div"); d.id = "howV11";
+    d.innerHTML = "<b>La feria del muelle</b><span>Candela la feriante se queda en la Peregrina y monta " +
+      "puestos, archivo vivo, noria pequeña y mercado nocturno. Ahí fuera el cobrador te encierra en su " +
+      "anillo de peaje, el globero suelta globos que te buscan y, de vez en cuando, cae la noche de feria: " +
+      "vales flotando y fuegos artificiales que también muerden. En la ruleta de nivel: guirnalda de " +
+      "luces y tiovivo de a bordo.</span>";
+    how.appendChild(d);
+  }
+}
+const _renderBase11 = renderBase7;
+renderBase7 = function () {
+  _renderBase11();
+  renderV11();
+};
+const _exportProgress11 = exportProgress;
+exportProgress = function () {
+  return _exportProgress11().replace(/^NEON10\./, "NEON11.");
+};
+const _importProgress11 = importProgress;
+importProgress = function (code) {
+  const raw = String(code || "").trim();
+  const ok = _importProgress11(raw.replace(/^NEON11\./, "NEON10."));
+  if (ok) { ensureV11(); saveMeta(); }
+  return ok;
+};
+initV11Ui();
+
 /* API mínima de verificación (consola / pruebas automáticas). */
 window.__NEON__ = {
   get state() { return state; },
@@ -12801,7 +14570,7 @@ window.__NEON__ = {
   get meta() { return meta; }, get credits() { return meta.credits; },
   earnCredits, selectShip, buyUpgrade, openHangar, renderHangar, applyLoadout,
   shipById: skinById, baseUpgrades: BASE_UPGRADES, shipUpgrades: SHIP_UPGRADES,
-  baseLvl, shipLvl, upCost, skinUnlocked, version: "9.0",
+  baseLvl, shipLvl, upCost, skinUnlocked, version: "11.0",
   get missiles() { return missiles; }, get mines() { return minesArr; },
   get debris() { return debris; }, get bolts() { return bolts; },
   fireMissile, chainLightning, updateWeapons, dailyMissions,
@@ -12842,6 +14611,10 @@ window.__NEON__ = {
   triggerEvent8, rooms8: ROOMS8, setRoom8, renderV8, drawInterior8,
   get v9() { return v9run; }, epilogues9: EPILOGUES9, chooseEpilogue9,
   chapters9: CHAPTERS9, triggerStorm9, renderV9,
+  get v10() { return v10run; }, faro10: FARO10, faroCost10, buyFaro10,
+  chapters10: CHAPTERS10, triggerDrift10, renderV10,
+  get v11() { return v11run; }, feria11: FERIA11, feriaCost11, buyFeria11,
+  chapters11: CHAPTERS11, triggerFeria11, renderV11,
 };
 </script>
 </body>
