@@ -709,6 +709,38 @@
 
 
 
+
+  /* ===== Fase AAA: habilidades, mapa de sistemas, inventario ===== */
+  #aaaBtns{position:absolute;left:var(--safe-l);bottom:calc(var(--safe-b) + 118px);
+    display:grid;grid-template-columns:repeat(3,52px);gap:7px;z-index:6}
+  .aaaBtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+    font-size:19px;color:#fff4e0;cursor:pointer;
+    background:linear-gradient(165deg,rgba(52,42,78,.92),rgba(14,14,36,.9));
+    border:1.5px solid rgba(255,214,150,.5);
+    box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 2px 4px rgba(255,255,255,.35)}
+  .aaaBtn small{font-size:7.5px;font-weight:900;letter-spacing:.06em;margin-top:-9px}
+  .aaaBtn:active,.aaaBtn.on{transform:scale(.92);border-color:#ffd166}
+  .aaaBtn.cooling{opacity:.45;filter:saturate(.4)}
+  .aaaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin:6px 0}
+  .aaaRes{display:grid;justify-items:center;gap:1px;padding:11px 6px;border-radius:16px;
+    background:linear-gradient(165deg,rgba(66,50,30,.85),rgba(24,18,12,.92));
+    border:1px solid rgba(255,201,77,.4);color:#fff3e2}
+  .aaaRes span{font-size:20px}.aaaRes b{font-size:19px}
+  .aaaRes small{color:#e8d3ac;font-size:10.5px;text-align:center}
+  .aaaMapBox{position:relative;height:230px;border-radius:20px;overflow:hidden;margin:6px 0 10px;
+    background:radial-gradient(420px 200px at 78% 18%,rgba(90,60,160,.35),transparent 65%),
+      radial-gradient(360px 190px at 14% 82%,rgba(30,90,140,.3),transparent 65%),
+      linear-gradient(180deg,#04061a,#0a0f2a);
+    border:1px solid rgba(150,190,255,.35)}
+  .aaaSys{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;
+    gap:0;background:none;border:none;color:#eaf2ff;cursor:pointer;padding:4px}
+  .aaaSys span{font-size:24px;filter:drop-shadow(0 0 10px rgba(120,200,255,.8))}
+  .aaaSys small{font-size:9.5px;font-weight:800;text-shadow:0 2px 8px #000;white-space:nowrap}
+  .aaaSys.done span{filter:drop-shadow(0 0 12px rgba(61,255,158,.95))}
+  .aaaSys:active{transform:translate(-50%,-50%) scale(.9)}
+  @media (orientation:landscape){#aaaBtns{bottom:calc(var(--safe-b) + 76px);
+    grid-template-columns:repeat(6,46px)}.aaaBtn{width:46px;height:46px;font-size:16px}}
+
   /* ===== v12.0 final: HUD cálido y aldea-carguero ===== */
   #stats{border-radius:24px 28px 22px 26px;padding:13px 16px 12px;
     background:linear-gradient(165deg,rgba(38,30,58,.82),rgba(10,12,32,.78));
@@ -16108,6 +16140,403 @@ if (!FREIGHTER_CHAPTERS7.some(ch => ch.id === "c33")) {
   meta.credits = Math.max(0, meta.credits);
 })();
 
+/* ================================================================
+   Fase AAA jugable — la red caída.
+   Fijación de objetivo, habilidades equipables (EMP, pulso de
+   reparación, sobrecarga), freno y aceleración con combustible,
+   categorías de nave con bono real, inventario de recursos
+   nuevos (aleaciones, cristales, componentes, combustible),
+   mapa de sistemas con misiones de verdad y capítulos de la
+   red caída. Lo que aún no existe (3D real, interiores
+   caminables, facciones vivas) se dice en el panel de fases,
+   no se simula con botones vacíos.
+   ================================================================ */
+function ensureAAA() {
+  if (!meta.aaa || typeof meta.aaa !== "object") meta.aaa = {};
+  const a = meta.aaa;
+  if (!a.inv) a.inv = {};
+  for (const k of ["aleaciones","cristales","componentes","combustible"])
+    a.inv[k] = Math.max(0, Math.floor(+a.inv[k] || 0));
+  if (a.combustibleInit !== 1) { a.inv.combustible += 20; a.combustibleInit = 1; }
+  if (!a.systems) a.systems = {};
+  a.missionsDone = Math.max(0, Math.floor(+a.missionsDone || 0));
+  a.pilotXp = Math.max(0, Math.floor(+a.pilotXp || 0));
+  return a;
+}
+ensureAAA();
+const invCapAAA = () => 60 + buildingLvl("mando") * 40 + buildingLvl("mina") * 15;
+function gainInvAAA(kind, n, x, y) {
+  const a = ensureAAA();
+  const room = Math.max(0, invCapAAA() - a.inv[kind]);
+  const got = Math.min(room, n);
+  a.inv[kind] += got;
+  if (got > 0 && x !== undefined) {
+    const ico = {aleaciones:"⬣",cristales:"◆",componentes:"▣",combustible:"⛽"}[kind];
+    floater(x, y, `${ico} +${got} ${kind}`, "#ffe2a0", false);
+  }
+  saveMeta();
+  return got;
+}
+
+/* ---------- Categorías de nave con bono real ---------- */
+function shipCategoryAAA(skin) {
+  const st = skin.stats;
+  if ((skin.shield || 0) >= 26 && st.spd >= 1.1) return { id:"sigilo", name:"Reconocimiento / sigilo", bonus:"+18 escudo · +4% velocidad" };
+  if (st.hull >= 1.16) return { id:"pesado", name:"Caza pesado", bonus:"+14 casco · +3% blindaje" };
+  if (st.spd >= 1.14) return { id:"interceptor", name:"Interceptor", bonus:"+5% velocidad · +3% crítico" };
+  if ((skin.magnet || 1) > 1.2 || skin.turret) return { id:"apoyo", name:"Apoyo", bonus:"+25% imán · regeneración" };
+  return { id:"ligero", name:"Caza ligero", bonus:"+6% cadencia · +3% daño" };
+}
+const _applyLoadoutAAA = applyLoadout;
+applyLoadout = function () {
+  const ship = _applyLoadoutAAA();
+  const cat = shipCategoryAAA(ship);
+  player.categoryAAA = cat.id;
+  if (cat.id === "sigilo") { player.maxShield += 18; player.speed *= 1.04; }
+  else if (cat.id === "pesado") { player.maxHp += 14; player.armor = Math.min(.5, player.armor + .03); }
+  else if (cat.id === "interceptor") { player.speed *= 1.05; player.crit += .03; }
+  else if (cat.id === "apoyo") { player.magnet *= 1.25; player.regen += .35; }
+  else { player.fireRate *= 1.06; player.damage *= 1.03; }
+  if (state !== "playing") { player.hp = player.maxHp; player.shield = player.maxShield; }
+  return ship;
+};
+applyLoadout();
+
+/* ---------- Botín de recursos nuevos ---------- */
+const _killAAA = killEnemy;
+killEnemy = function (e) {
+  const wasAlive = e && !e.dead && e.hp <= 0;
+  _killAAA(e);
+  if (!wasAlive) return;
+  ensureAAA().pilotXp += e.elite || e.boss ? 12 : 2;
+  const roll = Math.random();
+  if (e.boss) { gainInvAAA("cristales", 3, e.x, e.y-30); gainInvAAA("componentes", 4, e.x, e.y-52); }
+  else if (e.elite) gainInvAAA(roll < .5 ? "cristales" : "componentes", 2, e.x, e.y-30);
+  else if (roll < .07) gainInvAAA("aleaciones", 1 + (Math.random()<.4?1:0), e.x, e.y-26);
+  else if (roll < .11) gainInvAAA("combustible", 2, e.x, e.y-26);
+  else if (roll < .135) gainInvAAA("componentes", 1, e.x, e.y-26);
+  if (missionAAA && missionAAA.type === "kills" && !missionAAA.done) {
+    missionAAA.now++;
+    if (missionAAA.now >= missionAAA.goal) completeMissionAAA();
+  }
+  saveMeta();
+};
+
+/* ---------- Fijación de objetivo ---------- */
+let lockedAAA = null;
+function cycleLockAAA() {
+  const alive = enemies.filter(e => !e.dead && e.hp > 0)
+    .sort((a,b) => dist2(a.x,a.y,player.x,player.y) - dist2(b.x,b.y,player.x,player.y))
+    .slice(0, 8);
+  if (!alive.length) { lockedAAA = null; announce("Sin objetivos a la vista."); return null; }
+  const i = alive.indexOf(lockedAAA);
+  lockedAAA = alive[(i + 1) % alive.length];
+  ensureAudio(); sfx.click();
+  announce(`Objetivo fijado: ${lockedAAA.type || "enemigo"}. Tu fuego lo sigue.`);
+  return lockedAAA;
+}
+const _aimAAA = aimAngle;
+aimAngle = function (preTarget) {
+  if (lockedAAA && !lockedAAA.dead && lockedAAA.hp > 0 && state === "playing")
+    return Math.atan2(lockedAAA.y - player.y, lockedAAA.x - player.x);
+  lockedAAA = null;
+  return _aimAAA(preTarget);
+};
+const _drawPlayerAAA = drawPlayer;
+drawPlayer = function () {
+  _drawPlayerAAA();
+  if (lockedAAA && !lockedAAA.dead && state === "playing") {
+    const e = lockedAAA, r = (e.r || 22) + 14 + Math.sin(bgTime*6)*3;
+    ctx.save(); ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+    for (let i=0;i<4;i++) {
+      const a = i*Math.PI/2 + bgTime*.8;
+      ctx.beginPath();
+      ctx.moveTo(e.x+Math.cos(a-.4)*r, e.y+Math.sin(a-.4)*r);
+      ctx.lineTo(e.x+Math.cos(a)*r, e.y+Math.sin(a)*r);
+      ctx.lineTo(e.x+Math.cos(a+.4)*r, e.y+Math.sin(a+.4)*r);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#ffe2a0"; ctx.font = "800 11px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("FIJADO", e.x, e.y - r - 8);
+    ctx.restore();
+  }
+  if (missionAAA && missionAAA.type === "beacon" && !missionAAA.done && state === "playing") {
+    const bx = missionAAA.x, by = missionAAA.y;
+    ctx.save(); ctx.strokeStyle = "#3dff9e"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(bx, by, 46 + Math.sin(bgTime*4)*6, 0, TAU); ctx.stroke();
+    ctx.fillStyle = "#b8ffd9"; ctx.font = "900 13px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("📡 SEÑAL", bx, by - 62);
+    ctx.restore();
+  }
+};
+
+/* ---------- Habilidades equipables + freno/aceleración ---------- */
+const skillsAAA = { emp:{cd:16,readyAt:0}, repair:{cd:20,readyAt:0}, over:{cd:18,readyAt:0} };
+function useSkillAAA(id) {
+  if (state !== "playing" || !player) return false;
+  const sk = skillsAAA[id];
+  if (!sk || run.time < sk.readyAt) return false;
+  sk.readyAt = run.time + sk.cd;
+  ensureAudio();
+  if (id === "emp") {
+    let n = 0;
+    for (const e of enemies) {
+      if (e.dead || dist2(e.x,e.y,player.x,player.y) > 340*340) continue;
+      e.stunUntil = Math.max(e.stunUntil || 0, run.time + 2.6);
+      e.vx = (e.vx||0)*.15; e.vy = (e.vy||0)*.15; n++;
+      burst(e.x, e.y, "#8ff4ff", 8, 200, .5, 2.4);
+    }
+    rings.push({x:player.x,y:player.y,r:20,maxLife:.55,life:.55,color:"#57c8ff",width:5});
+    floater(player.x, player.y-52, `⚡ EMP · ${n} parados`, "#bdf3ff", true);
+    tone(220, .3, "sawtooth", .08, 60);
+  } else if (id === "repair") {
+    const heal = Math.round(player.maxHp * .22);
+    player.hp = Math.min(player.maxHp, player.hp + heal);
+    player.shield = player.maxShield;
+    burst(player.x, player.y, "#3dff9e", 26, 240, .7, 3);
+    floater(player.x, player.y-52, `✚ +${heal} casco · escudo lleno`, "#b8ffd9", true);
+    tone(660, .22, "triangle", .07, 990);
+  } else if (id === "over") {
+    player.speed *= 1.38; player.fireRate *= 1.32;
+    floater(player.x, player.y-52, "🔥 SOBRECARGA", "#ffd166", true);
+    tone(440, .25, "square", .05, 880);
+    setTimeout(() => { if (player) applyLoadout(); }, 6000);
+  }
+  haptic(35);
+  return true;
+}
+let brakeAAA = false, boostAAA = false;
+(function controlsAAA() {
+  const hud = $("hud"); if (!hud || $("aaaBtns")) return;
+  const wrap = document.createElement("div");
+  wrap.id = "aaaBtns";
+  wrap.innerHTML =
+    `<button class="aaaBtn" id="aaaLock" aria-label="Fijar objetivo (L)">◎<small>FIJAR</small></button>` +
+    `<button class="aaaBtn" id="aaaEmp" aria-label="EMP (Q)">⚡<small>EMP</small></button>` +
+    `<button class="aaaBtn" id="aaaRepair" aria-label="Pulso de reparación (G)">✚<small>REPARA</small></button>` +
+    `<button class="aaaBtn" id="aaaOver" aria-label="Sobrecarga de motores (H)">🔥<small>SOBREC.</small></button>` +
+    `<button class="aaaBtn hold" id="aaaBrake" aria-label="Freno (mantener)">🛑<small>FRENO</small></button>` +
+    `<button class="aaaBtn hold" id="aaaBoost" aria-label="Aceleración, gasta combustible (mantener)">🚀<small>ACELERA</small></button>`;
+  hud.appendChild(wrap);
+  const tap = (id, fn) => $(id).addEventListener("click", e => { e.preventDefault(); fn(); });
+  tap("aaaLock", cycleLockAAA);
+  tap("aaaEmp", () => useSkillAAA("emp"));
+  tap("aaaRepair", () => useSkillAAA("repair"));
+  tap("aaaOver", () => useSkillAAA("over"));
+  const hold = (id, set) => {
+    const el = $(id);
+    const on = e => { e.preventDefault(); set(true); el.classList.add("on"); };
+    const off = () => { set(false); el.classList.remove("on"); };
+    el.addEventListener("pointerdown", on);
+    el.addEventListener("pointerup", off); el.addEventListener("pointerleave", off);
+    el.addEventListener("pointercancel", off);
+  };
+  hold("aaaBrake", v => brakeAAA = v);
+  hold("aaaBoost", v => boostAAA = v);
+  addEventListener("keydown", e => {
+    if (state !== "playing") return;
+    const k = e.key.toLowerCase();
+    if (k === "l") cycleLockAAA();
+    else if (k === "q") useSkillAAA("emp");
+    else if (k === "g") useSkillAAA("repair");
+    else if (k === "h") useSkillAAA("over");
+    else if (k === "c") brakeAAA = true;
+    else if (k === "v") boostAAA = true;
+  });
+  addEventListener("keyup", e => {
+    const k = e.key.toLowerCase();
+    if (k === "c") brakeAAA = false;
+    if (k === "v") boostAAA = false;
+  });
+  let boostTick = 0;
+  (function loopAAA() {
+    requestAnimationFrame(loopAAA);
+    if (state !== "playing" || !player) return;
+    if (brakeAAA) { player.vx *= .84; player.vy *= .84; }
+    if (boostAAA) {
+      const a = ensureAAA();
+      if (a.inv.combustible > 0) {
+        player.vx += Math.cos(player.angle) * 26;
+        player.vy += Math.sin(player.angle) * 26;
+        if (++boostTick % 50 === 0) { a.inv.combustible--; saveMeta(); }
+        if (boostTick % 4 === 0)
+          burst(player.x-Math.cos(player.angle)*22, player.y-Math.sin(player.angle)*22,
+                "#ffb03d", 2, 120, .35, 2.6);
+      } else if (boostTick++ % 90 === 0)
+        floater(player.x, player.y-46, "⛽ sin combustible", "#ffb0b0", false);
+    }
+    /* enfriamiento visual de habilidades */
+    const map = {aaaEmp:"emp", aaaRepair:"repair", aaaOver:"over"};
+    for (const id in map) {
+      const el = $(id); if (!el) continue;
+      const left = Math.max(0, skillsAAA[map[id]].readyAt - run.time);
+      el.classList.toggle("cooling", left > 0);
+      el.querySelector("small").textContent = left > 0 ? Math.ceil(left)+"s"
+        : {aaaEmp:"EMP",aaaRepair:"REPARA",aaaOver:"SOBREC."}[id];
+    }
+    /* misión: llegar a la señal / aguantar oleada */
+    if (missionAAA && !missionAAA.done) {
+      if (missionAAA.type === "beacon" &&
+          dist2(player.x,player.y,missionAAA.x,missionAAA.y) < 60*60) completeMissionAAA();
+      else if (missionAAA.type === "wave" && run.wave >= missionAAA.goal) completeMissionAAA();
+      else if (missionAAA.type === "collect" && run.kills >= missionAAA.goal) completeMissionAAA();
+    }
+  })();
+})();
+
+/* ---------- Mapa de sistemas y misiones ---------- */
+const SYSTEMS_AAA = [
+  { id:"vigo", name:"Vigo Prime", ico:"🌍", x:12, y:62, danger:1,
+    desc:"Colonia puerto. La red cayó aquí primero y nadie sabe por qué.",
+    mission:{ type:"kills", goal:25, title:"Limpiar la ruta del puerto",
+      reward:{creditos:220, aleaciones:4} } },
+  { id:"ceniza", name:"Cinturón Ceniza", ico:"☄️", x:32, y:34, danger:2,
+    desc:"Asteroides y restos de convoyes que nunca llegaron.",
+    mission:{ type:"collect", goal:40, title:"Recuperar mercancía entre restos",
+      reward:{creditos:300, componentes:4, combustible:6} } },
+  { id:"faro", name:"Faro Muerto", ico:"📡", x:52, y:58, danger:2,
+    desc:"Una estación repetidora que emite sola, en un idioma que no es nuestro.",
+    mission:{ type:"beacon", goal:1, title:"Investigar la señal del Faro",
+      reward:{creditos:340, cristales:3} } },
+  { id:"colmena", name:"La Colmena", ico:"🛸", x:70, y:28, danger:3,
+    desc:"Escuadrones sin bandera anidan entre cascos abandonados.",
+    mission:{ type:"kills", goal:55, title:"Romper el escuadrón de la Colmena",
+      reward:{creditos:520, aleaciones:7, cristales:2} } },
+  { id:"jardin", name:"Jardín de Cristal", ico:"💎", x:84, y:56, danger:3,
+    desc:"Cristales energéticos creciendo sobre una luna que no debería tenerlos.",
+    mission:{ type:"wave", goal:7, title:"Aguantar en el Jardín hasta la oleada 7",
+      reward:{creditos:560, cristales:6} } },
+  { id:"umbral", name:"El Umbral", ico:"🌌", x:94, y:20, danger:4,
+    desc:"Donde la red antigua aún respira. Lo que la apagó sigue ahí.",
+    mission:{ type:"wave", goal:10, title:"Cruzar el Umbral: aguanta a la oleada 10",
+      reward:{creditos:900, cristales:5, componentes:6} } },
+];
+let missionAAA = null;
+function startMissionAAA(sysId) {
+  const sys = SYSTEMS_AAA.find(s => s.id === sysId);
+  if (!sys) return false;
+  const m = sys.mission;
+  missionAAA = { system:sys.id, type:m.type, goal:m.goal, now:0, done:false,
+                 title:m.title, reward:m.reward,
+                 x: 500 + Math.random()*(WORLD-1000), y: 500 + Math.random()*(WORLD-1000) };
+  ensureAAA().systems[sys.id] = "en curso"; saveMeta();
+  $("baseScr").classList.remove("open");
+  startGame("survival");
+  announce(`Misión en ${sys.name}: ${m.title}. ${m.type==="beacon" ? "Sigue el marcador verde de la señal." : ""}`);
+  floater(player.x, player.y-70, `🗺️ ${sys.name} · ${m.title}`, "#ffe2a0", true);
+  return true;
+}
+function completeMissionAAA() {
+  if (!missionAAA || missionAAA.done) return;
+  missionAAA.done = true;
+  const r = missionAAA.reward, a = ensureAAA();
+  meta.credits += r.creditos || 0;
+  for (const k of ["aleaciones","cristales","componentes","combustible"])
+    if (r[k]) gainInvAAA(k, r[k]);
+  a.systems[missionAAA.system] = "completado";
+  a.missionsDone++; a.pilotXp += 60;
+  saveMeta(); updateCreditLabels();
+  floater(player.x, player.y-80, `🏆 MISIÓN CUMPLIDA · ◈ +${r.creditos}`, "#ffd166", true);
+  announce(`Misión cumplida: ${missionAAA.title}. Recompensa cobrada en la Peregrina.`);
+  sfx.level(); haptic([40,50,80]);
+  missionAAA = null;
+}
+
+/* ---------- Paneles: inventario, sistemas, fases ---------- */
+function renderAAA() {
+  const a = ensureAAA(), ship = currentSkin(), cat = shipCategoryAAA(ship);
+  const inv = $("aaaInv");
+  if (inv) inv.innerHTML =
+    `<div class="aaaGrid">` +
+    [["⬣","Aleaciones",a.inv.aleaciones],["◆","Cristales",a.inv.cristales],
+     ["▣","Componentes",a.inv.componentes],["⛽","Combustible",a.inv.combustible]]
+     .map(([i,n,v]) => `<div class="aaaRes"><span>${i}</span><b>${v}</b><small>${n} · máx ${invCapAAA()}</small></div>`).join("") +
+    `</div><p class="sub">Nivel de piloto ${1+Math.floor(a.pilotXp/300)} · ${a.pilotXp} XP · ` +
+    `misiones de sistema cumplidas: ${a.missionsDone}. Tu nave (${ship.name}) es ` +
+    `<b>${cat.name}</b>: ${cat.bonus}.</p>` +
+    `<div class="marketBtns">` +
+    `<button class="hangarBtn miniBtn" id="aaaRefine">Refinar 3 aleaciones → 25 mineral</button>` +
+    `<button class="hangarBtn miniBtn" id="aaaSell">Vender 2 cristales → ◈ 180</button>` +
+    `<button class="hangarBtn miniBtn" id="aaaFuel">Comprar 10 combustible · ◈ 90</button></div>`;
+  const wire = (id, fn) => { const el = $(id); if (el) el.addEventListener("click", () => { ensureAudio(); fn(); renderAAA(); }); };
+  wire("aaaRefine", () => { if (a.inv.aleaciones >= 3) { a.inv.aleaciones -= 3;
+    meta.v7.resources.mineral += 25; saveMeta(); announce("Aleaciones refinadas: +25 mineral."); }
+    else announce("Te faltan aleaciones: caen de enemigos y misiones."); });
+  wire("aaaSell", () => { if (a.inv.cristales >= 2) { a.inv.cristales -= 2;
+    meta.credits += 180; saveMeta(); updateCreditLabels(); announce("Cristales vendidos: +180 créditos."); }
+    else announce("Te faltan cristales: élites, capitales y el Jardín los sueltan."); });
+  wire("aaaFuel", () => { if (meta.credits >= 90) { meta.credits -= 90;
+    gainInvAAA("combustible", 10); updateCreditLabels(); announce("Combustible cargado para la aceleración."); }
+    else announce("Te faltan créditos."); });
+  const map = $("aaaMap");
+  if (map) {
+    map.innerHTML = `<div class="aaaMapBox">` +
+      SYSTEMS_AAA.map(s => `<button class="aaaSys ${a.systems[s.id]==="completado"?"done":""}"
+        style="left:${s.x}%;top:${s.y}%" data-sys="${s.id}" aria-label="${s.name}">
+        <span>${s.ico}</span><small>${s.name}</small></button>`).join("") +
+      `</div><div id="aaaSysInfo" class="sub">Toca un sistema para ver su misión. ` +
+      `La red cayó, las colonias callaron y algo antiguo despertó: cada misión acerca la respuesta.</div>`;
+    map.querySelectorAll(".aaaSys").forEach(btn => btn.addEventListener("click", () => {
+      ensureAudio(); sfx.click();
+      const s = SYSTEMS_AAA.find(x => x.id === btn.dataset.sys);
+      const m = s.mission;
+      const reward = Object.entries(m.reward).map(([k,v]) =>
+        k === "creditos" ? `◈ ${v}` : `${v} ${k}`).join(" · ");
+      $("aaaSysInfo").innerHTML =
+        `<b>${s.ico} ${s.name}</b> · peligro ${"▲".repeat(s.danger)}<br>${s.desc}<br>` +
+        `<b>Misión:</b> ${m.title} · <b>Recompensa:</b> ${reward} ` +
+        (a.systems[s.id] === "completado" ? "· ✔ ya completada (repetible)" : "") +
+        `<br><button class="bigBtn" id="aaaGo" style="margin-top:10px">▶&nbsp; IR A ${s.name.toUpperCase()}</button>`;
+      $("aaaGo").addEventListener("click", () => startMissionAAA(s.id));
+    }));
+  }
+}
+setInterval(() => {
+  const buildings = $("baseBuildings");
+  if (buildings && !$("aaaPanel")) {
+    const panel = document.createElement("div");
+    panel.id = "aaaPanel";
+    panel.innerHTML =
+      `<p class="upTitle">🗺️ Mapa de sistemas · la red caída</p><div id="aaaMap"></div>` +
+      `<p class="upTitle">🎒 Inventario de la Peregrina</p><div id="aaaInv"></div>` +
+      `<p class="upTitle">🧭 Fases del proyecto</p><p class="sub">Jugable ya: combate con ` +
+      `fijación, escudos y blindaje, habilidades, categorías de nave, aldea-carguero por ` +
+      `niveles, recursos e inventario, mapa y misiones. <b>Siguiente fase (aún no en el ` +
+      `juego):</b> 3D real, interiores caminables, facciones vivas y árbol tecnológico ` +
+      `completo. Nada de eso está simulado con botones vacíos.</p>`;
+    buildings.after(panel);
+    renderAAA();
+  } else if ($("aaaPanel") && $("baseScr").classList.contains("open") && !renderAAA._t ||
+             ($("aaaPanel") && $("baseScr").classList.contains("open") &&
+              Date.now() - (renderAAA._t||0) > 4000)) {
+    renderAAA._t = Date.now(); renderAAA();
+  }
+}, 1200);
+
+/* ---------- Historia: la red caída ---------- */
+for (const ch of [
+  { id:"c34", title:"La red que cayó", need:"Completa 1 misión de sistema",
+    test:() => meta.aaa && meta.aaa.missionsDone >= 1,
+    text:"La red de comunicaciones unía cuarenta colonias. Cayó en una noche, sin explosiones ni avisos: solo silencio, sistema a sistema, como velas que alguien apaga con los dedos. La Peregrina recogió a los que pudo. Ahora volvemos a cada sistema a preguntar qué pasó, y algo, en alguna parte, escucha las preguntas." },
+  { id:"c35", title:"Lo que construyó el Umbral", need:"Completa 3 misiones de sistema",
+    test:() => meta.aaa && meta.aaa.missionsDone >= 3,
+    text:"Los cristales del Jardín no son naturales: están tallados por dentro, con circuitos que ningún humano dibujó. Bruno dice que la civilización que hizo la red no desapareció; se fue a dormir dentro de ella. Y nosotros llevamos meses llamando a su puerta a cañonazos." },
+  { id:"c36", title:"Piloto de la Peregrina", need:"Nivel de piloto 3",
+    test:() => meta.aaa && meta.aaa.pilotXp >= 600,
+    text:"Ya no eres el piloto que heredó un carguero averiado: eres el que las colonias buscan cuando la señal vuelve un segundo y hay que aprovecharlo. La tripulación lo sabe. La Peregrina, que cruje distinto cuando la pilotas tú, también." },
+]) if (!FREIGHTER_CHAPTERS7.some(x => x.id === ch.id)) {
+  FREIGHTER_CHAPTERS7.push(ch); CHAPTERS12.push(ch);
+}
+
+/* EMP de verdad: los aturdidos no se mueven */
+const _updateEnemiesAAA = updateEnemies;
+updateEnemies = function (dt) {
+  const frozen = enemies.filter(e => e.stunUntil && run.time < e.stunUntil)
+    .map(e => [e, e.x, e.y]);
+  _updateEnemiesAAA(dt);
+  for (const [e,x,y] of frozen) if (!e.dead) { e.x = x; e.y = y; }
+};
+
 /* API mínima de verificación (consola / pruebas automáticas). */
 window.__NEON__ = {
   get state() { return state; },
@@ -16173,6 +16602,9 @@ window.__NEON__ = {
   get v12() { return v12run; }, astillero12: ASTILLERO12, astilleroCost12, buyAstillero12,
   chapters12: CHAPTERS12, triggerBotadura12, renderV12,
   village: VILLAGE_F, villageLvl: villageLvlF, drawVillage: drawVillageF,
+  aaa: () => meta.aaa, systems: SYSTEMS_AAA, startMission: startMissionAAA,
+  useSkill: useSkillAAA, cycleLock: cycleLockAAA, shipCategory: shipCategoryAAA,
+  get mission() { return missionAAA; }, get locked() { return lockedAAA; },
 };
 </script>
 </body>
