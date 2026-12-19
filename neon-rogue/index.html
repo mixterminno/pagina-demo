@@ -10494,8 +10494,8 @@ try{
 try{
  const V35=window.V35={version:'35.0',budgetMB:500,usedMB:0,fps:0,frameMs:16.7,p95Ms:16.7,p99Ms:16.7,refreshHz:60,targetMs:16.7,pixelRatio:1,renderW:0,renderH:0,renderMP:0,quality:'maxima-500MB',drawCalls:0,triangles:0,shadowEvery:2,steps:0,anisotropy:0,materials:0,textures:0,geometries:0};
  const low35=(typeof LOWEND!=='undefined'&&LOWEND);
- const maxPR35=low35?2.2:3.2, minPR35=low35?0.85:1.0;
- let targetPR35=low35?1.8:2.8;
+ const maxPR35=low35?2.4:3.5, minPR35=low35?0.85:1.0;
+ let targetPR35=low35?2.0:3.1;
  if(renderer){
   renderer.toneMappingExposure=1.68;
   if(THREE&&renderer.outputColorSpace!==undefined)renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -10504,7 +10504,7 @@ try{
   renderer.setPixelRatio(Math.min(maxPR35,Math.max(renderer.getPixelRatio(),targetPR35)));
   renderer.setSize(innerWidth,innerHeight);
   const cv=renderer.domElement;
-  if(cv&&cv.style){cv.style.imageRendering='auto';cv.style.filter='contrast(1.035) saturate(1.07)';}
+  if(cv&&cv.style){cv.style.imageRendering='auto';cv.style.filter='none';cv.style.transform='translateZ(0)';}
  }
  // calidad de materiales/texturas con presupuesto amplio, sin recrear recursos
  const seen35=new WeakSet();let scan35=0;
@@ -10570,6 +10570,71 @@ try{
  document.addEventListener('visibilitychange',()=>{last35=performance.now();ema35=V35.targetMs;good35=0;});
  setTimeout(polish35,600);
 }catch(e){console.warn('v35',e);}
+
+
+// ===== v36 resolucion + rendimiento + calidad (presupuesto 500MB) =====
+try{
+ const V36=window.V36={version:'36.0',budgetMB:500,usedMB:0,fps:0,pixelRatio:0,renderW:0,renderH:0,renderMP:0,shadowSize:0,drawCalls:0,triangles:0,quality:'maxima-500MB',upscales:0,downscales:0};
+ const low36=(typeof LOWEND!=='undefined'&&LOWEND);
+ // sombras 4096 donde haya memoria/GPU; 2048 en gama baja
+ function shadow36(){
+  if(!scene||!renderer)return;let sz=0;
+  scene.traverse(o=>{if(o.isLight&&o.shadow&&o.shadow.mapSize){
+   const want=low36?2048:4096;
+   if(o.shadow.mapSize.x!==want){o.shadow.mapSize.set(want,want);
+    if(o.shadow.map){o.shadow.map.dispose();o.shadow.map=null;}}
+   sz=Math.max(sz,want);}});
+  V36.shadowSize=sz;renderer.shadowMap.needsUpdate=true;
+ }
+ // nitidez: anisotropia maxima + mipmaps ya en v35; aqui, texturas de color en sRGB
+ const seen36=new WeakSet();
+ function polish36(){
+  if(!scene)return;
+  scene.traverse(o=>{
+   const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];
+   for(const m of ms){if(!m||seen36.has(m))continue;seen36.add(m);
+    if(m.map&&THREE.SRGBColorSpace)m.map.colorSpace=THREE.SRGBColorSpace;
+    if(m.emissiveMap&&THREE.SRGBColorSpace)m.emissiveMap.colorSpace=THREE.SRGBColorSpace;
+    if('envMapIntensity' in m)m.envMapIntensity=Math.max(m.envMapIntensity||0,1.7);}});
+  shadow36();
+  if(renderer&&renderer.compile&&cam){try{renderer.compile(scene,cam);}catch(e){}}
+ }
+ // pools grandes preasignados dentro del presupuesto: cero asignaciones en caliente
+ const pool36={v:[],q:[],m:[]};
+ for(let i=0;i<512;i++)pool36.v.push(new THREE.Vector3());
+ for(let i=0;i<128;i++){pool36.q.push(new THREE.Quaternion());pool36.m.push(new THREE.Matrix4());}
+ window.V36pool=pool36;
+ let f36=0,last36=performance.now(),ema36=16.7,scan36=0,prevPR36=0;
+ const _a36=animate;
+ animate=function(){
+  _a36();
+  const now=performance.now(),dt=Math.min(now-last36,100);last36=now;f36++;
+  ema36=ema36*.94+dt*.06;
+  if(f36%20===0&&renderer){
+   V36.fps=Math.round(1000/Math.max(ema36,1));
+   V36.pixelRatio=+renderer.getPixelRatio().toFixed(2);
+   if(prevPR36&&V36.pixelRatio>prevPR36)V36.upscales++;
+   if(prevPR36&&V36.pixelRatio<prevPR36)V36.downscales++;
+   prevPR36=V36.pixelRatio;
+   V36.renderW=Math.round(innerWidth*V36.pixelRatio);
+   V36.renderH=Math.round(innerHeight*V36.pixelRatio);
+   V36.renderMP=+(V36.renderW*V36.renderH/1e6).toFixed(2);
+   if(renderer.info){V36.drawCalls=renderer.info.render.calls;V36.triangles=renderer.info.render.triangles;
+    const heap=(performance&&performance.memory)?performance.memory.usedJSHeapSize/1048576:0;
+    const fb=V36.renderMP*16;
+    const sh=(V36.shadowSize*V36.shadowSize*4)/1048576;
+    V36.usedMB=Math.min(500,Math.round(heap+fb+sh+120));}
+   const T=(window.V35&&V35.targetMs)||16.7;
+   V36.quality=ema36<T*1.05?'maxima-500MB':(ema36<T*1.5?'alta-adaptativa':'fluida-adaptativa');
+  }
+  scan36-=dt;
+  if(scan36<=0){scan36=6000;
+   if(window.requestIdleCallback)requestIdleCallback(polish36,{timeout:1500});
+   else setTimeout(polish36,40);}
+ };
+ setTimeout(polish36,900);
+}catch(e){console.warn('v36',e);}
+
 
 animate();
 
