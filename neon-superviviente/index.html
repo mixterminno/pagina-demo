@@ -703,6 +703,73 @@
   }
   @media (prefers-reduced-motion:reduce){.missionCard .medal.ready{animation:none}}
 
+
+  /* ===== v8.0: defensa, tripulación, mercado e interior ===== */
+  .defenseCard,.moraleCard,.endingCard{padding:14px 16px;border-radius:16px 20px 15px 21px;
+    background:linear-gradient(160deg,rgba(52,38,20,.92),rgba(20,14,8,.95));
+    border:1px solid rgba(255,201,77,.38);color:#f2e8d5;margin:4px 0 12px}
+  .defenseCard p{margin:0 0 6px;line-height:1.55}
+  .defenseBtn{margin-top:8px;width:100%}
+  .moraleCard{background:linear-gradient(160deg,rgba(30,48,40,.92),rgba(10,22,18,.95));
+    border-color:rgba(125,255,176,.35);color:#e4f5ea}
+  .moraleHead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .moraleHead span{color:#a8d8bc;font-size:13px}
+  .moraleTrack,.crewTrack{height:11px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin-bottom:8px}
+  .moraleTrack i{display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,#2ea86a,#7dffb0,#ffe9ad);transition:width .5s ease}
+  .moraleCard small{line-height:1.5;color:#c4e6d2}
+  #interiorCanvas{width:100%;height:min(320px,58vw);display:block;border-radius:18px 22px 16px 24px;
+    border:1px solid rgba(140,210,255,.35);cursor:pointer;background:#0a1020}
+  .roomBtns{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+  .miniBtn{margin-top:0;padding:10px 16px;font-size:13.5px}
+  .roomBtn.active{background:linear-gradient(165deg,rgba(255,201,77,.75),rgba(120,72,10,.92));
+    color:#1a1200;border-color:rgba(255,233,173,.9)}
+  .roomWho{color:#a8d8bc}
+  .marketGrid,.contractsGrid,.crewGrid{display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:11px;margin:4px 0 12px}
+  .marketCard,.contractCard,.crewCard{display:flex;flex-direction:column;gap:7px;
+    padding:13px 14px;border-radius:16px 20px 15px 21px;color:#e8f4ff;
+    background:linear-gradient(160deg,rgba(32,38,70,.92),rgba(10,13,32,.95));
+    border:1px solid rgba(130,190,255,.3)}
+  .marketCard small,.contractCard small,.crewCard small{color:#a9c2e2;line-height:1.5}
+  .marketHead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .marketPrice{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:#ffe9ad}
+  .trend{font-size:12px;font-weight:800}
+  .trend.subiendo{color:#7dffb0}.trend.bajando{color:#ff8a9e}.trend.estable{color:#a9c2e2}
+  .priceBars{display:flex;align-items:flex-end;gap:3px;height:44px;padding:5px 7px;
+    border-radius:11px;background:rgba(6,10,26,.65);border:1px solid rgba(130,190,255,.2)}
+  .priceBars i{flex:1;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#57c8ff,#24507e)}
+  .priceBars i.now{background:linear-gradient(180deg,#ffe9ad,#ff9a3d)}
+  .marketBtns{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+  .marketBtns .miniBtn{flex:1;white-space:nowrap}
+  .contractCard p{margin:0;line-height:1.5}
+  .contractCard.accepted{border-color:rgba(255,201,77,.65)}
+  .contractPay{float:right;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-weight:800;color:#ffe9ad}
+  .crewCard.ready{border-color:rgba(125,255,176,.7)}
+  .crewCard.done{opacity:.78}
+  .crewHead{display:flex;align-items:center;gap:8px}
+  .crewHead i{width:11px;height:11px;border-radius:50%;flex:none}
+  .crewHead small{color:#a9c2e2}
+  .crewMission{margin:0;font-family:Georgia,"Times New Roman",serif;font-style:italic;
+    line-height:1.55;color:#f2f7ff}
+  .crewTrack{height:8px;margin:0}
+  .crewTrack i{display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,#57c8ff,#7dffb0);transition:width .5s ease}
+  .crewLine{margin:0;min-height:0;font-family:Georgia,"Times New Roman",serif;
+    font-style:italic;color:#ffe9ad;line-height:1.5}
+  .crewLine:empty{display:none}
+  .claimBtn{background:linear-gradient(165deg,rgba(61,255,158,.65),rgba(10,60,36,.92));
+    color:#04160c;border-color:rgba(190,255,220,.9)}
+  .endingCard p{margin:6px 0;line-height:1.6;font-family:Georgia,"Times New Roman",serif;
+    font-style:italic;font-size:16.5px}
+  .endingCard small{color:#d8c9a8}
+  @media (orientation:portrait){
+    #interiorCanvas{height:min(300px,72vw)}
+    .marketGrid,.contractsGrid,.crewGrid{grid-template-columns:1fr}
+    .marketBtns .miniBtn{padding:11px 8px;font-size:13px}
+  }
+
   /* ===== v7.0: historia, escuadrón, base, liga, biomas ===== */
   /* Tipografía con criterio: titulares con peso y aire, diálogo en
      serif de lectura, cifras y etiquetas en mono de taller. */
@@ -1081,7 +1148,7 @@
   <h1>NEÓN SUPERVIVIENTE</h1>
   <div id="loadBar"><i></i></div>
   <p id="loadTip">Cargando la arena…</p>
-  <small>v7.0 · HISTORIA · ESCUADRÓN · TU BASE · TOCA PARA ENTRAR</small>
+  <small>v8.0 · DEFIENDE TU CASA · TRIPULACIÓN · MERCADO · TOCA PARA ENTRAR</small>
 </div>
 
 <script>
@@ -7756,7 +7823,7 @@ function makeRecordImage(mode) {
     c.fillStyle = "#8fb8d8"; c.font = "700 24px system-ui"; c.fillText(label, x, y + 28);
   });
   c.fillStyle = "#7d94b8"; c.font = "600 27px system-ui";
-  c.fillText(`Piloto ${pilotInfo().rank} · v7.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
+  c.fillText(`Piloto ${pilotInfo().rank} · v8.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
   return cv;
 }
 async function shareRecordImage(mode) {
@@ -10369,6 +10436,1595 @@ drawBaseCanvas7 = function () {
 };
 
 
+
+/* ================================================================
+   v8.0 — La Peregrina se defiende, su gente tiene vida propia y
+   la bodega se vende. Defensa del carguero con torretas y
+   reparaciones en combate, tripulación con misiones y moral que
+   mueve la producción, mercado con precios vivos y contratos,
+   capítulos 9-16 del diario con final según tus decisiones,
+   interior navegable y eventos: abordaje, cápsulas y cometas.
+   Todo aditivo sobre la v7: no se toca ni una nave de las 29.
+   ================================================================ */
+function ensureV8() {
+  if (!meta.v8 || typeof meta.v8 !== "object") meta.v8 = {};
+  const m = meta.v8;
+  m.morale = clamp(Math.round(+m.morale || 62), 0, 100);
+  if (!Array.isArray(m.crewDone)) m.crewDone = [];
+  if (!m.crewTalk || typeof m.crewTalk !== "object") m.crewTalk = {};
+  if (!Array.isArray(m.contracts)) m.contracts = [];
+  for (const k of ["defenseWins", "defenseBest", "rescues", "boardings", "comets",
+                   "soldMineral", "soldEnergia", "trades", "contractsDone"])
+    m[k] = Math.max(0, Math.floor(+m[k] || 0));
+  return m;
+}
+ensureV8();
+const moraleLabel8 = () => meta.v8.morale >= 85 ? "La nave huele a café y a victoria"
+  : meta.v8.morale >= 65 ? "Buen ambiente a bordo"
+  : meta.v8.morale >= 45 ? "Se aguanta, que no es poco"
+  : meta.v8.morale >= 25 ? "Caras largas en el comedor"
+  : "Silencio incómodo en los pasillos";
+/* La moral mueve la producción: con la gente contenta, la mina y
+   el reactor rinden hasta un 25% más; con la moral por los suelos
+   se trabaja a medio gas. */
+const moraleMul8 = () => .75 + meta.v8.morale / 200;
+function addMorale8(n, why) {
+  ensureV8();
+  const before = meta.v8.morale;
+  meta.v8.morale = clamp(before + Math.round(n), 0, 100);
+  if (meta.v8.morale !== before) {
+    saveMeta();
+    if (why) announce(`${why} Moral de la tripulación: ${meta.v8.morale} de 100.`);
+  }
+  return meta.v8.morale;
+}
+
+/* ---------- Tripulación: misiones personales y diálogos ---------- */
+const CREW8 = [
+  { id: "vega", name: "Vega", role: "control y café", color: "#9fd8ff", room: "puente",
+    mission: "«Quiero ver cómo decides ahí fuera. Toma 3 decisiones de sector y te creo capaz de llevarnos a la Corona.»",
+    goal: () => [meta.v7.decisionsMade || 0, 3], reward: { creditos: 350, morale: 6 },
+    lines: ["El café de hoy sabe a victoria. O a quemado. Conmigo nunca se sabe.",
+            "Te sigo por la pantalla y aun así me pongo nerviosa. Tú imagina.",
+            "La Peregrina no es rápida. Es terca. Como su tripulación."] },
+  { id: "mara", name: "Mara", role: "mecánica jefa", color: "#ffb03d", room: "hangar",
+    mission: "«Dame módulos con los que trabajar: 12 niveles de edificios en total y esta bañera será una fortaleza con cocina.»",
+    goal: () => [totalBuildingLevels7(), 12], reward: { mineral: 60, morale: 6 },
+    lines: ["Ese ruido nuevo del motor… no es nuevo. Es de siempre. Duerme tranquila.",
+            "Soldé una plancha en plena oleada una vez. Todavía me tiembla el pulso al recordarlo.",
+            "Si la Peregrina cae, que sea con las botas puestas y el soplete en la mano."] },
+  { id: "iker", name: "Iker", role: "artillero", color: "#ff8a9e", room: "puente",
+    mission: "«Las torretas son mías y quiero estrenarlas: gana 1 defensa de la Peregrina y pinto tu nombre en un cañón.»",
+    goal: () => [meta.v8.defenseWins, 1], reward: { creditos: 300, energia: 40, morale: 7 },
+    lines: ["Apunto mejor cuando Roque cocina. Nadie sabe por qué. Yo tampoco pregunto.",
+            "Cada raya del casco es una capital. La torcida también cuenta. Sobre todo la torcida.",
+            "Si vienen a por la Peregrina, que vengan. Tengo el dedo caliente."] },
+  { id: "sabela", name: "Sabela", role: "ingeniera de escudos", color: "#3dff9e", room: "reactor",
+    mission: "«Mi burbuja aguanta si la alimentas: generador de escudos a nivel 3 y ni el Supremo nos toca.»",
+    goal: () => [buildingLvl("escudos"), 3], reward: { energia: 70, morale: 6 },
+    lines: ["El escudo zumba en fa sostenido. Cuando cambia de nota, agárrate.",
+            "Llegué con una mochila. Ahora tengo una nave entera que proteger. Buen cambio.",
+            "La burbuja no es magia. Es matemáticas y mala leche."] },
+  { id: "roque", name: "Roque", role: "cocinero y minero", color: "#ffd76a", room: "cocina",
+    mission: "«La bodega llena no alimenta a nadie: vende 120 de mineral o energía en el mercado y compro especias de verdad.»",
+    goal: () => [meta.v8.soldMineral + meta.v8.soldEnergia, 120], reward: { creditos: 250, morale: 8 },
+    lines: ["Hoy hay guiso de lo que sea. Mañana, guiso de lo que quede. Alta cocina del vacío.",
+            "Cocino para siete desde que éramos cinco. Ahora sobra menos. Buena señal.",
+            "La caja de la bodega tres no es sal. Lo digo yo, que de sal entiendo."] },
+  { id: "nova", name: "Nova", role: "piloto de asalto", color: "#ffb03d", room: "hangar",
+    mission: "«Quiero volar a tu lado sin que me rescates: llega a la oleada 8 en una partida y te sigo hasta el infierno.»",
+    goal: () => [meta.v7.bestWave || 0, 8], reward: { creditos: 400, morale: 6 },
+    lines: ["Aparqué de través una vez. Una. Kairo lleva años cobrándomelo en notas.",
+            "Tu nave y la mía hacen buen equipo. No se lo digas a Vega, que nos sube el sueldo.",
+            "Si la cosa se pone fea, salgo yo primero. Es mi trabajo y mi vicio."] },
+  { id: "luna", name: "Luna", role: "reparadora", color: "#7dffb0", room: "enfermeria",
+    mission: "«Ahí fuera hay gente esperando: rescata 2 cápsulas de escape y dormiremos todos un poco mejor.»",
+    goal: () => [meta.v8.rescues, 2], reward: { mineral: 40, energia: 40, morale: 9 },
+    lines: ["Te cosí el casco desde una escotilla una vez. Todavía sueño con el viento.",
+            "Cada cápsula que recoges es alguien que vuelve a casa. No hay botín mejor.",
+            "La enfermería huele a antiséptico y a sopa de Roque. Funciona."] },
+];
+const crewById8 = id => CREW8.find(c => c.id === id) || null;
+function crewProgress8(c) {
+  const [now, goal] = c.goal();
+  return { now: Math.min(now, goal), goal, done: now >= goal,
+           claimed: meta.v8.crewDone.includes(c.id) };
+}
+function claimCrew8(id) {
+  const c = crewById8(id);
+  if (!c) return false;
+  const p = crewProgress8(c);
+  if (!p.done || p.claimed) return false;
+  meta.v8.crewDone.push(id);
+  const r = c.reward;
+  if (r.creditos) meta.credits += r.creditos;
+  if (r.mineral) meta.v7.resources.mineral += r.mineral;
+  if (r.energia) meta.v7.resources.energia += r.energia;
+  saveMeta(); updateCreditLabels();
+  addMorale8(r.morale || 5, `${c.name} cumple su encargo.`);
+  sfx.level(); haptic([30, 40, 60]);
+  announce(`${c.name}: encargo cumplido. La tripulación lo celebra en el comedor.`);
+  renderBase7();
+  return true;
+}
+/* Hablar con alguien: una frase nueva cada vez, y la primera
+   conversación del día con cada uno sube un punto la moral. */
+function talkCrew8(id) {
+  const c = crewById8(id);
+  if (!c) return "";
+  ensureV8();
+  const t = meta.v8.crewTalk[id] || { n: 0, day: "" };
+  const line = c.lines[t.n % c.lines.length];
+  const today = new Date().toISOString().slice(0, 10);
+  t.n++;
+  if (t.day !== today) { t.day = today; addMorale8(1); }
+  meta.v8.crewTalk[id] = t;
+  saveMeta();
+  return line;
+}
+
+/* ---------- Mercado: precios que se mueven solos ---------- */
+/* Precio por unidad según el bloque de 6 horas: una onda lenta
+   más un empujón propio de cada bloque. Sin servidor, sin trampas:
+   todo el mundo ve el mismo precio a la misma hora. */
+const MARKET8 = { mineral: { base: 6, name: "Mineral", sym: "⬢", color: "#ffb03d" },
+                  energia: { base: 8, name: "Energía", sym: "◎", color: "#7ddcff" } };
+function priceAt8(kind, blockOffset = 0, now = Date.now()) {
+  const block = Math.floor(now / 21600000) + blockOffset;
+  const seed = Math.sin(block * 127.1 + (kind === "mineral" ? 311.7 : 74.3)) * 43758.5453;
+  const jitter = (seed - Math.floor(seed)) - .5;
+  const wave = Math.sin(block / 3.1 + (kind === "mineral" ? 0 : 2.2)) * .34;
+  const price = MARKET8[kind].base * (1 + wave + jitter * .5);
+  return Math.max(2, Math.round(price * 10) / 10);
+}
+const price8 = kind => priceAt8(kind, 0);
+function priceTrend8(kind) {
+  const now = priceAt8(kind, 0), before = priceAt8(kind, -1);
+  return now > before + .05 ? "subiendo" : now < before - .05 ? "bajando" : "estable";
+}
+function sell8(kind, qty) {
+  ensureV8();
+  const have = meta.v7.resources[kind] || 0;
+  const n = qty === "all" ? have : Math.min(have, Math.max(0, Math.floor(qty) || 0));
+  if (n <= 0) { announce(`No te queda ${MARKET8[kind].name.toLowerCase()} que vender.`); return 0; }
+  const gain = Math.round(n * price8(kind));
+  meta.v7.resources[kind] -= n;
+  meta.credits += gain;
+  meta.v8.trades++;
+  if (kind === "mineral") meta.v8.soldMineral += n; else meta.v8.soldEnergia += n;
+  saveMeta(); updateCreditLabels(); sfx.buy(); haptic(20);
+  announce(`Vendidos ${n} de ${MARKET8[kind].name.toLowerCase()} por ${gain} créditos. Roque ya está mirando especias.`);
+  renderBase7();
+  return gain;
+}
+function buy8(kind, qty) {
+  ensureV8();
+  const unit = Math.ceil(price8(kind) * 1.25 * 10) / 10;
+  const n = Math.max(0, Math.floor(qty) || 0);
+  const cost = Math.round(n * unit);
+  if (n <= 0 || meta.credits < cost) { announce("No te llegan los créditos para esa compra."); return 0; }
+  meta.credits -= cost;
+  meta.v7.resources[kind] += n;
+  meta.v8.trades++;
+  saveMeta(); updateCreditLabels(); sfx.buy(); haptic(20);
+  announce(`Comprados ${n} de ${MARKET8[kind].name.toLowerCase()} por ${cost} créditos.`);
+  renderBase7();
+  return n;
+}
+/* Contratos del tablón: tres al día, con cliente y letra pequeña.
+   Los aceptados se quedan hasta entregarlos; los demás rotan. */
+const CLIENTS8 = [
+  ["La mercante", "«Piloto… esto entre tú y yo. Y la Legión que no se entere.»"],
+  ["Puerto Ceniza", "«Pagamos al entregar. Sin preguntas, sin papeleo.»"],
+  ["Cooperativa del Cinturón", "«Somos mineros, no banqueros: precio justo y café gratis.»"],
+  ["La Viuda de Kess", "«Mi difunto decía que la Peregrina nunca falla. No me hagas quedar mal.»"],
+  ["Taller Hermanos Brasa", "«Si llega antes del viernes, hay propina. Si no, también, pero menor.»"],
+];
+function refreshContracts8(now = Date.now()) {
+  ensureV8();
+  const day = Math.floor(now / 86400000);
+  const kept = meta.v8.contracts.filter(c => c.accepted && !c.done);
+  const fresh = meta.v8.contracts.filter(c => !c.accepted && c.day === day);
+  if (fresh.length || kept.length >= 3) { meta.v8.contracts = kept.concat(fresh); return meta.v8.contracts; }
+  let seed = day * 2654435761 >>> 0;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const out = kept.slice();
+  for (let i = 0; out.length < 3; i++) {
+    const kind = rnd() < .55 ? "mineral" : "energia";
+    const qty = 40 + Math.floor(rnd() * 9) * 10;
+    const client = CLIENTS8[Math.floor(rnd() * CLIENTS8.length)];
+    out.push({ id: `ct${day}-${i}`, day, kind, qty, accepted: false, done: false,
+      client: client[0], note: client[1],
+      pay: Math.round(qty * priceAt8(kind, 0, now) * (1.3 + rnd() * .35) / 5) * 5 });
+  }
+  meta.v8.contracts = out;
+  saveMeta();
+  return out;
+}
+function acceptContract8(id) {
+  const c = refreshContracts8().find(x => x.id === id);
+  if (!c || c.accepted) return false;
+  c.accepted = true; saveMeta(); sfx.click();
+  announce(`Contrato aceptado: ${c.qty} de ${MARKET8[c.kind].name.toLowerCase()} para ${c.client}.`);
+  renderBase7();
+  return true;
+}
+function deliverContract8(id) {
+  const c = refreshContracts8().find(x => x.id === id);
+  if (!c || !c.accepted || c.done) return false;
+  if ((meta.v7.resources[c.kind] || 0) < c.qty) {
+    announce(`Te faltan ${c.qty - meta.v7.resources[c.kind]} de ${MARKET8[c.kind].name.toLowerCase()} para ${c.client}.`);
+    return false;
+  }
+  meta.v7.resources[c.kind] -= c.qty;
+  meta.credits += c.pay;
+  c.done = true;
+  meta.v8.contracts = meta.v8.contracts.filter(x => x.id !== id);
+  meta.v8.contractsDone++;
+  saveMeta(); updateCreditLabels(); sfx.level(); haptic([25, 35, 50]);
+  addMorale8(3, `Contrato entregado a ${c.client}.`);
+  announce(`Entregado. ${c.client} paga ${c.pay} créditos y deja caer que volverá.`);
+  renderBase7();
+  return true;
+}
+
+/* ---------- Diario, capítulos 9-16 y el final que te ganas ---------- */
+const CHAPTERS8 = [
+  { id: "c9", title: "Vinieron a por ella", need: "Gana 1 defensa de la Peregrina",
+    test: () => meta.v8.defenseWins >= 1,
+    text: "Vinieron de noche, como los cobardes y los acreedores. Iker estrenó las torretas, Mara soldó con una mano y aguantó el café con la otra, y tú bailaste entre los asaltantes como si el vacío fuera tuyo. Al amanecer, Vega escribió en el casco con tiza: «Esta casa se defiende»." },
+  { id: "c10", title: "El tablón de contratos", need: "Entrega 2 contratos del mercado",
+    test: () => meta.v8.contractsDone >= 2,
+    text: "Roque clavó un tablón junto a la cocina y ahora todo el mundo opina de precios. La mercante paga bien y pregunta poco; Puerto Ceniza paga tarde y pregunta menos. La Peregrina ya no solo sobrevive: comercia. Vega dice que eso es crecer. Mara dice que es oler a dinero." },
+  { id: "c11", title: "Gente que vuelve a casa", need: "Rescata 2 cápsulas de escape",
+    test: () => meta.v8.rescues >= 2,
+    text: "La primera cápsula traía a una cartógrafa que lloró al ver la cocina. La segunda, a un crío de mantenimiento que pidió repetir guiso. Luna les dejó la enfermería y una nota: «Aquí se duerme sin miedo». Desde entonces, cada señal de auxilio se atiende. Sin discutir." },
+  { id: "c12", title: "El comedor lleno", need: "Moral de la tripulación al 80 o más",
+    test: () => meta.v8.morale >= 80,
+    text: "Hay noches en que el comedor se llena y nadie mira el reloj. Nova cuenta lo de la nota de Kairo, Sabela afina el escudo como quien afina una guitarra y Roque sirve raciones de más «por si viene alguien». Una nave con la moral alta produce más, pelea mejor y, sobre todo, se queda." },
+  { id: "c13", title: "Abordaje", need: "Rechaza 1 abordaje enemigo",
+    test: () => meta.v8.boardings >= 1,
+    text: "Se engancharon al casco como garrapatas con motores. Iker quiso salir a saludarles con el cañón; Vega le recordó que hay protocolos. Los echasteis entre todos, a tiros y a gritos, y Mara contó los agujeros dos veces. «Ninguno grave», dijo. «Los graves son los de ellos»." },
+  { id: "c14", title: "Una ciudad con torretas", need: "26 niveles de módulos en total",
+    test: () => totalBuildingLevels7() >= 26,
+    text: "De lejos ya no parece un carguero: parece un barrio que decidió mudarse. Hangares con luz propia, torretas que giran despacio, ventanillas encendidas a deshora. Los pilotos de paso ya no piden atracar por dormir: piden atracar por presumir de haber estado." },
+  { id: "c15", title: "Lo que había en la bodega tres", need: "Centro de mando a nivel 9",
+    test: () => buildingLvl("mando") >= 9,
+    text: "Abrimos la caja. Dentro: semillas. Miles, etiquetadas a mano con nombres de pueblos que ya no existen. El anterior dueño no transportaba carga: transportaba un futuro. Roque lloró un poco y luego hizo como que era la cebolla. No había cebolla. Plantaremos cuando haya un sitio." },
+  { id: "c16", title: "El final, de momento", need: "Limpia el sector 18 de la campaña",
+    test: () => meta.campaign.cleared.includes(18),
+    text: "El Supremo cayó y el vacío, por una vez, se quedó en silencio. Lo que vino después depende de cómo llegaste hasta aquí, y eso lo escribes tú en la última página. Vega dejó el diario abierto sobre la mesa del puente. Nadie lo ha cerrado todavía." },
+];
+for (const ch of CHAPTERS8)
+  if (!FREIGHTER_CHAPTERS7.some(x => x.id === ch.id)) FREIGHTER_CHAPTERS7.push(ch);
+/* Final alternativo: pesa lo que elegiste sector a sector.
+   Cuidar (rescatar, blindar, reparar) contra ambición (botín,
+   artillería, sigilo), con la moral y las defensas de desempate. */
+function ending8() {
+  const care = ["rescate", "escudo", "reparacion"], greed = ["botin", "artilleria", "sigilo"];
+  let c = 0, g = 0;
+  for (const k in meta.v7.choices) {
+    if (care.includes(meta.v7.choices[k])) c++;
+    if (greed.includes(meta.v7.choices[k])) g++;
+  }
+  const cleared = meta.campaign.cleared.includes(18);
+  if (!cleared)
+    return { id: "pendiente", care: c, greed: g, title: "La última página, en blanco",
+      text: `Llevas ${c} decisiones de cuidar a los tuyos y ${g} de ir a por todas. El final se escribirá con esa letra. Limpia el sector 18 y lo leemos juntos.` };
+  if (c > g && meta.v8.morale >= 60)
+    return { id: "hogar", care: c, greed: g, title: "Final: un sitio donde plantar",
+      text: "Con la Corona libre, la Peregrina buscó un planeta con lluvia de verdad. Plantasteis las semillas de la bodega tres y Vega por fin cerró el diario… para abrir otro, con la primera página en blanco y olor a tierra mojada. La casa, al fin, tiene jardín." };
+  if (g > c)
+    return { id: "leyenda", care: c, greed: g, title: "Final: la leyenda del vacío",
+      text: "No hubo jardín: hubo rutas nuevas, contratos gordos y un nombre que en tres facciones se pronuncia bajito. La Peregrina sigue volando, más grande, más armada y un poco más sola. Roque guarda las semillas «para cuando paremos». Nadie sabe cuándo será eso." };
+  return { id: "equilibrio", care: c, greed: g, title: "Final: ni héroes ni piratas",
+    text: "Mitad refugio, mitad negocio. La Peregrina lleva semillas en una bodega y cañones en la otra, y la tripulación ha aprendido a vivir con las dos cosas. Vega lo resume en el diario: «No salvamos el vacío. Lo hicimos habitable, que es más difícil»." };
+}
+
+
+/* ---------- Defensa de la Peregrina y eventos del vacío ---------- */
+var v8run = null;
+let pendingDefense8 = false;
+function resetV8Run() {
+  v8run = { defense: null, event: null, eventTimer: rand(38, 55), tracers: [] };
+  return v8run;
+}
+resetV8Run();
+const _resetRun8 = resetRun;
+resetRun = function () { _resetRun8(); resetV8Run(); };
+
+/* El carguero en combate: casco según tus módulos, torretas según
+   laboratorio y mando, y Mara reparando mientras suenan los tiros. */
+function freighterStats8() {
+  const size = freighterSize7();
+  const L = Math.min(680, 400 * size.growth + totalBuildingLevels7() * 5);
+  return { L, W: L * .46,
+    hullMax: Math.round(850 + totalBuildingLevels7() * 55 + buildingLvl("escudos") * 90),
+    turrets: clamp(2 + Math.floor(buildingLvl("lab") / 2) + Math.floor(buildingLvl("mando") / 3), 2, 6),
+    turretDmg: 16 + buildingLvl("lab") * 5 + buildingLvl("mando") * 2,
+    repair: 2.2 + buildingLvl("hangar") * 1.1 };
+}
+function startDefense8() {
+  ensureAudio(); sfx.click();
+  pendingDefense8 = true;
+  const scr = $("baseScr"); if (scr) scr.classList.remove("open");
+  startGame("survival");
+  return !!(v8run && v8run.defense);
+}
+const _startGame8 = startGame;
+startGame = function (modeOverride) {
+  _startGame8(modeOverride);
+  if (state !== "playing" || !v8run) { pendingDefense8 = false; return; }
+  if (!pendingDefense8) return;
+  pendingDefense8 = false;
+  const st = freighterStats8();
+  st.L = Math.min(st.L, Math.max(430, view.w * 1.18)); st.W = st.L * .46;
+  enemies = enemies.filter(e => e.type === "boss"); boss = null;
+  enemies = [];
+  player.x = WORLD / 2; player.y = WORLD / 2 + st.W * .95; player.vx = player.vy = 0;
+  cam.x = player.x; cam.y = player.y;
+  v8run.defense = { x: WORLD / 2, y: WORLD / 2, angle: -.04, L: st.L, W: st.W,
+    hull: st.hullMax, hullMax: st.hullMax, wave: 0, queue: 0, spawnTimer: 1.2,
+    intermission: 2.2, turrets: [], repairFx: 0, ended: false, kills0: run.kills };
+  for (let i = 0; i < st.turrets; i++) {
+    const t = st.turrets === 1 ? 0 : i / (st.turrets - 1);
+    v8run.defense.turrets.push({ ox: (t - .5) * st.L * .72,
+      oy: (i % 2 ? 1 : -1) * st.W * .34, angle: i % 2 ? Math.PI / 2 : -Math.PI / 2,
+      cd: rand(.2, .8), recoil: 0 });
+  }
+  run.wave = 1;
+  if (typeof endTutorial === "function") endTutorial();
+  const chip = $("biomeChip"); if (chip) chip.style.display = "none";
+  showBanner("DEFENDE LA PEREGRINA<small>VIENEN A POR TU CASA · 5 OLEADAS DE ASALTO</small>", 3);
+  announce("Defensa de la Peregrina: protege el carguero durante cinco oleadas. Sus torretas disparan contigo y Mara repara el casco en combate.");
+  haptic([40, 50, 80]);
+};
+/* Sin oleadas normales durante la defensa: manda el asalto. */
+const _updateSpawner8 = updateSpawner;
+updateSpawner = function (dt) {
+  if (!v8run || !v8run.defense || v8run.defense.ended) return _updateSpawner8(dt);
+  const d = v8run.defense;
+  if (d.queue > 0) {
+    d.spawnTimer -= dt;
+    if (d.spawnTimer <= 0) {
+      d.spawnTimer = Math.max(.45, 1.15 - d.wave * .12);
+      d.queue--;
+      spawnAssaulter8(d);
+    }
+  }
+};
+function spawnAssaulter8(d) {
+  const kinds = d.wave <= 1 ? ["chaser", "dart", "chaser"]
+    : d.wave === 2 ? ["chaser", "dart", "shooter", "charger"]
+    : d.wave === 3 ? ["dart", "shooter", "charger", "kamikaze", "splitter"]
+    : d.wave === 4 ? ["charger", "shooter", "tank", "kamikaze", "aegis", "dart"]
+    : ["tank", "charger", "shooter", "kamikaze", "hexwing", "dart"];
+  const a = rand(0, TAU), dist = rand(760, 920);
+  const e = spawnEnemy(kinds[Math.floor(Math.random() * kinds.length)],
+    { x: clamp(d.x + Math.cos(a) * dist, 50, WORLD - 50),
+      y: clamp(d.y + Math.sin(a) * dist, 50, WORLD - 50) });
+  if (e) {
+    e.v8assaulter = true;
+    e.v8slot = rand(0, TAU);
+    e.v8atkCd = rand(.4, 1.2);
+    e.hp *= 1 + d.wave * .16; e.maxHp = e.hp;
+  }
+  return e;
+}
+function defenseWave8(d) {
+  d.wave++;
+  run.wave = d.wave;
+  d.queue = 6 + d.wave * 4;
+  d.spawnTimer = .8;
+  const lines = ["", "VEGA: «Contactos por todas partes.»",
+    "IKER: «Torretas calientes.»",
+    "MARA: «Yo coso el casco. Tú dispara.»",
+    "SABELA: «La burbuja aguanta.»",
+    "VEGA: «La Peregrina no cae hoy.»"];
+  showBanner(`ASALTO ${d.wave} DE 5<small>${lines[d.wave] || ""}</small>`, 2.6);
+  announce(`Oleada de asalto ${d.wave} de 5 contra la Peregrina.`);
+  sfx.event(); haptic(50);
+}
+function endDefense8(won) {
+  const d = v8run.defense;
+  if (!d || d.ended) return;
+  d.ended = true;
+  meta.v8.defenseBest = Math.max(meta.v8.defenseBest, d.wave);
+  if (won) {
+    meta.v8.defenseWins++;
+    const hullPct = clamp(d.hull / d.hullMax, 0, 1);
+    const bonus = Math.round(220 + hullPct * 380 + totalBuildingLevels7() * 8);
+    earnCredits(bonus, d.x, d.y - d.W, "la Peregrina aguanta");
+    gainResource7("mineral", 25, d.x, d.y - d.W - 30);
+    gainResource7("energia", 18);
+    addMorale8(8, "La Peregrina ha aguantado el asalto.");
+    saveMeta(); checkChapters7(true);
+    showBanner("LA PEREGRINA AGUANTA<small>ROQUE PONE GUISO DE VICTORIA · LA CASA SIGUE EN PIE</small>", 3.4);
+    setTimeout(() => { if (state === "playing") endRun("victory"); }, 1600);
+  } else {
+    explode(d.x, d.y, "#ffb03d", 3.4);
+    burst(d.x, d.y, "#ff4d5e", 70, 360, 1.1, 3.6);
+    shake(20); sfx.boom(); haptic([90, 60, 160]);
+    addMorale8(-10, "La Peregrina ha tenido que retirarse de emergencia.");
+    saveMeta();
+    showBanner("LA PEREGRINA SE RETIRA<small>MARA LA SACA DE AHÍ A PULSO · VOLVEREMOS</small>", 3.4);
+    setTimeout(() => {
+      if (state === "playing") {
+        endRun("death");
+        const sub = $("overSub");
+        if (sub) sub.textContent = "La Peregrina escapó de emergencia con la tripulación a salvo. "
+          + "Repara, mejora sus torretas y vuelve a defenderla: esta casa no se rinde.";
+      }
+    }, 1600);
+  }
+}
+function updateDefense8(dt) {
+  const d = v8run.defense;
+  if (!d || d.ended) return;
+  const assaulters = enemies.filter(e => e.v8assaulter && !e.dead);
+  /* Oleadas: cuando no queda nadie ni nadie en camino, la siguiente */
+  if (d.queue <= 0 && assaulters.length === 0) {
+    d.intermission -= dt;
+    if (d.intermission <= 0) {
+      if (d.wave >= 5) { endDefense8(true); return; }
+      d.intermission = 4.5;
+      defenseWave8(d);
+      const healed = Math.min(d.hullMax - d.hull, d.hullMax * .07 + buildingLvl("hangar") * 8);
+      if (healed > 0 && d.wave > 1) {
+        d.hull += healed;
+        floater(d.x, d.y - d.W * .8, `Mara cose el casco +${Math.round(healed)}`, "#7dffb0", true);
+      }
+    }
+  }
+  /* Los asaltantes van a por el carguero, salvo que te tengan a tiro */
+  for (const e of assaulters) {
+    const slotX = d.x + Math.cos(e.v8slot) * d.L * .52;
+    const slotY = d.y + Math.sin(e.v8slot) * d.W * .72;
+    const dx = slotX - e.x, dy = slotY - e.y, dist = Math.hypot(dx, dy) || 1;
+    const pd = Math.hypot(player.x - e.x, player.y - e.y);
+    if (pd > 230 && dist > 26) {
+      const sp = e.speed * 1.12;
+      e.vx = dx / dist * sp; e.vy = dy / dist * sp;
+      e.x = clamp(e.x + e.vx * dt, e.r, WORLD - e.r);
+      e.y = clamp(e.y + e.vy * dt, e.r, WORLD - e.r);
+    }
+    e.v8atkCd -= dt;
+    if (dist < 120 && e.v8atkCd <= 0) {
+      e.v8atkCd = rand(.9, 1.4);
+      if (e.type === "kamikaze") {
+        d.hull -= 46; e.hp = 0; killEnemy(e);
+        explode(e.x, e.y, "#ff4d2e", 1.5); shake(9);
+      } else {
+        const dmg = (5 + d.wave * 1.6) * (e.type === "tank" ? 2.1 : 1);
+        d.hull -= dmg;
+        const hx = d.x + Math.cos(e.v8slot) * d.L * .44;
+        const hy = d.y + Math.sin(e.v8slot) * d.W * .5;
+        v8run.tracers.push({ x1: e.x, y1: e.y, x2: hx, y2: hy, t: .16, color: "#ff8a9e" });
+        burst(hx, hy, "#ffb03d", 5, 170, .35, 2.4);
+        if (Math.random() < .3) tone(210, .09, "square", .025, 120);
+      }
+      if (d.hull <= d.hullMax * .3 && Math.random() < .12)
+        floater(d.x, d.y - d.W, "¡EL CASCO NO AGUANTA!", "#ff4d5e", true);
+    }
+  }
+  /* Torretas de Iker: buscan, giran con peso y disparan de verdad */
+  const st = freighterStats8();
+  for (const t of d.turrets) {
+    const tx = d.x + t.ox, ty = d.y + t.oy;
+    let best = null, bestD = 640 * 640;
+    for (const e of enemies) {
+      if (e.dead) continue;
+      const dd = dist2(tx, ty, e.x, e.y);
+      if (dd < bestD) { bestD = dd; best = e; }
+    }
+    t.recoil = Math.max(0, t.recoil - dt * 6);
+    if (!best) continue;
+    const want = Math.atan2(best.y - ty, best.x - tx);
+    let diff = want - t.angle;
+    while (diff > Math.PI) diff -= TAU;
+    while (diff < -Math.PI) diff += TAU;
+    t.angle += clamp(diff, -dt * 3.4, dt * 3.4);
+    t.cd -= dt;
+    if (t.cd <= 0 && Math.abs(diff) < .22) {
+      t.cd = Math.max(.34, .62 - buildingLvl("lab") * .03);
+      t.recoil = 1;
+      const mx = tx + Math.cos(t.angle) * 30, my = ty + Math.sin(t.angle) * 30;
+      bullets.push({ x: mx, y: my, vx: Math.cos(t.angle) * 780, vy: Math.sin(t.angle) * 780,
+        r: 4.6, life: .95, pierce: 0, hitSet: new Set(), color: "#ffc94d",
+        dmgMul: st.turretDmg / Math.max(1, player.damage) });
+      burst(mx, my, "#ffe9a8", 2, 120, .12, 2);
+      if (Math.random() < .5) tone(520, .07, "square", .018, 300);
+    }
+  }
+  /* Reparación en combate: Mara y Luna no esperan a que acabe */
+  const repair = st.repair * (meta.v8.morale >= 70 ? 1.35 : 1);
+  if (d.hull < d.hullMax) {
+    d.hull = Math.min(d.hullMax, d.hull + repair * dt);
+    d.repairFx -= dt;
+    if (d.repairFx <= 0) {
+      d.repairFx = .5;
+      const a = rand(0, TAU);
+      burst(d.x + Math.cos(a) * d.L * .4, d.y + Math.sin(a) * d.W * .45,
+        "#7dffb0", 3, 90, .5, 2.2);
+    }
+  }
+  /* Atracar junto a ella te repara a ti también */
+  const pd = Math.hypot(player.x - d.x, player.y - d.y);
+  if (pd < d.L * .62 && player.hp < player.maxHp) {
+    heal((3 + buildingLvl("hangar")) * dt);
+    if (Math.random() < dt * 6)
+      burst(player.x, player.y - 18, "#3dff9e", 2, 80, .45, 2.2);
+  }
+  if (d.hull <= 0) { d.hull = 0; endDefense8(false); }
+}
+
+/* ---------- Eventos: abordaje, cápsula de rescate y cometa ---------- */
+function triggerEvent8(kind) {
+  if (state !== "playing" || !v8run || v8run.event || (v8run.defense && !v8run.defense.ended))
+    return false;
+  kind = kind || ["abordaje", "capsula", "cometa"][Math.floor(Math.random() * 3)];
+  if (kind === "abordaje") {
+    const n = 5 + Math.floor(run.wave / 3);
+    for (let i = 0; i < n; i++) {
+      const a = i / n * TAU;
+      const e = spawnEnemy(i % 3 === 2 ? "charger" : "dart",
+        { x: clamp(player.x + Math.cos(a) * 330, 50, WORLD - 50),
+          y: clamp(player.y + Math.sin(a) * 330, 50, WORLD - 50) });
+      if (e) e.v8boarder = true;
+    }
+    v8run.event = { kind, t: 32 };
+    showBanner("ABORDAJE<small>SE HAN ENGANCHADO A TU SEÑAL · ÉCHALOS EN 32 SEGUNDOS</small>", 2.8);
+    announce("Abordaje enemigo: acaba con los asaltantes antes de que te roben la bodega.");
+  } else if (kind === "capsula") {
+    const a = rand(0, TAU);
+    v8run.event = { kind, t: 50,
+      x: clamp(player.x + Math.cos(a) * rand(560, 760), 90, WORLD - 90),
+      y: clamp(player.y + Math.sin(a) * rand(560, 760), 90, WORLD - 90),
+      vx: rand(-22, 22), vy: rand(-22, 22), spin: rand(0, TAU) };
+    showBanner("CÁPSULA DE ESCAPE<small>ALGUIEN ESPERA AHÍ FUERA · SIGUE LA FLECHA</small>", 2.8);
+    announce("Cápsula de escape detectada. Llega hasta ella para rescatar a su ocupante.");
+  } else {
+    const fromLeft = Math.random() < .5;
+    const y = clamp(player.y + rand(-420, 420), 140, WORLD - 140);
+    v8run.event = { kind, t: 40, x: fromLeft ? 60 : WORLD - 60, y,
+      vx: (fromLeft ? 1 : -1) * rand(165, 215), vy: rand(-38, 38),
+      tick: 0, got: 0, spin: rand(0, TAU) };
+    showBanner("COMETA DE RECURSOS<small>VUELA JUNTO A ÉL Y LLENA LA BODEGA</small>", 2.8);
+    announce("Cometa cargado de mineral y energía cruzando la arena. Vuela junto a él para recoger fragmentos.");
+  }
+  sfx.event(); haptic(45);
+  return true;
+}
+function updateEvent8(dt) {
+  const ev = v8run.event;
+  if (!ev) {
+    if (!(v8run.defense && !v8run.defense.ended) && run.wave >= 2 && !(boss && !boss.dead)) {
+      v8run.eventTimer -= dt;
+      if (v8run.eventTimer <= 0) {
+        v8run.eventTimer = rand(58, 86);
+        triggerEvent8();
+      }
+    }
+    return;
+  }
+  ev.t -= dt;
+  if (ev.kind === "abordaje") {
+    const alive = enemies.some(e => e.v8boarder && !e.dead);
+    if (!alive) {
+      meta.v8.boardings++;
+      earnCredits(160 + run.wave * 18, player.x, player.y - 60, "abordaje rechazado");
+      addMorale8(4, "Abordaje rechazado.");
+      saveMeta(); checkChapters7(true);
+      showBanner("ABORDAJE RECHAZADO<small>IKER QUIERE SALUDARLES CON EL CAÑÓN · VEGA DICE QUE NO</small>", 2.6);
+      v8run.event = null;
+    } else if (ev.t <= 0) {
+      const stolenM = Math.min(meta.v7.resources.mineral, 18);
+      const stolenE = Math.min(meta.v7.resources.energia, 12);
+      meta.v7.resources.mineral -= stolenM;
+      meta.v7.resources.energia -= stolenE;
+      for (const e of enemies) if (e.v8boarder && !e.dead) { burst(e.x, e.y, "#ff8a9e", 10, 200, .5, 2.6); e.dead = true; }
+      addMorale8(-4, "Los abordadores se han llevado parte de la bodega.");
+      saveMeta();
+      showBanner(`SE HAN LLEVADO BOTÍN<small>⬢ ${stolenM} MINERAL · ◎ ${stolenE} ENERGÍA · LA PRÓXIMA, MÁS RÁPIDO</small>`, 2.8);
+      v8run.event = null;
+    }
+    return;
+  }
+  ev.x += ev.vx * dt; ev.y += ev.vy * dt; ev.spin += dt * .8;
+  const pd = Math.hypot(player.x - ev.x, player.y - ev.y);
+  if (ev.kind === "capsula") {
+    if (pd < 78) {
+      meta.v8.rescues++;
+      earnCredits(140 + run.wave * 14, ev.x, ev.y - 40, "rescate");
+      gainResource7("energia", 10, ev.x, ev.y - 66);
+      addMorale8(6, "Cápsula rescatada. Alguien vuelve a casa.");
+      saveMeta(); checkChapters7(true);
+      burst(ev.x, ev.y, "#7dffb0", 26, 240, .7, 3);
+      showBanner("RESCATADO<small>LUNA LE DEJA LA ENFERMERÍA Y UNA NOTA: «AQUÍ SE DUERME SIN MIEDO»</small>", 3);
+      v8run.event = null;
+    } else if (ev.t <= 0) {
+      showBanner("LA SEÑAL SE APAGA<small>LA CÁPSULA SE ALEJA A LA DERIVA</small>", 2.4);
+      v8run.event = null;
+    }
+    return;
+  }
+  /* Cometa: recoger volando cerca, fragmento a fragmento */
+  if (Math.random() < dt * 26)
+    burst(ev.x - ev.vx * .16, ev.y - ev.vy * .16, "#aee9ff", 1, 40, .8, 2.6);
+  if (pd < 150) {
+    ev.tick -= dt;
+    if (ev.tick <= 0) {
+      ev.tick = .42; ev.got++;
+      if (ev.got % 2) gainResource7("mineral", 3, ev.x, ev.y - 34);
+      else gainResource7("energia", 3, ev.x, ev.y - 34);
+      burst(player.x, player.y, "#ffd76a", 4, 130, .4, 2.4);
+      tone(760 + ev.got * 22, .1, "sine", .03, 980);
+    }
+  }
+  if (ev.t <= 0 || ev.x < -80 || ev.x > WORLD + 80) {
+    if (ev.got >= 4) {
+      meta.v8.comets++;
+      addMorale8(3, "Cometa aprovechado.");
+      saveMeta();
+      showBanner(`COMETA APROVECHADO<small>${ev.got} FRAGMENTOS A LA BODEGA · ROQUE YA HACE PLANES</small>`, 2.6);
+    }
+    v8run.event = null;
+  }
+}
+const _update8 = update;
+update = function (dt) {
+  _update8(dt);
+  if (state !== "playing" || !v8run || !run || run.ended) return;
+  updateDefense8(dt);
+  if (state === "playing") updateEvent8(dt);
+  for (const t of v8run.tracers) t.t -= dt;
+  v8run.tracers = v8run.tracers.filter(t => t.t > 0);
+};
+
+
+/* ---------- Dibujo v8: el carguero en combate, eventos, auroras ---------- */
+function drawFreighter8(d) {
+  if (!onScreen(d.x, d.y, d.L)) return;
+  const hullPct = clamp(d.hull / d.hullMax, 0, 1);
+  ctx.save(); ctx.translate(d.x, d.y);
+  ctx.rotate(d.angle + Math.sin(bgTime * .5) * .006 + (1 - hullPct) * .03);
+  const L = d.L, W = d.W;
+  /* Sombra y resplandor de motores */
+  ctx.fillStyle = "rgba(0,0,0,.42)";
+  ctx.beginPath(); ctx.ellipse(16, W * .4, L * .54, W * .36, 0, 0, TAU); ctx.fill();
+  for (const sgn of [-1, 1]) {
+    const ex = -L / 2 - 4, ey = sgn * W * .27;
+    const fl = 52 * (0.88 + Math.sin(bgTime * 15 + sgn * 3) * .14);
+    const fg = ctx.createLinearGradient(ex, ey, ex - fl, ey);
+    fg.addColorStop(0, "rgba(255,255,255,.95)"); fg.addColorStop(.32, "#ffb03d");
+    fg.addColorStop(.7, "#ff5e3d"); fg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.moveTo(ex, ey - W * .1); ctx.lineTo(ex - fl, ey);
+    ctx.lineTo(ex, ey + W * .1); ctx.closePath(); ctx.fill();
+  }
+  /* Casco con volumen: luz arriba, sombra abajo, lomo elevado */
+  const hull = ctx.createLinearGradient(0, -W / 2, 0, W / 2);
+  hull.addColorStop(0, "#93a5bd"); hull.addColorStop(.32, "#5a6c87");
+  hull.addColorStop(.68, "#36455f"); hull.addColorStop(1, "#151e30");
+  ctx.fillStyle = hull;
+  ctx.beginPath();
+  ctx.moveTo(L / 2, 0);
+  ctx.quadraticCurveTo(L * .36, -W * .5, L * .1, -W * .5);
+  ctx.lineTo(-L * .42, -W * .46);
+  ctx.quadraticCurveTo(-L / 2, -W * .4, -L / 2, -W * .2);
+  ctx.lineTo(-L / 2, W * .2);
+  ctx.quadraticCurveTo(-L / 2, W * .4, -L * .42, W * .46);
+  ctx.lineTo(L * .1, W * .5);
+  ctx.quadraticCurveTo(L * .36, W * .5, L / 2, 0);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(220,238,255,.6)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.save(); ctx.clip();
+  const sheen = ctx.createLinearGradient(0, -W / 2, 0, W / 2);
+  sheen.addColorStop(0, "rgba(255,255,255,.32)"); sheen.addColorStop(.42, "rgba(255,255,255,.02)");
+  sheen.addColorStop(1, "rgba(0,0,0,.52)");
+  ctx.fillStyle = sheen; ctx.fillRect(-L / 2, -W / 2, L, W);
+  /* Bodegas, franja pintada a mano y nombre */
+  const segments = 5 + Math.floor(totalBuildingLevels7() / 5);
+  ctx.strokeStyle = "rgba(8,12,22,.5)"; ctx.lineWidth = 2;
+  for (let i = 1; i < segments; i++) {
+    const x = -L / 2 + L * i / segments + Math.sin(i * 7) * 3;
+    ctx.beginPath(); ctx.moveTo(x, -W / 2); ctx.lineTo(x + 9, W / 2); ctx.stroke();
+  }
+  ctx.fillStyle = "rgba(255,150,60,.8)"; ctx.fillRect(-L * .46, -W * .075, L * .8, W * .05);
+  ctx.fillStyle = "rgba(255,201,77,.88)"; ctx.fillRect(-L * .46, W * .045, L * .8, W * .028);
+  ctx.font = `900 ${Math.round(W * .13)}px system-ui`; ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(240,248,255,.85)"; ctx.fillText("LA PEREGRINA", L * .02, W * .02);
+  /* Ventanillas encendidas: dentro hay gente, y se nota */
+  const windows = 16 + totalBuildingLevels7();
+  for (let i = 0; i < windows; i++) {
+    const x = -L * .44 + (i / Math.max(1, windows - 1)) * L * .8;
+    const y = (i % 2 ? -1 : 1) * W * (.3 + (i % 3) * .045);
+    ctx.fillStyle = Math.sin(bgTime * 1.7 + i * 2.3) > -.65 ? "#ffe9ad" : "#5c4c28";
+    ctx.beginPath(); ctx.arc(x, y, Math.max(1.8, W * .018), 0, TAU); ctx.fill();
+  }
+  /* Desgaste honesto: parches, arañazos y una plancha de otro color */
+  ctx.fillStyle = "rgba(96,74,54,.6)";
+  ctx.save(); ctx.translate(-L * .2, -W * .27); ctx.rotate(.08);
+  ctx.fillRect(-L * .05, -W * .09, L * .1, W * .18); ctx.restore();
+  let seed = 777;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed % 10000) / 10000; };
+  ctx.strokeStyle = "rgba(16,20,30,.5)"; ctx.lineWidth = 1.6;
+  for (let i = 0; i < 9; i++) {
+    const x = (rnd() - .5) * L * .82, y = (rnd() - .5) * W * .8;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 20 + rnd() * 34, y + (rnd() - .5) * 16); ctx.stroke();
+  }
+  /* Daño de combate: secciones quemadas según cae el casco */
+  const burns = Math.floor((1 - hullPct) * 7);
+  for (let i = 0; i < burns; i++) {
+    const x = (rnd() - .5) * L * .8, y = (rnd() - .5) * W * .72;
+    const g = ctx.createRadialGradient(x, y, 2, x, y, W * .17);
+    g.addColorStop(0, "rgba(10,8,8,.85)"); g.addColorStop(.6, "rgba(60,32,18,.55)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(x, y, W * .2, W * .13, rnd() * 3, 0, TAU); ctx.fill();
+    if (hullPct < .45 && Math.sin(bgTime * 9 + i * 2.1) > .2) {
+      ctx.fillStyle = "rgba(255,122,61,.85)";
+      ctx.beginPath(); ctx.arc(x, y, 3.4 + Math.sin(bgTime * 13 + i) * 1.2, 0, TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+  /* Puente de mando y antenas */
+  ctx.save(); ctx.translate(L * .36, 0);
+  const bg2 = ctx.createLinearGradient(0, -W * .22, 0, W * .22);
+  bg2.addColorStop(0, "#b6c6da"); bg2.addColorStop(.5, "#5a6c87"); bg2.addColorStop(1, "#222e44");
+  ctx.fillStyle = bg2; ctx.strokeStyle = "#ffc94d"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-L * .075, -W * .22, L * .15, W * .44, 10);
+  else ctx.rect(-L * .075, -W * .22, L * .15, W * .44);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#aee9ff";
+  ctx.fillRect(L * .02, -W * .13, L * .04, W * .26);
+  ctx.restore();
+  /* Escudo de Sabela: la burbuja respira */
+  if (buildingLvl("escudos") > 0) {
+    ctx.strokeStyle = `rgba(61,255,158,${.16 + .08 * Math.sin(bgTime * 2.4)})`;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([16, 12]); ctx.lineDashOffset = -bgTime * 22;
+    ctx.beginPath(); ctx.ellipse(0, 0, L * .58, W * .72, 0, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  /* Torretas: base, cañones gemelos y retroceso al disparar */
+  for (const t of d.turrets) {
+    ctx.save(); ctx.translate(t.ox, t.oy);
+    ctx.fillStyle = "rgba(0,0,0,.4)";
+    ctx.beginPath(); ctx.ellipse(3, 7, 24, 11, 0, 0, TAU); ctx.fill();
+    const tg = ctx.createRadialGradient(-6, -7, 2, 0, 0, 22);
+    tg.addColorStop(0, "#c7d5e8"); tg.addColorStop(.55, "#5a6c87"); tg.addColorStop(1, "#1e2739");
+    ctx.fillStyle = tg; ctx.strokeStyle = "rgba(255,201,77,.75)"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(0, 0, 19, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.rotate(t.angle - d.angle);
+    ctx.translate(-t.recoil * 4, 0);
+    ctx.fillStyle = "#2a3548";
+    for (const sgn of [-1, 1]) {
+      ctx.fillRect(8, sgn * 6 - 2.6, 26, 5.2);
+      ctx.fillStyle = "#ffc94d"; ctx.fillRect(30, sgn * 6 - 2.6, 4, 5.2);
+      ctx.fillStyle = "#2a3548";
+    }
+    ctx.fillStyle = "#eaf4ff";
+    ctx.beginPath(); ctx.arc(0, 0, 5, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+  /* Nombre y casco sobre la nave */
+  ctx.save(); ctx.translate(d.x, d.y - d.W * .78);
+  ctx.font = "900 14px system-ui"; ctx.textAlign = "center";
+  ctx.fillStyle = "#ffe9ad"; ctx.shadowColor = "#000"; ctx.shadowBlur = 7;
+  ctx.fillText("LA PEREGRINA", 0, 0);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "rgba(4,6,16,.75)"; ctx.fillRect(-74, 8, 148, 10);
+  ctx.fillStyle = hullPct > .5 ? "#3dff9e" : hullPct > .28 ? "#ffc94d" : "#ff4d5e";
+  ctx.fillRect(-72, 10, 144 * hullPct, 6);
+  ctx.restore();
+}
+function drawEvent8() {
+  const ev = v8run.event;
+  if (!ev || ev.kind === "abordaje") {
+    if (ev && ev.kind === "abordaje")
+      for (const e of enemies) if (e.v8boarder && !e.dead && onScreen(e.x, e.y, 120)) {
+        ctx.save(); ctx.translate(e.x, e.y - e.r - 18);
+        ctx.font = "900 11px system-ui"; ctx.textAlign = "center";
+        ctx.fillStyle = "#ff8a9e"; ctx.shadowColor = "#000"; ctx.shadowBlur = 6;
+        ctx.fillText("ABORDADOR", 0, 0); ctx.restore();
+      }
+    return;
+  }
+  if (!onScreen(ev.x, ev.y, 260)) return;
+  ctx.save(); ctx.translate(ev.x, ev.y);
+  if (ev.kind === "capsula") {
+    const pulse = 1 + Math.sin(bgTime * 4.6) * .09;
+    ctx.strokeStyle = "#7dffb0"; ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]); ctx.lineDashOffset = -bgTime * 40;
+    ctx.beginPath(); ctx.arc(0, 0, 58 * pulse, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.rotate(Math.sin(ev.spin) * .5);
+    const g = ctx.createLinearGradient(0, -20, 0, 20);
+    g.addColorStop(0, "#e8f2fc"); g.addColorStop(.5, "#8fa5c4"); g.addColorStop(1, "#33415c");
+    ctx.fillStyle = g; ctx.strokeStyle = "rgba(125,255,176,.8)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-26, -17, 52, 34, 15); else ctx.rect(-26, -17, 52, 34);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ff8a3d"; ctx.fillRect(-26, -4, 52, 8);
+    ctx.fillStyle = Math.sin(bgTime * 7) > 0 ? "#fff" : "#ff4d5e";
+    ctx.beginPath(); ctx.arc(14, -10, 4.4, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#0c2a1c";
+    ctx.beginPath(); ctx.arc(-6, 0, 7, 0, TAU); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.translate(ev.x, ev.y - 74);
+    ctx.font = "900 13px system-ui"; ctx.textAlign = "center";
+    ctx.fillStyle = "#7dffb0"; ctx.shadowColor = "#000"; ctx.shadowBlur = 7;
+    ctx.fillText(`CÁPSULA · ${Math.ceil(ev.t)}s`, 0, 0);
+    ctx.restore();
+    return;
+  }
+  /* Cometa: núcleo con volumen, cola de polvo y fragmentos */
+  const ang = Math.atan2(ev.vy, ev.vx);
+  ctx.rotate(ang);
+  const tail = ctx.createLinearGradient(-230, 0, 0, 0);
+  tail.addColorStop(0, "rgba(140,220,255,0)");
+  tail.addColorStop(.7, "rgba(160,230,255,.34)");
+  tail.addColorStop(1, "rgba(255,255,255,.75)");
+  ctx.fillStyle = tail;
+  ctx.beginPath();
+  ctx.moveTo(-230, -7 + Math.sin(bgTime * 6) * 5);
+  ctx.quadraticCurveTo(-90, -26, -8, -13);
+  ctx.lineTo(-8, 13);
+  ctx.quadraticCurveTo(-90, 26, -230, 7 + Math.cos(bgTime * 5) * 5);
+  ctx.closePath(); ctx.fill();
+  const core = ctx.createRadialGradient(-7, -8, 3, 0, 0, 30);
+  core.addColorStop(0, "#ffffff"); core.addColorStop(.42, "#bfe6f2");
+  core.addColorStop(.78, "#5d7d94"); core.addColorStop(1, "#22303f");
+  ctx.fillStyle = core;
+  ctx.beginPath();
+  for (let i = 0; i <= 11; i++) {
+    const a = i / 11 * TAU;
+    const r = 24 * (1 + Math.sin(i * 2.7 + ev.spin) * .16);
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(220,245,255,.8)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = "rgba(255,215,106,.95)";
+  for (const [fx, fy] of [[-8, -6], [7, 4], [-2, 11], [11, -9]]) {
+    ctx.beginPath(); ctx.arc(fx, fy, 3, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+  ctx.save(); ctx.translate(ev.x, ev.y - 52);
+  ctx.font = "900 13px system-ui"; ctx.textAlign = "center";
+  ctx.fillStyle = "#aee9ff"; ctx.shadowColor = "#000"; ctx.shadowBlur = 7;
+  ctx.fillText("COMETA · VUELA JUNTO A ÉL", 0, 0);
+  ctx.restore();
+}
+const _drawBack8 = window.__drawV7Back;
+window.__drawV7Back = function () {
+  if (_drawBack8) _drawBack8();
+  if (v8run && v8run.defense) drawFreighter8(v8run.defense);
+};
+const _drawFront8 = window.__drawV7Front;
+window.__drawV7Front = function () {
+  if (_drawFront8) _drawFront8();
+  if (!v8run) return;
+  drawEvent8();
+  for (const t of v8run.tracers) {
+    ctx.save();
+    ctx.strokeStyle = t.color; ctx.globalAlpha = clamp(t.t / .16, 0, 1) * .9;
+    ctx.lineWidth = 2.6; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(t.x1, t.y1); ctx.lineTo(t.x2, t.y2); ctx.stroke();
+    ctx.restore();
+  }
+};
+const _drawScreen8 = window.__drawV7Screen;
+window.__drawV7Screen = function () {
+  if (_drawScreen8) _drawScreen8();
+  if (!v8run || state !== "playing") return;
+  const d = v8run.defense;
+  if (d && !d.ended) {
+    const portrait = view.h > view.w;
+    const w = Math.min(view.w * (portrait ? .58 : .72), 460);
+    const x = (view.w - w) / 2 - (portrait ? 36 : 0);
+    const y = portrait ? view.h - 186
+      : (parseFloat(getComputedStyle(document.documentElement)
+        .getPropertyValue("--safe-t")) || 12) + 44;
+    const pct = clamp(d.hull / d.hullMax, 0, 1);
+    ctx.save();
+    ctx.fillStyle = "rgba(5,9,24,.68)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x - 10, y - 22, w + 20, 46, 13); else ctx.rect(x - 10, y - 22, w + 20, 46);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,201,77,.45)"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.font = "900 12px system-ui"; ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe9ad";
+    ctx.fillText(`LA PEREGRINA · ASALTO ${Math.max(1, d.wave)}/5 · CASCO ${Math.ceil(pct * 100)}%`,
+      x + w / 2, y - 7);
+    ctx.fillStyle = "rgba(255,255,255,.16)"; ctx.fillRect(x, y, w, 11);
+    ctx.fillStyle = pct > .5 ? "#3dff9e" : pct > .28 ? "#ffc94d" : "#ff4d5e";
+    ctx.fillRect(x, y, w * pct, 11);
+    ctx.restore();
+  }
+  const ev = v8run.event;
+  if (ev && ev.kind !== "abordaje" && !onScreen(ev.x, ev.y, 30)) {
+    const ang = Math.atan2(ev.y - player.y, ev.x - player.x);
+    const R = Math.min(view.w, view.h) * .36;
+    const x = view.w / 2 + Math.cos(ang) * R, y = view.h / 2 + Math.sin(ang) * R;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    ctx.fillStyle = ev.kind === "capsula" ? "#7dffb0" : "#aee9ff";
+    ctx.shadowColor = "#000"; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-10, 11); ctx.lineTo(-4, 0); ctx.lineTo(-10, -11);
+    ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(x, y + 30);
+    ctx.font = "900 12px system-ui"; ctx.textAlign = "center";
+    ctx.fillStyle = ev.kind === "capsula" ? "#7dffb0" : "#aee9ff";
+    ctx.shadowColor = "#000"; ctx.shadowBlur = 6;
+    ctx.fillText(ev.kind === "capsula" ? "CÁPSULA" : "COMETA", 0, 0);
+    ctx.restore();
+  }
+};
+
+/* ---------- Gráficos: auroras, ciudades y naves con más oficio ---------- */
+const _drawPlanet8 = drawPlanet;
+drawPlanet = function (pl, left, top) {
+  _drawPlanet8(pl, left, top);
+  const px = pl.x + (cam.x - WORLD / 2) * 0.72;
+  const py = pl.y + (cam.y - WORLD / 2) * 0.72;
+  if (px + pl.r * 2.6 < left || px - pl.r * 2.6 > left + view.w ||
+      py + pl.r * 2.6 < top || py - pl.r * 2.6 > top + view.h) return;
+  const idx = Math.max(0, PLANETS.indexOf(pl));
+  ctx.save(); ctx.translate(px, py);
+  /* Aurora polar: cortinas que ondulan despacio sobre el casquete */
+  if (settings.quality !== "baja" && !reducedFx()) {
+    for (let band = 0; band < 3; band++) {
+      ctx.beginPath();
+      const baseY = -pl.r * (.78 + band * .13);
+      for (let i = 0; i <= 26; i++) {
+        const t = i / 26, x = (t - .5) * pl.r * 1.7;
+        const y = baseY + Math.sin(t * 9 + bgTime * .7 + band * 1.7 + idx) * pl.r * .07
+          - Math.sin(t * Math.PI) * pl.r * .16;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      const cols = ["rgba(80,255,170,", "rgba(90,200,255,", "rgba(190,120,255,"];
+      ctx.strokeStyle = cols[band] + (.34 - band * .09) + ")";
+      ctx.lineWidth = pl.r * (.075 - band * .016);
+      ctx.lineCap = "round";
+      ctx.shadowColor = cols[band] + ".8)"; ctx.shadowBlur = 14;
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+  }
+  /* Ciudades en el lado oscuro: racimos de luz con calles insinuadas */
+  ctx.save();
+  ctx.beginPath(); ctx.arc(0, 0, pl.r * .985, 0, TAU); ctx.clip();
+  let seed = (idx + 11) * 104729 + pl.hue * 17;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed % 10000) / 10000; };
+  for (let c = 0; c < 7; c++) {
+    const a = rnd() * TAU, dist = Math.sqrt(rnd()) * pl.r * .78;
+    const cx = Math.cos(a) * dist, cy = Math.sin(a) * dist;
+    if (cx < pl.r * .08) continue;
+    const glow = ctx.createRadialGradient(cx, cy, 1, cx, cy, pl.r * .17);
+    glow.addColorStop(0, "rgba(255,205,120,.34)"); glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(cx, cy, pl.r * .17, 0, TAU); ctx.fill();
+    for (let i = 0; i < 16; i++) {
+      const lx = cx + (rnd() - .5) * pl.r * .2, ly = cy + (rnd() - .5) * pl.r * .14;
+      ctx.globalAlpha = .35 + rnd() * .65;
+      ctx.fillStyle = rnd() < .22 ? "#bfe6ff" : "#ffd98a";
+      ctx.beginPath(); ctx.arc(lx, ly, .8 + rnd() * 1.5, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  ctx.restore();
+};
+/* Naves: bisel extra, remaches, franja de taller y desgaste asimétrico.
+   Cada nave envejece a su manera según su semilla: ninguna sale de
+   una cadena de montaje. */
+const _drawShipSkin8 = drawShipSkin;
+drawShipSkin = function (c, skin, r, time = 0, opts = {}) {
+  _drawShipSkin8(c, skin, r, time, opts);
+  if (opts.simple || settings.quality === "baja" || r < 15) return;
+  let seed = 0; for (const ch of skin.id) seed = (seed * 41 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed % 1000) / 1000; };
+  c.save(); shipOutline(c, skin.shape, r); c.clip();
+  /* Bisel de luz en el borde superior y sombra de panza */
+  c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = Math.max(1, r * .045);
+  c.beginPath(); c.ellipse(0, -r * .1, r * 1.24, r * .92, 0, Math.PI * 1.12, Math.PI * 1.78); c.stroke();
+  const belly = c.createLinearGradient(0, r * .2, 0, r * 1.3);
+  belly.addColorStop(0, "rgba(0,0,0,0)"); belly.addColorStop(1, "rgba(0,0,0,.4)");
+  c.fillStyle = belly; c.fillRect(-r * 2, r * .1, r * 4, r * 1.3);
+  /* Franja pintada a mano, torcida lo justo */
+  c.save(); c.translate(r * (rnd() * .4 - .5), (rnd() < .5 ? -1 : 1) * r * .58);
+  c.rotate((rnd() - .5) * .16);
+  c.fillStyle = skin.accent || skin.flame || "#ffc94d";
+  c.globalAlpha = .72;
+  c.fillRect(-r * .52, -r * .055, r * 1.04, r * .11);
+  c.globalAlpha = .4; c.fillRect(-r * .52, r * .09, r * .8, r * .045);
+  c.restore();
+  /* Remaches desparejos y un quemado viejo junto a una tobera */
+  c.fillStyle = "rgba(235,242,252,.75)";
+  for (let i = 0; i < 8; i++) {
+    const x = r * (rnd() * 1.9 - 1.05), y = (rnd() - .5) * r * 1.5;
+    c.beginPath(); c.arc(x, y, Math.max(.8, r * .03), 0, TAU); c.fill();
+  }
+  const scorchSide = rnd() < .5 ? -1 : 1;
+  const sg = c.createRadialGradient(-r * .72, scorchSide * r * .42, 1,
+    -r * .72, scorchSide * r * .42, r * .42);
+  sg.addColorStop(0, "rgba(16,12,10,.55)"); sg.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = sg;
+  c.beginPath(); c.ellipse(-r * .72, scorchSide * r * .42, r * .42, r * .26, .4, 0, TAU); c.fill();
+  c.restore();
+  /* Antena fina con luz propia, solo en algunas */
+  if (seed % 3 !== 0) {
+    c.save();
+    c.strokeStyle = "rgba(220,235,250,.85)"; c.lineWidth = Math.max(1, r * .04);
+    c.lineCap = "round";
+    const sway = Math.sin(time * 2.2 + seed % 9) * r * .05;
+    c.beginPath(); c.moveTo(-r * .18, -r * .52);
+    c.quadraticCurveTo(-r * .3, -r * .95, -r * .42 + sway, -r * 1.18); c.stroke();
+    c.fillStyle = Math.sin(time * 5 + seed % 7) > .3 ? "#ff4d5e" : "#57161f";
+    c.beginPath(); c.arc(-r * .42 + sway, -r * 1.2, Math.max(1.4, r * .06), 0, TAU); c.fill();
+    c.restore();
+  }
+};
+/* La Peregrina crece más: los niveles altos se notan en el casco */
+const _freighterSize8 = freighterSize7;
+freighterSize7 = function () {
+  const s = _freighterSize8();
+  return { total: s.total, mando: s.mando,
+    growth: clamp(.58 + s.total / 40 + s.mando * .022, .6, 1.46) };
+};
+/* En la pantalla de la base también se ven las torretas */
+const _drawBaseCanvas8 = drawBaseCanvas7;
+drawBaseCanvas7 = function () {
+  _drawBaseCanvas8();
+  const cv = $("baseCanvas");
+  if (!cv || !$("baseScr").classList.contains("open")) return;
+  const w = cv.clientWidth || 760, h = cv.clientHeight || 340;
+  const c = cv.getContext("2d");
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const size = freighterSize7();
+  const L = Math.min(w - 54, w * .94 * size.growth);
+  const Wd = Math.min(h * .6, L * .54) * (0.82 + size.growth * .22);
+  const cx = w / 2, cy = h * .54;
+  const st = freighterStats8();
+  c.save(); c.translate(cx, cy); c.rotate(-.015);
+  for (let i = 0; i < st.turrets; i++) {
+    const t = st.turrets === 1 ? 0 : i / (st.turrets - 1);
+    const x = (t - .5) * L * .72, y = (i % 2 ? 1 : -1) * Wd * .47;
+    const ang = (i % 2 ? Math.PI / 2 : -Math.PI / 2) + Math.sin(bgTime * .6 + i * 1.7) * .5;
+    c.save(); c.translate(x, y);
+    c.fillStyle = "rgba(0,0,0,.4)";
+    c.beginPath(); c.ellipse(2, 4, 11, 5, 0, 0, TAU); c.fill();
+    const tg = c.createRadialGradient(-3, -4, 2, 0, 0, 10);
+    tg.addColorStop(0, "#c7d5e8"); tg.addColorStop(.55, "#5a6c87"); tg.addColorStop(1, "#1e2739");
+    c.fillStyle = tg; c.strokeStyle = "rgba(255,201,77,.8)"; c.lineWidth = 1.6;
+    c.beginPath(); c.arc(0, 0, 9, 0, TAU); c.fill(); c.stroke();
+    c.rotate(ang);
+    c.fillStyle = "#2a3548";
+    for (const sgn of [-1, 1]) c.fillRect(4, sgn * 3 - 1.4, 13, 2.8);
+    c.fillStyle = "#ffc94d";
+    for (const sgn of [-1, 1]) c.fillRect(15, sgn * 3 - 1.4, 3, 2.8);
+    c.restore();
+  }
+  c.restore();
+};
+
+
+/* ---------- Interior de la Peregrina: pasear por tu casa ---------- */
+const ROOMS8 = [
+  { id: "puente", name: "Puente de mando", who: "vega", color: "#9fd8ff",
+    desc: "Pantallas, café frío y la silla de Vega, que cruje en fa. Desde aquí se ve venir todo: lo bueno y lo otro." },
+  { id: "hangar", name: "Hangar", who: "mara", color: "#57c8ff",
+    desc: "Huele a metal caliente. Tu nave duerme con un cable puesto, como quien carga el móvil. Mara finge no mirarla con cariño." },
+  { id: "bodega", name: "Bodegas", who: "roque", color: "#ffb03d",
+    desc: "Mineral, energía y la caja de la bodega tres, ahora abierta y con tierra dentro. Roque pasa lista cada noche, por si acaso." },
+  { id: "cocina", name: "Cocina y comedor", who: "roque", color: "#ffd76a",
+    desc: "La mesa grande, siete sillas y el tablón de contratos junto a los fogones. Aquí se decide casi todo lo importante." },
+  { id: "enfermeria", name: "Enfermería", who: "luna", color: "#7dffb0",
+    desc: "Dos camas, una nota en la pared («aquí se duerme sin miedo») y sopa de Roque en la nevera, por prescripción médica." },
+  { id: "reactor", name: "Reactor y escudos", who: "sabela", color: "#3dff9e",
+    desc: "El Corazón zumba en fa sostenido y la burbuja de Sabela respira con él. Si cambia la nota, todo el mundo se agarra." },
+];
+let room8 = "puente";
+function drawInterior8() {
+  const cv = $("interiorCanvas");
+  if (!cv || !$("baseScr").classList.contains("open")) return;
+  const w = cv.clientWidth || 760, h = cv.clientHeight || 300;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const c = cv.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const room = ROOMS8.find(r => r.id === room8) || ROOMS8[0];
+  const idx = ROOMS8.indexOf(room);
+  /* Pared del fondo con paneles y remaches */
+  const wall = c.createLinearGradient(0, 0, 0, h);
+  wall.addColorStop(0, "#1b2742"); wall.addColorStop(.72, "#111a30"); wall.addColorStop(1, "#0a1020");
+  c.fillStyle = wall; c.fillRect(0, 0, w, h);
+  c.strokeStyle = "rgba(140,180,230,.16)"; c.lineWidth = 1.4;
+  for (let x = 0; x < w; x += 86) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h * .78); c.stroke(); }
+  c.beginPath(); c.moveTo(0, h * .3); c.lineTo(w, h * .3); c.stroke();
+  /* Ventana al vacío con estrellas y un planeta de fondo */
+  const wx = w * .72, wy = h * .12, ww = w * .22, wh = h * .4;
+  c.save();
+  c.beginPath();
+  if (c.roundRect) c.roundRect(wx, wy, ww, wh, 18); else c.rect(wx, wy, ww, wh);
+  c.clip();
+  const sky = c.createLinearGradient(0, wy, 0, wy + wh);
+  sky.addColorStop(0, "#05081c"); sky.addColorStop(1, "#141033");
+  c.fillStyle = sky; c.fillRect(wx, wy, ww, wh);
+  let seed = 99 + idx * 37;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed % 10000) / 10000; };
+  for (let i = 0; i < 46; i++) {
+    c.globalAlpha = .3 + rnd() * .7;
+    c.fillStyle = rnd() < .2 ? "#ffd9a0" : "#dfeaff";
+    c.beginPath(); c.arc(wx + rnd() * ww, wy + rnd() * wh, .7 + rnd() * 1.3, 0, TAU); c.fill();
+  }
+  c.globalAlpha = 1;
+  const pr = wh * .34, px = wx + ww * .72, py = wy + wh * .66;
+  const pg = c.createRadialGradient(px - pr * .4, py - pr * .45, 3, px, py, pr);
+  pg.addColorStop(0, "#cfeaff"); pg.addColorStop(.5, "#4d7fb8"); pg.addColorStop(1, "#0a1830");
+  c.fillStyle = pg; c.beginPath(); c.arc(px, py, pr, 0, TAU); c.fill();
+  c.strokeStyle = "rgba(120,255,190,.5)"; c.lineWidth = 3; c.lineCap = "round";
+  c.beginPath();
+  for (let i = 0; i <= 16; i++) {
+    const t = i / 16;
+    const x = px + (t - .5) * pr * 1.8;
+    const y = py - pr * .82 + Math.sin(t * 8 + bgTime * .8) * pr * .09 - Math.sin(t * Math.PI) * pr * .14;
+    i ? c.lineTo(x, y) : c.moveTo(x, y);
+  }
+  c.stroke();
+  c.restore();
+  c.strokeStyle = "rgba(180,215,255,.55)"; c.lineWidth = 3;
+  c.beginPath();
+  if (c.roundRect) c.roundRect(wx, wy, ww, wh, 18); else c.rect(wx, wy, ww, wh);
+  c.stroke();
+  /* Suelo con rejilla y luz rasante */
+  const floorY = h * .78;
+  const fl = c.createLinearGradient(0, floorY, 0, h);
+  fl.addColorStop(0, "#2a3854"); fl.addColorStop(1, "#0c1324");
+  c.fillStyle = fl; c.fillRect(0, floorY, w, h - floorY);
+  c.strokeStyle = "rgba(160,200,245,.22)"; c.lineWidth = 1.4;
+  for (let x = -40; x < w + 40; x += 64) {
+    c.beginPath(); c.moveTo(x, floorY); c.lineTo(x - 26, h); c.stroke();
+  }
+  c.fillStyle = room.color; c.globalAlpha = .8;
+  c.fillRect(0, floorY - 3, w, 3); c.globalAlpha = 1;
+  /* Mobiliario según la sala, dibujado con cariño y sin escuadra */
+  const gy = floorY;
+  c.lineCap = "round";
+  if (room.id === "puente") {
+    for (let i = 0; i < 3; i++) {
+      const sx = w * (.08 + i * .17), sy = h * .16 + (i % 2) * 8;
+      c.fillStyle = "rgba(8,20,40,.92)"; c.strokeStyle = room.color; c.lineWidth = 2;
+      c.beginPath();
+      if (c.roundRect) c.roundRect(sx, sy, w * .14, h * .3, 8); else c.rect(sx, sy, w * .14, h * .3);
+      c.fill(); c.stroke();
+      c.strokeStyle = "rgba(120,220,255,.75)"; c.lineWidth = 1.8;
+      c.beginPath();
+      for (let j = 0; j <= 12; j++) {
+        const x = sx + 8 + j / 12 * (w * .14 - 16);
+        const y = sy + h * .16 + Math.sin(j * 1.4 + bgTime * 2.2 + i * 2) * h * .055;
+        j ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+      c.stroke();
+      c.fillStyle = "rgba(255,201,77,.9)";
+      c.beginPath(); c.arc(sx + w * .07, sy + h * .07, 3.4, 0, TAU); c.fill();
+    }
+    c.fillStyle = "#24334f"; c.fillRect(w * .1, gy - h * .16, w * .42, h * .16);
+    c.fillStyle = room.color; c.globalAlpha = .55;
+    c.fillRect(w * .1, gy - h * .16, w * .42, 4); c.globalAlpha = 1;
+  } else if (room.id === "hangar") {
+    c.save(); c.translate(w * .34, gy - h * .2); c.rotate(-.05);
+    drawShipSkin(c, currentSkin(), Math.min(64, h * .24), bgTime,
+      { thrust: .12 + Math.sin(bgTime * 3) * .04, simple: true, noShadow: true });
+    c.restore();
+    c.strokeStyle = "rgba(255,201,77,.8)"; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(w * .34, gy - h * .08);
+    c.quadraticCurveTo(w * .5, gy - 4, w * .62, gy - h * .2); c.stroke();
+    for (let i = 0; i < 4; i++) {
+      c.fillStyle = i % 2 ? "#31435f" : "#3d5170";
+      c.fillRect(w * (.66 + (i % 2) * .09), gy - h * (.14 + Math.floor(i / 2) * .14), w * .08, h * .14);
+      c.strokeStyle = "rgba(180,215,255,.4)"; c.lineWidth = 1.4;
+      c.strokeRect(w * (.66 + (i % 2) * .09), gy - h * (.14 + Math.floor(i / 2) * .14), w * .08, h * .14);
+    }
+  } else if (room.id === "bodega") {
+    for (let i = 0; i < 7; i++) {
+      const cx2 = w * (.07 + (i % 4) * .13), cy2 = gy - h * (.16 + Math.floor(i / 4) * .17);
+      c.fillStyle = ["#4a3a26", "#31435f", "#3d5170", "#54402a"][i % 4];
+      c.fillRect(cx2, cy2, w * .115, h * .16);
+      c.strokeStyle = "rgba(255,220,170,.45)"; c.lineWidth = 1.6;
+      c.strokeRect(cx2, cy2, w * .115, h * .16);
+      c.beginPath(); c.moveTo(cx2, cy2); c.lineTo(cx2 + w * .115, cy2 + h * .16);
+      c.moveTo(cx2 + w * .115, cy2); c.lineTo(cx2, cy2 + h * .16); c.stroke();
+    }
+    /* La caja de las semillas, abierta y con tierra */
+    c.fillStyle = "#5a4630"; c.fillRect(w * .6, gy - h * .15, w * .13, h * .15);
+    c.fillStyle = "#3a2c1c"; c.beginPath();
+    c.ellipse(w * .665, gy - h * .15, w * .06, h * .035, 0, 0, TAU); c.fill();
+    c.strokeStyle = "#7dffb0"; c.lineWidth = 2.4;
+    for (const off of [-14, 0, 15]) {
+      c.beginPath(); c.moveTo(w * .665 + off, gy - h * .15);
+      c.quadraticCurveTo(w * .665 + off * 1.4, gy - h * .24, w * .665 + off * 1.8, gy - h * .27);
+      c.stroke();
+    }
+  } else if (room.id === "cocina") {
+    c.fillStyle = "#3a2f22"; c.fillRect(w * .12, gy - h * .13, w * .46, h * .05);
+    c.fillRect(w * .16, gy - h * .08, 8, h * .08); c.fillRect(w * .52, gy - h * .08, 8, h * .08);
+    for (let i = 0; i < 4; i++) {
+      c.fillStyle = "#e8f2fc";
+      c.beginPath(); c.ellipse(w * (.19 + i * .11), gy - h * .145, 15, 5, 0, 0, TAU); c.fill();
+      c.fillStyle = "#c97b4d";
+      c.beginPath(); c.ellipse(w * (.19 + i * .11), gy - h * .15, 10, 3.6, 0, 0, TAU); c.fill();
+      if (Math.sin(bgTime * 2.4 + i * 1.8) > .1) {
+        c.strokeStyle = "rgba(230,242,255,.55)"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(w * (.19 + i * .11), gy - h * .17);
+        c.quadraticCurveTo(w * (.19 + i * .11) + 5, gy - h * .22, w * (.19 + i * .11), gy - h * .26);
+        c.stroke();
+      }
+    }
+    c.fillStyle = "#24334f"; c.fillRect(w * .62, h * .16, w * .085, h * .34);
+    c.strokeStyle = "#ffd76a"; c.lineWidth = 2; c.strokeRect(w * .62, h * .16, w * .085, h * .34);
+    c.fillStyle = "#ffe9ad"; c.font = `800 ${Math.max(9, h * .038)}px system-ui`;
+    c.textAlign = "center"; c.fillText("CONTRATOS", w * .662, h * .21);
+    for (let i = 0; i < 3; i++) {
+      c.fillStyle = "#f2e8d5";
+      c.save(); c.translate(w * .662, h * (.28 + i * .09)); c.rotate((i - 1) * .05);
+      c.fillRect(-w * .03, -h * .032, w * .06, h * .064); c.restore();
+    }
+  } else if (room.id === "enfermeria") {
+    for (let i = 0; i < 2; i++) {
+      const bx = w * (.1 + i * .3);
+      c.fillStyle = "#24334f"; c.fillRect(bx, gy - h * .13, w * .24, h * .07);
+      c.fillStyle = "#dfeaff"; c.fillRect(bx, gy - h * .17, w * .24, h * .05);
+      c.fillStyle = "#7dffb0"; c.fillRect(bx + w * .1, gy - h * .17, w * .14, h * .05);
+      c.fillStyle = "#fff"; c.fillRect(bx + 8, gy - h * .2, w * .06, h * .045);
+    }
+    c.fillStyle = "#ff4d5e";
+    const cx3 = w * .62, cy3 = h * .26, s = h * .055;
+    c.fillRect(cx3 - s * .32, cy3 - s, s * .64, s * 2);
+    c.fillRect(cx3 - s, cy3 - s * .32, s * 2, s * .64);
+  } else {
+    const cx4 = w * .3, cy4 = h * .44, rr = h * .27;
+    const rg = c.createRadialGradient(cx4, cy4, 4, cx4, cy4, rr);
+    const pulse = .85 + Math.sin(bgTime * 2.6) * .15;
+    rg.addColorStop(0, "rgba(255,255,255,.95)");
+    rg.addColorStop(.3, `rgba(255,176,61,${.9 * pulse})`);
+    rg.addColorStop(.68, "rgba(255,94,61,.55)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = rg; c.beginPath(); c.arc(cx4, cy4, rr, 0, TAU); c.fill();
+    c.strokeStyle = "rgba(180,215,255,.7)"; c.lineWidth = 4;
+    c.beginPath(); c.arc(cx4, cy4, rr * .72, 0, TAU); c.stroke();
+    c.strokeStyle = "rgba(61,255,158,.55)"; c.lineWidth = 3;
+    c.setLineDash([12, 10]); c.lineDashOffset = -bgTime * 26;
+    c.beginPath(); c.arc(cx4, cy4, rr * .92, 0, TAU); c.stroke(); c.setLineDash([]);
+    for (let i = 0; i < 3; i++) {
+      c.strokeStyle = "rgba(160,200,245,.5)"; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(cx4 + rr * .6, cy4 - rr * .4 + i * rr * .4);
+      c.quadraticCurveTo(w * .58, cy4 - rr * .5 + i * rr * .45, w * .64, gy - h * .1);
+      c.stroke();
+    }
+  }
+  /* Quien vive en esta sala, paseando sin prisa */
+  const member = crewById8(room.who);
+  if (member) {
+    const walk = Math.sin(bgTime * .55 + idx * 2) ;
+    const px2 = w * .3 + walk * w * .13;
+    const bob = Math.abs(Math.sin(bgTime * 4.4 + idx)) * 3;
+    const fy = gy - bob;
+    c.fillStyle = "rgba(0,0,0,.4)";
+    c.beginPath(); c.ellipse(px2, gy + 5, 17, 5, 0, 0, TAU); c.fill();
+    c.strokeStyle = "#1c2740"; c.lineWidth = 6;
+    const step = Math.sin(bgTime * 4.4 + idx) * 9;
+    c.beginPath(); c.moveTo(px2, fy - h * .13); c.lineTo(px2 + step, fy); c.stroke();
+    c.beginPath(); c.moveTo(px2, fy - h * .13); c.lineTo(px2 - step, fy); c.stroke();
+    c.fillStyle = member.color;
+    c.beginPath();
+    if (c.roundRect) c.roundRect(px2 - 11, fy - h * .27, 22, h * .15, 8);
+    else c.rect(px2 - 11, fy - h * .27, 22, h * .15);
+    c.fill();
+    c.strokeStyle = member.color; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(px2 - 10, fy - h * .24);
+    c.lineTo(px2 - 16 - step * .5, fy - h * .13); c.stroke();
+    c.beginPath(); c.moveTo(px2 + 10, fy - h * .24);
+    c.lineTo(px2 + 16 + step * .5, fy - h * .13); c.stroke();
+    c.fillStyle = "#f2c9a0";
+    c.beginPath(); c.arc(px2, fy - h * .315, 10.5, 0, TAU); c.fill();
+    c.fillStyle = "#2a2118";
+    c.beginPath(); c.arc(px2, fy - h * .335, 10.5, Math.PI * 1.02, Math.PI * 1.98); c.fill();
+    c.font = "900 12px system-ui"; c.textAlign = "center";
+    c.fillStyle = member.color; c.shadowColor = "#000"; c.shadowBlur = 5;
+    c.fillText(member.name, px2, fy - h * .315 - 18);
+    c.shadowBlur = 0;
+  }
+  /* Letrero de la sala, pintado a mano y un poco torcido */
+  c.save(); c.translate(w * .16, h * .085); c.rotate(-.012);
+  c.font = `900 ${Math.max(13, Math.round(h * .062))}px system-ui`;
+  c.textAlign = "center"; c.fillStyle = room.color;
+  c.shadowColor = "#000"; c.shadowBlur = 6;
+  c.fillText(room.name.toUpperCase(), 0, 0);
+  c.restore();
+}
+function setRoom8(id) {
+  if (!ROOMS8.some(r => r.id === id)) return false;
+  room8 = id;
+  renderInterior8();
+  return true;
+}
+function renderInterior8() {
+  const wrap = $("roomBtns");
+  if (!wrap) return;
+  const room = ROOMS8.find(r => r.id === room8) || ROOMS8[0];
+  wrap.querySelectorAll("button").forEach(b => {
+    const on = b.dataset.room === room8;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  const member = crewById8(room.who);
+  $("roomDesc").innerHTML = `<b style="color:${room.color}">${room.name}</b> · ${room.desc}` +
+    (member ? `<br><span class="roomWho">${member.name} anda por aquí. ` +
+      `Tócala en su tarjeta de abajo y te cuenta algo.</span>` : "");
+  drawInterior8();
+}
+
+/* ---------- Interfaz v8 dentro de la Peregrina ---------- */
+function rewardText8(r) {
+  const parts = [];
+  if (r.creditos) parts.push(`◈ ${r.creditos}`);
+  if (r.mineral) parts.push(`⬢ ${r.mineral}`);
+  if (r.energia) parts.push(`◎ ${r.energia}`);
+  if (r.morale) parts.push(`moral +${r.morale}`);
+  return parts.join(" · ");
+}
+function renderV8() {
+  ensureV8(); refreshContracts8();
+  const moraleEl = $("moraleBar");
+  if (!moraleEl) return;
+  const st = freighterStats8();
+  $("defenseInfo").innerHTML =
+    `Casco <b>${st.hullMax.toLocaleString("es")}</b> · <b>${st.turrets} torretas</b> de Iker ` +
+    `(daño ${st.turretDmg}) · Mara repara <b>${st.repair.toFixed(1)}/s</b> en combate` +
+    (meta.v8.defenseWins ? ` · defensas ganadas: <b>${meta.v8.defenseWins}</b>` : "") +
+    `<br><span class="sub">Cinco oleadas vienen a por tu casa. Atraca junto a ella para repararte; ` +
+    `sube laboratorio, mando y escudos para que pegue y aguante más.</span>`;
+  moraleEl.innerHTML =
+    `<div class="moraleHead"><b>Moral de la tripulación · ${meta.v8.morale}/100</b>` +
+    `<span>${moraleLabel8()}</span></div>` +
+    `<div class="moraleTrack"><i style="width:${meta.v8.morale}%"></i></div>` +
+    `<small>Producción de mina y reactor al <b>${Math.round(moraleMul8() * 100)}%</b>. ` +
+    `La moral sube rescatando, entregando contratos y hablando con tu gente; ` +
+    `baja si la Peregrina se retira o te abordan la bodega.</small>`;
+  /* Mercado */
+  const market = $("marketBody");
+  market.innerHTML = "";
+  for (const kind of ["mineral", "energia"]) {
+    const m = MARKET8[kind], price = price8(kind), trend = priceTrend8(kind);
+    const have = meta.v7.resources[kind];
+    const bars = [];
+    for (let i = -11; i <= 0; i++) bars.push(priceAt8(kind, i));
+    const max = Math.max(...bars), min = Math.min(...bars);
+    const card = document.createElement("div");
+    card.className = "marketCard";
+    card.style.borderTop = `3px solid ${m.color}`;
+    card.innerHTML =
+      `<div class="marketHead"><b style="color:${m.color}">${m.sym} ${m.name}</b>` +
+      `<span class="marketPrice">◈ ${price.toFixed(1)} / ud</span>` +
+      `<span class="trend ${trend}">${trend === "subiendo" ? "▲ subiendo" : trend === "bajando" ? "▼ bajando" : "— estable"}</span></div>` +
+      `<div class="priceBars" aria-hidden="true">${bars.map((p, i) =>
+        `<i class="${i === bars.length - 1 ? "now" : ""}" style="height:${Math.round(18 + (p - min) / Math.max(.1, max - min) * 82)}%"></i>`).join("")}</div>` +
+      `<small>Tienes <b>${have.toLocaleString("es")}</b> · vender todo daría ` +
+      `<b>◈ ${Math.round(have * price).toLocaleString("es")}</b>. ` +
+      `El precio se mueve cada 6 horas; la compra lleva recargo de mercante.</small>`;
+    const row = document.createElement("div");
+    row.className = "marketBtns";
+    const mk = (label, fn, disabled) => {
+      const b = document.createElement("button");
+      b.className = "hangarBtn miniBtn"; b.textContent = label; b.disabled = !!disabled;
+      b.addEventListener("click", () => { ensureAudio(); fn(); });
+      row.appendChild(b);
+    };
+    mk("Vender 10", () => sell8(kind, 10), have < 1);
+    mk("Vender todo", () => sell8(kind, "all"), have < 1);
+    mk("Comprar 10", () => buy8(kind, 10), meta.credits < Math.round(10 * price * 1.25));
+    card.appendChild(row);
+    market.appendChild(card);
+  }
+  /* Contratos */
+  const contracts = $("contractsBody");
+  contracts.innerHTML = meta.v8.contracts.length ? "" :
+    `<p class="sub">El tablón está vacío. Mañana, más papel.</p>`;
+  for (const c of meta.v8.contracts) {
+    const m = MARKET8[c.kind];
+    const have = meta.v7.resources[c.kind];
+    const card = document.createElement("div");
+    card.className = "contractCard" + (c.accepted ? " accepted" : "");
+    card.innerHTML =
+      `<b>${c.client}</b> <span class="contractPay">◈ ${c.pay.toLocaleString("es")}</span>` +
+      `<p>Entregar <b>${m.sym} ${c.qty} de ${m.name.toLowerCase()}</b> ` +
+      `(tienes ${have.toLocaleString("es")}) · moral +3 al entregar.</p>` +
+      `<small>${c.note}</small>`;
+    const btn = document.createElement("button");
+    btn.className = "hangarBtn miniBtn";
+    if (!c.accepted) {
+      btn.textContent = "Aceptar contrato";
+      btn.addEventListener("click", () => { ensureAudio(); acceptContract8(c.id); });
+    } else {
+      btn.textContent = have >= c.qty ? "Entregar y cobrar" :
+        `Te faltan ${c.qty - have} de ${m.name.toLowerCase()}`;
+      btn.disabled = have < c.qty;
+      btn.addEventListener("click", () => { ensureAudio(); deliverContract8(c.id); });
+    }
+    card.appendChild(btn);
+    contracts.appendChild(card);
+  }
+  /* Tripulación con encargos */
+  const crew = $("crewMissions");
+  crew.innerHTML = "";
+  for (const member of CREW8) {
+    const p = crewProgress8(member);
+    const card = document.createElement("div");
+    card.className = "crewCard" + (p.claimed ? " done" : p.done ? " ready" : "");
+    card.style.borderTop = `3px solid ${member.color}`;
+    card.innerHTML =
+      `<div class="crewHead"><i style="background:${member.color}"></i>` +
+      `<b>${member.name}</b><small>${member.role}</small></div>` +
+      `<p class="crewMission">${member.mission}</p>` +
+      `<div class="crewTrack"><i style="width:${Math.round(p.now / p.goal * 100)}%"></i></div>` +
+      `<small>${p.claimed ? "Encargo cumplido. En el comedor todavía se brinda por ello."
+        : `Progreso ${p.now}/${p.goal} · recompensa: ${rewardText8(member.reward)}`}</small>` +
+      `<p class="crewLine" id="crewLine-${member.id}"></p>`;
+    const row = document.createElement("div");
+    row.className = "marketBtns";
+    const talk = document.createElement("button");
+    talk.className = "hangarBtn miniBtn"; talk.textContent = `Hablar con ${member.name}`;
+    talk.addEventListener("click", () => {
+      ensureAudio(); sfx.click();
+      const line = talkCrew8(member.id);
+      const el = $(`crewLine-${member.id}`);
+      if (el) el.textContent = `«${line}»`;
+      renderV8MoraleOnly8();
+    });
+    row.appendChild(talk);
+    if (p.done && !p.claimed) {
+      const claim = document.createElement("button");
+      claim.className = "hangarBtn miniBtn claimBtn";
+      claim.textContent = "Cobrar recompensa";
+      claim.addEventListener("click", () => { ensureAudio(); claimCrew8(member.id); });
+      row.appendChild(claim);
+    }
+    const go = document.createElement("button");
+    go.className = "hangarBtn miniBtn"; go.textContent = "Ver su sala";
+    go.addEventListener("click", () => {
+      ensureAudio(); sfx.click(); setRoom8(member.room);
+      $("interiorCanvas").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    row.appendChild(go);
+    card.appendChild(row);
+    crew.appendChild(card);
+  }
+  /* El final que te estás ganando */
+  const end = ending8();
+  $("endingBody").innerHTML =
+    `<b>${end.title}</b><p>${end.text}</p>` +
+    `<small>Decisiones de cuidar: ${end.care} · de ir a por todas: ${end.greed} · ` +
+    `capítulos del diario: ${FREIGHTER_CHAPTERS7.filter(ch => chapterUnlocked7(ch)).length}` +
+    `/${FREIGHTER_CHAPTERS7.length}</small>`;
+  renderInterior8();
+}
+function renderV8MoraleOnly8() {
+  const el = $("moraleBar");
+  if (!el) return;
+  const head = el.querySelector(".moraleHead b");
+  if (head) head.textContent = `Moral de la tripulación · ${meta.v8.morale}/100`;
+  const bar = el.querySelector(".moraleTrack i");
+  if (bar) bar.style.width = meta.v8.morale + "%";
+}
+function initV8Ui() {
+  ensureV8(); refreshContracts8();
+  const buildings = $("baseBuildings");
+  if (buildings && !$("defensePanel")) {
+    const panel = document.createElement("div");
+    panel.id = "defensePanel";
+    panel.innerHTML =
+      `<p class="upTitle">Defender la Peregrina</p>` +
+      `<div class="defenseCard"><p id="defenseInfo"></p>` +
+      `<button class="bigBtn defenseBtn" id="defenseBtn">A defender tu casa</button></div>` +
+      `<div id="moraleBar" class="moraleCard"></div>` +
+      `<p class="upTitle">Interior · pasea por tu casa</p>` +
+      `<canvas id="interiorCanvas" aria-label="Interior navegable de la Peregrina"></canvas>` +
+      `<div id="roomBtns" class="roomBtns" role="group" aria-label="Salas de la Peregrina">` +
+      ROOMS8.map(r => `<button class="hangarBtn miniBtn roomBtn" data-room="${r.id}">${r.name}</button>`).join("") +
+      `</div><p class="sub" id="roomDesc"></p>` +
+      `<p class="upTitle">Mercado de la bodega</p>` +
+      `<p class="sub">Precios vivos cada 6 horas. Vende cuando suba, compra cuando baje, ` +
+      `y no le digas a la Legión de dónde sale el mineral.</p>` +
+      `<div id="marketBody" class="marketGrid"></div>` +
+      `<p class="upTitle">Tablón de contratos</p>` +
+      `<div id="contractsBody" class="contractsGrid"></div>` +
+      `<p class="upTitle">Encargos de la tripulación</p>` +
+      `<p class="sub">Cada uno quiere algo. Cumplirlo sube la moral, y la moral se nota en la producción.</p>` +
+      `<div id="crewMissions" class="crewGrid"></div>` +
+      `<p class="upTitle">El final que te estás ganando</p>` +
+      `<div id="endingBody" class="endingCard"></div>`;
+    buildings.after(panel);
+    $("defenseBtn").addEventListener("click", startDefense8);
+    $("roomBtns").querySelectorAll("button").forEach(b =>
+      b.addEventListener("click", () => { ensureAudio(); sfx.click(); setRoom8(b.dataset.room); }));
+    $("interiorCanvas").addEventListener("click", e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const t = (e.clientX - rect.left) / Math.max(1, rect.width);
+      const i = clamp(Math.floor(t * ROOMS8.length), 0, ROOMS8.length - 1);
+      ensureAudio(); sfx.click(); setRoom8(ROOMS8[i].id);
+    });
+    setInterval(() => { if ($("baseScr").classList.contains("open")) drawInterior8(); }, 160);
+  }
+  const actions = document.querySelector(".v7Actions");
+  if (actions && !$("defenseMenuBtn")) {
+    const btn = document.createElement("button");
+    btn.className = "hangarBtn"; btn.id = "defenseMenuBtn";
+    btn.textContent = "Defender la Peregrina · asalto a tu casa";
+    actions.appendChild(btn);
+    btn.addEventListener("click", startDefense8);
+  }
+  const how = document.querySelector("#menuScr .how");
+  if (how && !$("howV8")) {
+    const d = document.createElement("div"); d.id = "howV8";
+    d.innerHTML = "<b>Tu casa se defiende</b><span>En la Peregrina puedes pasear por el interior, " +
+      "hablar con la tripulación y cumplir sus encargos: la moral mueve la producción. " +
+      "Vende mineral y energía en un mercado con precios vivos, firma contratos del tablón y, " +
+      "cuando vengan a por ella, defiéndela con sus torretas mientras Mara cose el casco. " +
+      "Ahí fuera esperan abordajes, cápsulas por rescatar y cometas llenos de recursos.</span>";
+    how.appendChild(d);
+  }
+}
+
+/* ---------- Enganches: producción, fin de partida, guardado ---------- */
+const _production8 = production7;
+production7 = function () {
+  const p = _production8();
+  const mul = moraleMul8();
+  return { mineralPerHour: Math.round(p.mineralPerHour * mul),
+           energiaPerHour: Math.round(p.energiaPerHour * mul),
+           mineralCap: p.mineralCap, energiaCap: p.energiaCap };
+};
+const _renderBase8 = renderBase7;
+renderBase7 = function () {
+  _renderBase8();
+  renderV8();
+};
+const _endRun8 = endRun;
+endRun = function (kind) {
+  const fresh = run && !run.ended;
+  const sector = fresh ? run.sector : 0, mode = fresh ? run.mode : "";
+  _endRun8(kind);
+  if (!fresh) return;
+  if (kind === "victory" && !(v8run && v8run.defense)) addMorale8(2);
+  if (kind === "death" && !(v8run && v8run.defense && v8run.defense.ended)) addMorale8(-3);
+  if (kind === "victory" && mode === "campaign" && sector === 18) {
+    const end = ending8();
+    meta.v8.endingSeen = end.id;
+    saveMeta(); checkChapters7(true);
+    setTimeout(() => {
+      if (state === "over")
+        showBanner(`${end.title}<small>EL DIARIO DE LA PEREGRINA TIENE SU ÚLTIMA PÁGINA</small>`, 4);
+    }, 2600);
+  }
+  saveMeta();
+};
+const _exportProgress8 = exportProgress;
+exportProgress = function () {
+  return _exportProgress8().replace(/^NEON7\./, "NEON8.");
+};
+const _importProgress8 = importProgress;
+importProgress = function (code) {
+  const raw = String(code || "").trim();
+  const ok = _importProgress8(raw.replace(/^NEON8\./, "NEON7."));
+  if (ok) { ensureV8(); refreshContracts8(); saveMeta(); }
+  return ok;
+};
+initV8Ui();
+
+
 /* API mínima de verificación (consola / pruebas automáticas). */
 window.__NEON__ = {
   get state() { return state; },
@@ -10386,7 +12042,7 @@ window.__NEON__ = {
   get meta() { return meta; }, get credits() { return meta.credits; },
   earnCredits, selectShip, buyUpgrade, openHangar, renderHangar, applyLoadout,
   shipById: skinById, baseUpgrades: BASE_UPGRADES, shipUpgrades: SHIP_UPGRADES,
-  baseLvl, shipLvl, upCost, skinUnlocked, version: "7.0",
+  baseLvl, shipLvl, upCost, skinUnlocked, version: "8.0",
   get missiles() { return missiles; }, get mines() { return minesArr; },
   get debris() { return debris; }, get bolts() { return bolts; },
   fireMissile, chainLightning, updateWeapons, dailyMissions,
@@ -10420,6 +12076,11 @@ window.__NEON__ = {
   sections7: SECTIONS7, initSections7, crew7: CREW7,
   chapters7: FREIGHTER_CHAPTERS7, totalBuildingLevels7, freighterSize7,
   chapterUnlocked7, checkChapters7, renderDiary7,
+  get v8() { return v8run; }, crew8: CREW8, crewProgress8, claimCrew8, talkCrew8,
+  moraleMul8, addMorale8, price8, priceAt8, priceTrend8, sell8, buy8,
+  contracts8: refreshContracts8, acceptContract8, deliverContract8,
+  chapters8: CHAPTERS8, ending8, freighterStats8, startDefense8,
+  triggerEvent8, rooms8: ROOMS8, setRoom8, renderV8, drawInterior8,
 };
 </script>
 </body>
