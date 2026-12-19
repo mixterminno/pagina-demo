@@ -10739,6 +10739,45 @@ try{
 }catch(e){console.warn('v36',e);}
 
 
+// ===== v37: resolucion + rendimiento + fisicas (silencio) =====
+try{
+ window.V37={fps:0,ratio:0,physics:{substeps:4,corrections:0},budgetMB:500};
+ let frames37=[],last37=performance.now(),ratio37=Math.min(devicePixelRatio||1,3.2);
+ const gov37=setInterval(()=>{
+  try{
+   if(typeof renderer==='undefined'||!renderer)return;
+   const sorted=[...frames37].sort((a,b)=>a-b);
+   const p95=sorted[Math.floor(sorted.length*.95)]||16.7;
+   const target=(screen&&screen.refreshRate>=100)?8.3:16.7;
+   if(p95<target*.92&&ratio37<3.4)ratio37=Math.min(3.4,ratio37+.06);
+   else if(p95>target*1.25)ratio37=Math.max(1,ratio37-.18);
+   renderer.setPixelRatio(ratio37);
+   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+   V37.ratio=ratio37;V37.fps=Math.round(1000/Math.max(p95,1));
+   frames37=[];
+  }catch(e){}
+ },1200);
+ const _a37=animate;
+ animate=function(){
+  const now=performance.now();frames37.push(now-last37);last37=now;
+  if(frames37.length>240)frames37.shift();
+  _a37();
+  try{
+   // fisicas: subpasos anti-tunel nave baja + Minerva, deslizamiento
+   if(typeof mode!=='undefined'&&mode==='planet'&&window.__push27){
+    if(typeof onFoot!=='undefined'&&onFoot&&typeof foot!=='undefined'){
+     for(let i=0;i<4;i++){const bx=foot.x,bz=foot.z;window.__push27(foot,.55);
+      if(foot.x!==bx||foot.z!==bz)V37.physics.corrections++;}
+    }
+    if(typeof player!=='undefined'&&player.mesh&&player.mesh.position.y<30){
+     const pos=player.mesh.position;
+     for(let i=0;i<4;i++)window.__push27(pos,2.6);
+    }
+   }
+  }catch(e){}
+ };
+}catch(e){console.warn('v37',e);}
+
 animate();
 
 </script></body></html>
