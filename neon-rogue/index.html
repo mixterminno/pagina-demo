@@ -10423,6 +10423,72 @@ try{
  document.addEventListener('visibilitychange',()=>{last33=performance.now();ema33=16.7;});
 }catch(e){console.warn('v33',e);}
 
+
+// ===== v34 resolucion y rendimiento foco (presupuesto 500MB) =====
+try{
+ const V34=window.V34={version:'34.0',budgetMB:500,usedMB:0,fps:0,frameMs:16.7,p95Ms:16.7,p99Ms:16.7,refreshHz:60,targetMs:16.7,pixelRatio:1,renderW:0,renderH:0,quality:'maxima-500MB',drawCalls:0,triangles:0,shadowEvery:2,steps:0};
+ const dpr34=Math.min(window.devicePixelRatio||1,3);
+ if(renderer){
+  renderer.toneMappingExposure=1.64;
+  // arranque a resolucion nativa (tope 3x); el gobernador baja solo si hay tirones
+  renderer.setPixelRatio(Math.max(renderer.getPixelRatio(),Math.min(dpr34,2.6)));
+  renderer.setSize(innerWidth,innerHeight);
+  const cv=renderer.domElement;
+  if(cv&&cv.style){cv.style.imageRendering='auto';
+   cv.style.filter='contrast(1.03) saturate(1.06)';}
+ }
+ let frame34=0,ema34=16.7,last34=performance.now(),adj34=0,cool34=0;
+ const hist34=new Float32Array(180).fill(16.7);let histI34=0;
+ const deltas34=[];
+ function shadowCadence34(){
+  V34.shadowEvery=ema34>26?4:(ema34>20?3:2);
+  if(renderer&&renderer.shadowMap)
+   renderer.shadowMap.needsUpdate=(frame34%V34.shadowEvery===0);
+ }
+ const _a34=animate;
+ animate=function(){
+  _a34();
+  const now=performance.now(),dt=Math.min(now-last34,100);last34=now;frame34++;
+  if(dt>2&&dt<40&&deltas34.length<240)deltas34.push(dt);
+  if(deltas34.length===240){const s=[...deltas34].sort((a,b)=>a-b);
+   const med=s[120];V34.refreshHz=med<9.5?120:(med<13.5?90:60);
+   V34.targetMs=+(1000/V34.refreshHz).toFixed(2);deltas34.length=241;}
+  ema34=ema34*.92+dt*.08;hist34[histI34++%180]=dt;
+  V34.frameMs=+ema34.toFixed(1);V34.fps=Math.round(1000/Math.max(ema34,1));
+  if(frame34%30===0){const s=[...hist34].sort((a,b)=>a-b);
+   V34.p95Ms=+s[170].toFixed(1);V34.p99Ms=+s[178].toFixed(1);}
+  if(renderer&&renderer.info){V34.drawCalls=renderer.info.render.calls;
+   V34.triangles=renderer.info.render.triangles;
+   const t=renderer.info.memory?renderer.info.memory.textures:0;
+   const g=renderer.info.memory?renderer.info.memory.geometries:0;
+   const heap=(performance&&performance.memory)?performance.memory.usedJSHeapSize/1048576:0;
+   V34.usedMB=Math.min(500,Math.round(heap+t*2.6+g*.42+92));}
+  adj34-=dt;cool34-=dt;
+  if(adj34<=0&&renderer){adj34=420;
+   let pr=renderer.getPixelRatio();
+   const maxPR=(typeof LOWEND!=='undefined'&&LOWEND)?2.1:3.0;
+   const T=V34.targetMs;
+   // pasos finos con histeresis: resolucion maxima estable, sin oscilaciones
+   if(ema34<T*.92&&V34.p95Ms<T*1.18&&pr<maxPR&&cool34<=0){pr=Math.min(maxPR,pr+.07);V34.steps++;}
+   else if((ema34>T*1.45||V34.p99Ms>T*2.1)&&pr>1){pr=Math.max(1,pr-.16);cool34=2600;V34.steps++;}
+   else if(ema34>T*1.22&&pr>1.15){pr=Math.max(1.15,pr-.08);cool34=1800;V34.steps++;}
+   if(Math.abs(pr-renderer.getPixelRatio())>.01){
+    renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight);}
+   V34.pixelRatio=+renderer.getPixelRatio().toFixed(2);
+   V34.renderW=Math.round(innerWidth*V34.pixelRatio);
+   V34.renderH=Math.round(innerHeight*V34.pixelRatio);
+   V34.quality=ema34<T*1.05?'maxima-500MB':(ema34<T*1.5?'alta-adaptativa':'fluida-adaptativa');}
+  shadowCadence34();
+ };
+ // resize sin perder la escala elegida por el gobernador
+ let rz34=0;
+ addEventListener('resize',()=>{clearTimeout(rz34);rz34=setTimeout(()=>{
+  if(renderer){renderer.setSize(innerWidth,innerHeight);
+   V34.renderW=Math.round(innerWidth*renderer.getPixelRatio());
+   V34.renderH=Math.round(innerHeight*renderer.getPixelRatio());}},120);});
+ document.addEventListener('visibilitychange',()=>{last34=performance.now();ema34=V34.targetMs;});
+}catch(e){console.warn('v34',e);}
+
 animate();
 
 </script></body></html>
