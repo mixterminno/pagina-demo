@@ -9849,7 +9849,7 @@ try{
  }
  const _b27=buildSurface;
  buildSurface=function(p){_b27(p);try{sig27=structSig27();buildCol27();}catch(e){}};
- window.__NEON_COLLIDERS27__=()=>col27.length;
+ window.__NEON_COLLIDERS27__=()=>col27.length;window.__push27=push27;
 
  // Animacion extra barata: respiracion fauna cercana + balanceo agua/vegetacion por tiempo.
  let smoothT27=0;
@@ -10694,6 +10694,47 @@ try{
    }
   },{once:false});
  }
+
+ // ===== fisicas v36: solver iterativo + anti-tunel + deslizamiento =====
+ V36.physics={passes:3,corrections:0,tunnelStops:0};
+ let prevFoot36=null,prevShip36=null;
+ const _a36p=animate;
+ animate=function(){
+  _a36p();
+  try{
+   if(typeof mode!=='undefined'&&mode==='planet'&&window.__push27){
+    if(typeof onFoot!=='undefined'&&onFoot&&typeof foot!=='undefined'){
+     // anti-tunel: muestrea el segmento recorrido y para en el primer contacto
+     if(prevFoot36){
+      const dx=foot.x-prevFoot36.x,dz=foot.z-prevFoot36.z,dist=Math.hypot(dx,dz);
+      const steps=Math.min(12,Math.max(1,Math.ceil(dist/0.35)));
+      for(let i=1;i<=steps;i++){
+       const px=prevFoot36.x+dx*i/steps,pz=prevFoot36.z+dz*i/steps;
+       const probe={x:px,z:pz};window.__push27(probe,.55);
+       if(Math.hypot(probe.x-px,probe.z-pz)>.01){
+        foot.x=probe.x;foot.z=probe.z;V36.physics.tunnelStops++;break;}
+      }
+     }
+     for(let i=0;i<3;i++){const bx=foot.x,bz=foot.z;window.__push27(foot,.55);
+      if(foot.x!==bx||foot.z!==bz)V36.physics.corrections++;}
+     foot.x=Math.max(-240,Math.min(240,foot.x));
+     foot.z=Math.max(-240,Math.min(240,foot.z));
+     prevFoot36={x:foot.x,z:foot.z};
+    }else prevFoot36=null;
+    // nave volando bajo: no atravesar edificios/arboles, desliza y pierde velocidad contra el obstaculo
+    if(typeof player!=='undefined'&&player.mesh&&player.mesh.position.y<26){
+     const pos=player.mesh.position,bx=pos.x,bz=pos.z;
+     for(let i=0;i<3;i++)window.__push27(pos,2.4);
+     const cx=pos.x-bx,cz=pos.z-bz,cl=Math.hypot(cx,cz);
+     if(cl>.01&&player.vel){
+      const nx=cx/cl,nz=cz/cl,dot=player.vel.x*nx+player.vel.z*nz;
+      if(dot<0){player.vel.x-=dot*nx;player.vel.z-=dot*nz;} // deslizamiento, sin rebote brusco
+      player.vel.multiplyScalar(.96);V36.physics.corrections++;
+     }
+    }
+   }
+  }catch(e){}
+ };
  setTimeout(polish36,900);
 }catch(e){console.warn('v36',e);}
 
