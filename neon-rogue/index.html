@@ -10231,6 +10231,84 @@ try{
 }catch(e){console.warn('v31',e);}
 
 
+
+// ===== v32 calidad/rendimiento presupuesto 500MB =====
+try{
+ const V32=window.V32={version:'32.0',budgetMB:500,usedMB:0,heapMB:0,fps:0,frameMs:16.7,pixelRatio:1,quality:'maxima-500MB',drawCalls:0,triangles:0,materials:0,textures:0,geometries:0,poolMB:0};
+ // Pools preasignados reutilizables: evitan GC en particulas/efectos sin reservar 500MB de golpe.
+ const pool32={pos:new Float32Array(120000),col:new Float32Array(120000),vel:new Float32Array(90000),idx:new Uint32Array(60000)};
+ V32.poolMB=Math.round(Object.values(pool32).reduce((a,b)=>a+b.byteLength,0)/1048576*10)/10;
+ window.__neonPool32=pool32;
+ if(renderer){
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.58;
+  if('outputColorSpace' in renderer)renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+  renderer.sortObjects=true;
+ }
+ const maxAniso32=renderer&&renderer.capabilities?renderer.capabilities.getMaxAnisotropy():8;
+ const seenM32=new Set(),seenT32=new Set(),seenG32=new Set();
+ function upgrade32(root){
+  if(!root||!root.traverse)return;
+  root.traverse(o=>{
+   if(o.geometry&&!seenG32.has(o.geometry.uuid)){seenG32.add(o.geometry.uuid);
+    try{if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();}catch(e){}
+    o.frustumCulled=true;
+    const pos=o.geometry.attributes&&o.geometry.attributes.position;
+    if(pos&&pos.setUsage)pos.setUsage(THREE.StaticDrawUsage);}
+   const mats=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
+   mats.forEach(m=>{if(!m||seenM32.has(m.uuid))return;seenM32.add(m.uuid);
+    if('envMapIntensity' in m)m.envMapIntensity=Math.max(m.envMapIntensity||1,1.55);
+    if('clearcoat' in m)m.clearcoat=Math.max(m.clearcoat||0,.45);
+    if('clearcoatRoughness' in m)m.clearcoatRoughness=Math.min(m.clearcoatRoughness??.4,.28);
+    if('ior' in m)m.ior=1.5;
+    if('specularIntensity' in m)m.specularIntensity=Math.max(m.specularIntensity||1,1.15);
+    ['map','emissiveMap','roughnessMap','metalnessMap','normalMap','bumpMap','aoMap'].forEach(k=>{
+     const t=m[k];if(t&&!seenT32.has(t.uuid)){seenT32.add(t.uuid);
+      t.anisotropy=maxAniso32;t.generateMipmaps=true;
+      if(k==='map'||k==='emissiveMap')t.colorSpace=THREE.SRGBColorSpace;
+      t.needsUpdate=true;}});});
+   if(o.isDirectionalLight&&o.castShadow&&o.shadow){
+    const sz=(typeof LOWEND!=='undefined'&&LOWEND)?2048:4096;
+    if(o.shadow.mapSize&&o.shadow.mapSize.x<sz){o.shadow.mapSize.set(sz,sz);
+     if(o.shadow.map){o.shadow.map.dispose();o.shadow.map=null;}}
+    o.shadow.bias=-0.00022;o.shadow.normalBias=.016;o.shadow.radius=8;}
+  });
+  V32.materials=seenM32.size;V32.geometries=seenG32.size;V32.textures=seenT32.size;
+ }
+ upgrade32(scene);
+ let frame32=0,ema32=16.7,last32=performance.now(),adj32=0,up32=0,warmKey32='',warmAt32=0;
+ const _a32=animate;
+ animate=function(){
+  _a32();
+  const now=performance.now(),dt=Math.min(now-last32,100);last32=now;frame32++;
+  ema32=ema32*.9+dt*.1;
+  V32.frameMs=+ema32.toFixed(1);V32.fps=Math.round(1000/Math.max(ema32,1));
+  if(renderer&&renderer.info){V32.drawCalls=renderer.info.render.calls;V32.triangles=renderer.info.render.triangles;
+   if(renderer.info.memory){V32.textures=renderer.info.memory.textures;V32.geometries=renderer.info.memory.geometries;}}
+  if(performance&&performance.memory)V32.heapMB=Math.round(performance.memory.usedJSHeapSize/1048576);
+  V32.usedMB=Math.min(500,Math.round(V32.heapMB+V32.poolMB+V32.textures*2.4+V32.geometries*.4+72));
+  adj32-=dt;
+  if(adj32<=0&&renderer){adj32=600;
+   let pr=renderer.getPixelRatio();
+   const maxPR=(typeof LOWEND!=='undefined'&&LOWEND)?2.1:3.0;
+   if(ema32<15&&pr<maxPR)pr=Math.min(maxPR,pr+.14);
+   else if(ema32>23.5&&pr>1)pr=Math.max(1,pr-.2);
+   if(Math.abs(pr-renderer.getPixelRatio())>.01){renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight);}
+   V32.pixelRatio=+renderer.getPixelRatio().toFixed(2);
+   V32.quality=ema32<17?'maxima-500MB':(ema32<25?'alta-adaptativa':'fluida-adaptativa');}
+  if(renderer&&renderer.shadowMap)renderer.shadowMap.needsUpdate=(frame32%(ema32>25?3:2)===0);
+  up32-=dt/1000;if(up32<=0){up32=3.4;upgrade32(scene);}
+  const key=(typeof mode!=='undefined'?mode:'')+'|'+(typeof currentPlanet!=='undefined'?currentPlanet:'');
+  if(key!==warmKey32&&warmAt32<now){warmKey32=key;warmAt32=now+5000;
+   const run=()=>{try{renderer.compile(scene,cam);}catch(e){}};
+   if(window.requestIdleCallback)requestIdleCallback(run,{timeout:900});else setTimeout(run,40);}
+ };
+ document.addEventListener('visibilitychange',()=>{last32=performance.now();ema32=16.7;});
+}catch(e){console.warn('v32',e);}
+
+
 animate();
 
 </script></body></html>
