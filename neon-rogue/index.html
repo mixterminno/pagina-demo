@@ -10828,6 +10828,82 @@ try{
 }catch(e){console.warn('v43',e);}
 
 
+// ===== v44: resolucion + rendimiento + fisicas (silencio) =====
+try{
+ window.V44={fps:0,ratio:0,mp:0,budgetMB:500,physics:{substeps:0,corrections:0,tunnelStops:0,slides:0,clamps:0}};
+ const ring=new Float32Array(480);let head=0,count=0,last=performance.now(),frame=0,cool=0;
+ let ratio=Math.min(devicePixelRatio||1,3.8),applied=0,shadowEvery=2,prevF=null,prevS=null;
+ const cap=()=>Math.max(1,Math.min(4.2,Math.sqrt(18000000/Math.max(1,innerWidth*innerHeight))));
+ const hist=new Uint16Array(80);
+ setInterval(()=>{try{
+  if(typeof renderer==='undefined'||!renderer||document.hidden||count<36)return;
+  hist.fill(0);
+  for(let i=0;i<count;i++){const v=ring[i];hist[v>=80?79:(v|0)]++;}
+  const pct=q=>{let need=count*q,acc=0;for(let b=0;b<80;b++){acc+=hist[b];if(acc>=need)return b+1;}return 80;};
+  const p50=pct(.5),p95=pct(.95),p99=pct(.99);
+  const t=(screen&&screen.refreshRate>=100)?8.3:16.7,c=cap();
+  if(cool>0)cool--;
+  if(p95<t*.82&&p99<t*.96&&cool===0)ratio=Math.min(c,ratio+.045);
+  else if(p95>t*1.45){ratio=Math.max(1,ratio-.26);cool=5;}
+  else if(p95>t*1.14)ratio=Math.max(1,ratio-.07);
+  ratio=Math.min(ratio,c);
+  shadowEvery=p95>t*1.14?4:(p95>t*.92?3:2);
+  if(Math.abs(ratio-applied)>=.015){renderer.setPixelRatio(ratio);applied=ratio;renderer.setSize(innerWidth,innerHeight,false);}
+  V44.ratio=+applied.toFixed(2);V44.mp=+((innerWidth*innerHeight*applied*applied)/1e6).toFixed(2);
+  V44.fps=Math.round(1000/Math.max(p50,1));count=0;head=0;
+ }catch(e){}},650);
+ const probe={x:0,z:0};
+ const swept=(o,r,prev)=>{
+  if(!prev||!window.__push27)return;
+  const dx=o.x-prev.x,dz=o.z-prev.z,d=Math.hypot(dx,dz);
+  if(d<.001)return;
+  const n=Math.min(72,Math.max(1,Math.ceil(d/.09)));
+  V44.physics.substeps+=n;
+  for(let i=1;i<=n;i++){
+   const px=prev.x+dx*i/n,pz=prev.z+dz*i/n;
+   probe.x=px;probe.z=pz;window.__push27(probe,r);
+   if(Math.hypot(probe.x-px,probe.z-pz)>.003){o.x=probe.x;o.z=probe.z;V44.physics.tunnelStops++;return;}
+  }
+ };
+ const solve=(o,r)=>{
+  for(let i=0;i<10;i++){
+   const bx=o.x,bz=o.z;window.__push27(o,r);
+   if(o.x===bx&&o.z===bz)break;
+   V44.physics.corrections++;
+  }
+ };
+ const _a44=animate;
+ animate=function(){
+  const now=performance.now();
+  ring[head]=Math.min(now-last,100);head=(head+1)%480;if(count<480)count++;
+  last=now;_a44();frame++;
+  try{
+   if(renderer&&renderer.shadowMap){renderer.shadowMap.autoUpdate=false;
+    if(frame%shadowEvery===0)renderer.shadowMap.needsUpdate=true;}
+   if(typeof mode!=='undefined'&&mode==='planet'&&window.__push27){
+    if(typeof onFoot!=='undefined'&&onFoot&&typeof foot!=='undefined'){
+     swept(foot,.55,prevF);solve(foot,.55);
+     const cx=Math.max(-240,Math.min(240,foot.x)),cz=Math.max(-240,Math.min(240,foot.z));
+     if(cx!==foot.x||cz!==foot.z)V44.physics.clamps++;
+     foot.x=cx;foot.z=cz;
+     if(!prevF)prevF={x:0,z:0};prevF.x=foot.x;prevF.z=foot.z;
+    }else prevF=null;
+    if(typeof player!=='undefined'&&player.mesh&&player.mesh.position.y<42){
+     const pos=player.mesh.position;swept(pos,2.6,prevS);
+     const bx=pos.x,bz=pos.z;solve(pos,2.6);
+     const cx=pos.x-bx,cz=pos.z-bz,cl=Math.hypot(cx,cz);
+     if(cl>.008&&player.vel){
+      const nx=cx/cl,nz=cz/cl,dot=player.vel.x*nx+player.vel.z*nz;
+      if(dot<0){player.vel.x-=dot*nx;player.vel.z-=dot*nz;V44.physics.slides++;}
+      player.vel.multiplyScalar(.955);
+     }
+     if(!prevS)prevS={x:0,z:0};prevS.x=pos.x;prevS.z=pos.z;
+    }else prevS=null;
+   }
+  }catch(e){}
+ };
+}catch(e){console.warn('v44',e);}
+
 animate();
 
 </script></body></html>
