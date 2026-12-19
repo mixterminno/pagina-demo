@@ -807,10 +807,10 @@ function tryLand(forceP){if(mode!=='fly'||landing)return;const n=forceP?{p:force
   missilesArr.forEach(m=>{scene.remove(m.mesh);m.mesh.geometry.dispose();m.mesh.material.dispose();});missilesArr.length=0;
   enemies.forEach(e=>{e.charge=0;e.burst=0;e.shootCd=Math.max(e.shootCd,2);}); // dejan de atacar ya
   const dir=player.mesh.position.clone().sub(n.p.pos).normalize();
-  landing={p:n.p,t:0,dur:1.7,dir:dir.clone(),from:player.mesh.position.clone(),fromQ:player.mesh.quaternion.clone(),
+  landing={p:n.p,t:0,dur:2.4,dir:dir.clone(),from:player.mesh.position.clone(),fromQ:player.mesh.quaternion.clone(),
    to:n.p.pos.clone().addScaledVector(dir,n.p.r+14),enemies:enemies.length,wave};
   SFX.lock();}}
-function tickLanding(dt){if(!landing)return;landing.to.copy(landing.p.pos).addScaledVector(landing.dir,landing.p.r+14);landing.t+=dt;const k=clamp(landing.t/landing.dur,0,1),e=k*k*(3-2*k);
+function tickLanding(dt){if(!landing)return;landing.to.copy(landing.p.pos).addScaledVector(landing.dir,landing.p.r+14);landing.t+=dt;const k=clamp(landing.t/landing.dur,0,1),e=k*k*k*(k*(k*6-15)+10);
  const p=landing.p;
  // trayectoria curva: se acerca y baja hacia la superficie sin corte
  const mid=landing.from.clone().lerp(landing.to,.5).add(V3(0,60,0));
@@ -820,9 +820,9 @@ function tickLanding(dt){if(!landing)return;landing.to.copy(landing.p.pos).addSc
  const look=p.pos.clone();player.mesh.lookAt(look);player.mesh.rotateY(Math.PI);
  // enemigos se quedan fuera: derivan y no disparan
  enemies.forEach(en=>{en.vel.lerp(V3(0,4,0),dt);en.mesh.position.addScaledVector(en.vel,dt);en.charge=0;en.burst=0;});
- $('atmo').style.opacity=String(Math.sin(k*Math.PI)*.95); // velo atmosférico al cruzar
+ $('atmo').style.opacity=String(Math.pow(Math.sin(k*Math.PI),1.6)*.92); // velo atmosférico al cruzar
  const back=player.mesh.position.clone().add(V3(0,7,20).applyQuaternion(player.mesh.quaternion));
- camPos.lerp(back,1-Math.exp(-dt*5));cam.position.copy(camPos);cam.up.set(0,1,0);
+ camPos.lerp(back,1-Math.exp(-dt*3.2));cam.position.copy(camPos);cam.up.set(0,1,0);
  cam.lookAt(player.mesh.position.clone().lerp(p.pos,.35));
  if(k>=1){const dest=p;landing=null;$('atmo').style.opacity=0;openPlanet(dest);}}
 // superficie v7: planetas vivos inspirados en el sistema solar (nombres propios)
@@ -9895,6 +9895,50 @@ try{
   }catch(e){}
  };
 }catch(e){console.warn('v27',e);}
+
+
+// ===== v27 llama motor realista animada =====
+try{
+ let flame27=null,flameCore27=null,flameLight27=null,flameT27=0;
+ function buildFlame27(){
+  if(!player.mesh||player.mesh.getObjectByName('flame27'))return;
+  const g=new THREE.Group();g.name='flame27';g.position.set(0,0,4.6);
+  const outer=new THREE.Mesh(new THREE.ConeGeometry(1.15,6.5,20,1,true),
+   new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.42,
+    blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  outer.rotation.x=-Math.PI/2;outer.position.z=3.2;
+  const core=new THREE.Mesh(new THREE.ConeGeometry(.62,4.6,16,1,true),
+   new THREE.MeshBasicMaterial({color:0xe0f2fe,transparent:true,opacity:.75,
+    blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  core.rotation.x=-Math.PI/2;core.position.z=2.3;
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(1.05,16,12),
+   new THREE.MeshBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.5,
+    blending:THREE.AdditiveBlending,depthWrite:false}));
+  glow.scale.set(1,1,1.6);
+  flameLight27=new THREE.PointLight(0x38bdf8,2.2,26,1.8);
+  flameLight27.position.z=2;
+  g.add(outer,core,glow,flameLight27);
+  player.mesh.add(g);flame27=g;flameCore27=core;
+  V27.flame='cono azul animado';
+ }
+ const _af27=animate;let _lf27=performance.now();
+ animate=function(){
+  _af27();
+  const now=performance.now(),dt=Math.min((now-_lf27)/1000,.05);_lf27=now;
+  try{
+   buildFlame27();
+   if(flame27){
+    flameT27+=dt*(9+throttle*14);
+    const flick=1+Math.sin(flameT27*3.1)*.10+Math.sin(flameT27*7.3)*.06;
+    const len=(.45+throttle*1.15)*flick;
+    flame27.scale.set(.8+throttle*.45,.8+throttle*.45,len);
+    flame27.visible=mode==='fly'&&player.alive&&throttle>.04;
+    if(flameCore27)flameCore27.material.opacity=.55+throttle*.35+Math.sin(flameT27*5)*.08;
+    if(flameLight27)flameLight27.intensity=(1.2+throttle*3.4)*flick;
+   }
+  }catch(e){}
+ };
+}catch(e){console.warn('v27 flame',e);}
 
 animate();
 
