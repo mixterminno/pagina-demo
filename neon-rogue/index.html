@@ -9766,6 +9766,136 @@ try{
  V26.fixes2='clean+mission-optin+collisions+lod';
 }catch(e){console.warn('v26 fix2',e);}
 
+
+// ===== v27: FPS + animaciones fluidas + pantalla limpia + colisiones vivas =====
+const V27={version:'27.0',fps:0,pixelRatio:1,colliders:0,quality:'auto'};
+window.__NEON_V27__=V27;
+try{
+ // Pantalla limpia: nada permanente salvo mapa/velocimetro/botones contextuales.
+ const st27=document.createElement('style');
+ st27.textContent='#planetChip,#score,#comboWrap,#userChip,#tut,#restChip{display:none!important}'+
+  '#missionChip{top:calc(env(safe-area-inset-top,0px) + 8px)!important;left:50%;transform:translateX(-50%);'+
+  'font-size:12px;padding:5px 12px;max-width:72vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  '#btnMission26{width:34px!important;height:34px!important;opacity:.55;font-size:15px!important}'+
+  '#btnMission26.on{opacity:1}'+
+  '#ldoeBar,#blockBar{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}';
+ document.head.appendChild(st27);
+ if(save.missionShow===undefined)save.missionShow=false;
+
+ // Calidad adaptativa por FPS real: baja resolucion antes de perder fluidez.
+ let pr27=Math.min(devicePixelRatio||1,LOWEND?1.25:1.6);
+ renderer.setPixelRatio(pr27);V27.pixelRatio=+pr27.toFixed(2);
+ if(renderer.shadowMap){renderer.shadowMap.autoUpdate=true;}
+ let fpsEMA=60,adaptT=0,frames27=0,fpsT=0;
+ function adapt27(dt){
+  if(dt>0&&dt<.25)fpsEMA=fpsEMA*.82+(1/dt)*.18;
+  frames27++;fpsT+=dt;
+  if(fpsT>=1){V27.fps=Math.round(frames27/fpsT);frames27=0;fpsT=0;}
+  adaptT-=dt;if(adaptT>0)return;adaptT=1.4;
+  const maxPR=Math.min(devicePixelRatio||1,LOWEND?1.25:1.6);
+  if(fpsEMA<42&&pr27>.72){pr27=Math.max(.72,pr27-.16);renderer.setPixelRatio(pr27);}
+  else if(fpsEMA>57&&pr27<maxPR){pr27=Math.min(maxPR,pr27+.08);renderer.setPixelRatio(pr27);}
+  V27.pixelRatio=+pr27.toFixed(2);
+  V27.quality=pr27<.9?'fluida':(pr27<1.3?'equilibrada':'alta');
+ }
+
+ // Colisiones vivas: se reconstruyen al construir/quitar (firma de estructuras).
+ let col27=[],grid27=new Map(),sig27='',colT27=0;
+ const CELL27=8;
+ function structSig27(){
+  let n=0;for(let v=14;v<=26;v++){const o=save['structures'+v];
+   if(o)for(const k in o)n+=(o[k]||[]).length;}
+  if(save.worldBuild)for(const k in save.worldBuild)n+=(save.worldBuild[k]||[]).length;
+  return (typeof surfPlanet!=='undefined'&&surfPlanet?surfPlanet.name:'')+':'+n;
+ }
+ function buildCol27(){
+  col27=[];grid27=new Map();
+  if(typeof surfGroup==='undefined'||!surfGroup)return;
+  const seen=new Map(),wp=new THREE.Vector3(),ws=new THREE.Vector3();
+  surfGroup.updateMatrixWorld(true);
+  surfGroup.traverse(nd=>{
+   if(!nd.isMesh||!nd.geometry)return;
+   const mt=nd.material;
+   if(mt&&(mt.transparent||mt.opacity<.85))return;
+   if(!nd.geometry.boundingBox)nd.geometry.computeBoundingBox();
+   const bb=nd.geometry.boundingBox;if(!bb)return;
+   nd.getWorldScale(ws);
+   const sx=(bb.max.x-bb.min.x)*Math.abs(ws.x),
+         sy=(bb.max.y-bb.min.y)*Math.abs(ws.y),
+         sz=(bb.max.z-bb.min.z)*Math.abs(ws.z);
+   if(sy<1.15||sx>30||sz>30||sx<.8||sz<.8)return;
+   nd.getWorldPosition(wp);
+   if(Math.abs(wp.x)>245||Math.abs(wp.z)>245)return;
+   const r=Math.min(6.5,Math.max(sx,sz)*.34);
+   const key=Math.round(wp.x/2)+':'+Math.round(wp.z/2);
+   if(seen.has(key)&&seen.get(key)>=r)return;
+   seen.set(key,r);col27.push({x:wp.x,z:wp.z,r});
+  });
+  col27=col27.slice(0,1000);
+  col27.forEach(c=>{const k=Math.floor(c.x/CELL27)+':'+Math.floor(c.z/CELL27);
+   if(!grid27.has(k))grid27.set(k,[]);grid27.get(k).push(c);});
+  V27.colliders=col27.length;
+ }
+ function push27(o,radius){
+  const cx=Math.floor(o.x/CELL27),cz=Math.floor(o.z/CELL27);
+  for(let ix=cx-1;ix<=cx+1;ix++)for(let iz=cz-1;iz<=cz+1;iz++){
+   const list=grid27.get(ix+':'+iz);if(!list)continue;
+   for(const c of list){
+    const dx=o.x-c.x,dz=o.z-c.z,rr=c.r+radius,d2=dx*dx+dz*dz;
+    if(d2<rr*rr){if(d2>.0001){const d=Math.sqrt(d2);
+      o.x=c.x+dx/d*rr;o.z=c.z+dz/d*rr;}else o.x=c.x+rr;}
+   }
+  }
+ }
+ const _b27=buildSurface;
+ buildSurface=function(p){_b27(p);try{sig27=structSig27();buildCol27();}catch(e){}};
+ window.__NEON_COLLIDERS27__=()=>col27.length;
+
+ // Animacion extra barata: respiracion fauna cercana + balanceo agua/vegetacion por tiempo.
+ let smoothT27=0;
+ const _a27=animate;let _l27=performance.now();
+ animate=function(){
+  _a27();
+  const now=performance.now(),raw27=(now-_l27)/1000,dt=Math.min(raw27,.05);_l27=now;
+  try{
+   adapt27(Math.min(raw27,.5));
+   while(parts.length>70){const old=parts.shift();if(old&&old.pts)scene.remove(old.pts);}
+   if(!save.missionShow){const chip=$('missionChip');if(chip)chip.style.display='none';}
+   if(paused)return;
+   smoothT27+=dt;
+   if(mode==='planet'){
+    // reconstruir colisiones si construiste/quitaste (sin pillarse: 1 vez/seg max)
+    colT27-=dt;
+    if(colT27<=0){colT27=1;const s=structSig27();
+     if(s!==sig27){sig27=s;buildCol27();}}
+    if(onFoot){
+     const bx=foot.x,bz=foot.z;push27(foot,.55);
+     foot.x=clamp(foot.x,-240,240);foot.z=clamp(foot.z,-240,240);
+     if(avatarGroup&&(foot.x!==bx||foot.z!==bz))
+      avatarGroup.position.set(foot.x,foot.y,foot.z);
+    }else if(player.mesh){
+     const ly=player.mesh.position.y+6000;
+     const g=surfHeight(player.mesh.position.x,player.mesh.position.z);
+     if(ly<g+9){const sh={x:player.mesh.position.x,z:player.mesh.position.z};
+      push27(sh,3.1);player.mesh.position.x=sh.x;player.mesh.position.z=sh.z;}
+    }
+    // fauna cercana: no atraviesa y respira/balancea suave (solo cerca = FPS)
+    const fx=onFoot?foot.x:player.mesh.position.x,
+          fz=onFoot?foot.z:player.mesh.position.z;
+    surfAnimals.forEach((a,i)=>{
+     const m=a.mesh;if(!m||!m.position)return;
+     const dx=m.position.x-fx,dz=m.position.z-fz;
+     if(dx*dx+dz*dz>4900)return;
+     const o={x:m.position.x,z:m.position.z};push27(o,.8);
+     m.position.x=o.x;m.position.z=o.z;
+     const br=1+Math.sin(smoothT27*2.1+i*1.7)*.012;
+     if(m.scale&&Math.abs(m.scale.y-br)>.001)m.scale.y=br;
+    });
+   }
+  }catch(e){}
+ };
+}catch(e){console.warn('v27',e);}
+
 animate();
 
 </script></body></html>
