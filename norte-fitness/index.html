@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="NORTE Fitness Club — Gimnasio boutique premium en Vigo. Fuerza, HIIT, yoga y coaching personal en grupos reducidos.">
+<meta name="theme-color" id="meta-theme" content="#f5f5f7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NORTE Fitness Club · Gimnasio boutique en Vigo">
+<meta property="og:description" content="Grupos reducidos, clases guiadas y semana gratis sin tarjeta. Fuerza, HIIT, yoga, boxeo y cycling en pleno centro de Vigo.">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9a227'/%3E%3Cstop offset='.55' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%237c4dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='900' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<title>NORTE Fitness Club · Vigo</title>
+<script>
+/* ============================================================
+   CONFIG — PERSONALIZA EL NEGOCIO DESDE AQUÍ (solo este bloque)
+   Cambia nombre, contacto, acento, planes, clases y entrenadores.
+   El resto de la web se genera sola. Sin tocar el código.
+   ============================================================ */
+const CONFIG = {
+  negocio: {
+    nombre: "NORTE",
+    apellido: "Fitness Club",
+    ciudad: "Vigo",
+    eslogan: "Entrena al norte. Vive más fuerte.",
+    direccion: "Rúa do Príncipe 24, 36202 Vigo",
+    telefono: "+34 986 000 000",
+    whatsapp: "34986000000",
+    email: "hola@nortefitnessclub.es",
+    horario: "L–V 6:30–22:30 · S–D 9:00–14:00",
+    apertura: { semana:[6.5,22.5], finde:[9,14] }, // horas decimales, para el indicador Abierto/Cerrado
+    acento: "#c9a227",          // dorado principal
+    acento2: "#00d4ff",         // neón secundario (RGB)
+    acento3: "#ff2e88"          // neón terciario (RGB)
+  },
+  stats: [
+    { valor: 850,  sufijo: "+",  etiqueta: "Socios activos" },
+    { valor: 42,   sufijo: "",   etiqueta: "Clases / semana" },
+    { valor: 12,   sufijo: "",   etiqueta: "Entrenadores" },
+    { valor: 98,   sufijo: "%",  etiqueta: "Socios que repiten" }
+  ],
+  planes: [
+    { id:"esencial", nombre:"ESENCIAL", mensual:29, anual:290, destacado:false,
+      desc:"Para entrenar a tu ritmo, sin agobios.",
+      incluye:["Sala de fuerza y cardio","Vestuarios premium","1 clase guiada / semana","App de seguimiento","Sin permanencia"] },
+    { id:"pro", nombre:"PRO", mensual:45, anual:450, destacado:true,
+      desc:"El favorito: clases ilimitadas y plan a medida.",
+      incluye:["Todo lo de Esencial","Clases ilimitadas","Plan de entrenamiento personal","1 sesión de coaching / mes","Invita a un amigo al mes","Sauna y zona de recuperación"] },
+    { id:"elite", nombre:"ÉLITE", mensual:79, anual:790, destacado:false,
+      desc:"Entrenador personal y nutrición incluidos.",
+      incluye:["Todo lo de Pro","4 sesiones personales / mes","Plan de nutrición completo","Prioridad de reserva","Taquilla fija y toalla incluida"] }
+  ],
+  // dia: 0=Lun … 6=Dom · plazas: capacidad · ocupadas: ya reservadas de base
+  clases: [
+    {id:"c01",nombre:"Fuerza Total",tipo:"Fuerza",dia:0,hora:"07:00",dur:60,entrenador:"Marta Vidal",plazas:14,ocupadas:9,nivel:"Todos"},
+    {id:"c02",nombre:"HIIT Quemagrasa",tipo:"HIIT",dia:0,hora:"18:30",dur:45,entrenador:"Diego Ríos",plazas:16,ocupadas:13,nivel:"Intermedio"},
+    {id:"c03",nombre:"Yoga Amanecer",tipo:"Yoga",dia:0,hora:"08:15",dur:60,entrenador:"Lucía Paz",plazas:18,ocupadas:7,nivel:"Todos"},
+    {id:"c04",nombre:"Cycling Ritmo",tipo:"Cycling",dia:1,hora:"19:00",dur:45,entrenador:"Diego Ríos",plazas:20,ocupadas:15,nivel:"Todos"},
+    {id:"c05",nombre:"Boxeo Técnico",tipo:"Boxeo",dia:1,hora:"20:15",dur:60,entrenador:"Hugo Sanz",plazas:12,ocupadas:8,nivel:"Intermedio"},
+    {id:"c06",nombre:"Pilates Core",tipo:"Pilates",dia:1,hora:"10:00",dur:50,entrenador:"Lucía Paz",plazas:14,ocupadas:11,nivel:"Todos"},
+    {id:"c07",nombre:"Fuerza Total",tipo:"Fuerza",dia:2,hora:"07:00",dur:60,entrenador:"Marta Vidal",plazas:14,ocupadas:10,nivel:"Todos"},
+    {id:"c08",nombre:"HIIT Express",tipo:"HIIT",dia:2,hora:"13:15",dur:30,entrenador:"Diego Ríos",plazas:16,ocupadas:6,nivel:"Avanzado"},
+    {id:"c09",nombre:"Yoga Flow",tipo:"Yoga",dia:2,hora:"19:30",dur:60,entrenador:"Lucía Paz",plazas:18,ocupadas:12,nivel:"Todos"},
+    {id:"c10",nombre:"Cycling Ritmo",tipo:"Cycling",dia:3,hora:"07:30",dur:45,entrenador:"Sara Lema",plazas:20,ocupadas:9,nivel:"Todos"},
+    {id:"c11",nombre:"Fuerza + Movilidad",tipo:"Fuerza",dia:3,hora:"18:00",dur:60,entrenador:"Marta Vidal",plazas:14,ocupadas:12,nivel:"Intermedio"},
+    {id:"c12",nombre:"Pilates Core",tipo:"Pilates",dia:3,hora:"20:00",dur:50,entrenador:"Lucía Paz",plazas:14,ocupadas:5,nivel:"Todos"},
+    {id:"c13",nombre:"Boxeo Técnico",tipo:"Boxeo",dia:4,hora:"18:30",dur:60,entrenador:"Hugo Sanz",plazas:12,ocupadas:11,nivel:"Intermedio"},
+    {id:"c14",nombre:"HIIT Quemagrasa",tipo:"HIIT",dia:4,hora:"07:00",dur:45,entrenador:"Diego Ríos",plazas:16,ocupadas:14,nivel:"Intermedio"},
+    {id:"c15",nombre:"Yoga Amanecer",tipo:"Yoga",dia:4,hora:"09:30",dur:60,entrenador:"Lucía Paz",plazas:18,ocupadas:8,nivel:"Todos"},
+    {id:"c16",nombre:"Fuerza Total",tipo:"Fuerza",dia:5,hora:"10:30",dur:60,entrenador:"Marta Vidal",plazas:14,ocupadas:13,nivel:"Todos"},
+    {id:"c17",nombre:"Cycling Ritmo",tipo:"Cycling",dia:5,hora:"12:00",dur:45,entrenador:"Sara Lema",plazas:20,ocupadas:10,nivel:"Todos"},
+    {id:"c18",nombre:"Yoga Flow",tipo:"Yoga",dia:6,hora:"11:00",dur:60,entrenador:"Lucía Paz",plazas:18,ocupadas:6,nivel:"Todos"},
+    {id:"c19",nombre:"HIIT Express",tipo:"HIIT",dia:6,hora:"12:15",dur:30,entrenador:"Diego Ríos",plazas:16,ocupadas:4,nivel:"Avanzado"},
+    {id:"c20",nombre:"Pilates Core",tipo:"Pilates",dia:0,hora:"20:00",dur:50,entrenador:"Sara Lema",plazas:14,ocupadas:9,nivel:"Todos"}
+  ],
+  extras: [
+    {id:"pase-dia",nombre:"Pase de día",precio:12,desc:"Acceso completo un día + 1 clase guiada. Ideal para probar o entrenar de visita."},
+    {id:"bono-10",nombre:"Bono 10 clases",precio:79,desc:"10 clases guiadas sin caducidad de 3 meses. Sin cuota mensual."},
+    {id:"pt-1",nombre:"Sesión personal",precio:35,desc:"60 minutos 1 a 1 con el entrenador que elijas, con plan de la sesión por escrito."},
+    {id:"nutri",nombre:"Plan de nutrición",precio:49,desc:"Plan de comidas a medida con revisión a las 4 semanas. Sin dietas imposibles."}
+  ],
+  entrenadores: [
+    {nombre:"Marta Vidal",rol:"Fuerza y halterofilia",bio:"12 años compitiendo y entrenando. Técnica impecable, progresión sin lesiones.",ini:"MV",g:["#c9a227","#ff2e88"]},
+    {nombre:"Diego Ríos",rol:"HIIT y acondicionamiento",bio:"Energía pura. Sesiones cortas, intensas y con resultados medibles en 8 semanas.",ini:"DR",g:["#00d4ff","#7c4dff"]},
+    {nombre:"Lucía Paz",rol:"Yoga y pilates",bio:"Movilidad, respiración y core. El equilibrio que tu entrenamiento necesita.",ini:"LP",g:["#00e5a0","#00d4ff"]},
+    {nombre:"Hugo Sanz",rol:"Boxeo y defensa",bio:"Excompetidor nacional. Golpea fuerte, muévete mejor, gana confianza.",ini:"HS",g:["#ff2e88","#ff8a00"]},
+    {nombre:"Sara Lema",rol:"Cycling y nutrición",bio:"Ritmo, música y planes de comida reales para gente con poco tiempo.",ini:"SL",g:["#7c4dff","#00e5a0"]}
+  ],
+  instalaciones: [
+    {t:"Sala de fuerza",d:"Racks, plataformas y mancuernas hasta 60 kg. Sin esperas: aforo controlado.",i:"M6 12h2M16 12h2M8 8v8M16 8v8M8 12h8M4 10v4M20 10v4"},
+    {t:"Zona cardio panorámica",d:"Cintas y remos frente a ventanales sobre la ría de Vigo.",i:"M3 18c4-8 8-12 12-12 3 0 5 2 6 5M3 21h18"},
+    {t:"Estudio de clases",d:"Luz natural, suelo técnico y grupos de máximo 20 personas.",i:"M4 20V8l8-5 8 5v12M9 20v-6h6v6"},
+    {t:"Sauna y recuperación",d:"Sauna finlandesa, duchas de contraste y zona de estiramiento.",i:"M12 3c2 4 6 6 6 11a6 6 0 1 1-12 0c0-5 4-7 6-11z"},
+    {t:"Vestuarios premium",d:"Taquillas con código, secadores Dyson y amenities incluidos.",i:"M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M5 21h14M12 8h.01"},
+    {t:"Barra de nutrición",d:"Batidos de proteína, café de especialidad y snacks saludables.",i:"M6 3h12l-1.5 18h-9zM6 10h12"}
+  ],
+  testimonios: [
+    {t:"Llevo 8 meses y he perdido 11 kg sin pasar hambre. Los grupos son pequeños y Marta corrige cada repetición. No vuelvo a un gimnasio masificado.",n:"Carmen R.",r:"Socia PRO · Vigo centro",e:5},
+    {t:"Reservar clase desde el móvil y que haya sitio siempre. Parece básico, pero es lo que me hace venir 4 días por semana.",n:"Iago M.",r:"Socio ÉLITE · Coia",e:5},
+    {t:"El yoga de Lucía me quitó el dolor de espalda de años de oficina. Y la sauna después de entrenar es otro nivel.",n:"Noa F.",r:"Socia PRO · Bouzas",e:5},
+    {t:"Probé la semana gratuita y me quedé. Instalaciones impecables y cero postureo: gente normal entrenando en serio.",n:"Bruno A.",r:"Socio ESENCIAL · Teis",e:4}
+  ],
+  faq: [
+    {p:"¿Puedo probar antes de apuntarme?",r:"Sí. La primera semana es gratuita y sin tarjeta: acceso completo y 3 clases guiadas. Reserva tu plaza en la sección de clases o escríbenos por WhatsApp."},
+    {p:"¿Hay permanencia o matrícula?",r:"No. Sin matrícula y sin permanencia en ningún plan. Puedes pausar o cancelar desde tu área de socio cuando quieras."},
+    {p:"¿Cómo reservo y cancelo una clase?",r:"En la sección Clases eliges día y tipo, pulsas Reservar y confirmas con tu nombre. Puedes cancelar gratis hasta 3 horas antes; la plaza vuelve al instante para otra persona."},
+    {p:"¿Qué pasa si una clase está completa?",r:"Te apuntas a la lista de espera y te avisamos por WhatsApp si se libera una plaza. En la práctica, casi siempre entra alguien de la lista."},
+    {p:"¿El plan anual se puede pagar a plazos?",r:"Sí, en 3 pagos sin intereses. El precio anual ya incluye 2 meses gratis frente al mensual."},
+    {p:"¿Tenéis aparcamiento?",r:"Convenio con el parking de la misma calle: 2 horas gratis enseñando tu acceso en recepción."}
+  ]
+};
+</script>
+<style>
+:root{
+  --gold:#c9a227;--neon:#00d4ff;--pink:#ff2e88;--violet:#7c4dff;--green:#00c853;
+  --gold-tx:#7a5f00;--green-tx:#006b2f;--pink-tx:#c2185b;
+  --bg:#f5f5f7;--bg2:#ececf1;--card:rgba(255,255,255,.72);--card-solid:#fff;
+  --text:#0b0b0f;--muted:#5b5b66;--line:rgba(11,11,15,.1);
+  --glass:rgba(255,255,255,.66);--shadow:0 20px 50px rgba(11,11,15,.12);
+  --r:22px;--max:1180px;
+  --rgb:linear-gradient(90deg,var(--gold),var(--pink),var(--violet),var(--neon),var(--green),var(--gold));
+}
+html[data-theme="dark"]{
+  --bg:#000;--bg2:#0b0b10;--card:rgba(20,20,28,.72);--card-solid:#101016;
+  --text:#f5f5f7;--muted:#a1a1aa;--line:rgba(255,255,255,.13);
+  --glass:rgba(16,16,22,.68);--shadow:0 24px 60px rgba(0,0,0,.65);
+  --gold-tx:#e8c85a;--green-tx:#4ade80;--pink-tx:#ff7ab0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s,color .35s}
+::selection{background:var(--gold);color:#000}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:0;background:var(--text);color:var(--bg);padding:10px 16px;z-index:200;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.rgb-text{background:var(--rgb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbmove 7s linear infinite}
+@keyframes rgbmove{to{background-position:300% 0}}
+/* ---------- Nav ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:90;background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:64px;max-width:var(--max);margin:0 auto;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:1.05rem;text-decoration:none;color:var(--text);white-space:nowrap}
+.logo .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:1.05rem;background:linear-gradient(135deg,var(--gold),var(--pink),var(--violet));box-shadow:0 8px 22px rgba(255,46,136,.35)}
+.logo small{display:block;font-size:.56rem;letter-spacing:.34em;color:var(--muted);font-weight:700}
+nav.links{display:flex;gap:4px;margin-left:auto}
+nav.links button{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;padding:9px 13px;border-radius:999px;cursor:pointer;transition:.2s}
+nav.links button:hover{color:var(--text)}
+nav.links button[aria-current="page"]{color:var(--text);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:1.05rem;flex:none;transition:transform .15s}
+.icon-btn:hover{transform:translateY(-1px)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--pink);color:#fff;font-size:.68rem;font-weight:800;display:grid;place-items:center}
+.badge[hidden]{display:none}
+.burger{display:none}
+/* ---------- Páginas SPA ---------- */
+main{padding-top:64px;min-height:100svh}
+.page{display:none}
+.page.active{display:block;animation:pagein .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+section{padding:76px 0}
+.eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-tx);margin-bottom:12px}
+h1{font-size:clamp(2.6rem,7.2vw,5.2rem);line-height:.98;letter-spacing:-.03em;font-weight:900}
+h2{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;letter-spacing:-.025em;font-weight:900;margin-bottom:14px}
+h3{font-size:1.12rem;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:1.08rem;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:.97rem;padding:14px 26px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,#e8c85a,var(--gold));color:#141005;box-shadow:0 14px 34px rgba(201,162,39,.4)}
+.btn-dark{background:var(--text);color:var(--bg)}
+.btn-ghost{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(10px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn-sm{padding:10px 18px;font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.marquee-track{transform:none}}
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:74px 0 60px;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;will-change:transform}
+.orb1{width:520px;height:520px;background:radial-gradient(circle,var(--gold),transparent 65%);top:-190px;right:-120px;animation:float 11s ease-in-out infinite alternate}
+.orb2{width:460px;height:460px;background:radial-gradient(circle,var(--pink),transparent 65%);bottom:-220px;left:-140px;opacity:.38;animation:float 13s ease-in-out infinite alternate-reverse}
+.orb3{width:380px;height:380px;background:radial-gradient(circle,var(--neon),transparent 65%);top:34%;left:44%;opacity:.3;animation:float 15s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(36px,28px) scale(1.08)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero p.sub{color:var(--muted);font-size:1.14rem;max-width:540px;margin:20px 0 30px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:.86rem;color:var(--muted)}
+.hero-note b{color:var(--green-tx)}
+.hero-card{position:relative;padding:8px;border-radius:30px;background:var(--rgb);background-size:300% 100%;animation:rgbmove 8s linear infinite;box-shadow:0 34px 80px rgba(124,77,255,.3)}
+.hero-inner{background:var(--card-solid);border-radius:23px;padding:28px;overflow:hidden;position:relative}
+.hero-inner::after{content:"";position:absolute;inset:auto -30% -55% -30%;height:70%;background:radial-gradient(ellipse at center,rgba(201,162,39,.28),transparent 65%);pointer-events:none}
+.today-tag{display:inline-flex;gap:7px;align-items:center;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green-tx)}
+.today-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(0,200,83,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero-class{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);position:relative;z-index:1}
+.hero-class:last-of-type{border-bottom:0}
+.hero-class .h{font-weight:900;font-size:1.02rem}
+.hero-class .m{color:var(--muted);font-size:.85rem}
+.spots{font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(0,200,83,.14);color:var(--green-tx);white-space:nowrap}
+.spots.low{background:rgba(255,138,0,.16);color:#e65100}
+html[data-theme="dark"] .spots.low{color:#ffb74d}
+.spots.full{background:rgba(255,46,136,.14);color:var(--pink-tx)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px;position:relative}
+.stat{padding:24px 18px;text-align:center}
+.stat .n{font-size:2.15rem;font-weight:900;letter-spacing:-.03em}
+.stat .l{color:var(--muted);font-size:.84rem;font-weight:600;margin-top:2px}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:15px 0;background:var(--glass);backdrop-filter:blur(12px)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:marq 26s linear infinite;font-weight:900;letter-spacing:.22em;font-size:.84rem;color:var(--muted);white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* ---------- Grids / tarjetas ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.fac{padding:28px;transition:transform .25s}
+.fac:hover{transform:translateY(-5px)}
+.fac .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(201,162,39,.2),rgba(255,46,136,.16));margin-bottom:16px}
+.fac svg{width:27px;height:27px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fac p{color:var(--muted);font-size:.94rem;margin-top:7px}
+.trainer{padding:26px;text-align:left;transition:transform .25s}
+.trainer:hover{transform:translateY(-5px)}
+.avatar{width:74px;height:74px;border-radius:24px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.35rem;letter-spacing:.05em;margin-bottom:16px;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.trainer .rol{color:var(--gold-tx);font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin:3px 0 9px}
+.trainer p{color:var(--muted);font-size:.94rem}
+/* ---------- Planes ---------- */
+.toggle{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px}
+.toggle button{border:0;background:none;font:inherit;font-weight:800;font-size:.92rem;color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;transition:.2s}
+.toggle button[aria-pressed="true"]{background:var(--text);color:var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.toggle .save{color:var(--green-tx);font-size:.78rem}
+.toggle button[aria-pressed="true"] .save{color:#69f0ae}
+.plan{padding:32px 28px;position:relative;display:flex;flex-direction:column;transition:transform .25s}
+.plan:hover{transform:translateY(-6px)}
+.plan.hot{border:2px solid transparent;background:linear-gradient(var(--card-solid),var(--card-solid)) padding-box,var(--rgb) border-box;background-size:auto,300% 100%;animation:rgbmove 8s linear infinite}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),var(--pink));color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.16em;padding:6px 15px;border-radius:999px;white-space:nowrap}
+.plan .pname{font-weight:900;letter-spacing:.24em;font-size:.86rem;color:var(--muted)}
+.plan .price{font-size:3rem;font-weight:900;letter-spacing:-.04em;margin:10px 0 2px}
+.plan .price small{font-size:1rem;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:6px}
+.plan .per{color:var(--muted);font-size:.86rem;min-height:1.3em}
+.plan .desc{color:var(--muted);margin:14px 0 18px;font-size:.95rem}
+.plan ul{list-style:none;margin-bottom:26px;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;font-size:.94rem}
+.plan li::before{content:"✓";color:var(--green-tx);font-weight:900}
+.plan .btn{margin-top:auto;width:100%}
+/* ---------- Clases ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-weight:700;font-size:.88rem;padding:9px 17px;border-radius:999px;cursor:pointer;transition:.18s}
+.chip:hover{color:var(--text);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.filter-label{font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.class-card{padding:24px;display:flex;flex-direction:column;gap:6px;transition:transform .22s}
+.class-card:hover{transform:translateY(-4px)}
+.class-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.class-card .tipo{font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;padding:5px 11px;border-radius:999px;color:#fff}
+.class-card .when{font-weight:900;font-size:1.28rem;letter-spacing:-.02em}
+.class-card .meta{color:var(--muted);font-size:.9rem}
+.bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.class-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.empty{padding:44px 24px;text-align:center;color:var(--muted)}
+.res-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;flex-wrap:wrap}
+.res-item .code{font-family:ui-monospace,Menlo,monospace;font-weight:800;color:var(--gold-tx);font-size:.86rem}
+.pill{font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.pill.ok{background:rgba(0,200,83,.15);color:var(--green-tx)}
+.pill.wait{background:rgba(255,138,0,.16);color:#e65100}
+.pill.no{background:rgba(255,46,136,.13);color:var(--pink-tx)}
+html[data-theme="dark"] .pill.wait{color:#ffb74d}
+/* ---------- Testimonios / FAQ ---------- */
+.testi{padding:38px;max-width:820px;margin:0 auto;text-align:center}
+.stars{color:var(--gold);letter-spacing:.3em;font-size:1.05rem;margin-bottom:16px}
+.testi blockquote{font-size:clamp(1.12rem,2.6vw,1.45rem);font-weight:700;letter-spacing:-.015em;line-height:1.45;min-height:4.4em}
+.testi .who{margin-top:18px;color:var(--muted);font-size:.92rem}
+.testi .who b{color:var(--text)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.dots button{position:relative;width:30px;height:30px;border-radius:99px;border:0;background:transparent;cursor:pointer;padding:0}
+.dots button::before{content:"";position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:99px;background:var(--line);transform:translate(-50%,-50%);transition:.25s}
+.dots button[aria-current="true"]{width:50px}
+.dots button[aria-current="true"]::before{width:30px;background:linear-gradient(90deg,var(--gold),var(--pink))}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-item{overflow:hidden}
+.faq-item>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;color:var(--text);font:inherit;font-weight:800;text-align:left;padding:20px 24px;cursor:pointer;font-size:1rem}
+.faq-item .chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;transition:transform .3s}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-panel{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1)}
+.faq-panel p{padding:0 24px 22px;color:var(--muted)}
+/* ---------- Formularios / calculadora ---------- */
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.field .err{color:var(--pink);font-size:.82rem;font-weight:700;margin-top:6px;display:none}
+.field.invalid input{border-color:var(--pink)}
+.field.invalid .err{display:block}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.calc-card{padding:30px}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-weight:800;color:var(--muted);padding:10px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+input[type=range]{width:100%;accent-color:var(--gold);height:34px}
+.range-val{font-weight:900;color:var(--gold-tx)}
+.big-result{font-size:3.1rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.result-box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.result-box .v{font-size:1.45rem;font-weight:900}
+.result-box .k{color:var(--muted);font-size:.8rem;font-weight:700}
+.bmi-scale{height:12px;border-radius:99px;background:linear-gradient(90deg,#00d4ff,#00c853 38%,#ffc400 62%,#ff2e88);position:relative;margin:22px 0 8px}
+.bmi-dot{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #0b0b0f;transform:translate(-50%,-50%);transition:left .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.bmi-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.74rem;font-weight:700}
+/* ---------- Panel ---------- */
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.metric{padding:24px}
+.metric .k{color:var(--muted);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.metric .v{font-size:2.2rem;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px}
+.metric .d{font-size:.84rem;font-weight:700;color:var(--green-tx)}
+.panel-card{padding:26px}
+canvas.chart{width:100%;height:260px;display:block}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;color:var(--muted);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:13px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.table-scroll{overflow-x:auto}
+.mini-btn{border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;font-weight:700;font-size:.8rem;padding:7px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+.mini-btn:hover{transform:translateY(-1px)}
+.mini-btn.danger{color:var(--pink)}
+.mini-btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.occ-row{display:grid;grid-template-columns:150px 1fr 52px;gap:14px;align-items:center;padding:9px 0;font-size:.9rem}
+.occ-row .bar{margin:0}
+/* ---------- Drawer / modal / toast ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);z-index:110;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:var(--card-solid);z-index:120;transform:translateX(105%);transition:transform .42s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 70px rgba(0,0,0,.3)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer-body{flex:1;overflow-y:auto;padding:22px 24px}
+.drawer-foot{padding:20px 24px;border-top:1px solid var(--line)}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.total-row{display:flex;justify-content:space-between;font-weight:900;font-size:1.12rem;margin-bottom:16px}
+.modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-box{background:var(--card-solid);border-radius:26px;width:min(480px,100%);max-height:92svh;overflow-y:auto;padding:30px;transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.modal.open .modal-box{transform:none}
+.success-ic{width:76px;height:76px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-size:2rem;color:#fff;background:linear-gradient(135deg,var(--green),var(--neon));box-shadow:0 18px 40px rgba(0,200,83,.4);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.code-box{font-family:ui-monospace,Menlo,monospace;font-weight:900;font-size:1.25rem;letter-spacing:.14em;text-align:center;background:var(--bg2);border:1.5px dashed var(--gold);border-radius:16px;padding:16px;margin:18px 0}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:150;background:var(--text);color:var(--bg);font-weight:700;padding:14px 24px;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,1.2,.3,1);max-width:92vw;text-align:center;font-size:.93rem}
+#toast.show{transform:translate(-50%,0)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:95;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 16px 40px rgba(37,211,102,.5);transition:transform .2s;text-decoration:none}
+.wa:hover{transform:translateY(-3px) scale(1.05)}
+.wa svg{width:30px;height:30px;fill:#fff}
+footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--glass);backdrop-filter:blur(14px)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+footer p,footer li{color:var(--muted);font-size:.92rem}
+footer ul{list-style:none;display:grid;gap:9px}
+footer button.link{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:0;text-align:left}
+footer button.link:hover{color:var(--text)}
+.foot-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.84rem}
+.cta-band{position:relative;overflow:hidden;border-radius:32px;padding:56px 40px;text-align:center;color:#fff;background:linear-gradient(120deg,#141005,#3a2a05 40%,#2a0a1c 75%,#0a1a2a)}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 20% 0%,rgba(201,162,39,.45),transparent 60%),radial-gradient(500px 280px at 85% 100%,rgba(0,212,255,.35),transparent 60%)}
+.cta-band>*{position:relative}
+.cta-band p{color:rgba(255,255,255,.78);max-width:520px;margin:14px auto 28px}
+/* ---------- Pulido premium v2 ---------- */
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--pink),var(--violet));border-radius:99px;border:3px solid var(--bg2)}
+#progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--rgb);background-size:300% 100%;animation:rgbmove 6s linear infinite;z-index:2}
+header{transition:box-shadow .3s}
+header.scrolled{box-shadow:0 14px 40px rgba(0,0,0,.14)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(201,162,39,.07) 1px,transparent 1px);background-size:26px 26px}
+main,footer{position:relative;z-index:1}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+.card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.fac:hover,.trainer:hover,.class-card:hover,.metric:hover{border-color:rgba(201,162,39,.55);box-shadow:0 28px 60px rgba(201,162,39,.18)}
+.hero-card{transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.hero-badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-badges span{font-size:.8rem;font-weight:800;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.hero-badges b{color:var(--gold-tx)}
+.countdown{margin-top:16px;padding:13px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(201,162,39,.16),rgba(255,46,136,.12));border:1px solid rgba(201,162,39,.4);font-size:.9rem;position:relative;z-index:1}
+.countdown b{font-variant-numeric:tabular-nums}
+.page.active>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.page.active>*:nth-child(2){animation-delay:.06s}.page.active>*:nth-child(3){animation-delay:.12s}
+.page.active>*:nth-child(4){animation-delay:.18s}.page.active>*:nth-child(n+5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+.step{padding:30px;position:relative;overflow:hidden}
+.step::before{counter-increment:step;content:"0" counter(step);position:absolute;right:14px;top:2px;font-size:4.6rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(201,162,39,.45);line-height:1}
+.step h3{margin-bottom:9px;position:relative}.step p{color:var(--muted);font-size:.94rem;position:relative}
+.compare{margin-top:26px;padding:8px 26px;overflow-x:auto}
+.compare td:first-child{font-weight:700}
+.compare .yes{color:var(--green-tx);font-weight:900}.compare .no{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.toolbar .search{flex:1;min-width:210px;position:relative}
+.toolbar .search input{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 18px 12px 44px;backdrop-filter:blur(10px)}
+.toolbar .search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.toolbar .search::before{content:"🔍";position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:.9rem}
+.fav-btn{border:1px solid var(--line);background:var(--bg2);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--muted);transition:.2s;flex:none}
+.fav-btn:hover{transform:scale(1.12)}
+.fav-btn[aria-pressed="true"]{color:var(--pink);border-color:var(--pink);background:rgba(255,46,136,.12)}
+.intensity{display:flex;gap:4px;align-items:center}
+.intensity i{width:22px;height:7px;border-radius:99px;background:var(--bg2)}
+.intensity i.on{background:linear-gradient(90deg,var(--gold),var(--pink))}
+.macro{margin-top:14px}.macro .row{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;margin-bottom:5px}
+.macro .bar{margin:0 0 4px}
+#toast{display:flex;gap:14px;align-items:center;justify-content:center}
+#toast button{background:var(--gold);color:#141005;border:0;font:inherit;font-weight:900;font-size:.85rem;padding:7px 15px;border-radius:999px;cursor:pointer}
+.sticky-cta{display:none}
+#to-top{position:fixed;left:20px;bottom:20px;z-index:95;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:1.1rem;backdrop-filter:blur(12px);box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s}
+#to-top.show{opacity:1;pointer-events:auto;transform:none}
+.activity{display:grid;gap:0}
+.activity div{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem;align-items:baseline}
+.activity div:last-child{border-bottom:0}
+.activity time{color:var(--muted);font-size:.78rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.panel-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.panel-tools input,.panel-tools select{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.panel-tools input{flex:1;min-width:190px}
+.trainer .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.trainer .tags span{font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--bg2);color:var(--muted)}
+.guarantee{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.guarantee div{text-align:center;padding:22px 14px}
+.guarantee .ic2{font-size:1.7rem;margin-bottom:8px}
+.guarantee p{color:var(--muted);font-size:.86rem;margin-top:4px}
+/* ---------- Extras / cupón / varios v3 ---------- */
+.extra{padding:26px;display:flex;flex-direction:column;transition:transform .25s}
+.extra:hover{transform:translateY(-5px);border-color:rgba(201,162,39,.55)}
+.extra .ep{font-size:1.9rem;font-weight:900;letter-spacing:-.03em;margin:8px 0 4px}
+.extra p{color:var(--muted);font-size:.93rem;margin-bottom:18px}
+.extra .btn{margin-top:auto;width:100%}
+.qty{display:inline-flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer;font:inherit;font-weight:900;line-height:1}
+.qty button:hover{border-color:var(--gold)}
+.coupon{display:flex;gap:9px;margin-top:18px}
+.coupon input{flex:1;min-width:0;font:inherit;text-transform:uppercase;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:11px 16px}
+.coupon input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.discount-row{display:flex;justify-content:space-between;font-weight:800;color:var(--green-tx);margin-bottom:8px}
+.hero-class .btn{flex:none}
+.hero-class>div:first-child{flex:1;min-width:0}
+.hero-class .h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-class .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.hero-class .spots{display:none}.hero-inner{padding:22px}}
+.closed-dot{color:var(--pink-tx)!important}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--pink)!important}
+.drawer,.modal-box{padding-bottom:env(safe-area-inset-bottom)}
+@media print{
+  header,footer,.wa,.sticky-cta,#to-top,#toast,.scrim,.drawer,.modal,.marquee{display:none!important}
+  main{padding-top:0}.page{display:none!important}.page.active{display:block!important}
+  body{background:#fff}.card{box-shadow:none;backdrop-filter:none}
+}
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .dash-grid{grid-template-columns:repeat(2,1fr)}
+  .calc-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .guarantee{grid-template-columns:repeat(2,1fr)}
+  nav.links{position:fixed;top:72px;left:14px;right:14px;flex-direction:column;background:var(--card-solid);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(-10px);transition:.28s}
+  nav.links.open{opacity:1;pointer-events:auto;transform:none}
+  nav.links button{text-align:left;padding:13px 16px;font-size:1rem}
+  .burger{display:grid;margin-left:auto}
+  .nav .spacer{flex:1}
+}
+@media(max-width:640px){
+  section{padding:54px 0}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .dash-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero{padding-top:44px}
+  .hero-cta .btn{flex:1;padding:14px 12px;font-size:.9rem}
+  .occ-row{grid-template-columns:104px 1fr 46px}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .cta-band{padding:42px 22px}
+  .logo small{display:none}
+  .sticky-cta{display:flex;gap:10px;position:fixed;left:14px;right:86px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:94;
+    background:var(--glass);backdrop-filter:blur(16px) saturate(1.6);border:1px solid var(--line);
+    border-radius:999px;padding:8px;box-shadow:var(--shadow)}
+  .sticky-cta .btn{flex:1;padding:12px 8px;font-size:.86rem}
+  .wa{bottom:calc(16px + env(safe-area-inset-bottom));right:14px;width:56px;height:56px}
+  #to-top{display:none}
+  footer{padding-bottom:104px}
+  #toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header id="site-header">
+  <div id="progress" aria-hidden="true"></div>
+  <div class="nav">
+    <a class="logo" href="#" data-nav="inicio" aria-label="NORTE Fitness Club, inicio">
+      <span class="mark" aria-hidden="true">N</span>
+      <span><span id="logo-nombre">NORTE</span><small id="logo-apellido">FITNESS CLUB · VIGO</small></span>
+    </a>
+    <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="links" id="menu" aria-label="Navegación principal"></nav>
+    <button class="icon-btn" id="theme-btn" aria-label="Cambiar tema claro u oscuro">🌙</button>
+    <button class="icon-btn" id="cart-btn" aria-label="Abrir carrito">🛒<span class="badge" id="cart-badge" hidden>0</span></button>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+<!-- ================= INICIO ================= -->
+<div class="page" id="page-inicio">
+  <div class="hero">
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow" id="hero-eyebrow">Gimnasio boutique · Vigo</p>
+          <h1>Entrena al <span class="rgb-text">NORTE</span>.<br>Vive más fuerte.</h1>
+          <p class="sub">Grupos reducidos, entrenadores que te conocen por tu nombre y un espacio pensado al detalle. Sin masificación, sin esperas, sin excusas.</p>
+          <div class="hero-cta">
+            <button class="btn btn-gold" data-nav="planes">Semana gratis →</button>
+            <button class="btn btn-ghost" data-nav="clases">Ver clases de hoy</button>
+          </div>
+          <div class="hero-badges"><span>⭐ <b>4,9/5</b> · 612 reseñas</span><span>👥 Máx. <b>20</b> por clase</span><span>🚿 Sauna incluida en PRO</span></div>
+          <p class="hero-note"><b id="open-status">● Abierto ahora</b> · <span id="hero-horario"></span> · Sin matrícula ni permanencia</p>
+        </div>
+        <div class="hero-card" aria-label="Clases destacadas de hoy">
+          <div class="hero-inner">
+            <span class="today-tag">Hoy en el club</span>
+            <h2 style="margin:10px 0 6px;font-size:1.17em" id="hero-day-title">Clases con plazas</h2>
+            <div id="hero-classes"></div>
+            <div class="countdown" id="countdown" aria-live="off">⏱️ Calculando próxima clase…</div>
+            <button class="btn btn-dark btn-sm" data-nav="clases" style="margin-top:16px;width:100%">Reservar mi plaza</button>
+          </div>
+        </div>
+      </div>
+      <div class="stats" id="stats" aria-label="Cifras del club"></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <section><div class="wrap">
+    <p class="eyebrow reveal">Instalaciones</p>
+    <h2 class="reveal">Un club, no un almacén<br>de máquinas.</h2>
+    <p class="lead reveal" style="margin-bottom:36px">Cada metro está pensado para que entrenes a gusto: luz natural, aforo controlado y cero colas para el rack.</p>
+    <div class="grid3" id="facilities"></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <p class="eyebrow reveal">Así de fácil</p>
+    <h2 class="reveal">Tu semana gratis,<br>en 3 pasos.</h2>
+    <p class="lead reveal" style="margin-bottom:36px">Sin tarjeta, sin compromiso y sin la charla comercial de 40 minutos. Entras, entrenas y decides.</p>
+    <div class="steps">
+      <article class="card step reveal"><h3>Reserva tu plaza</h3><p>Elige plan o clase desde el móvil en menos de un minuto. Recibes tu código al instante.</p></article>
+      <article class="card step reveal"><h3>Ven y entrena</h3><p>Te enseñamos el club en 5 minutos, te presentamos a tu entrenador y a sudar. Toalla y taquilla incluidas.</p></article>
+      <article class="card step reveal"><h3>Decide sin presión</h3><p>Si te encanta, sigues desde 29 €/mes sin permanencia. Si no, no pagas nada. Así de simple.</p></article>
+    </div>
+    <div class="guarantee">
+      <div class="card reveal"><div class="ic2">🛡️</div><b>Sin permanencia</b><p>Cancela cuando quieras, sin penalización.</p></div>
+      <div class="card reveal"><div class="ic2">⏸️</div><b>Pausa en vacaciones</b><p>Congela tu plan hasta 2 meses al año.</p></div>
+      <div class="card reveal"><div class="ic2">👥</div><b>Aforo controlado</b><p>Nunca esperarás por una máquina.</p></div>
+      <div class="card reveal"><div class="ic2">💬</div><b>Respuesta en 2 h</b><p>Por WhatsApp, en horario de club.</p></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <p class="eyebrow reveal">Equipo</p>
+    <h2 class="reveal">Entrenadores que<br>te conocen.</h2>
+    <p class="lead reveal" style="margin-bottom:36px">Nada de monitores mirando el móvil. Corrección técnica en cada sesión y seguimiento real de tu progreso.</p>
+    <div class="grid3" id="trainers"></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <p class="eyebrow reveal" style="text-align:center">Socios reales</p>
+    <h2 class="reveal" style="text-align:center;margin-bottom:36px">Lo que dicen de NORTE</h2>
+    <div class="card testi reveal" id="testi" aria-roledescription="carrusel" aria-label="Testimonios"></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Tu primera semana, gratis.</h2>
+      <p>Acceso completo y 3 clases guiadas. Sin tarjeta, sin compromiso. Si no te encanta, no pagas nada.</p>
+      <button class="btn btn-gold" data-nav="planes">Quiero mi semana gratis</button>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <p class="eyebrow reveal" style="text-align:center">Dudas frecuentes</p>
+    <h2 class="reveal" style="text-align:center;margin-bottom:36px">Preguntas y respuestas</h2>
+    <div class="faq" id="faq"></div>
+  </div></section>
+</div>
+
+<!-- ================= PLANES ================= -->
+<div class="page" id="page-planes">
+  <section><div class="wrap">
+    <p class="eyebrow">Planes y precios</p>
+    <h2>Precios claros.<br>Sin letra pequeña.</h2>
+    <p class="lead">Sin matrícula, sin permanencia y con semana de prueba gratuita en todos los planes.</p>
+    <div style="margin:32px 0 44px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div class="toggle" role="group" aria-label="Periodo de facturación">
+        <button id="per-mensual" aria-pressed="true">Mensual</button>
+        <button id="per-anual" aria-pressed="false">Anual <span class="save">−17%</span></button>
+      </div>
+      <span style="color:var(--muted);font-size:.9rem" id="per-note">Paga mes a mes, cancela cuando quieras.</span>
+    </div>
+    <div class="grid3" id="plans" style="align-items:stretch"></div>
+    <div class="card compare" aria-label="Comparativa de planes">
+      <table>
+        <thead><tr><th>Qué incluye</th><th>Esencial</th><th>PRO</th><th>Élite</th></tr></thead>
+        <tbody>
+          <tr><td>Sala de fuerza y cardio</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Clases guiadas</td><td>1 / semana</td><td class="yes">Ilimitadas</td><td class="yes">Ilimitadas</td></tr>
+          <tr><td>Sauna y recuperación</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Plan de entrenamiento</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Entrenador personal</td><td class="no">—</td><td>1 sesión/mes</td><td>4 sesiones/mes</td></tr>
+          <tr><td>Plan de nutrición</td><td class="no">—</td><td class="no">—</td><td class="yes">Completo</td></tr>
+          <tr><td>Invita a un amigo</td><td class="no">—</td><td>1 / mes</td><td class="yes">Ilimitado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 style="margin-top:72px;font-size:clamp(1.7rem,3.6vw,2.4rem)">Sin cuota también se entrena.</h2>
+    <p class="lead" style="margin-bottom:34px">Pases y bonos sueltos, sin compromiso. Se añaden a tu carrito junto al plan o por separado.</p>
+    <div class="grid3" id="extras" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>
+    <p style="text-align:center;color:var(--muted);margin-top:34px;font-size:.92rem">IVA incluido · Pago con tarjeta, Bizum o domiciliación · Pausa tu plan en vacaciones sin coste</p>
+  </div></section>
+</div>
+
+<!-- ================= CLASES ================= -->
+<div class="page" id="page-clases">
+  <section><div class="wrap">
+    <p class="eyebrow">Horario semanal</p>
+    <h2>Reserva tu plaza.</h2>
+    <p class="lead">Plazas reales y actualizadas al instante. Cancela gratis hasta 3 horas antes.</p>
+    <div class="toolbar">
+      <div class="search"><input id="class-search" type="search" placeholder="Busca clase, entrenador…" aria-label="Buscar clase o entrenador"></div>
+      <button class="chip" id="only-spots" aria-pressed="false">Solo con plazas</button>
+      <button class="chip" id="only-favs" aria-pressed="false">♥ Favoritas</button>
+    </div>
+    <p class="filter-label" id="lbl-dia">Día</p>
+    <div class="filters" id="filter-day" role="group" aria-labelledby="lbl-dia"></div>
+    <p class="filter-label" id="lbl-tipo">Tipo de clase</p>
+    <div class="filters" id="filter-type" role="group" aria-labelledby="lbl-tipo"></div>
+    <p id="classes-count" style="color:var(--muted);font-weight:700;margin:18px 0 16px" aria-live="polite"></p>
+    <div class="grid3" id="classes"></div>
+
+    <h2 style="margin-top:70px;font-size:clamp(1.6rem,3.4vw,2.2rem)">Mis reservas</h2>
+    <p class="lead" style="margin-bottom:24px">Tus plazas guardadas en este dispositivo.</p>
+    <div id="my-reservations" style="display:grid;gap:14px"></div>
+  </div></section>
+</div>
+
+<!-- ================= CALCULADORA ================= -->
+<div class="page" id="page-calculadora">
+  <section><div class="wrap">
+    <p class="eyebrow">Herramienta gratuita</p>
+    <h2>Calculadora IMC y calorías</h2>
+    <p class="lead" style="margin-bottom:38px">Descubre tu índice de masa corporal, tu gasto diario (TDEE) y las calorías según tu objetivo. Se actualiza al instante.</p>
+    <div class="calc-grid">
+      <form class="card calc-card" id="calc-form" novalidate>
+        <div class="field"><label>Sexo</label>
+          <div class="seg" role="group" aria-label="Sexo">
+            <button type="button" data-sex="m" aria-pressed="true">Hombre</button>
+            <button type="button" data-sex="f" aria-pressed="false">Mujer</button>
+          </div>
+        </div>
+        <div class="field"><label for="calc-edad">Edad · <span class="range-val" id="v-edad">32 años</span></label>
+          <input type="range" id="calc-edad" min="14" max="90" value="32"></div>
+        <div class="field"><label for="calc-peso">Peso · <span class="range-val" id="v-peso">78 kg</span></label>
+          <input type="range" id="calc-peso" min="40" max="160" value="78"></div>
+        <div class="field"><label for="calc-altura">Altura · <span class="range-val" id="v-altura">176 cm</span></label>
+          <input type="range" id="calc-altura" min="130" max="215" value="176"></div>
+        <div class="field"><label for="calc-actividad">Nivel de actividad</label>
+          <select id="calc-actividad">
+            <option value="1.2">Sedentario (oficina, poco movimiento)</option>
+            <option value="1.375">Ligero (1–3 días/semana)</option>
+            <option value="1.55" selected>Moderado (3–5 días/semana)</option>
+            <option value="1.725">Alto (6–7 días/semana)</option>
+            <option value="1.9">Atleta (doble sesión / trabajo físico)</option>
+          </select></div>
+        <div class="field" style="margin-bottom:0"><label for="calc-objetivo">Objetivo</label>
+          <select id="calc-objetivo">
+            <option value="-450">Perder grasa (−450 kcal)</option>
+            <option value="0" selected>Mantener peso</option>
+            <option value="300">Ganar músculo (+300 kcal)</option>
+          </select></div>
+      </form>
+      <div class="card calc-card" aria-live="polite">
+        <p class="eyebrow" style="margin-bottom:8px">Tu IMC</p>
+        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
+          <span class="big-result" id="r-imc">—</span>
+          <span class="pill ok" id="r-imc-cat">—</span>
+        </div>
+        <div class="bmi-scale" aria-hidden="true"><div class="bmi-dot" id="r-imc-dot" style="left:40%"></div></div>
+        <div class="bmi-labels"><span>Bajo peso</span><span>Saludable</span><span>Sobrepeso</span><span>Obesidad</span></div>
+        <div class="result-grid">
+          <div class="result-box"><div class="v" id="r-tdee">—</div><div class="k">kcal/día · gasto total (TDEE)</div></div>
+          <div class="result-box"><div class="v" id="r-meta">—</div><div class="k">kcal/día · tu objetivo</div></div>
+          <div class="result-box"><div class="v" id="r-bmr">—</div><div class="k">kcal/día · metabolismo basal</div></div>
+          <div class="result-box"><div class="v" id="r-proteina">—</div><div class="k">g proteína/día recomendada</div></div>
+        </div>
+        <div class="result-grid" style="margin-top:14px">
+          <div class="result-box"><div class="v" id="r-agua">—</div><div class="k">litros de agua / día</div></div>
+          <div class="result-box"><div class="v" id="r-ideal">—</div><div class="k">kg · rango de peso saludable</div></div>
+        </div>
+        <div id="r-macros" aria-label="Reparto de macronutrientes"></div>
+        <p id="r-consejo" style="color:var(--muted);margin-top:20px;font-size:.95rem"></p>
+        <button class="btn btn-gold" data-nav="planes" style="margin-top:22px;width:100%">Empezar mi semana gratis</button>
+        <p style="color:var(--muted);font-size:.8rem;margin-top:14px">Estimación orientativa (Mifflin-St Jeor). No sustituye el consejo de un profesional sanitario.</p>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div class="page" id="page-panel">
+  <section><div class="wrap">
+    <p class="eyebrow">Panel del negocio · demo</p>
+    <h2>Así se gestiona NORTE.</h2>
+    <p class="lead" style="margin-bottom:38px">Vista de demostración para el dueño: métricas en vivo, ocupación y gestión de reservas. Todo lo que hagas aquí se refleja en la web al instante.</p>
+    <div class="dash-grid" id="dash-metrics"></div>
+    <div class="grid2" style="margin-top:18px;align-items:start">
+      <div class="card panel-card">
+        <h3>Ocupación media por tipo de clase</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin:4px 0 16px">Semana actual · % de plazas cubiertas</p>
+        <canvas class="chart" id="chart" role="img" aria-label="Gráfico de barras de ocupación por tipo de clase"></canvas>
+      </div>
+      <div class="card panel-card">
+        <h3>Ocupación por clase</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin:4px 0 12px">Plazas cubiertas sobre capacidad</p>
+        <div id="dash-occ"></div>
+      </div>
+    </div>
+    <div class="card panel-card" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+        <div><h3>Reservas de clientes</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin-top:4px">Confirma o cancela reservas. Al cancelar, la plaza se libera en la web.</p></div>
+        <button class="mini-btn" id="dash-reset">Restablecer demo</button>
+      </div>
+      <div class="panel-tools">
+        <input id="panel-search" type="search" placeholder="Buscar por cliente, código o clase…" aria-label="Buscar reservas">
+        <select id="panel-filter" aria-label="Filtrar por estado">
+          <option value="todas">Todos los estados</option><option value="pendiente">Pendientes</option>
+          <option value="confirmada">Confirmadas</option><option value="espera">En espera</option>
+          <option value="cancelada">Canceladas</option>
+        </select>
+        <button class="mini-btn" id="panel-export" style="padding:10px 18px">⬇ Exportar CSV</button>
+      </div>
+      <div class="table-scroll" style="margin-top:14px">
+        <table aria-label="Gestión de reservas">
+          <thead><tr><th>Código</th><th>Cliente</th><th>Clase</th><th>Cuándo</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="dash-reservations"></tbody>
+        </table>
+      </div>
+      <div id="dash-purchases" style="margin-top:22px"></div>
+      <div id="dash-leads" style="margin-top:22px"></div>
+      <h3 style="margin:26px 0 6px">Actividad reciente</h3>
+      <div class="activity" id="dash-activity"></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= CONTACTO ================= -->
+<div class="page" id="page-contacto">
+  <section><div class="wrap">
+    <p class="eyebrow">Contacto</p>
+    <h2>Ven a conocernos.</h2>
+    <p class="lead" style="margin-bottom:38px">Estamos en pleno centro de Vigo. Escríbenos o pásate sin cita: te enseñamos el club en 5 minutos.</p>
+    <div class="calc-grid">
+      <div style="display:grid;gap:16px">
+        <div class="card fac"><h3>📍 Dirección</h3><p id="c-direccion"></p></div>
+        <div class="card fac"><h3>🕐 Horario</h3><p id="c-horario"></p></div>
+        <div class="card fac"><h3>📞 Teléfono y correo</h3><p id="c-contacto"></p></div>
+        <a class="btn btn-gold" id="c-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <form class="card calc-card" id="contact-form" novalidate>
+        <h3 style="margin-bottom:20px">Pide tu semana gratis</h3>
+        <div class="field"><label for="ct-nombre">Nombre</label>
+          <input id="ct-nombre" autocomplete="name" placeholder="Tu nombre">
+          <p class="err">Escribe tu nombre.</p></div>
+        <div class="field"><label for="ct-telefono">Teléfono o correo</label>
+          <input id="ct-telefono" autocomplete="tel" placeholder="600 000 000">
+          <p class="err">Déjanos un teléfono o correo válido.</p></div>
+        <div class="field"><label for="ct-mensaje">¿Qué buscas?</label>
+          <textarea id="ct-mensaje" rows="4" placeholder="Quiero perder peso, ganar fuerza, probar yoga…"></textarea></div>
+        <button class="btn btn-dark" type="submit" style="width:100%">Enviar solicitud</button>
+        <p style="color:var(--muted);font-size:.82rem;margin-top:14px">Sin spam. Te respondemos en horario de club, normalmente en menos de 2 horas.</p>
+      </form>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#" data-nav="inicio"><span class="mark" aria-hidden="true">N</span>
+        <span><span id="foot-nombre">NORTE</span><small>FITNESS CLUB · VIGO</small></span></a>
+      <p style="margin-top:16px" id="foot-desc"></p>
+    </div>
+    <div><h3 style="margin-bottom:14px">Explora</h3><ul id="foot-links"></ul></div>
+    <div><h3 style="margin-bottom:14px">Contacto</h3><ul id="foot-contact"></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <span id="foot-copy"></span>
+    <span>Hecho en Vigo · Sin permanencia · Semana gratis</span>
+  </div>
+</div></footer>
+
+<a class="wa" id="wa-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.7C7.7 10.8 11.4 7.1 16 7.1s8.3 3.7 8.3 8.3-3.7 9.4-8.3 9.4zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Carrito y compra" aria-hidden="true" inert>
+  <div class="drawer-head"><h3 id="drawer-title">Tu carrito</h3>
+    <button class="icon-btn" id="drawer-close" aria-label="Cerrar carrito">✕</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-foot" id="drawer-foot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" inert>
+  <div class="modal-box" id="modal-box"></div>
+</div>
+<div class="sticky-cta" aria-label="Acciones rápidas">
+  <button class="btn btn-gold" data-nav="planes">Semana gratis</button>
+  <button class="btn btn-dark" data-nav="clases">Reservar clase</button>
+</div>
+<button id="to-top" aria-label="Volver arriba">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ================= Estado (localStorage) ================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const LS_KEY = "norte-fitness-v1";
+const DIAS = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+const DIAS_C = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+const TIPO_COLOR = {Fuerza:"#7a5f00",HIIT:"#c2185b",Yoga:"#006b4f",Cycling:"#1565c0",Boxeo:"#bf360c",Pilates:"#5e35b1"};
+const eur = n => n.toLocaleString("es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const code = p => p+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+
+function seed(){
+  return {
+    theme:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light",
+    periodo:"mensual", cart:[], purchases:[], contacts:[], cupon:null,
+    reservations:[
+      {id:"r-seed1",claseId:"c02",nombre:"Carmen R.",telefono:"600111222",codigo:"NF-DEMO1",estado:"confirmada",mia:false,fecha:Date.now()-864e5},
+      {id:"r-seed2",claseId:"c07",nombre:"Iago M.",telefono:"600333444",codigo:"NF-DEMO2",estado:"pendiente",mia:false,fecha:Date.now()-36e5},
+      {id:"r-seed3",claseId:"c09",nombre:"Noa F.",telefono:"600555666",codigo:"NF-DEMO3",estado:"pendiente",mia:false,fecha:Date.now()-72e5},
+      {id:"r-seed4",claseId:"c16",nombre:"Bruno A.",telefono:"600777888",codigo:"NF-DEMO4",estado:"confirmada",mia:false,fecha:Date.now()-18e5}
+    ]
+  };
+}
+let state;
+try{ state = JSON.parse(localStorage.getItem(LS_KEY)) || seed(); }
+catch(e){ state = seed(); }
+if(!state||typeof state!=="object"||!Array.isArray(state.reservations)) state = seed();
+["cart","purchases","contacts"].forEach(k=>{ if(!Array.isArray(state[k])) state[k]=[]; });
+state.reservations=state.reservations.filter(r=>r&&r.claseId&&r.codigo);
+state.cart=state.cart.filter(i=>i&&i.nombre&&isFinite(i.precio))
+  .map(i=>({kind:i.kind||"plan",id:i.id||i.planId,nombre:i.nombre,periodo:i.periodo,
+            precio:+i.precio,qty:Math.max(1,parseInt(i.qty,10)||1)}));
+if(state.theme!=="dark") state.theme="light";
+if(state.periodo!=="anual") state.periodo="mensual";
+if(!state.cupon||!isFinite(state.cupon.pct)) state.cupon=null;
+state.favorites = Array.isArray(state.favorites)?state.favorites:[];
+state.profile = state.profile&&typeof state.profile==="object"?state.profile:{};
+state.activity = Array.isArray(state.activity)?state.activity:[];
+function logActivity(txt){ state.activity.unshift({txt,fecha:Date.now()}); state.activity=state.activity.slice(0,12); }
+function saveProfile(nombre,telefono,email){ state.profile={nombre:nombre||state.profile.nombre||"",
+  telefono:telefono||state.profile.telefono||"",email:email||state.profile.email||""}; }
+const save = () => { try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} };
+
+/* Acento desde CONFIG */
+document.documentElement.style.setProperty("--gold", CONFIG.negocio.acento);
+document.documentElement.style.setProperty("--neon", CONFIG.negocio.acento2);
+document.documentElement.style.setProperty("--pink", CONFIG.negocio.acento3);
+
+/* ================= Toast / modal / drawer ================= */
+let toastT;
+function toast(msg,actionLabel,actionFn){
+  const t=$("#toast"); t.innerHTML="";
+  const span=document.createElement("span"); span.textContent=msg; t.appendChild(span);
+  if(actionLabel&&actionFn){
+    const b=document.createElement("button"); b.textContent=actionLabel;
+    b.addEventListener("click",()=>{ t.classList.remove("show"); actionFn(); });
+    t.appendChild(b);
+  }
+  t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),actionLabel?6500:3400);
+}
+let lastFocus=null;
+function openModal(html){
+  lastFocus=document.activeElement;
+  $("#modal-box").innerHTML=html;
+  $("#modal").classList.add("open"); $("#modal").setAttribute("aria-hidden","false");
+  $("#modal").removeAttribute("inert");
+  $("#scrim").classList.add("open");
+  const f=$("#modal-box input, #modal-box button"); if(f) setTimeout(()=>f.focus(),60);
+}
+function closeModal(){
+  $("#modal").classList.remove("open"); $("#modal").setAttribute("aria-hidden","true");
+  $("#modal").setAttribute("inert","");
+  if(!$("#drawer").classList.contains("open")) $("#scrim").classList.remove("open");
+  if(lastFocus) lastFocus.focus();
+}
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeModal(); });
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ closeModal(); closeDrawer();
+    $("#menu").classList.remove("open"); $("#burger").setAttribute("aria-expanded","false"); }
+  const trapBox=$("#modal").classList.contains("open")?"#modal-box"
+    :($("#drawer").classList.contains("open")?"#drawer":null);
+  if(e.key==="Tab" && trapBox){
+    const f=$$(trapBox+" button, "+trapBox+" input, "+trapBox+" select, "+trapBox+" textarea, "+trapBox+" a[href]")
+      .filter(el=>!el.disabled && el.offsetParent!==null);
+    if(!f.length) return;
+    const first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+function openDrawer(){ lastFocus=document.activeElement;
+  $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden","false");
+  $("#drawer").removeAttribute("inert");
+  $("#scrim").classList.add("open"); setTimeout(()=>$("#drawer-close").focus(),80); }
+function closeDrawer(){ $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true");
+  $("#drawer").setAttribute("inert","");
+  if(lastFocus&&document.contains(lastFocus)&&!$("#modal").classList.contains("open")) lastFocus.focus();
+  if(!$("#modal").classList.contains("open")) $("#scrim").classList.remove("open"); }
+$("#scrim").addEventListener("click",()=>{ closeModal(); closeDrawer(); });
+$("#drawer-close").addEventListener("click",closeDrawer);
+
+/* ================= Navegación SPA ================= */
+const PAGES=[["inicio","Inicio"],["planes","Planes"],["clases","Clases"],["calculadora","Calculadora"],["panel","Panel demo"],["contacto","Contacto"]];
+let currentPage="inicio";
+$("#menu").innerHTML=PAGES.map(([id,n])=>`<button data-nav="${id}" ${id==="inicio"?"aria-current=\"page\"":""}>${n}</button>`).join("");
+$("#foot-links").innerHTML=PAGES.map(([id,n])=>`<li><button class="link" data-nav="${id}">${n}</button></li>`).join("");
+function go(page){
+  if(!PAGES.some(p=>p[0]===page)) page="inicio";
+  currentPage=page;
+  $$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
+  $$("#menu button").forEach(b=>{ if(b.dataset.nav===page) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current"); });
+  const TITULOS={inicio:"Inicio",planes:"Planes y precios",clases:"Clases y reservas",
+    calculadora:"Calculadora IMC y calorías",panel:"Panel demo",contacto:"Contacto"};
+  document.title=TITULOS[page]+" · "+CONFIG.negocio.nombre+" "+CONFIG.negocio.apellido+" "+CONFIG.negocio.ciudad;
+  $("#menu").classList.remove("open"); $("#burger").setAttribute("aria-expanded","false");
+  window.scrollTo({top:0,behavior:"instant"});
+  try{ if(location.hash!=="#"+page) history.replaceState(null,"","#"+page); }catch(e){}
+  if(page==="panel") renderPanel();
+  if(page==="clases"){ renderClasses(); renderMyReservations(); }
+  observeReveals();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-nav]");
+  if(b){ e.preventDefault(); go(b.dataset.nav); }
+});
+let scrollTick=false;
+window.addEventListener("scroll",()=>{
+  if(scrollTick) return; scrollTick=true;
+  requestAnimationFrame(()=>{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    $("#progress").style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%";
+    $("#site-header").classList.toggle("scrolled",scrollY>10);
+    $("#to-top").classList.toggle("show",scrollY>700);
+    scrollTick=false;
+  });
+},{passive:true});
+$("#to-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+$("#burger").addEventListener("click",()=>{
+  const open=$("#menu").classList.toggle("open");
+  $("#burger").setAttribute("aria-expanded",String(open));
+});
+
+/* ================= Tema ================= */
+function applyTheme(){
+  document.documentElement.dataset.theme=state.theme;
+  $("#theme-btn").textContent = state.theme==="dark" ? "☀️" : "🌙";
+  $("#theme-btn").setAttribute("aria-label", state.theme==="dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
+  const mt=$("#meta-theme"); if(mt) mt.setAttribute("content",state.theme==="dark"?"#000000":"#f5f5f7");
+}
+$("#theme-btn").addEventListener("click",()=>{
+  state.theme = state.theme==="dark" ? "light" : "dark"; save(); applyTheme();
+  if(currentPage==="panel") drawChart();
+  toast(state.theme==="dark" ? "Modo oscuro activado" : "Modo claro activado");
+});
+
+/* ================= Datos derivados: plazas ================= */
+const claseById = id => CONFIG.clases.find(c=>c.id===id);
+function ocupadas(c){
+  const extra = state.reservations.filter(r=>r.claseId===c.id && r.estado!=="cancelada" && r.estado!=="espera").length;
+  return Math.min(c.plazas, c.ocupadas + extra);
+}
+const libres = c => c.plazas - ocupadas(c);
+/* Hora local del club (Vigo), aunque el visitante esté en otra zona horaria. */
+const fmtClub=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+function ahoraClub(){
+  const p=Object.fromEntries(fmtClub.formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return new Date(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second);
+}
+function fechaClase(c){
+  const now=ahoraClub(), hoy=(now.getDay()+6)%7;
+  const [hh,mm]=c.hora.split(":").map(Number);
+  const d=new Date(now); d.setDate(now.getDate()+((c.dia-hoy+7)%7)); d.setHours(hh,mm,0,0);
+  if(d<=now) d.setDate(d.getDate()+7);
+  return d;
+}
+const fechaCorta = c => fechaClase(c).toLocaleDateString("es-ES",{day:"numeric",month:"short"});
+const spotsHTML = c => {
+  const l=libres(c);
+  if(l<=0) return `<span class="spots full">Completa</span>`;
+  if(l<=3) return `<span class="spots low">¡Quedan ${l}!</span>`;
+  return `<span class="spots">${l} plazas libres</span>`;
+};
+
+/* ================= Inicio ================= */
+function renderStatic(){
+  const n=CONFIG.negocio;
+  $("#logo-nombre").textContent=n.nombre;
+  $("#logo-apellido").textContent=(n.apellido+" · "+n.ciudad).toUpperCase();
+  $("#foot-nombre").textContent=n.nombre;
+  $("#hero-eyebrow").textContent="Gimnasio boutique · "+n.ciudad;
+  $("#hero-horario").textContent=n.horario;
+  $("#foot-desc").textContent=n.eslogan+" Grupos reducidos y entrenadores que te conocen, en pleno centro de "+n.ciudad+".";
+  $("#foot-contact").innerHTML=`<li>${esc(n.direccion)}</li><li>${esc(n.telefono)}</li><li>${esc(n.email)}</li><li>${esc(n.horario)}</li>`;
+  $("#foot-copy").textContent="© "+new Date().getFullYear()+" "+n.nombre+" "+n.apellido+" · "+n.ciudad;
+  $("#c-direccion").textContent=n.direccion;
+  $("#c-horario").textContent=n.horario;
+  $("#c-contacto").textContent=n.telefono+" · "+n.email;
+  const wa="https://wa.me/"+n.whatsapp+"?text="+encodeURIComponent("Hola, quiero probar la semana gratis en "+n.nombre+" "+n.apellido);
+  $("#wa-float").href=wa; $("#c-wa").href=wa;
+  $("#stats").innerHTML=CONFIG.stats.map(s=>`
+    <div class="card stat"><div class="n"><span data-count="${s.valor}">0</span>${s.sufijo}</div>
+    <div class="l">${esc(s.etiqueta)}</div></div>`).join("");
+  const words=["FUERZA","HIIT","YOGA","BOXEO","CYCLING","PILATES","SAUNA","COACHING","NUTRICIÓN","VIGO"];
+  const seq=words.map(w=>`<span>${w} ✦</span>`).join("");
+  $("#marquee").innerHTML=seq+seq;
+  $("#facilities").innerHTML=CONFIG.instalaciones.map(f=>`
+    <article class="card fac reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${f.i}"/></svg></div>
+    <h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></article>`).join("");
+  $("#trainers").innerHTML=CONFIG.entrenadores.map(t=>`
+    <article class="card trainer reveal">
+      <div class="avatar" style="background:linear-gradient(135deg,${t.g[0]},${t.g[1]})" aria-hidden="true">${esc(t.ini)}</div>
+      <h3>${esc(t.nombre)}</h3><p class="rol">${esc(t.rol)}</p><p>${esc(t.bio)}</p>
+      <div class="tags"><span>⭐ 4,9</span><span>${esc(t.rol.split(" y ")[0])}</span><span>Grupos reducidos</span></div></article>`).join("");
+  $("#faq").innerHTML=CONFIG.faq.map((f,i)=>`
+    <div class="card faq-item">
+      <button aria-expanded="false" aria-controls="faq-p${i}" id="faq-b${i}">${esc(f.p)}
+        <span class="chev" aria-hidden="true">⌄</span></button>
+      <div class="faq-panel" id="faq-p${i}" role="region" aria-labelledby="faq-b${i}"><p>${esc(f.r)}</p></div>
+    </div>`).join("");
+  $$("#faq .faq-item > button").forEach(btn=>btn.addEventListener("click",()=>{
+    const item=btn.parentElement, panel=$(".faq-panel",item), open=item.classList.toggle("open");
+    btn.setAttribute("aria-expanded",String(open));
+    panel.style.maxHeight = open ? panel.scrollHeight+"px" : "0";
+  }));
+  renderHeroClasses();
+}
+function renderHeroClasses(){
+  const now=ahoraClub(), hoy=(now.getDay()+6)%7;
+  let list=CONFIG.clases.filter(c=>c.dia===hoy&&fechaClase(c).getDate()===now.getDate())
+    .sort((a,b)=>a.hora.localeCompare(b.hora));
+  let titulo="Clases de hoy · "+DIAS[hoy];
+  if(list.length<2){
+    const manana=(hoy+1)%7;
+    const extra=CONFIG.clases.filter(c=>c.dia===manana).sort((a,b)=>a.hora.localeCompare(b.hora));
+    if(!list.length){ list=extra; titulo="Mañana · "+DIAS[manana]; }
+    else { list=list.concat(extra.slice(0,2)); titulo="Hoy y mañana"; }
+  }
+  $("#hero-day-title").textContent=titulo;
+  $("#hero-classes").innerHTML=list.slice(0,4).map(c=>`
+    <div class="hero-class"><div><div class="h">${c.hora} · ${esc(c.nombre)}</div>
+    <div class="m">${DIAS_C[c.dia]} ${fechaCorta(c)} · ${esc(c.entrenador)} · ${c.dur} min</div></div>
+    <span style="display:flex;gap:8px;align-items:center">${spotsHTML(c)}
+    <button class="btn ${libres(c)>0?"btn-gold":"btn-ghost"} btn-sm" data-hero-reserve="${c.id}"
+      aria-label="Reservar ${esc(c.nombre)} ${DIAS[c.dia]} ${c.hora}">${libres(c)>0?"Reservar":"Espera"}</button></span></div>`).join("");
+  $$("[data-hero-reserve]").forEach(b=>b.addEventListener("click",()=>reserveModal(b.dataset.heroReserve)));
+}
+function fmtHora(h){ const hh=Math.floor(h), mm=Math.round((h-hh)*60);
+  return hh+":"+(mm?String(mm).padStart(2,"0"):"00"); }
+function renderOpenStatus(){
+  const el=$("#open-status"); if(!el) return;
+  const ap=CONFIG.negocio.apertura||{semana:[6.5,22.5],finde:[9,14]};
+  const now=ahoraClub(), dia=(now.getDay()+6)%7, h=now.getHours()+now.getMinutes()/60;
+  const rango=dia<5?ap.semana:ap.finde;
+  if(h>=rango[0]&&h<rango[1]){ el.textContent="● Abierto ahora · cierra "+fmtHora(rango[1]);
+    el.classList.remove("closed-dot"); }
+  else{
+    const abreHoy=h<rango[0];
+    const r2=abreHoy?rango:(((dia+1)%7)<5?ap.semana:ap.finde);
+    el.textContent="● Cerrado · abre "+(abreHoy?"hoy":(dia===6?"el lunes":"mañana"))+" "+fmtHora(r2[0]);
+    el.classList.add("closed-dot");
+  }
+}
+
+function nextClassInfo(){
+  const now=ahoraClub(), hoy=(now.getDay()+6)%7;
+  for(let add=0;add<8;add++){
+    const dia=(hoy+add)%7;
+    const list=CONFIG.clases.filter(c=>c.dia===dia).sort((a,b)=>a.hora.localeCompare(b.hora));
+    for(const c of list){
+      const [hh,mm]=c.hora.split(":").map(Number);
+      const when=new Date(now); when.setDate(now.getDate()+add); when.setHours(hh,mm,0,0);
+      if(when>now) return {c,when};
+    }
+  }
+  return null;
+}
+function tickCountdown(){
+  renderOpenStatus();
+  const el=$("#countdown"); if(!el) return;
+  const n=nextClassInfo(); if(!n){ el.textContent="Consulta el horario semanal."; return; }
+  const ms=n.when-ahoraClub(), mins=Math.floor(ms/60000);
+  const cuando=mins<60?("en "+mins+" min"):mins<1440?("en "+Math.floor(mins/60)+" h "+(mins%60)+" min")
+    :("el "+DIAS[n.c.dia].toLowerCase()+" a las "+n.c.hora);
+  el.innerHTML="⏱️ Próxima clase: <b>"+esc(n.c.nombre)+"</b> "+cuando+
+    " · "+(libres(n.c)>0?("<b>"+libres(n.c)+" plazas libres</b>"):"<b>completa</b>");
+}
+setInterval(tickCountdown,30000);
+/* Tilt suave de la tarjeta hero (solo ratón, respeta reduced-motion) */
+if(matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const card=$(".hero-card");
+  card.addEventListener("pointermove",e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform="perspective(900px) rotateY("+(x*5)+"deg) rotateX("+(-y*5)+"deg) translateY(-3px)";
+  });
+  card.addEventListener("pointerleave",()=>{ card.style.transform=""; });
+}
+/* Testimonios */
+let testiIdx=0, testiTimer;
+function renderTesti(){
+  const t=CONFIG.testimonios[testiIdx];
+  $("#testi").innerHTML=`
+    <div class="stars" aria-label="${t.e} de 5 estrellas">${"★".repeat(t.e)}${"☆".repeat(5-t.e)}</div>
+    <blockquote>“${esc(t.t)}”</blockquote>
+    <p class="who"><b>${esc(t.n)}</b> · ${esc(t.r)}</p>
+    <div class="dots">${CONFIG.testimonios.map((_,i)=>
+      `<button data-testi="${i}" aria-label="Testimonio ${i+1}" aria-current="${i===testiIdx}"></button>`).join("")}</div>`;
+  $$("#testi [data-testi]").forEach(b=>b.addEventListener("click",()=>{ testiIdx=+b.dataset.testi; renderTesti(); restartTesti(); }));
+}
+let testiPaused=false;
+function restartTesti(){ clearInterval(testiTimer);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  testiTimer=setInterval(()=>{ if(currentPage==="inicio"&&!testiPaused&&!document.hidden){
+    testiIdx=(testiIdx+1)%CONFIG.testimonios.length; renderTesti(); } },6000); }
+["mouseenter","focusin"].forEach(ev=>$("#testi").addEventListener(ev,()=>{ testiPaused=true; }));
+["mouseleave","focusout"].forEach(ev=>$("#testi").addEventListener(ev,()=>{ testiPaused=false; }));
+
+/* Contadores + reveal */
+let revealObs, counted=false;
+function observeReveals(){
+  if(!revealObs){
+    revealObs=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add("in"); revealObs.unobserve(e.target); }
+    }),{threshold:.12});
+    const so=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting && !counted){ counted=true; animateCounts(); so.disconnect(); }
+    }),{threshold:.3});
+    so.observe($("#stats"));
+  }
+  $$(".reveal:not(.in)").forEach(el=>revealObs.observe(el));
+}
+function animateCounts(){
+  $$("[data-count]").forEach(el=>{
+    const target=+el.dataset.count, t0=performance.now(), dur=1500;
+    const step=t=>{ const p=Math.min(1,(t-t0)/dur), ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*ease).toLocaleString("es-ES");
+      if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+/* ================= Planes + carrito + compra ================= */
+function renderPlans(){
+  const anual=state.periodo==="anual";
+  $("#per-mensual").setAttribute("aria-pressed",String(!anual));
+  $("#per-anual").setAttribute("aria-pressed",String(anual));
+  $("#per-note").textContent = anual
+    ? "2 meses gratis frente al mensual. Pago único o en 3 plazos sin intereses."
+    : "Paga mes a mes, cancela cuando quieras.";
+  $("#plans").innerHTML=CONFIG.planes.map(p=>{
+    const precio=anual?p.anual:p.mensual;
+    return `<article class="card plan ${p.destacado?"hot":""}">
+      ${p.destacado?`<span class="tag">MÁS ELEGIDO</span>`:""}
+      <p class="pname">${esc(p.nombre)}</p>
+      <p class="price">${eur(precio)}<small>/${anual?"año":"mes"}</small></p>
+      <p class="per">${anual?("Equivale a "+eur(Math.round(p.anual/12))+"/mes"):"Sin permanencia"}</p>
+      <p class="desc">${esc(p.desc)}</p>
+      <ul>${p.incluye.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+      <button class="btn ${p.destacado?"btn-gold":"btn-dark"}" data-buy="${p.id}">Empezar semana gratis</button>
+    </article>`;}).join("");
+  $$("[data-buy]").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.buy)));
+}
+$("#per-mensual").addEventListener("click",()=>{ state.periodo="mensual"; save(); renderPlans(); });
+$("#per-anual").addEventListener("click",()=>{ state.periodo="anual"; save(); renderPlans(); });
+
+const CUPONES={NORTE10:10,VIGO15:15};
+const cartSubtotal=()=>state.cart.reduce((s,i)=>s+i.precio*(i.qty||1),0);
+const cartDiscount=()=>state.cupon?Math.round(cartSubtotal()*state.cupon.pct/100):0;
+const cartTotal=()=>cartSubtotal()-cartDiscount();
+function renderCartBadge(){
+  const n=state.cart.reduce((s,i)=>s+(i.qty||1),0);
+  const b=$("#cart-badge"); b.textContent=n; b.hidden=!n;
+  $("#cart-btn").setAttribute("aria-label",n?("Abrir carrito, "+n+(n===1?" artículo":" artículos")):"Abrir carrito");
+}
+function addToCart(planId){
+  const p=CONFIG.planes.find(x=>x.id===planId); if(!p) return;
+  const anual=state.periodo==="anual";
+  state.cart=state.cart.filter(i=>i.kind!=="plan");
+  state.cart.unshift({kind:"plan",id:p.id,nombre:"Plan "+p.nombre,periodo:state.periodo,
+    precio:anual?p.anual:p.mensual,qty:1});
+  save(); renderCartBadge(); renderCart(); openDrawer();
+  toast("Plan "+p.nombre+" añadido al carrito");
+}
+function renderCart(){
+  $("#drawer-title").textContent="Tu carrito";
+  if(!state.cart.length){
+    $("#drawer-body").innerHTML=`<div class="empty"><p style="font-size:2.4rem">🛒</p>
+      <p style="margin:12px 0 20px">Tu carrito está vacío.</p>
+      <button class="btn btn-gold" id="cart-go-plans">Ver planes y bonos</button></div>`;
+    $("#drawer-foot").innerHTML="";
+    $("#cart-go-plans").addEventListener("click",()=>{ closeDrawer(); go("planes"); });
+    return;
+  }
+  $("#drawer-body").innerHTML=state.cart.map((i,idx)=>`
+    <div class="cart-item"><div><b>${esc(i.nombre)}</b>
+      <p style="color:var(--muted);font-size:.88rem">${i.kind==="plan"
+        ?((i.periodo==="anual"?"Anual · 2 meses gratis":"Mensual · sin permanencia")+"<br>Primera semana gratis, se cobra al terminar la prueba.")
+        :"Bono suelto · sin cuota mensual"}</p>
+      <div style="display:flex;gap:14px;align-items:center;margin-top:10px">
+      ${i.kind==="extra"?`<span class="qty">
+        <button data-qty="${idx}|-1" aria-label="Quitar uno de ${esc(i.nombre)}">−</button>
+        <b aria-label="Cantidad">${i.qty}</b>
+        <button data-qty="${idx}|1" aria-label="Añadir uno de ${esc(i.nombre)}">+</button></span>`:""}
+      <button class="mini-btn danger" data-remove="${idx}">Quitar</button></div></div>
+      <b>${eur(i.precio*i.qty)}</b></div>`).join("")
+    +`<p style="color:var(--muted);font-size:.88rem;margin-top:18px">✓ Sin matrícula · ✓ Cancela cuando quieras · ✓ Pausa en vacaciones</p>`
+    +(state.cupon
+      ?`<div class="discount-row" style="margin-top:18px"><span>Cupón ${esc(state.cupon.codigo)} (−${state.cupon.pct}%)</span>
+        <span>−${eur(cartDiscount())} <button class="mini-btn danger" id="coupon-off">Quitar</button></span></div>`
+      :`<form class="coupon" id="coupon-form">
+          <input id="coupon-input" placeholder="Código de descuento" aria-label="Código de descuento" autocomplete="off">
+          <button class="btn btn-dark btn-sm" type="submit">Aplicar</button></form>
+        <p style="color:var(--muted);font-size:.8rem;margin-top:8px">Demo: prueba NORTE10 para un −10%.</p>`);
+  $("#drawer-foot").innerHTML=
+    (cartDiscount()?`<div class="discount-row"><span>Subtotal</span><span>${eur(cartSubtotal())}</span></div>
+      <div class="discount-row"><span>Descuento</span><span>−${eur(cartDiscount())}</span></div>`:"")
+    +`<div class="total-row"><span>Total</span><span>${eur(cartTotal())}</span></div>
+    <button class="btn btn-gold" id="checkout-btn" style="width:100%">Continuar con mis datos →</button>`;
+  $$("[data-remove]").forEach(b=>b.addEventListener("click",()=>{
+    const [it]=state.cart.splice(+b.dataset.remove,1);
+    if(!state.cart.length) state.cupon=null;
+    save(); renderCartBadge(); renderCart(); toast(it.nombre+" eliminado del carrito");
+  }));
+  $$("[data-qty]").forEach(b=>b.addEventListener("click",()=>{
+    const [idx,d]=b.dataset.qty.split("|").map(Number), it=state.cart[idx]; if(!it) return;
+    it.qty+=d;
+    if(it.qty<1) state.cart.splice(idx,1);
+    if(!state.cart.length) state.cupon=null;
+    save(); renderCartBadge(); renderCart();
+  }));
+  const cf=$("#coupon-form");
+  if(cf) cf.addEventListener("submit",e=>{
+    e.preventDefault();
+    const cod=$("#coupon-input").value.trim().toUpperCase();
+    if(CUPONES[cod]){ state.cupon={codigo:cod,pct:CUPONES[cod]}; save(); renderCart();
+      toast("Cupón "+cod+" aplicado: −"+CUPONES[cod]+"%"); }
+    else toast("Ese código no es válido");
+  });
+  const co=$("#coupon-off");
+  if(co) co.addEventListener("click",()=>{ state.cupon=null; save(); renderCart(); toast("Cupón retirado"); });
+  $("#checkout-btn").addEventListener("click",renderCheckout);
+}
+function addExtra(id){
+  const x=(CONFIG.extras||[]).find(e=>e.id===id); if(!x) return;
+  const ya=state.cart.find(i=>i.kind==="extra"&&i.id===id);
+  if(ya) ya.qty++;
+  else state.cart.push({kind:"extra",id:x.id,nombre:x.nombre,precio:x.precio,qty:1});
+  save(); renderCartBadge();
+  toast(x.nombre+" añadido · "+eur(x.precio),"Ver carrito",()=>{ renderCart(); openDrawer(); });
+}
+function renderExtras(){
+  const el=$("#extras"); if(!el) return;
+  el.innerHTML=(CONFIG.extras||[]).map(x=>`
+    <article class="card extra"><h3>${esc(x.nombre)}</h3>
+      <p class="ep">${eur(x.precio)}</p><p>${esc(x.desc)}</p>
+      <button class="btn btn-ghost" data-extra="${x.id}">Añadir al carrito</button></article>`).join("");
+  $$("[data-extra]").forEach(b=>b.addEventListener("click",()=>addExtra(b.dataset.extra)));
+}
+$("#cart-btn").addEventListener("click",()=>{ renderCart(); openDrawer(); });
+
+function fieldErr(id,bad){ const inp=$("#"+id), f=inp.closest(".field");
+  f.classList.toggle("invalid",bad); inp.setAttribute("aria-invalid",String(!!bad));
+  const err=$(".err",f);
+  if(err){ if(!err.id) err.id=id+"-err"; inp.setAttribute("aria-describedby",err.id); }
+  return !bad; }
+function renderCheckout(){
+  $("#drawer-title").textContent="Tus datos";
+  $("#drawer-body").innerHTML=`
+    <div style="background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:22px">
+      ${state.cart.map(i=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0">
+        <span>${esc(i.nombre)}${i.qty>1?" × "+i.qty:""}${i.kind==="plan"?" ("+i.periodo+")":""}</span>
+        <b>${eur(i.precio*i.qty)}</b></div>`).join("")}
+      ${cartDiscount()?`<div class="discount-row" style="margin:6px 0 0"><span>Cupón ${esc(state.cupon.codigo)}</span>
+        <span>−${eur(cartDiscount())}</span></div>`:""}
+    </div>
+    <form id="checkout-form" novalidate>
+      <div class="field"><label for="co-nombre">Nombre y apellidos</label>
+        <input id="co-nombre" autocomplete="name" placeholder="Ana García"><p class="err">Escribe tu nombre.</p></div>
+      <div class="field"><label for="co-email">Correo electrónico</label>
+        <input id="co-email" type="email" autocomplete="email" placeholder="ana@correo.es"><p class="err">Correo no válido.</p></div>
+      <div class="field"><label for="co-telefono">Teléfono</label>
+        <input id="co-telefono" type="tel" autocomplete="tel" placeholder="600 000 000"><p class="err">Teléfono no válido (9 dígitos).</p></div>
+      <div class="field"><label for="co-pago">Método de pago (simulado)</label>
+        <select id="co-pago"><option>Tarjeta</option><option>Bizum</option><option>Domiciliación bancaria</option></select></div>
+      <div id="co-card-fields">
+      <div class="field"><label for="co-tarjeta">Número de tarjeta (demo) <span id="co-brand" style="color:var(--gold)"></span></label>
+        <input id="co-tarjeta" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="19">
+        <p class="err">Tarjeta no válida (demo: 4242 4242 4242 4242).</p></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="field"><label for="co-cad">Caducidad</label>
+          <input id="co-cad" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5">
+          <p class="err">Fecha no válida o caducada.</p></div>
+        <div class="field"><label for="co-cvc">CVC</label>
+          <input id="co-cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4">
+          <p class="err">3 o 4 dígitos.</p></div>
+      </div>
+      </div>
+      <label style="display:flex;gap:10px;font-size:.9rem;color:var(--muted);align-items:flex-start">
+        <input type="checkbox" id="co-acepto" style="width:19px;height:19px;accent-color:var(--gold);flex:none;margin-top:2px">
+        Acepto las condiciones. Entiendo que es una compra simulada de demostración y no se realiza ningún cargo.</label>
+      <p class="err" id="co-acepto-err" style="color:var(--pink);font-weight:700;font-size:.85rem;margin-top:8px;display:none">Debes aceptar para continuar.</p>
+    </form>`;
+  $("#drawer-foot").innerHTML=`
+    <div class="total-row"><span>Total a pagar</span><span>${eur(cartTotal())}</span></div>
+    <p style="color:var(--muted);font-size:.82rem;margin:-8px 0 14px">El plan se cobra al terminar la semana gratis; los bonos, al confirmar.</p>
+    <button class="btn btn-gold" id="pay-btn" style="width:100%">Confirmar alta · semana gratis</button>
+    <button class="btn btn-ghost" id="back-cart" style="width:100%;margin-top:10px">← Volver al carrito</button>`;
+  $("#back-cart").addEventListener("click",renderCart);
+  if(state.profile.nombre) $("#co-nombre").value=state.profile.nombre;
+  if(state.profile.email) $("#co-email").value=state.profile.email;
+  if(state.profile.telefono) $("#co-telefono").value=state.profile.telefono;
+  $("#co-tarjeta").addEventListener("input",e=>{
+    const d=e.target.value.replace(/\D/g,"").slice(0,16);
+    e.target.value=d.replace(/(.{4})/g,"$1 ").trim();
+    $("#co-brand").textContent=d.startsWith("4")?"· VISA":d.startsWith("5")?"· Mastercard":d.startsWith("3")?"· Amex":"";
+  });
+  $("#co-cad").addEventListener("input",e=>{
+    let d=e.target.value.replace(/\D/g,"").slice(0,4);
+    e.target.value=d.length>2?d.slice(0,2)+"/"+d.slice(2):d;
+  });
+  $("#co-cvc").addEventListener("input",e=>{ e.target.value=e.target.value.replace(/\D/g,"").slice(0,4); });
+  const syncPago=()=>{ $("#co-card-fields").style.display=$("#co-pago").value==="Tarjeta"?"":"none"; };
+  $("#co-pago").addEventListener("change",syncPago); syncPago();
+  $("#checkout-form").addEventListener("submit",e=>{ e.preventDefault(); $("#pay-btn").click(); });
+  $("#pay-btn").addEventListener("click",()=>{
+    const nombre=$("#co-nombre").value.trim(), email=$("#co-email").value.trim(),
+          tel=$("#co-telefono").value.replace(/\s/g,""), card=$("#co-tarjeta").value.replace(/\s/g,"");
+    let ok=true;
+    ok=fieldErr("co-nombre",nombre.length<2)&&ok;
+    ok=fieldErr("co-email",!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))&&ok;
+    ok=fieldErr("co-telefono",!/^\+?\d{9,12}$/.test(tel))&&ok;
+    const luhn=card.length>=15&&card.length<=16&&
+      card.split("").reverse().reduce((sum,d,i)=>{ let n=+d;
+        if(i%2){ n*=2; if(n>9)n-=9; } return sum+n; },0)%10===0;
+    const conTarjeta=$("#co-pago").value==="Tarjeta";
+    if(conTarjeta) ok=fieldErr("co-tarjeta",!luhn)&&ok;
+    const cad=$("#co-cad").value, cm=parseInt(cad.slice(0,2),10), cy=2000+parseInt(cad.slice(3,5),10);
+    const cadOk=/^\d{2}\/\d{2}$/.test(cad)&&cm>=1&&cm<=12&&new Date(cy,cm,0)>new Date();
+    if(conTarjeta){ ok=fieldErr("co-cad",!cadOk)&&ok;
+      ok=fieldErr("co-cvc",!/^\d{3,4}$/.test($("#co-cvc").value))&&ok; }
+    const acepta=$("#co-acepto").checked;
+    $("#co-acepto-err").style.display=acepta?"none":"block";
+    if(!ok||!acepta){ toast("Revisa los campos marcados");
+      const bad=$("#checkout-form [aria-invalid=\"true\"]")||(!acepta?$("#co-acepto"):null);
+      if(bad) bad.focus(); return; }
+    const btn=$("#pay-btn"); btn.disabled=true; btn.textContent="Procesando…";
+    setTimeout(()=>{
+      const planItem=state.cart.find(i=>i.kind==="plan");
+      const compra={id:code("PED"),
+        plan:planItem?planItem.nombre.replace(/^Plan /,""):"Bonos",
+        periodo:planItem?planItem.periodo:"pago único",
+        detalle:state.cart.map(i=>i.nombre+(i.qty>1?" ×"+i.qty:"")).join(" + "),
+        cupon:state.cupon?state.cupon.codigo:null,descuento:cartDiscount(),
+        precio:cartTotal(),nombre,email,telefono:tel,pago:$("#co-pago").value,fecha:Date.now()};
+      state.purchases.unshift(compra); state.cart=[]; state.cupon=null;
+      saveProfile(nombre,tel,email); logActivity("Alta web: "+nombre+" · "+compra.detalle+" ("+eur(compra.precio)+")");
+      save(); renderCartBadge();
+      $("#drawer-title").textContent="¡Bienvenido/a a NORTE!";
+      $("#drawer-body").innerHTML=`
+        <div style="text-align:center;padding-top:14px">
+          <div class="success-ic">✓</div>
+          <h3 style="font-size:1.35rem">Alta confirmada, ${esc(nombre.split(" ")[0])}</h3>
+          <p style="color:var(--muted);margin-top:10px"><b>${esc(compra.detalle)}</b>
+          (${eur(compra.precio)}${compra.descuento?", cupón incluido":""}).
+          ${planItem?"Tu semana gratis empieza hoy; el primer cargo del plan sería al terminar la prueba.":"Bonos activados: enseña tu código en recepción."}</p>
+          <div class="code-box">${compra.id}</div>
+          <p style="color:var(--muted);font-size:.9rem">Te hemos enviado el resumen a <b>${esc(email)}</b> (simulado).
+          Enseña este código en recepción para activar tu acceso.</p>
+        </div>`;
+      $("#drawer-foot").innerHTML=`<button class="btn btn-gold" id="done-btn" style="width:100%">Reservar mi primera clase</button>`;
+      $("#done-btn").addEventListener("click",()=>{ closeDrawer(); go("clases"); });
+      toast("Compra confirmada · "+compra.id);
+    },900);
+  });
+}
+
+/* ================= Clases y reservas ================= */
+let filterDay="todos", filterType="todos", classQuery="", onlySpots=false, onlyFavs=false;
+const TIPO_INFO={
+  Fuerza:{i:4,d:"Sentadilla, peso muerto, press y remo con técnica guiada y progresión semanal registrada.",trae:"Toalla y botella. Calzado plano si tienes."},
+  HIIT:{i:5,d:"Intervalos cortos y muy intensos para quemar calorías y mejorar tu capacidad cardiovascular.",trae:"Toalla, agua y ganas de sudar."},
+  Yoga:{i:2,d:"Movilidad, respiración y fuerza suave para soltar espalda, cadera y cabeza.",trae:"Esterilla incluida. Ven con ropa cómoda."},
+  Cycling:{i:4,d:"Pedalea al ritmo de la música con control de cadencia y resistencia por niveles.",trae:"Toalla y botella. Zapatillas con calas opcionales."},
+  Boxeo:{i:4,d:"Técnica de golpeo, desplazamiento y defensa en parejas, sin contacto a la cabeza.",trae:"Vendas si tienes; guantes del club incluidos."},
+  Pilates:{i:3,d:"Core profundo, postura y control corporal con material específico.",trae:"Calcetines antideslizantes recomendados."}
+};
+function renderFilters(){
+  const hoyIdx=(ahoraClub().getDay()+6)%7;
+  const dias=["todos",...DIAS_C.map((_,i)=>i)];
+  $("#filter-day").innerHTML=dias.map(d=>`<button class="chip" data-day="${d}"
+    aria-pressed="${String(filterDay)===String(d)}">${d==="todos"?"Toda la semana":(DIAS[d]+(d===hoyIdx?" · hoy":""))}</button>`).join("");
+  const tipos=["todos",...new Set(CONFIG.clases.map(c=>c.tipo))];
+  $("#filter-type").innerHTML=tipos.map(t=>`<button class="chip" data-type="${t}"
+    aria-pressed="${filterType===t}">${t==="todos"?"Todos los tipos":t}</button>`).join("");
+  $$("#filter-day .chip").forEach(b=>b.addEventListener("click",()=>{
+    filterDay=b.dataset.day==="todos"?"todos":+b.dataset.day; renderFilters(); renderClasses(); }));
+  $$("#filter-type .chip").forEach(b=>b.addEventListener("click",()=>{
+    filterType=b.dataset.type; renderFilters(); renderClasses(); }));
+}
+function renderClasses(){
+  const q=classQuery.trim().toLowerCase();
+  const list=CONFIG.clases
+    .filter(c=>(filterDay==="todos"||c.dia===filterDay)&&(filterType==="todos"||c.tipo===filterType)
+      &&(!onlySpots||libres(c)>0)&&(!onlyFavs||state.favorites.includes(c.id))
+      &&(!q||(c.nombre+" "+c.tipo+" "+c.entrenador).toLowerCase().includes(q)))
+    .sort((a,b)=>a.dia-b.dia||a.hora.localeCompare(b.hora));
+  $("#classes-count").textContent=list.length
+    ? list.length+(list.length===1?" clase":" clases")+" · plazas actualizadas en tiempo real"
+    : "";
+  $("#classes").innerHTML=list.length?list.map(c=>{
+    const oc=ocupadas(c), l=libres(c), pct=Math.round(oc/c.plazas*100);
+    const yaTengo=state.reservations.some(r=>r.claseId===c.id&&r.mia&&r.estado!=="cancelada");
+    return `<article class="card class-card">
+      <div class="top"><span class="tipo" style="background:${TIPO_COLOR[c.tipo]||"#555"}">${esc(c.tipo)}</span>
+        <span style="display:flex;gap:8px;align-items:center">${spotsHTML(c)}
+        <button class="fav-btn" data-fav="${c.id}" aria-pressed="${state.favorites.includes(c.id)}"
+          aria-label="${state.favorites.includes(c.id)?"Quitar de favoritas":"Marcar como favorita"}: ${esc(c.nombre)}">♥</button></span></div>
+      <h3 style="font-size:1.25rem">${esc(c.nombre)}</h3>
+      <p class="when">${DIAS[c.dia]} ${fechaCorta(c)} · ${c.hora}</p>
+      <p class="meta">${esc(c.entrenador)} · ${c.dur} min · Nivel ${esc(c.nivel).toLowerCase()}</p>
+      <div class="bar" role="img" aria-label="Ocupación ${pct}%"><i style="width:${pct}%"></i></div>
+      <p class="meta">${oc} de ${c.plazas} plazas ocupadas</p>
+      <div class="foot">
+        ${yaTengo?`<span class="pill ok">✓ Ya tienes plaza</span>`
+          :`<span class="meta">${l>0?"Reserva en 10 segundos":"Apúntate a la espera"}</span>`}
+        <span style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" data-detail="${c.id}">Detalle</button>
+        <button class="btn ${l>0?"btn-gold":"btn-ghost"} btn-sm" data-reserve="${c.id}" ${yaTengo?"disabled":""}>
+          ${yaTengo?"Reservada":(l>0?"Reservar":"Lista de espera")}</button></span>
+      </div></article>`;}).join("")
+    :`<div class="card empty" style="grid-column:1/-1"><p style="font-size:2rem">🔍</p>
+      <p style="margin-top:10px">No hay clases con ese filtro. Prueba otro día u otro tipo.</p></div>`;
+  $$("[data-reserve]").forEach(b=>b.addEventListener("click",()=>reserveModal(b.dataset.reserve)));
+  $$("[data-fav]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.fav, i=state.favorites.indexOf(id);
+    if(i>=0){ state.favorites.splice(i,1); toast("Quitada de favoritas"); }
+    else{ state.favorites.push(id); toast("♥ Añadida a favoritas"); }
+    save(); renderClasses();
+  }));
+  $$("[data-detail]").forEach(b=>b.addEventListener("click",()=>classDetail(b.dataset.detail)));
+}
+function classDetail(id){
+  const c=claseById(id); if(!c) return;
+  const info=TIPO_INFO[c.tipo]||{i:3,d:"Sesión guiada en grupo reducido.",trae:"Toalla y botella."};
+  const l=libres(c);
+  openModal(`
+    <span class="tipo" style="background:${TIPO_COLOR[c.tipo]||"#555"};font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;padding:5px 11px;border-radius:999px;color:#fff">${esc(c.tipo)}</span>
+    <h3 id="modal-title" style="font-size:1.55rem;margin-top:14px">${esc(c.nombre)}</h3>
+    <p style="color:var(--muted);margin:8px 0 18px">${DIAS[c.dia]} a las ${c.hora} · ${c.dur} min · con ${esc(c.entrenador)} · nivel ${esc(c.nivel).toLowerCase()}</p>
+    <p style="margin-bottom:18px">${esc(info.d)}</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px">
+      <b>Intensidad</b><span class="intensity" role="img" aria-label="Intensidad ${info.i} de 5">
+      ${[1,2,3,4,5].map(n=>`<i class="${n<=info.i?"on":""}"></i>`).join("")}</span></div>
+    <p style="color:var(--muted);font-size:.92rem;margin-bottom:8px">🎒 <b>Qué traer:</b> ${esc(info.trae)}</p>
+    <p style="color:var(--muted);font-size:.92rem;margin-bottom:22px">👥 ${ocupadas(c)} de ${c.plazas} plazas ocupadas · ${l>0?("quedan <b>"+l+"</b>"):"<b>completa</b>, lista de espera abierta"}</p>
+    <button class="btn btn-gold" id="detail-reserve" style="width:100%">${l>0?"Reservar mi plaza":"Apuntarme a la espera"}</button>
+    <button class="btn btn-ghost" id="detail-close" style="width:100%;margin-top:10px">Cerrar</button>`);
+  $("#detail-close").addEventListener("click",closeModal);
+  $("#detail-reserve").addEventListener("click",()=>reserveModal(c.id));
+}
+function reserveModal(claseId){
+  const c=claseById(claseId); if(!c) return;
+  const l=libres(c), espera=l<=0;
+  openModal(`
+    <p class="eyebrow" style="margin-bottom:6px">${espera?"Lista de espera":"Reserva de plaza"}</p>
+    <h3 id="modal-title" style="font-size:1.5rem">${esc(c.nombre)}</h3>
+    <p style="color:var(--muted);margin:8px 0 22px">${DIAS[c.dia]} ${fechaCorta(c)} a las ${c.hora} · ${esc(c.entrenador)} · ${c.dur} min<br>
+    ${espera?"La clase está completa: te avisamos si se libera una plaza.":"Quedan <b>"+l+"</b> plazas. La tuya se guarda al confirmar."}</p>
+    <form id="reserve-form" novalidate>
+      <div class="field"><label for="rv-nombre">Tu nombre</label>
+        <input id="rv-nombre" autocomplete="name" placeholder="Ana García"><p class="err">Escribe tu nombre.</p></div>
+      <div class="field"><label for="rv-telefono">Teléfono (para avisos)</label>
+        <input id="rv-telefono" type="tel" autocomplete="tel" placeholder="600 000 000"><p class="err">Teléfono no válido (9 dígitos).</p></div>
+      <button class="btn btn-gold" type="submit" style="width:100%">${espera?"Apuntarme a la espera":"Confirmar reserva"}</button>
+      <button class="btn btn-ghost" type="button" id="rv-cancel" style="width:100%;margin-top:10px">Cancelar</button>
+    </form>`);
+  if(state.profile.nombre) $("#rv-nombre").value=state.profile.nombre;
+  if(state.profile.telefono) $("#rv-telefono").value=state.profile.telefono;
+  $("#rv-cancel").addEventListener("click",closeModal);
+  $("#reserve-form").addEventListener("submit",e=>{
+    e.preventDefault();
+    const nombre=$("#rv-nombre").value.trim(), tel=$("#rv-telefono").value.replace(/\s/g,"");
+    let ok=true;
+    ok=fieldErr("rv-nombre",nombre.length<2)&&ok;
+    ok=fieldErr("rv-telefono",!/^\+?\d{9,12}$/.test(tel))&&ok;
+    if(!ok) return;
+    if(!espera && libres(c)<=0){ toast("Vaya, se acaba de completar. Prueba la lista de espera."); renderClasses(); return; }
+    const r={id:code("R"),claseId:c.id,nombre,telefono:tel,codigo:code("NF"),
+      estado:espera?"espera":"pendiente",mia:true,fecha:Date.now()};
+    state.reservations.unshift(r); saveProfile(nombre,tel);
+    logActivity((espera?"Lista de espera: ":"Reserva: ")+nombre+" · "+c.nombre+" ("+r.codigo+")"); save();
+    openModal(`
+      <div style="text-align:center">
+        <div class="success-ic">${espera?"⏳":"✓"}</div>
+        <h3 id="modal-title" style="font-size:1.4rem">${espera?"Estás en lista de espera":"¡Plaza reservada!"}</h3>
+        <p style="color:var(--muted);margin-top:10px"><b>${esc(c.nombre)}</b> · ${DIAS[c.dia]} ${fechaCorta(c)} ${c.hora}<br>
+        ${espera?"Te avisaremos por WhatsApp si se libera una plaza.":"Enseña este código al llegar. Puedes cancelar gratis hasta 3 h antes."}</p>
+        <div class="code-box">${r.codigo}</div>
+        <button class="btn btn-gold" id="rv-ok" style="width:100%">Ver mis reservas</button>
+      </div>`);
+    $("#rv-ok").addEventListener("click",()=>{ closeModal(); go("clases");
+      setTimeout(()=>$("#my-reservations").scrollIntoView({behavior:"smooth",block:"center"}),80); });
+    renderClasses(); renderMyReservations(); renderHeroClasses();
+    toast(espera?"Apuntado/a a la lista de espera":"Reserva confirmada · "+r.codigo);
+  });
+}
+function estadoPill(e){
+  return {confirmada:'<span class="pill ok">Confirmada</span>',
+          pendiente:'<span class="pill wait">Pendiente</span>',
+          espera:'<span class="pill wait">En espera</span>',
+          cancelada:'<span class="pill no">Cancelada</span>'}[e]||e;
+}
+function renderMyReservations(){
+  const mine=state.reservations.filter(r=>r.mia);
+  $("#my-reservations").innerHTML=mine.length?mine.map(r=>{
+    const c=claseById(r.claseId); if(!c) return "";
+    return `<div class="card res-item">
+      <div><b>${esc(c.nombre)}</b> · ${DIAS[c.dia]} ${fechaCorta(c)} ${c.hora}
+        ${r.estado==="espera"?`<span class="pill wait" style="margin-left:8px">Posición ${state.reservations
+          .filter(x=>x.claseId===c.id&&x.estado==="espera").sort((a,b)=>a.fecha-b.fecha)
+          .findIndex(x=>x.id===r.id)+1} en espera</span>`:""}
+        <p style="color:var(--muted);font-size:.88rem">${esc(c.entrenador)} · ${esc(r.nombre)} ·
+        <span class="code">${r.codigo}</span></p></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${estadoPill(r.estado)}
+        ${r.estado!=="cancelada"?`<button class="mini-btn" data-copy="${r.codigo}">Copiar código</button>
+        <button class="mini-btn" data-ics="${r.id}">📅 Calendario</button>
+        <button class="mini-btn danger" data-cancel-res="${r.id}">Cancelar plaza</button>`:""}
+      </div></div>`;}).join("")
+    :`<div class="card empty"><p style="font-size:2rem">🎟️</p>
+      <p style="margin-top:10px">Aún no tienes reservas. Elige una clase arriba y guarda tu plaza.</p></div>`;
+  $$("[data-cancel-res]").forEach(b=>b.addEventListener("click",()=>cancelReservation(b.dataset.cancelRes)));
+  $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+    try{ await navigator.clipboard.writeText(b.dataset.copy); toast("Código "+b.dataset.copy+" copiado"); }
+    catch(e){ toast("Tu código es "+b.dataset.copy); }
+  }));
+  $$("[data-ics]").forEach(b=>b.addEventListener("click",()=>{
+    const r=state.reservations.find(x=>x.id===b.dataset.ics), c=r&&claseById(r.claseId);
+    if(!r||!c) return;
+    const ini=fechaClase(c);
+    const fin=new Date(ini.getTime()+c.dur*60000);
+    const fmt=d=>d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","UID:"+r.codigo+"@norte",
+      "DTSTART:"+fmt(ini),"DTEND:"+fmt(fin),
+      "SUMMARY:"+c.nombre+" · "+CONFIG.negocio.nombre+" "+CONFIG.negocio.apellido,
+      "LOCATION:"+CONFIG.negocio.direccion,"DESCRIPTION:Código de reserva "+r.codigo+" con "+c.entrenador,
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+    a.download="reserva-"+r.codigo+".ics"; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    toast("Evento descargado para tu calendario");
+  }));
+}
+function cancelReservation(id){
+  const r=state.reservations.find(x=>x.id===id); if(!r||r.estado==="cancelada") return;
+  const previo=r.estado; r.estado="cancelada";
+  const c=claseById(r.claseId);
+  let promovido=null;
+  if(c&&previo!=="espera"&&libres(c)>0){
+    promovido=state.reservations.filter(x=>x.claseId===c.id&&x.estado==="espera")
+      .sort((a,b)=>a.fecha-b.fecha)[0];
+    if(promovido){ promovido.estado="pendiente";
+      logActivity("Lista de espera: "+promovido.nombre+" entra en "+c.nombre); }
+  }
+  logActivity("Cancelación: "+r.nombre+" · "+(c?c.nombre:"")+" ("+r.codigo+")");
+  save();
+  renderClasses(); renderMyReservations(); renderHeroClasses(); tickCountdown();
+  if(currentPage==="panel") renderPanel();
+  toast("Reserva "+r.codigo+" cancelada · plaza liberada"+(promovido?(" · entra "+promovido.nombre+" de la espera"):""),
+    "Deshacer",()=>{
+      if(c&&previo!=="espera"&&libres(c)<=0){ toast("La plaza ya se ha ocupado; no se puede deshacer"); return; }
+      if(promovido&&promovido.estado==="pendiente") promovido.estado="espera";
+      r.estado=previo; save();
+      renderClasses(); renderMyReservations(); renderHeroClasses(); tickCountdown();
+      if(currentPage==="panel") renderPanel();
+      toast("Reserva "+r.codigo+" restaurada");
+    });
+}
+
+/* ================= Calculadora ================= */
+let calcSex="m";
+$$("[data-sex]").forEach(b=>b.addEventListener("click",()=>{
+  calcSex=b.dataset.sex;
+  $$("[data-sex]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  calc();
+}));
+$("#calc-form").addEventListener("submit",e=>{e.preventDefault();calc();});
+["calc-edad","calc-peso","calc-altura","calc-actividad","calc-objetivo"]
+  .forEach(id=>$("#"+id).addEventListener("input",calc));
+function calc(){
+  const edad=+$("#calc-edad").value, peso=+$("#calc-peso").value, altura=+$("#calc-altura").value;
+  const act=+$("#calc-actividad").value, obj=+$("#calc-objetivo").value;
+  $("#v-edad").textContent=edad+" años";
+  $("#v-peso").textContent=peso+" kg";
+  $("#v-altura").textContent=altura+" cm";
+  const imc=peso/Math.pow(altura/100,2);
+  const bmr=10*peso+6.25*altura-5*edad+(calcSex==="m"?5:-161);
+  const tdee=bmr*act, meta=Math.max(1200,Math.round(tdee+obj));
+  const cat=imc<18.5?["Bajo peso","wait"]:imc<25?["Saludable","ok"]:imc<30?["Sobrepeso","wait"]:["Obesidad","no"];
+  $("#r-imc").textContent=imc.toFixed(1).replace(".",",");
+  const catEl=$("#r-imc-cat"); catEl.textContent=cat[0]; catEl.className="pill "+cat[1];
+  $("#r-imc-dot").style.left=Math.min(97,Math.max(3,(imc-14)/(40-14)*100))+"%";
+  $("#r-tdee").textContent=Math.round(tdee).toLocaleString("es-ES");
+  $("#r-meta").textContent=meta.toLocaleString("es-ES");
+  $("#r-bmr").textContent=Math.round(bmr).toLocaleString("es-ES");
+  const proteina=Math.round(peso*(obj>0?2.0:obj<0?2.2:1.6));
+  $("#r-proteina").textContent=proteina;
+  $("#r-agua").textContent=(peso*0.035).toFixed(1).replace(".",",");
+  const h2=Math.pow(altura/100,2);
+  $("#r-ideal").textContent=Math.round(18.5*h2)+"–"+Math.round(24.9*h2);
+  const grasa=Math.round(meta*0.28/9), carbos=Math.max(0,Math.round((meta-proteina*4-grasa*9)/4));
+  const macro=(nombre,g,kcal,color)=>`
+    <div class="macro"><div class="row"><span>${nombre}</span><span>${g} g · ${Math.round(kcal/meta*100)}%</span></div>
+    <div class="bar"><i style="width:${Math.min(100,kcal/meta*100)}%;background:${color}"></i></div></div>`;
+  $("#r-macros").innerHTML="<p style='font-weight:800;margin-top:22px'>Reparto diario sugerido</p>"
+    +macro("Proteína",proteina,proteina*4,"linear-gradient(90deg,var(--gold),var(--pink))")
+    +macro("Carbohidratos",carbos,carbos*4,"linear-gradient(90deg,var(--neon),var(--violet))")
+    +macro("Grasas",grasa,grasa*9,"linear-gradient(90deg,var(--green),var(--neon))");
+  $("#r-consejo").textContent = obj<0
+    ? "Con "+meta.toLocaleString("es-ES")+" kcal/día perderías unos 0,45 kg por semana sin pasar hambre. Combínalo con 3 sesiones de fuerza para conservar músculo."
+    : obj>0
+    ? "Con "+meta.toLocaleString("es-ES")+" kcal/día y progresión en fuerza ganarás músculo limpio. Duerme 7–8 horas: ahí se construye."
+    : "Mantienes tu peso con "+meta.toLocaleString("es-ES")+" kcal/día. Si entrenas fuerza 3–4 días, tu composición corporal mejorará aunque la báscula no se mueva.";
+}
+
+/* ================= Panel demo ================= */
+function renderPanel(){
+  const activas=state.reservations.filter(r=>r.estado!=="cancelada");
+  const hoy=(ahoraClub().getDay()+6)%7;
+  const clasesHoy=CONFIG.clases.filter(c=>c.dia===hoy);
+  const reservasHoy=clasesHoy.reduce((s,c)=>s+ocupadas(c),0);
+  const ocupMedia=Math.round(CONFIG.clases.reduce((s,c)=>s+ocupadas(c)/c.plazas,0)/CONFIG.clases.length*100);
+  const ingresos=18450+state.purchases.reduce((s,p)=>s+p.precio,0);
+  const metrics=[
+    ["Socios activos","850","+23 este mes"],
+    ["Plazas ocupadas hoy",reservasHoy,clasesHoy.length+" clases programadas"],
+    ["Ocupación media",ocupMedia+"%","Objetivo: 75%"],
+    ["Ingresos del mes",eur(ingresos),state.purchases.length+" altas desde la web"]
+  ];
+  $("#dash-metrics").innerHTML=metrics.map(m=>`
+    <div class="card metric"><p class="k">${m[0]}</p><p class="v">${m[1]}</p><p class="d">▲ ${m[2]}</p></div>`).join("");
+  $("#dash-occ").innerHTML=[...CONFIG.clases]
+    .sort((a,b)=>ocupadas(b)/b.plazas-ocupadas(a)/a.plazas).slice(0,8)
+    .map(c=>{ const pct=Math.round(ocupadas(c)/c.plazas*100);
+      return `<div class="occ-row"><span><b>${esc(c.nombre)}</b><br>
+        <small style="color:var(--muted)">${DIAS_C[c.dia]} ${c.hora}</small></span>
+        <span class="bar"><i style="width:${pct}%"></i></span><b>${pct}%</b></div>`;}).join("");
+  const pq=($("#panel-search").value||"").trim().toLowerCase();
+  const pf=$("#panel-filter").value||"todas";
+  const rows=state.reservations.filter(r=>{
+    const c=claseById(r.claseId);
+    return (pf==="todas"||r.estado===pf)
+      &&(!pq||(r.nombre+" "+r.codigo+" "+(c?c.nombre:"")).toLowerCase().includes(pq));
+  }).slice(0,20);
+  $("#dash-reservations").innerHTML=rows.length?rows.map(r=>{
+    const c=claseById(r.claseId); if(!c) return "";
+    return `<tr><td><span class="code" style="font-family:ui-monospace,monospace;font-weight:800;color:var(--gold)">${r.codigo}</span></td>
+      <td><b>${esc(r.nombre)}</b><br><small style="color:var(--muted)">${esc(r.telefono)}</small></td>
+      <td>${esc(c.nombre)}</td><td>${DIAS_C[c.dia]} ${c.hora}</td>
+      <td>${estadoPill(r.estado)}</td>
+      <td style="white-space:nowrap">
+        <button class="mini-btn" data-confirm="${r.id}" ${r.estado==="confirmada"||r.estado==="cancelada"?"disabled":""}>Confirmar</button>
+        <button class="mini-btn danger" data-cancel-panel="${r.id}" ${r.estado==="cancelada"?"disabled":""}>Cancelar</button>
+      </td></tr>`;}).join("")
+    :`<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px">Sin reservas con ese filtro.</td></tr>`;
+  $$("[data-confirm]").forEach(b=>b.addEventListener("click",()=>{
+    const r=state.reservations.find(x=>x.id===b.dataset.confirm); if(!r) return;
+    const c=claseById(r.claseId);
+    if(r.estado==="espera"&&c&&libres(c)<=0){
+      toast("Sin plazas libres: "+r.nombre+" sigue en lista de espera"); return; }
+    r.estado="confirmada"; logActivity("Confirmada: "+r.nombre+" ("+r.codigo+")");
+    save(); renderPanel(); renderMyReservations();
+    toast("Reserva "+r.codigo+" confirmada");
+  }));
+  $$("[data-cancel-panel]").forEach(b=>b.addEventListener("click",()=>cancelReservation(b.dataset.cancelPanel)));
+  $("#dash-purchases").innerHTML=state.purchases.length
+    ?`<h3 style="margin-bottom:12px">Altas recientes desde la web</h3>`+state.purchases.slice(0,5).map(p=>`
+      <div class="res-item" style="border:1px solid var(--line);border-radius:16px;margin-bottom:10px">
+        <div><b>${esc(p.nombre)}</b> · ${esc(p.detalle||("Plan "+p.plan+" "+p.periodo))}
+        <p style="color:var(--muted);font-size:.86rem">${esc(p.email)} · ${new Date(p.fecha).toLocaleDateString("es-ES")}</p></div>
+        <b>${eur(p.precio)}</b></div>`).join("")
+    :`<p style="color:var(--muted);font-size:.92rem">Aún no hay altas desde la web. Prueba a comprar un plan en la sección Planes y aparecerá aquí.</p>`;
+  $("#dash-leads").innerHTML=state.contacts.length
+    ?`<h3 style="margin-bottom:12px">Solicitudes de semana gratis (${state.contacts.length})</h3>`
+      +state.contacts.slice(0,6).map(ct=>{
+        const dig=String(ct.contacto).replace(/\D/g,"");
+        const wa=dig.length>=9?` · <a href="https://wa.me/34${dig.slice(-9)}" target="_blank" rel="noopener">WhatsApp</a>`:"";
+        return `<div class="res-item" style="border:1px solid var(--line);border-radius:16px;margin-bottom:10px">
+          <div><b>${esc(ct.nombre)}</b> · ${esc(ct.contacto)}${wa}
+          <p style="color:var(--muted);font-size:.86rem">${esc(ct.mensaje||"Sin mensaje")} ·
+          ${new Date(ct.fecha).toLocaleDateString("es-ES")}</p></div>
+          <span class="pill wait">Por contactar</span></div>`;}).join("")
+    :`<p style="color:var(--muted);font-size:.92rem">Sin solicitudes de semana gratis todavía. Las del formulario de Contacto aparecerán aquí.</p>`;
+  $("#dash-activity").innerHTML=state.activity.length?state.activity.map(a=>`
+      <div><time>${new Date(a.fecha).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</time>
+      <span>${esc(a.txt)}</span></div>`).join("")
+    :`<p style="color:var(--muted);font-size:.92rem">Sin actividad aún. Reserva una clase o compra un plan y aparecerá aquí.</p>`;
+  drawChart();
+}
+$("#panel-search").addEventListener("input",renderPanel);
+$("#panel-filter").addEventListener("change",renderPanel);
+$("#panel-export").addEventListener("click",()=>{
+  const lineas=[["codigo","cliente","telefono","clase","dia","hora","estado"]];
+  state.reservations.forEach(r=>{ const c=claseById(r.claseId);
+    lineas.push([r.codigo,r.nombre,r.telefono,c?c.nombre:"",c?DIAS[c.dia]:"",c?c.hora:"",r.estado]); });
+  const csv="\uFEFF"+lineas.map(f=>f.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="reservas-norte.csv"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("CSV de reservas descargado");
+});
+$("#dash-reset").addEventListener("click",()=>{
+  const theme=state.theme, profile=state.profile, favorites=state.favorites;
+  state=seed(); state.theme=theme; state.profile=profile; state.favorites=favorites;
+  state.activity=[]; save();
+  renderCartBadge(); renderPlans(); renderClasses(); renderMyReservations(); renderHeroClasses(); renderPanel();
+  toast("Demo restablecida a los datos iniciales");
+});
+function drawChart(){
+  const cv=$("#chart"); if(!cv||!cv.clientWidth) return;
+  const dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=260;
+  cv.width=W*dpr; cv.height=H*dpr;
+  const ctx=cv.getContext("2d"); ctx.scale(dpr,dpr);
+  const tipos=[...new Set(CONFIG.clases.map(c=>c.tipo))];
+  const data=tipos.map(t=>{
+    const cs=CONFIG.clases.filter(c=>c.tipo===t);
+    return {t,v:Math.round(cs.reduce((s,c)=>s+ocupadas(c)/c.plazas,0)/cs.length*100)};
+  });
+  const dark=document.documentElement.dataset.theme==="dark";
+  const pad={l:8,r:8,t:26,b:34}, cw=W-pad.l-pad.r, ch=H-pad.t-pad.b;
+  ctx.strokeStyle=dark?"rgba(255,255,255,.12)":"rgba(0,0,0,.1)"; ctx.lineWidth=1;
+  ctx.fillStyle=dark?"#a1a1aa":"#5b5b66"; ctx.font="700 11px -apple-system,Segoe UI,Roboto,sans-serif";
+  [0,25,50,75,100].forEach(g=>{
+    const y=pad.t+ch-(g/100)*ch;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+    ctx.fillText(g+"%",pad.l,y-4);
+  });
+  const bw=Math.min(58,cw/data.length*.55), gap=cw/data.length;
+  data.forEach((d,i)=>{
+    const x=pad.l+gap*i+(gap-bw)/2, h=(d.v/100)*ch, y=pad.t+ch-h;
+    const grad=ctx.createLinearGradient(0,y,0,pad.t+ch);
+    grad.addColorStop(0,TIPO_COLOR[d.t]||"#c9a227"); grad.addColorStop(1,"rgba(201,162,39,.25)");
+    ctx.fillStyle=grad;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(x,y,bw,h,[9,9,3,3]); else ctx.rect(x,y,bw,h);
+    ctx.fill();
+    ctx.fillStyle=dark?"#f5f5f7":"#0b0b0f"; ctx.font="900 14px -apple-system,Segoe UI,Roboto,sans-serif";
+    ctx.textAlign="center"; ctx.fillText(d.v+"%",x+bw/2,y-8);
+    ctx.fillStyle=dark?"#a1a1aa":"#5b5b66"; ctx.font="700 11.5px -apple-system,Segoe UI,Roboto,sans-serif";
+    ctx.fillText(d.t,x+bw/2,H-12); ctx.textAlign="left";
+  });
+}
+let resizeT;
+window.addEventListener("resize",()=>{ clearTimeout(resizeT);
+  resizeT=setTimeout(()=>{ if(currentPage==="panel") drawChart(); },160); });
+
+/* ================= Contacto ================= */
+$("#contact-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nombre=$("#ct-nombre").value.trim(), contacto=$("#ct-telefono").value.trim();
+  let ok=true;
+  ok=fieldErr("ct-nombre",nombre.length<2)&&ok;
+  ok=fieldErr("ct-telefono",!(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contacto)||/^\+?[\d\s]{9,14}$/.test(contacto)))&&ok;
+  if(!ok){ toast("Revisa los campos marcados"); return; }
+  state.contacts.unshift({nombre,contacto,mensaje:$("#ct-mensaje").value.trim(),fecha:Date.now()});
+  saveProfile(nombre,contacto.includes("@")?"":contacto,contacto.includes("@")?contacto:"");
+  logActivity("Solicitud semana gratis: "+nombre);
+  save(); e.target.reset();
+  openModal(`<div style="text-align:center"><div class="success-ic">✓</div>
+    <h3 id="modal-title" style="font-size:1.4rem">¡Solicitud enviada, ${esc(nombre.split(" ")[0])}!</h3>
+    <p style="color:var(--muted);margin:12px 0 22px">Te contactaremos en <b>${esc(contacto)}</b> en horario de club
+    para activar tu semana gratis. (Demostración: no se ha enviado nada real.)</p>
+    <button class="btn btn-gold" id="ct-ok" style="width:100%">Perfecto</button></div>`);
+  $("#ct-ok").addEventListener("click",closeModal);
+  toast("Solicitud de semana gratis registrada");
+});
+
+/* ================= Arranque ================= */
+applyTheme();
+renderStatic();
+renderTesti(); restartTesti();
+renderPlans(); renderExtras();
+(function(){ const n=CONFIG.negocio, ld=document.createElement("script");
+  ld.type="application/ld+json";
+  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ExerciseGym",
+    name:n.nombre+" "+n.apellido,description:n.eslogan,telephone:n.telefono,email:n.email,
+    address:{"@type":"PostalAddress",streetAddress:n.direccion,addressLocality:n.ciudad,addressCountry:"ES"},
+    openingHours:["Mo-Fr 06:30-22:30","Sa-Su 09:00-14:00"],
+    priceRange:"€€"});
+  document.head.appendChild(ld); })();
+renderFilters(); renderClasses(); renderMyReservations();
+$("#class-search").addEventListener("input",e=>{ classQuery=e.target.value; renderClasses(); });
+$("#only-spots").addEventListener("click",e=>{ onlySpots=!onlySpots;
+  e.currentTarget.setAttribute("aria-pressed",String(onlySpots)); renderClasses(); });
+$("#only-favs").addEventListener("click",e=>{ onlyFavs=!onlyFavs;
+  e.currentTarget.setAttribute("aria-pressed",String(onlyFavs)); renderClasses(); });
+renderCartBadge();
+calc();
+tickCountdown();
+if(state.profile.nombre) $("#ct-nombre").value=state.profile.nombre;
+if(state.profile.telefono||state.profile.email) $("#ct-telefono").value=state.profile.telefono||state.profile.email;
+go((location.hash||"#inicio").slice(1));
+window.addEventListener("hashchange",()=>go((location.hash||"#inicio").slice(1)));
+</script>
+</body>
+</html>
