@@ -1119,7 +1119,7 @@ function buildSurface(p){currentPlanet=p;
   BRASA:{ground:['lava',0x44403c,0xff6a00,1.15],birds:[0x292524,0xff7a1a],aqua:['pez',0x7c2d12,0xffb347]},
   GLACIAR:{ground:['zorro',0xf8fafc,0x7dd3fc,.82],birds:[0xffffff,0x38bdf8],aqua:['foca',0x94a3b8,0xe0f2fe]},
   VIOLETA:{ground:['hexapodo',0x7e22ce,0xec4899,1.05],birds:[0xa855f7,0x2ee6a8],aqua:['medusa',0xf0abfc,0xec4899]},
-  KARSA:{ground:['zorro',0xd97706,0xfed7aa,.85],birds:[0xb45309,0xfacc15],aqua:['pez',0x0e7490,0xa3e635]}}[p.name];
+  KARSA:{ground:['zorro',0xd97706,0xfed7aa,.85],birds:[0xb45309,0xfacc15],aqua:['pez',0x0e7490,0xa3e635]},VERDIA:{ground:['ciervo',0x16a34a,0xfacc15,1.1],birds:[0x4ade80,0xfacc15],aqua:['pez',0x2dd4bf,0xfacc15]}}[p.name];
  for(let i=0;i<10;i++){const s=scatterPos(rng,15,62,{maxSlope:.75});if(!s)continue;
   const mesh=makeAnimal(fauna.ground[0],fauna.ground[1],fauna.ground[2],fauna.ground[3]*rand(.8,1.2));
   mesh.position.set(s.x,s.h,s.z);if(SHADOWS_OK)mesh.traverse(n=>{if(n.isMesh)n.castShadow=true;});surfGroup.add(mesh);
@@ -3873,6 +3873,842 @@ try{
   }catch(e){}
  };
 }catch(e){console.warn('v16',e);}
+
+
+// ===== v17: puerto espacial + trafico hover + pueblo lejano + construccion++ + nave viva =====
+const V17={version:'17.0',pads:0,traffic:0,outpost:0,spires:0,flowers:0,pieces:0,shipKit:0,radar:0,beacons:0};
+window.__NEON_V17__=V17;
+try{
+ if(!save.structures17||typeof save.structures17!=='object')save.structures17={};
+ const CENTERS17={VEYRA:[-46,-38],BRASA:[48,-42],GLACIAR:[-52,34],VIOLETA:[52,40],KARSA:[-54,42]};
+ let traffic17=[],parked17=[],awnings17=[],struct17Meshes=[],waterfall17=null,beaconMats17=[];
+ const M17={
+  wood:new THREE.MeshStandardMaterial({map:blockTex('madera'),roughness:.88}),
+  woodDark:new THREE.MeshStandardMaterial({color:0x6b4423,map:detailTex(),roughness:.95,flatShading:true}),
+  stone:new THREE.MeshStandardMaterial({map:blockTex('bloque'),roughness:.94}),
+  metal:new THREE.MeshStandardMaterial({map:blockTex('metal'),roughness:.32,metalness:.85,envMapIntensity:1}),
+  dark:new THREE.MeshPhysicalMaterial({color:0x1f2937,roughness:.3,metalness:.85,envMapIntensity:1.1,clearcoat:.5}),
+  glass:new THREE.MeshPhysicalMaterial({color:0x9be7ff,transparent:true,opacity:.45,roughness:.08,clearcoat:1,envMapIntensity:1.2}),
+  warm:new THREE.MeshStandardMaterial({color:0xffd166,emissive:0xffb347,emissiveIntensity:1.4,roughness:.3}),
+  cyan:new THREE.MeshStandardMaterial({color:0x67e8f9,emissive:0x06b6d4,emissiveIntensity:1.6,roughness:.3}),
+  red:new THREE.MeshStandardMaterial({color:0xb91c1c,map:detailTex(),roughness:.85,flatShading:true}),
+  leaf:new THREE.MeshStandardMaterial({color:0x22c55e,roughness:.9,flatShading:true}),
+  solar:new THREE.MeshPhysicalMaterial({color:0x1d4ed8,roughness:.15,metalness:.6,clearcoat:1,envMapIntensity:1.4,emissive:0x1e3a8a,emissiveIntensity:.35})
+ };
+ function bx17(g,mat,w,h,d,x,y,z,ry=0,rz=0,rx=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.rotation.set(rx,ry,rz);if(SHADOWS_OK){m.castShadow=true;m.receiveShadow=true;}g.add(m);return m;}
+ function cy17(g,mat,r1,r2,h,x,y,z,rz=0,rx=0){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,12),mat);
+  m.position.set(x,y,z);m.rotation.z=rz;m.rotation.x=rx;if(SHADOWS_OK){m.castShadow=true;m.receiveShadow=true;}g.add(m);return m;}
+ function glow17(g,x,y,z,scale,col){const s=new THREE.Sprite(new THREE.SpriteMaterial({
+   map:glowTex(col||'rgba(255,205,130,.95)','rgba(255,140,0,0)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  s.position.set(x,y,z);s.scale.set(scale,scale,1);g.add(s);return s;}
+
+ // ---------- Piezas nuevas de construccion (guardado propio structures17) ----------
+ const ITEMS17={
+  hangar:{n:'🛸 Hangar nave',cost:{bloque:16,metal:14,cristal:6}},
+  granero:{n:'🏚️ Granero',cost:{madera:22,bloque:6,fibra:6}},
+  establo:{n:'🐴 Establo',cost:{madera:16,fibra:8}},
+  faro:{n:'🗼 Faro guia',cost:{bloque:18,metal:4,cristal:6}},
+  muroPiedra:{n:'🧱 Muro piedra',cost:{bloque:8}},
+  tejado:{n:'🏠 Tejado',cost:{madera:10,fibra:4}},
+  panelSolar:{n:'☀️ Panel solar',cost:{metal:6,cristal:6}},
+  cocina:{n:'🍳 Cocina campo',cost:{madera:8,bloque:4,metal:4}}
+ };
+ const RES17={madera:'🪵',bloque:'🪨',metal:'🔩',cristal:'💎',fibra:'🌿',comida:'🍖'};
+ function makePiece17(type){
+  const g=new THREE.Group();
+  if(type==='hangar'){
+   bx17(g,M17.stone,13,.4,11,0,.2,0);
+   [-6,6].forEach(x=>bx17(g,M17.metal,.5,5.6,11,x,3.1,0));
+   bx17(g,M17.metal,13,5.6,.5,0,3.1,-5.4);
+   const roof=cy17(g,M17.dark,6.6,6.6,11,0,5.9,0,0,Math.PI/2);roof.scale.y=1;roof.geometry=new THREE.CylinderGeometry(6.6,6.6,11,18,1,false,0,Math.PI);
+   roof.rotation.set(0,0,Math.PI/2);roof.rotation.y=Math.PI/2;
+   [-4.4,-2.2,0,2.2,4.4].forEach(x=>bx17(g,M17.cyan,.28,.28,.3,x,5.75,5.55));
+   [-5.2,5.2].forEach(x=>{const lamp=new THREE.Mesh(new THREE.SphereGeometry(.34,12,9),M17.warm);
+    lamp.position.set(x,4.6,5.6);g.add(lamp);glow17(g,x,4.6,5.6,5);});
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,.14,8,36),M17.cyan);
+   ring.rotation.x=Math.PI/2;ring.position.y=.48;g.add(ring);g.userData.ring=ring;
+   bx17(g,M17.woodDark,2.2,1.4,1.4,-4.4,.95,-3.6);bx17(g,M17.wood,1.6,1.1,1.2,-4.4,2.15,-3.6);
+   cy17(g,M17.metal,.5,.5,2.2,4.6,1.3,-3.8);
+  }else if(type==='granero'){
+   bx17(g,M17.red,8,4.6,6.4,0,2.3,0);
+   const rl=bx17(g,M17.woodDark,8.8,.3,4.4,0,5.6,-1.7);rl.rotation.x=.6;
+   const rr=bx17(g,M17.woodDark,8.8,.3,4.4,0,5.6,1.7);rr.rotation.x=-.6;
+   bx17(g,M17.woodDark,8.9,.4,.55,0,6.75,0);
+   bx17(g,M17.wood,3.4,3.6,.24,0,1.8,3.28);
+   const d1=bx17(g,M17.woodDark,4.4,.3,.3,0,1.8,3.45);d1.rotation.z=.82;
+   const d2=bx17(g,M17.woodDark,4.4,.3,.3,0,1.8,3.45);d2.rotation.z=-.82;
+   bx17(g,M17.warm,1.3,1.3,.16,0,4.9,3.3);
+   [-2.8,2.8].forEach(x=>bx17(g,M17.glass,1.2,1.2,.14,x,3,3.28));
+   for(let i=0;i<3;i++){const hay=cy17(g,new THREE.MeshStandardMaterial({color:0xfacc15,roughness:1,flatShading:true}),
+     .85,.85,1.3,5.2,.85,-1.6+i*1.7,Math.PI/2);hay.rotation.x=Math.PI/2;}
+   cy17(g,M17.metal,1.1,1.1,6.4,-5.6,3.2,-1.4);
+   const siloTop=new THREE.Mesh(new THREE.SphereGeometry(1.12,14,9,0,Math.PI*2,0,Math.PI/2),M17.metal);
+   siloTop.position.set(-5.6,6.4,-1.4);g.add(siloTop);
+  }else if(type==='establo'){
+   bx17(g,M17.wood,7.4,.35,5.4,0,.18,0);
+   bx17(g,M17.wood,7.4,2.6,.3,0,1.6,-2.55);
+   [-3.55,3.55].forEach(x=>bx17(g,M17.wood,.3,2.6,5.4,x,1.6,0));
+   const roof=bx17(g,M17.woodDark,8.2,.28,6.6,0,3.35,.3);roof.rotation.x=.22;
+   [-2.4,0,2.4].forEach(x=>{bx17(g,M17.woodDark,.24,1.7,.24,x,.95,2.55);});
+   bx17(g,M17.woodDark,7.2,.2,.18,0,1.55,2.55);bx17(g,M17.woodDark,7.2,.2,.18,0,.7,2.55);
+   bx17(g,M17.stone,2.4,.7,1,1.8,.55,1.2);
+   const water=bx17(g,M17.glass,2.1,.12,.75,1.8,.93,1.2);water.castShadow=false;
+   const hay=new THREE.Mesh(new THREE.ConeGeometry(1.15,1.5,9),
+    new THREE.MeshStandardMaterial({color:0xfacc15,roughness:1,flatShading:true}));
+   hay.position.set(-2.2,.95,.6);g.add(hay);
+   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.26,10,8),M17.warm);
+   lamp.position.set(0,2.9,2.8);g.add(lamp);glow17(g,0,2.9,2.8,3.6);
+  }else if(type==='faro'){
+   cy17(g,M17.stone,2.2,3,1.4,0,.7,0);
+   const bands=[0xf8fafc,0xdc2626,0xf8fafc,0xdc2626,0xf8fafc];
+   bands.forEach((col,i)=>cy17(g,new THREE.MeshStandardMaterial({color:col,map:detailTex(),roughness:.85}),
+     1.55-i*.16,1.72-i*.16,2.5,0,2.6+i*2.5,0));
+   cy17(g,M17.dark,1.5,1.5,.4,0,15.3,0);
+   const lampRoom=cy17(g,M17.glass,1.05,1.05,1.7,0,16.35,0);lampRoom.castShadow=false;
+   const bulb=new THREE.Mesh(new THREE.SphereGeometry(.62,14,10),M17.warm);
+   bulb.position.y=16.35;g.add(bulb);glow17(g,0,16.35,0,9);
+   const beam=new THREE.Mesh(new THREE.ConeGeometry(2.6,22,16,1,true),
+    new THREE.MeshBasicMaterial({color:0xfde68a,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+   beam.rotation.z=Math.PI/2;beam.position.set(11,16.35,0);
+   const beamPivot=new THREE.Group();beamPivot.position.y=16.35;beam.position.set(11,0,0);
+   beamPivot.add(beam);g.add(beamPivot);g.userData.beam=beamPivot;
+   const cap=new THREE.Mesh(new THREE.ConeGeometry(1.7,1.8,10),M17.red);
+   cap.position.y=18.1;g.add(cap);
+   bx17(g,M17.woodDark,1.1,2.1,.2,0,1.35,2.62);
+  }else if(type==='muroPiedra'){
+   bx17(g,M17.stone,4.4,3.1,.65,0,1.55,0);
+   [-1.9,-.65,.65,1.9].forEach(x=>bx17(g,M17.stone,.85,.75,.8,x,3.45,0));
+   bx17(g,M17.woodDark,4.6,.28,.9,0,3.05,0);
+   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),M17.warm);
+   lamp.position.set(0,2.5,.55);g.add(lamp);glow17(g,0,2.5,.55,2.8);
+  }else if(type==='tejado'){
+   [-1.9,1.9].forEach(x=>[-1.9,1.9].forEach(z=>cy17(g,M17.woodDark,.16,.2,3.4,x,1.7,z)));
+   const rl=bx17(g,M17.red,5.2,.26,3.4,0,4.15,-1.35);rl.rotation.x=.62;
+   const rr=bx17(g,M17.red,5.2,.26,3.4,0,4.15,1.35);rr.rotation.x=-.62;
+   bx17(g,M17.woodDark,5.3,.34,.5,0,5.05,0);
+   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.26,10,8),M17.warm);
+   lamp.position.set(0,3.1,0);g.add(lamp);glow17(g,0,3.1,0,3.8);
+  }else if(type==='panelSolar'){
+   cy17(g,M17.metal,.18,.26,2.6,0,1.3,0);
+   const panel=bx17(g,M17.solar,4.6,.16,3,0,3,0);panel.rotation.x=-.5;
+   for(let i=-1;i<=1;i++){const line=bx17(g,M17.cyan,.07,.2,3,i*1.5,3.02,0);line.rotation.x=-.5;line.castShadow=false;}
+   bx17(g,M17.dark,1.1,1.3,.8,1.6,.65,.9);
+   const led=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),M17.cyan);
+   led.position.set(1.6,1.15,1.34);g.add(led);g.userData.led=led;
+  }else if(type==='cocina'){
+   bx17(g,M17.stone,3.6,1.1,1.8,0,.55,0);
+   bx17(g,M17.wood,3.9,.24,2.1,0,1.22,0);
+   cy17(g,M17.dark,.55,.62,.5,-.9,1.6,0);
+   const pot=cy17(g,M17.metal,.48,.42,.62,-.9,2.1,0);
+   const soup=cy17(g,new THREE.MeshStandardMaterial({color:0xf97316,emissive:0xea580c,emissiveIntensity:.5,roughness:.4}),
+     .42,.42,.08,-.9,2.42,0);soup.castShadow=false;
+   const steam=glow17(g,-.9,3.1,0,1.6,'rgba(226,232,240,.8)');g.userData.steam=steam;
+   bx17(g,M17.woodDark,1.5,.16,.16,.9,1.95,-.6);
+   [.35,.9,1.45].forEach((x,i)=>{const food=new THREE.Mesh(new THREE.SphereGeometry(.24,9,7),
+     new THREE.MeshStandardMaterial({color:[0xef4444,0xfacc15,0x4ade80][i],roughness:.5}));
+    food.position.set(x,1.6,.45);g.add(food);});
+   [-1.6,1.6].forEach(x=>cy17(g,M17.woodDark,.13,.16,3.2,x,1.6,-.95));
+   const awn=bx17(g,new THREE.MeshStandardMaterial({color:0x0ea5e9,roughness:.85,side:THREE.DoubleSide}),
+     4.2,.12,2.6,0,3.35,-.1);awn.rotation.x=.28;g.userData.awning=awn;
+  }
+  return g;
+ }
+ function list17(p){save.structures17[p.name]=Array.isArray(save.structures17[p.name])?save.structures17[p.name]:[];return save.structures17[p.name];}
+ function render17(p){
+  struct17Meshes.forEach(m=>surfGroup.remove(m));struct17Meshes=[];
+  list17(p).forEach(s=>{const m=makePiece17(s.t);m.position.set(s.x,s.y,s.z);m.rotation.y=s.r||0;
+   surfGroup.add(m);struct17Meshes.push(m);});
+  V17.pieces=struct17Meshes.length;
+ }
+ let sel17='hangar',ghost17=null;
+ const bar17=document.getElementById('ldoeBar');const btns17={};
+ if(bar17){
+  Object.entries(ITEMS17).forEach(([k,it])=>{
+   const b=document.createElement('button');b.dataset.item17=k;
+   b.style.cssText='flex:0 0 auto;border:1.5px solid rgba(252,211,77,.6);background:rgba(69,26,3,.5);color:#fff;border-radius:13px;padding:7px 9px;font-weight:800;font-size:12px;cursor:pointer';
+   b.innerHTML=it.n+'<small style="display:block;color:#fcd34d;font-size:10px">'+Object.entries(it.cost).map(([r,v])=>RES17[r]+v).join(' ')+'</small>';
+   b.onclick=()=>{sel17=k;refresh17();updateGhost17();};
+   bar17.appendChild(b);btns17[k]=b;
+  });
+  const mk=(label,fn)=>{const b=document.createElement('button');b.innerHTML=label;
+   b.style.cssText='flex:0 0 auto;border:1.5px solid rgba(252,211,77,.95);background:rgba(120,53,15,.65);color:#fff;border-radius:13px;padding:7px 10px;font-weight:900;font-size:12px;cursor:pointer';
+   b.onclick=fn;bar17.appendChild(b);return b;};
+  mk('✅ COLOCAR++',()=>place17());
+  mk('🗑 QUITAR++',()=>remove17());
+ }
+ function refresh17(){Object.entries(btns17).forEach(([k,b])=>{
+  b.style.borderColor=k===sel17?'#fcd34d':'rgba(252,211,77,.6)';
+  b.style.background=k===sel17?'rgba(252,211,77,.34)':'rgba(69,26,3,.5)';
+  b.style.opacity=Object.entries(ITEMS17[k].cost).every(([r,v])=>(save.inv[r]||0)>=v)?'1':'.45';});}
+ function cell17(){const fx=-Math.sin(foot.heading),fz=-Math.cos(foot.heading);
+  const x=clamp(Math.round((foot.x+fx*6.4)/2)*2,-238,238);
+  const z=clamp(Math.round((foot.z+fz*6.4)/2)*2,-238,238);
+  return{x,z,y:surfHeight(x,z)};}
+ function updateGhost17(){
+  if(ghost17){surfGroup.remove(ghost17);ghost17=null;}
+  if(!onFoot||!blockMode||mode!=='planet')return;
+  const c=cell17();ghost17=makePiece17(sel17);
+  ghost17.traverse(n=>{if(n.isMesh){n.material=n.material.clone();n.material.transparent=true;
+   n.material.opacity=.45;n.material.depthWrite=false;n.castShadow=false;}});
+  ghost17.position.set(c.x,c.y,c.z);ghost17.rotation.y=foot.heading+Math.PI;
+  surfGroup.add(ghost17);
+ }
+ function place17(){
+  if(!onFoot||mode!=='planet')return;
+  const it=ITEMS17[sel17];
+  if(!Object.entries(it.cost).every(([r,v])=>(save.inv[r]||0)>=v)){
+   msg('🎒 Te faltan recursos: '+Object.entries(it.cost).map(([r,v])=>RES17[r]+v).join(' '),2.2);return;}
+  const c=cell17(),list=list17(currentPlanet);
+  if(list.length>=220){msg('🏠 Limite de piezas en este planeta',1.8);return;}
+  Object.entries(it.cost).forEach(([r,v])=>save.inv[r]=Math.max(0,(save.inv[r]||0)-v));
+  list.push({t:sel17,x:c.x,y:Math.round(c.y*10)/10,z:c.z,r:Math.round((foot.heading+Math.PI)*100)/100});
+  persist();render17(currentPlanet);refresh17();updateGhost17();
+  SFX.place();foot.buildT=.55;
+  puff(V3(c.x,-6000+c.y+1,c.z),3.4,.6,0xfcd34d,.3,1);
+  if(window.__NEON_MISSION__)window.__NEON_MISSION__('build',1,sel17);
+  msg('🏠 '+it.n+' construido por Minerva',1.7);
+ }
+ function remove17(){
+  if(!onFoot||mode!=='planet')return;
+  const list=list17(currentPlanet);let bi=-1,bd=1e9;
+  list.forEach((s,i)=>{const d=Math.hypot(s.x-foot.x,s.z-foot.z);if(d<bd){bd=d;bi=i;}});
+  if(bi<0||bd>15){msg('🏠 Acercate a una pieza tuya para quitarla',1.8);return;}
+  const s=list.splice(bi,1)[0];
+  Object.entries(ITEMS17[s.t].cost).forEach(([r,v])=>save.inv[r]=(save.inv[r]||0)+Math.floor(v*.7));
+  persist();render17(currentPlanet);refresh17();updateGhost17();SFX.remove();foot.buildT=.5;
+  msg('🗑 '+ITEMS17[s.t].n+' recogido (70% recursos)',1.6);
+ }
+ window.__NEON_BUILD17__={place17,remove17,render17,ITEMS17,select:k=>{sel17=k;refresh17();updateGhost17();}};
+
+ // ---------- Ciudad: puerto espacial, trafico hover, mercado con toldos ----------
+ function miniShip17(col){
+  const g=new THREE.Group();
+  const hull=new THREE.Mesh(new THREE.CapsuleGeometry(.85,2.6,4,12),
+   new THREE.MeshPhysicalMaterial({color:col,roughness:.28,metalness:.55,envMapIntensity:1.1,clearcoat:.6}));
+  hull.rotation.x=Math.PI/2;g.add(hull);
+  const cab=new THREE.Mesh(new THREE.SphereGeometry(.62,16,12),M17.glass);
+  cab.scale.set(1,.7,1.5);cab.position.set(0,.55,-.7);g.add(cab);
+  [-1,1].forEach(s=>{
+   const wing=bx17(g,M17.dark,2.3,.16,1.25,s*1.55,-.1,.75);wing.rotation.z=s*-.16;
+   const tip=new THREE.Mesh(new THREE.SphereGeometry(.17,9,7),
+    new THREE.MeshStandardMaterial({color:s<0?0xff3b30:0x34f5a3,emissive:s<0?0xff3b30:0x34f5a3,emissiveIntensity:2}));
+   tip.position.set(s*2.72,.08,.75);g.add(tip);
+   const eng=cy17(g,M17.metal,.34,.42,.8,s*.62,0,1.95,0,Math.PI/2);
+   const flame=new THREE.Mesh(new THREE.ConeGeometry(.3,1.7,12),
+    new THREE.MeshBasicMaterial({color:0x67e8f9,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));
+   flame.rotation.x=Math.PI/2;flame.position.set(s*.62,0,3);g.add(flame);
+   (g.userData.flames=g.userData.flames||[]).push(flame);
+  });
+  const fin=bx17(g,M17.dark,.16,1.15,1.1,0,.85,1.35);fin.rotation.x=.25;
+  return g;
+ }
+ function addPort17(p,c,rng){
+  const ctr=CENTERS17[p.name]||[-46,-38];
+  const port=new THREE.Group();surfGroup.add(port);
+  traffic17=[];parked17=[];awnings17=[];
+  const px=ctr[0]+58,pz=ctr[1]+34;
+  // 3 plataformas de aterrizaje con anillos luminosos y naves aparcadas
+  let pads=0;
+  [[0,0],[17,-9],[-15,-13]].forEach((off,i)=>{
+   const x=px+off[0],z=pz+off[1],y=surfHeight(x,z);
+   const pad=cy17(port,M17.dark,7.4,7.9,.55,x,y+.28,z);pad.castShadow=false;
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(6.4,.2,8,44),i%2?M17.warm:M17.cyan);
+   ring.rotation.x=Math.PI/2;ring.position.set(x,y+.62,z);port.add(ring);
+   const ring2=new THREE.Mesh(new THREE.TorusGeometry(3.6,.13,8,36),M17.cyan);
+   ring2.rotation.x=Math.PI/2;ring2.position.set(x,y+.62,z);port.add(ring2);
+   for(let l=0;l<8;l++){const a=l/8*6.283;
+    const lamp=new THREE.Mesh(new THREE.SphereGeometry(.24,9,7),M17.warm);
+    lamp.position.set(x+Math.cos(a)*7.1,y+.85,z+Math.sin(a)*7.1);port.add(lamp);}
+   const ship=miniShip17([0xf8fafc,0xf97316,0x38bdf8][i]);
+   ship.position.set(x,y+1.75,z);ship.rotation.y=rng()*6.28;ship.scale.setScalar(1.25);
+   port.add(ship);parked17.push({ship,baseY:y+1.75,phase:rng()*9});
+   pads++;
+  });
+  // torre de control con radar giratorio
+  const tx=px+3,tz=pz-24,ty=surfHeight(tx,tz);
+  const tower=new THREE.Group();tower.position.set(tx,ty,tz);port.add(tower);
+  cy17(tower,M17.stone,2,2.9,13,0,6.5,0);
+  const cabRoom=cy17(tower,M17.glass,3.1,2.5,2.6,0,14.2,0);cabRoom.castShadow=false;
+  cy17(tower,M17.dark,3.5,3.5,.45,0,15.7,0);
+  const radar=new THREE.Group();radar.position.y=16.6;tower.add(radar);
+  cy17(radar,M17.metal,.16,.16,1.1,0,.3,0);
+  const dish=new THREE.Mesh(new THREE.SphereGeometry(1.9,18,10,0,Math.PI*2,0,Math.PI/2.6),M17.metal);
+  dish.rotation.x=Math.PI/2.4;dish.position.set(0,1.15,.7);radar.add(dish);
+  bx17(radar,M17.cyan,3.4,.16,.5,0,.85,0);
+  tower.userData.radar=radar;parked17.push({radar,phase:0});
+  glow17(tower,0,14.2,0,8,'rgba(103,232,249,.9)');
+  // hangares del puerto y cajas de carga
+  [[-26,6,.5],[24,8,-.4]].forEach(h=>{
+   const x=px+h[0],z=pz+h[1],y=surfHeight(x,z);
+   const hg=new THREE.Group();hg.position.set(x,y,z);hg.rotation.y=h[2];port.add(hg);
+   [-5.4,5.4].forEach(sx=>bx17(hg,M17.metal,.5,5,10,sx,2.5,0));
+   bx17(hg,M17.metal,11.3,5,.5,0,2.5,-4.8);
+   const roof=bx17(hg,M17.dark,11.8,.35,11,0,5.35,0);roof.rotation.x=.06;
+   [-3.6,0,3.6].forEach(sx=>bx17(hg,M17.cyan,.3,.3,.3,sx,4.85,5.1));
+   bx17(hg,M17.woodDark,2,1.4,1.4,-3.6,.7,-3);bx17(hg,M17.wood,1.5,1.1,1.2,-3.6,1.95,-3);
+   cy17(hg,M17.metal,.55,.55,2.4,3.8,1.2,-3.2);
+  });
+  for(let i=0;i<10;i++){
+   const x=px+rand(-30,30),z=pz+rand(-22,16),y=surfHeight(x,z);
+   bx17(port,[M17.wood,M17.woodDark,M17.metal][i%3],rand(1.1,2),rand(.9,1.6),rand(1.1,1.8),x,y+.7,z,rng()*3);
+  }
+  // trafico hover: vehiculos volando en circulo sobre la ciudad
+  const cols=[0xf8fafc,0xfacc15,0x38bdf8,0xfb7185,0x4ade80,0xf97316,0xa78bfa,0x67e8f9];
+  for(let i=0;i<(LOWEND?5:9);i++){
+   const v=miniShip17(cols[i%8]);v.scale.setScalar(rand(.75,1.05));port.add(v);
+   traffic17.push({mesh:v,cx:ctr[0]+rand(-8,22),cz:ctr[1]+rand(-6,18),
+    r:rand(34,86),h:rand(17,32),speed:rand(.1,.2)*(i%2?1:-1),phase:rng()*6.28});
+  }
+  // mercado: puestos con toldos de colores que se mecen
+  for(let i=0;i<7;i++){
+   const a=i/7*6.283+.35,x=ctr[0]+Math.cos(a)*21,z=ctr[1]+Math.sin(a)*21,y=surfHeight(x,z);
+   const stall=new THREE.Group();stall.position.set(x,y,z);
+   stall.rotation.y=Math.atan2(ctr[0]-x,ctr[1]-z);port.add(stall);
+   bx17(stall,M17.wood,3.4,1.05,1.7,0,.55,0);
+   [-1.55,1.55].forEach(sx=>cy17(stall,M17.woodDark,.1,.13,3,sx,1.5,-.7));
+   const awn=bx17(stall,new THREE.MeshStandardMaterial({
+     color:[0xef4444,0xf59e0b,0x22c55e,0x0ea5e9,0xec4899,0x8b5cf6,0xfacc15][i],roughness:.85,side:THREE.DoubleSide}),
+    4,.12,2.7,0,3.05,0);awn.rotation.x=.3;
+   awnings17.push({mesh:awn,phase:rng()*9,base:.3});
+   for(let j=0;j<5;j++){const good=new THREE.Mesh(new THREE.SphereGeometry(.3,9,7),
+     new THREE.MeshStandardMaterial({color:[0xf97316,0xef4444,0xfacc15,0x4ade80,0xa78bfa][j],roughness:.5}));
+    good.position.set(-1.3+j*.65,1.35,rand(-.35,.35));stall.add(good);}
+   const lamp=new THREE.Mesh(new THREE.SphereGeometry(.2,9,7),M17.warm);
+   lamp.position.set(0,2.55,.9);stall.add(lamp);glow17(stall,0,2.55,.9,3);
+  }
+  // arboles y farolas de las calles
+  for(let i=0;i<14;i++){
+   const a=i/14*6.283,x=ctr[0]+Math.cos(a)*rand(30,48),z=ctr[1]+Math.sin(a)*rand(30,48),y=surfHeight(x,z);
+   if(y<c.water+.4)continue;
+   cy17(port,M17.woodDark,.2,.34,2.6,x,y+1.3,z);
+   const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(rand(1.7,2.5),1),
+    new THREE.MeshStandardMaterial({color:c.tree,map:detailTex(),roughness:.92,flatShading:true}));
+   crown.position.set(x,y+4,z);port.add(crown);
+   awnings17.push({mesh:crown,phase:rng()*9,base:0,sway:true});
+  }
+  port.traverse(n=>{if(n.isMesh)n.castShadow=false;}); // ciudad fluida en movil
+  V17.pads=pads;V17.traffic=traffic17.length;
+ }
+
+ // ---------- Mundo lejano: pueblo 2, cristales, ruinas, cascada, flores, balizas ----------
+ function house17(rng,col){
+  const g=new THREE.Group();
+  const wall=new THREE.MeshStandardMaterial({color:col,map:detailTex(),roughness:.92});
+  bx17(g,wall,6.4,4,5.4,0,2,0);
+  const rl=bx17(g,M17.red,7.2,.28,3.9,0,4.95,-1.45);rl.rotation.x=.62;
+  const rr=bx17(g,M17.red,7.2,.28,3.9,0,4.95,1.45);rr.rotation.x=-.62;
+  bx17(g,M17.woodDark,7.3,.32,.45,0,5.85,0);
+  bx17(g,M17.woodDark,1.25,2.5,.2,0,1.25,2.78);
+  [-2,2].forEach(x=>{const w=bx17(g,M17.warm,1.15,1.15,.14,x,2.3,2.78);w.castShadow=false;});
+  cy17(g,M17.stone,.3,.4,2.1,2.1,5.3,-1);
+  return g;
+ }
+ function addFar17(p,c,rng){
+  const ctr=CENTERS17[p.name]||[-46,-38];
+  const far=new THREE.Group();surfGroup.add(far);
+  beaconMats17=[];
+  // segundo pueblo explorable lejos (direccion opuesta a la ciudad)
+  const dir=Math.atan2(-ctr[1],-ctr[0]);
+  const ox=Math.cos(dir)*178,oz=Math.sin(dir)*178;
+  let houses=0;
+  for(let i=0;i<7;i++){
+   const a=i/7*6.283,R=i===0?0:rand(15,26);
+   const x=ox+Math.cos(a)*R,z=oz+Math.sin(a)*R,y=surfHeight(x,z);
+   if(y<c.water+.3)continue;
+   const h=house17(rng,[0xf5e6c8,0xe7d8b7,0xcbd5e1,0xfbcfe8,0xd9f99d][i%5]);
+   h.position.set(x,y,z);h.rotation.y=Math.atan2(ox-x,oz-z)+Math.PI;
+   h.scale.setScalar(rand(.95,1.35));far.add(h);houses++;
+   glow17(far,x,y+3.2,z,4.5);
+  }
+  // pozo y hoguera del pueblo lejano
+  const oy=surfHeight(ox,oz);
+  cy17(far,M17.stone,1.5,1.7,1.1,ox+6,oy+.55,oz+4);
+  [-1.4,1.4].forEach(s=>cy17(far,M17.woodDark,.12,.15,3,ox+6+s,oy+1.5,oz+4));
+  const wellRoof=bx17(far,M17.red,3.6,.2,2.4,ox+6,oy+3.25,oz+4);wellRoof.rotation.z=.18;
+  for(let i=0;i<6;i++){const a=i/6*6.283;
+   const log=cy17(far,M17.woodDark,.18,.22,1.7,ox-6+Math.cos(a)*.8,oy+.35,oz+5+Math.sin(a)*.8,Math.PI/2.3);
+   log.rotation.y=-a;}
+  const fire=new THREE.Mesh(new THREE.ConeGeometry(.85,2.1,10),
+   new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+  fire.position.set(ox-6,oy+1.25,oz+5);far.add(fire);
+  glow17(far,ox-6,oy+1.6,oz+5,7,'rgba(255,150,60,.95)');
+  awnings17.push({mesh:fire,phase:2,base:0,fire:true});
+  // vecinos del pueblo lejano
+  for(let i=0;i<6;i++){
+   const person=new THREE.Group();
+   const suit=new THREE.MeshStandardMaterial({color:[0xf97316,0xe2e8f0,0x38bdf8,0xfacc15,0x4ade80,0xec4899][i],roughness:.72});
+   const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.3,.58,3,9),suit);torso.position.y=.98;person.add(torso);
+   const head=new THREE.Mesh(new THREE.SphereGeometry(.3,13,10),
+    new THREE.MeshStandardMaterial({color:0xe8b48c,roughness:.68}));head.position.y=1.72;person.add(head);
+   const hat=new THREE.Mesh(new THREE.ConeGeometry(.46,.42,10),
+    new THREE.MeshStandardMaterial({color:[0xef4444,0xf59e0b,0x22c55e,0x38bdf8,0xec4899,0xfacc15][i],roughness:.8}));
+   hat.position.y=2.02;person.add(hat);
+   const limbs=[];
+   [[-.18,.64],[.18,.64],[-.43,1.3],[.43,1.3]].forEach(L=>{
+    const limb=new THREE.Group();limb.position.set(L[0],L[1],0);
+    const seg=new THREE.Mesh(new THREE.CapsuleGeometry(.1,.42,3,8),suit);seg.position.y=-.31;limb.add(seg);
+    person.add(limb);limbs.push(limb);});
+   person.userData.limbs=limbs;
+   const x=ox+rand(-22,22),z=oz+rand(-22,22);
+   person.position.set(x,surfHeight(x,z),z);far.add(person);
+   surfAnimals.push({mesh:person,kind:'colono',surface:true,
+    tx:ox+rand(-26,26),tz:oz+rand(-26,26),speed:rand(1.2,2),phase:rng()*9,graze:rng()*2,town:true});
+  }
+  // balizas luminosas del camino ciudad -> pueblo lejano
+  let beacons=0;
+  for(let i=1;i<10;i++){
+   const t=i/10,x=ctr[0]+(ox-ctr[0])*t,z=ctr[1]+(oz-ctr[1])*t,y=surfHeight(x,z);
+   if(y<c.water)continue;
+   cy17(far,M17.woodDark,.13,.2,3.4,x,y+1.7,z);
+   const mat=new THREE.MeshStandardMaterial({color:0x67e8f9,emissive:0x06b6d4,emissiveIntensity:1.6,roughness:.3});
+   const orb=new THREE.Mesh(new THREE.SphereGeometry(.34,12,9),mat);
+   orb.position.set(x,y+3.65,z);far.add(orb);
+   glow17(far,x,y+3.65,z,4.6,'rgba(103,232,249,.9)');
+   beaconMats17.push({mat,phase:i*.7});beacons++;
+  }
+  // agujas de cristal gigantes instanciadas
+  const spires=[];
+  for(let i=0;i<(LOWEND?40:85);i++){
+   const a=rng()*6.283,r=95+rng()*135,x=Math.cos(a)*r,z=Math.sin(a)*r,h=surfHeight(x,z);
+   if(h<c.water+.3)continue;
+   spires.push({x,y:h+rand(1.5,4),z,ry:rng()*3,rz:rand(-.16,.16),s:rand(.7,2.6)});
+  }
+  instanced(new THREE.ConeGeometry(.9,5.2,6),
+   new THREE.MeshPhysicalMaterial({color:0xa5f3fc,roughness:.12,metalness:.2,transparent:true,opacity:.82,
+    emissive:0x0e7490,emissiveIntensity:.55,envMapIntensity:1.5,clearcoat:1,flatShading:true}),
+   spires,[0xa5f3fc,0xc4b5fd,0xfbcfe8]);
+  V17.spires=spires.length;
+  // campos de flores instanciados cerca y lejos
+  const flowers=[];
+  for(let i=0;i<(LOWEND?260:620);i++){
+   const a=rng()*6.283,r=14+rng()*205,x=Math.cos(a)*r,z=Math.sin(a)*r,h=surfHeight(x,z);
+   if(h<c.water+.35||surfSlope(x,z)>.7)continue;
+   if(Math.hypot(x-ctr[0],z-ctr[1])<15)continue;
+   flowers.push({x,y:h+.32,z,ry:rng()*3,s:rand(.5,1.15)});
+  }
+  const flowerMesh=instanced(new THREE.IcosahedronGeometry(.3,0),
+   new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6,flatShading:true,emissive:0x333333}),
+   flowers,[0xef4444,0xfacc15,0xec4899,0xf8fafc,0xa78bfa,0xfb923c]);
+  if(flowerMesh&&typeof surfSway!=='undefined')surfSway.push({mesh:flowerMesh,items:flowers,amp:.09,wind:2.4,step:4});
+  V17.flowers=flowers.length;
+  // ruinas antiguas: arcos y columnas caidas
+  const rx2=Math.cos(dir+.9)*150,rz2=Math.sin(dir+.9)*150,ry2=surfHeight(rx2,rz2);
+  const ruins=new THREE.Group();ruins.position.set(rx2,ry2,rz2);ruins.rotation.y=rng()*3;far.add(ruins);
+  for(let i=0;i<6;i++){
+   const a=i/6*6.283,x=Math.cos(a)*9,z=Math.sin(a)*9;
+   const broken=i%3===2;
+   cy17(ruins,M17.stone,.75,.9,broken?2.6:6.4,x,(broken?2.6:6.4)/2,z);
+   if(!broken)bx17(ruins,M17.stone,2,.7,2,x,6.75,z,a);
+   if(broken){const fallen=cy17(ruins,M17.stone,.7,.8,4.6,x+3,.75,z+2,Math.PI/2);fallen.rotation.y=a;}
+  }
+  bx17(ruins,M17.stone,13,.8,2,0,7.5,-9);
+  const altar=bx17(ruins,M17.stone,3.4,1.3,2.2,0,.65,0);
+  const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.85,0),M17.cyan);
+  gem.position.y=2.6;ruins.add(gem);glow17(ruins,0,2.6,0,6,'rgba(103,232,249,.95)');
+  awnings17.push({mesh:gem,phase:1,base:0,gem:true});
+  // cascada animada en una pared rocosa (no en KARSA desertico)
+  waterfall17=null;
+  if(p.name!=='KARSA'){
+   const wx=Math.cos(dir-1.1)*132,wz=Math.sin(dir-1.1)*132,wy=surfHeight(wx,wz);
+   const cliff=new THREE.Mesh(new THREE.DodecahedronGeometry(11,1),
+    new THREE.MeshStandardMaterial({color:c.rock,map:detailTex(),roughness:.95,flatShading:true}));
+   cliff.position.set(wx,wy+5,wz);cliff.scale.set(1.25,1.05,.8);far.add(cliff);
+   const fallMat=new THREE.MeshBasicMaterial({color:0xbae6fd,transparent:true,opacity:.55,
+    blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+   const fall=new THREE.Mesh(new THREE.PlaneGeometry(4.6,17,1,8),fallMat);
+   fall.position.set(wx,wy+6.5,wz+8.6);far.add(fall);
+   const pool=new THREE.Mesh(new THREE.CircleGeometry(8.5,28),
+    new THREE.MeshPhysicalMaterial({color:c.waterCol,transparent:true,opacity:.85,roughness:.08,clearcoat:1,envMapIntensity:1.2}));
+   pool.rotation.x=-Math.PI/2;pool.position.set(wx,Math.max(c.water+.1,wy-1.6),wz+13);far.add(pool);
+   glow17(far,wx,wy+1,wz+10,10,'rgba(186,230,253,.8)');
+   waterfall17={mesh:fall,mat:fallMat,baseY:wy+6.5};
+  }
+  far.traverse(n=>{if(n.isMesh)n.castShadow=false;});
+  V17.outpost=houses;V17.beacons=beacons;
+ }
+
+ const _v17Build=buildSurface;
+ buildSurface=function(p){
+  _v17Build(p);
+  try{
+   const c=surfCfg(),rng=seededRand(c.seed+1700);
+   addPort17(p,c,rng);
+   addFar17(p,c,rng);
+   render17(p);refresh17();
+  }catch(e){console.warn('v17 surface',e);}
+ };
+
+ // ---------- Nave de Minerva: radar, aletas vivas, pods, anillos, foco ----------
+ let shipKit17=null;
+ function addShipKit17(){
+  try{
+   const old=player.mesh.getObjectByName('v17kit');if(old)player.mesh.remove(old);
+   const b=SHIPS[save.ships.current]||SHIPS.exploradora;
+   const kit=new THREE.Group();kit.name='v17kit';
+   const acc=new THREE.MeshPhysicalMaterial({color:b.acc,roughness:.24,metalness:.6,
+    emissive:b.acc,emissiveIntensity:.75,envMapIntensity:1,clearcoat:.4});
+   const L=b.len;
+   // radar giratorio sobre el fuselaje
+   const radar=new THREE.Group();radar.position.set(0,L*.17,L*.08);kit.add(radar);
+   const mast=new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,L*.14,8),M17.metal);
+   mast.position.y=L*.05;radar.add(mast);
+   const dish=new THREE.Mesh(new THREE.SphereGeometry(L*.11,18,10,0,Math.PI*2,0,Math.PI/2.6),M17.metal);
+   dish.rotation.x=Math.PI/2.4;dish.position.set(0,L*.16,L*.05);radar.add(dish);
+   const bar=new THREE.Mesh(new THREE.BoxGeometry(L*.3,.05,L*.045),acc);
+   bar.position.y=L*.12;radar.add(bar);
+   kit.userData.radar=radar;
+   // aletas laterales que se mueven al pilotar
+   const fins=[];
+   [-1,1].forEach(s=>{
+    const pivot=new THREE.Group();pivot.position.set(s*L*.16,0,L*.3);kit.add(pivot);
+    const fin=new THREE.Mesh(new THREE.BoxGeometry(L*.34,.07,L*.3),M17.dark);
+    fin.position.x=s*L*.2;pivot.add(fin);
+    const tip=new THREE.Mesh(new THREE.BoxGeometry(L*.05,.2,L*.26),acc);
+    tip.position.set(s*L*.37,.1,0);pivot.add(tip);
+    const pod=new THREE.Mesh(new THREE.CapsuleGeometry(L*.07,L*.3,4,12),M17.metal);
+    pod.rotation.x=Math.PI/2;pod.position.set(s*L*.3,-L*.1,L*.08);kit.add(pod);
+    const podStripe=new THREE.Mesh(new THREE.TorusGeometry(L*.075,.035,8,20),acc);
+    podStripe.position.set(s*L*.3,-L*.1,L*.2);kit.add(podStripe);
+    fins.push({pivot,s});
+   });
+   kit.userData.fins=fins;
+   // anillos de motor pulsantes
+   const rings=[];
+   [-1,1].forEach(s=>{
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(L*.11,.05,10,28),acc);
+    ring.position.set(s*L*.19,0,L*.66);kit.add(ring);rings.push(ring);
+   });
+   kit.userData.rings=rings;
+   // foco delantero (cono de luz visible de noche/en planeta)
+   const spot=new THREE.Mesh(new THREE.ConeGeometry(L*.34,L*1.5,18,1,true),
+    new THREE.MeshBasicMaterial({color:0xfde68a,transparent:true,opacity:.1,
+     blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+   spot.rotation.x=-Math.PI/2;spot.position.set(0,-L*.04,-L*1.15);kit.add(spot);
+   kit.userData.spot=spot;
+   const headlamp=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),M17.warm);
+   headlamp.position.set(0,-L*.04,-L*.44);kit.add(headlamp);
+   // antenas y detalles del lomo
+   [-.35,.3].forEach((off,i)=>{
+    const ant=new THREE.Mesh(new THREE.CylinderGeometry(.02,.035,L*.34,6),M17.metal);
+    ant.position.set(off*L*.2,L*.2,L*.3+i*L*.08);ant.rotation.z=off*.5;kit.add(ant);
+    const tip=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),
+     new THREE.MeshStandardMaterial({color:0xff3b30,emissive:0xff3b30,emissiveIntensity:2}));
+    tip.position.set(off*L*.28,L*.37,L*.3+i*L*.08);kit.add(tip);
+    (kit.userData.antTips=kit.userData.antTips||[]).push(tip);
+   });
+   player.mesh.add(kit);shipKit17=kit;V17.shipKit=1;
+  }catch(e){console.warn('v17 ship kit',e);}
+ }
+ const _v17Apply=applyShip;
+ applyShip=function(){_v17Apply();addShipKit17();};
+ addShipKit17();
+
+ // ---------- Animacion v17 ----------
+ const _v17Animate=animate;
+ let _v17Last=performance.now();
+ animate=function(){
+  _v17Animate();
+  const now=performance.now(),dt=Math.min((now-_v17Last)/1000,.05);_v17Last=now;
+  try{
+   if(mode==='planet'){
+    traffic17.forEach((v,i)=>{
+     const a=v.phase+time*v.speed;
+     const x=v.cx+Math.cos(a)*v.r,z=v.cz+Math.sin(a)*v.r;
+     v.mesh.position.set(x,Math.max(surfHeight(x,z)+13,v.h+Math.sin(time*1.3+i)*1.6),z);
+     v.mesh.rotation.y=-a+(v.speed>0?0:Math.PI);
+     v.mesh.rotation.z=(v.speed>0?-1:1)*.32;
+     (v.mesh.userData.flames||[]).forEach((f,j)=>{
+      f.scale.set(1,1+Math.sin(time*26+i*3+j*2)*.25,1);});
+    });
+    parked17.forEach(o=>{
+     if(o.ship){o.ship.position.y=o.baseY+Math.sin(time*1.6+o.phase)*.22;
+      o.ship.rotation.z=Math.sin(time*1.1+o.phase)*.03;
+      (o.ship.userData.flames||[]).forEach(f=>f.scale.set(1,.45+Math.sin(time*9+o.phase)*.12,1));}
+     if(o.radar)o.radar.rotation.y=time*.9;
+    });
+    awnings17.forEach(o=>{
+     if(o.fire){o.mesh.scale.set(1+Math.sin(time*11)*.16,1+Math.sin(time*13)*.22,1+Math.cos(time*11)*.16);
+      o.mesh.rotation.y=time*2.4;}
+     else if(o.gem){o.mesh.rotation.y=time*1.4;o.mesh.position.y=2.6+Math.sin(time*2)*.28;}
+     else if(o.sway){o.mesh.rotation.z=Math.sin(time*1.4+o.phase)*.045;
+      o.mesh.rotation.x=Math.cos(time*1.1+o.phase)*.03;}
+     else o.mesh.rotation.x=o.base+Math.sin(time*2.6+o.phase)*.07;
+    });
+    beaconMats17.forEach(b=>{b.mat.emissiveIntensity=1.1+Math.sin(time*3.2+b.phase)*.9;});
+    if(waterfall17){
+     waterfall17.mat.opacity=.42+Math.sin(time*7)*.14;
+     waterfall17.mesh.scale.x=1+Math.sin(time*5.3)*.08;
+     waterfall17.mesh.position.y=waterfall17.baseY+Math.sin(time*9)*.18;
+    }
+    struct17Meshes.forEach((m,i)=>{
+     if(m.userData.beam)m.userData.beam.rotation.y=time*.55+i;
+     if(m.userData.ring)m.userData.ring.material=M17.cyan;
+     if(m.userData.steam){const s=m.userData.steam;
+      s.position.y=3.1+Math.sin(time*2.2+i)*.35;
+      const sc=1.4+Math.sin(time*3+i)*.4;s.scale.set(sc,sc,1);}
+     if(m.userData.awning)m.userData.awning.rotation.x=.28+Math.sin(time*2.8+i)*.05;
+     if(m.userData.led)m.userData.led.material=M17.cyan;
+    });
+    if(blockMode&&onFoot)updateGhost17();
+   }
+   if(shipKit17&&player.mesh.visible){
+    const u=shipKit17.userData;
+    if(u.radar){u.radar.rotation.y=time*1.7;V17.radar=1;}
+    (u.fins||[]).forEach(f=>{
+     f.pivot.rotation.z=f.s*(Math.sin(time*2.2)*.06+(typeof throttle!=='undefined'?throttle*.14:0));
+     f.pivot.rotation.x=Math.sin(time*3.1+f.s)*.05;
+    });
+    (u.rings||[]).forEach((r,i)=>{
+     const pulse=1+Math.sin(time*8+i*2.2)*.09;r.scale.set(pulse,pulse,1);});
+    if(u.spot)u.spot.material.opacity=mode==='planet'?.16:.07+Math.sin(time*2)*.02;
+    (u.antTips||[]).forEach((t,i)=>{t.material.emissiveIntensity=Math.sin(time*5+i*2.4)>0?2.4:.25;});
+   }
+  }catch(e){}
+ };
+}catch(e){console.warn('v17',e);}
+
+
+// ===== v18: VERDIA (inspirado Namek) + mineria + zonas salvajes + identidad por planeta =====
+const V18={version:'18.0',planet:'VERDIA',domes:0,blueTrees:0,mines:0,wild:0,ships:0,upgrades:0};
+window.__NEON_V18__=V18;
+try{
+ // --- Bioma VERDIA: cielo verde, agua turquesa, islas, arboles azules ---
+ BIOMES.VERDIA={ref:'archipielago esmeralda',seed:83,water:.55,waterCol:0x14d8c4,waterName:'mares turquesa',
+  skyTop:'#3ddc84',skyBot:'#d9f99d',fog:0x86efac,fogD:.0038,sun:0xfef9c3,amp:4.2,mount:13,
+  pal:[0x0f766e,0x22c55e,0x84cc16,0x65a30d,0xecfccb],tree:0x2563eb,tree2:0x38bdf8,trunk:0x365314,
+  grass:0x4ade80,rock:0x78716c,fauna:'ranas gigantes, tortugas de isla y aves esmeralda'};
+ const verdia=makePlanet('VERDIA',V3(1280,360,-1520),168,
+  planetTex('#0d9488',['#22c55e','#84cc16','#14b8a6','#a3e635','#0f766e'],95),
+  'rgba(74,222,128,.6)',{landable:true,spin:.01,moons:[
+   {r:20,d:320,s:.05,c:'#bbf7d0',b:['#4ade80','#166534']},
+   {r:15,d:450,s:.038,c:'#fef9c3',b:['#facc15','#854d0e']},
+   {r:12,d:560,s:.03,c:'#bae6fd',b:['#38bdf8','#075985']}]});
+ Object.assign(verdia,{biome:'Islas esmeralda, mares turquesa y casas cupula',res:'cristales',ground:0x22c55e,node:0x2dd4bf,sky:0x14532d});
+ try{
+  const mk=(rad,op,seed)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(verdia.r*rad,48,32),
+    new THREE.MeshStandardMaterial({map:cloudTex(seed),transparent:true,opacity:op,depthWrite:false,roughness:1,
+     emissive:0xa7f3d0,emissiveIntensity:.16,envMapIntensity:.2}));
+   m.position.copy(verdia.pos);scene.add(m);return m;};
+  verdia.cloud=mk(1.018,.6,340);verdia.cloud2=mk(1.04,.38,360);
+  const rel=verdia.home.clone().sub(STAR_POS);
+  verdia.orbitR=Math.hypot(rel.x,rel.z);verdia.orbitAngle=Math.atan2(rel.z,rel.x);verdia.orbitY=verdia.home.y;
+  verdia.orbitSpeed=.16/Math.pow(verdia.orbitR/1000,1.5)*.0016;verdia.dayPhase=.3;
+  const pts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;
+   pts.push(V3(STAR_POS.x+Math.cos(a)*verdia.orbitR,verdia.orbitY,STAR_POS.z+Math.sin(a)*verdia.orbitR));}
+  verdia.orbitLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+   new THREE.LineBasicMaterial({color:0x4ade80,transparent:true,opacity:.09,fog:false}));
+  scene.add(verdia.orbitLine);
+ }catch(e){console.warn('verdia orbit',e);}
+
+ // --- Terreno VERDIA: archipielago de islas sobre mar turquesa ---
+ const ISLANDS18=[[0,34,46],[-46,-38,40],[58,-52,34],[-88,52,38],[96,64,36],[-140,-96,44],[150,-120,42],
+  [-168,120,40],[178,138,38],[0,-168,46],[-60,178,40],[84,196,36],[205,-30,34],[-208,-24,36]];
+ const _v18Height=surfHeight;
+ surfHeight=function(x,z){
+  let h=_v18Height(x,z);
+  if(currentPlanet&&currentPlanet.name==='VERDIA'){
+   let isl=-3.4;
+   ISLANDS18.forEach(I=>{isl=Math.max(isl,-3.4+gauss(x,z,I[0],I[1],I[2])*(9.5+((I[0]*7+I[1]*3)%5)));});
+   const flat=clamp((Math.hypot(x,z-34)-10)/16,0,1);
+   h=lerp(1.1,isl+(fbm(x*.06,z*.06,91)-.5)*2.4,flat);
+  }
+  return h;
+ };
+
+ // --- Naves exclusivas de VERDIA + mejoras superiores ---
+ SHIPS.verdiana={n:'🟢 Caza Verdiano',desc:'Exclusiva de VERDIA. Casco esmeralda, rapidisima entre islas.',price:3400,
+  model:null,len:6.2,col:0x14532d,acc:0x4ade80,speed:1.34,shield:150,hull:150,dmg:1.5,mis:14,verdia:true};
+ SHIPS.esmeralda={n:'💎 Crucero Esmeralda',desc:'Exclusiva de VERDIA. La nave definitiva del archipielago.',price:5200,
+  model:null,len:8.2,col:0x052e16,acc:0x2dd4bf,speed:1.18,shield:260,hull:260,dmg:1.9,mis:22,verdia:true};
+ V18.ships=2;
+ const _v18Hangar=renderHangar;
+ renderHangar=function(){
+  _v18Hangar();
+  try{
+   const onVerdia=currentPlanet&&currentPlanet.name==='VERDIA'&&mode!=='menu';
+   document.querySelectorAll('#shipList .shipCard').forEach(card=>{
+    const exclusive=card.textContent.includes('Verdiano')||card.textContent.includes('Esmeralda');
+    if(exclusive&&!onVerdia&&!card.textContent.includes('EQUIPADA'))card.style.display='none';
+   });
+   if(onVerdia){
+    const note=document.createElement('p');
+    note.innerHTML='🟢 <b>VERDIA</b>: naves exclusivas y mejoras superiores (Nv.6-8) en el mercado del pueblo.';
+    note.style.cssText='color:#4ade80;font-weight:800';
+    document.getElementById('shipList').prepend(note);
+   }
+  }catch(e){}
+ };
+ // Mejoras superiores Nv.6-8 solo comprando en VERDIA (mercado): boton extra en hangar si estas alli
+ const _v18OpenHangar=openHangar;
+ openHangar=function(from){
+  _v18OpenHangar(from);
+  try{
+   if(!(currentPlanet&&currentPlanet.name==='VERDIA'))return;
+   const list=document.getElementById('shipList');
+   const btn=document.createElement('button');
+   btn.textContent='⬆ MEJORA SUPERIOR VERDIA (motor+escudo+armas) · 900💰 + 8💎';
+   btn.style.cssText='width:100%;padding:14px;border-radius:14px;border:1.5px solid #4ade80;background:rgba(20,83,45,.65);color:#fff;font-weight:900;cursor:pointer;margin-bottom:10px';
+   btn.onclick=()=>{
+    const u=shipUp(save.ships.current);
+    if(u.motor>=8&&u.escudo>=8&&u.armas>=8){msg('🟢 Mejoras al maximo Nv.8',1.8);return;}
+    if(save.credits<900||(save.inv.cristal||0)<8){msg('🎒 Necesitas 900💰 y 8💎 (mina cristales en VERDIA)',2.2);return;}
+    save.credits-=900;save.inv.cristal-=8;
+    u.motor=Math.min(8,u.motor+1);u.escudo=Math.min(8,u.escudo+1);u.armas=Math.min(8,u.armas+1);
+    V18.upgrades++;applyShip();persist();renderHangar();openHangar(from);
+    msg('🟢 Mejora superior aplicada: Motor '+u.motor+' · Escudo '+u.escudo+' · Armas '+u.armas,2.2);
+    SFX.wave();
+   };
+   list.prepend(btn);
+  }catch(e){}
+ };
+
+ // --- Superficie: identidad por planeta, mineria y zona salvaje ---
+ let sway18=[],mineGlow18=[];
+ const M18={
+  dome:new THREE.MeshStandardMaterial({color:0xfef9c3,map:detailTex(),roughness:.85}),
+  domeRoof:new THREE.MeshStandardMaterial({color:0x16a34a,map:detailTex(),roughness:.8,flatShading:true}),
+  warm:new THREE.MeshStandardMaterial({color:0xffd166,emissive:0xffb347,emissiveIntensity:1.4,roughness:.3}),
+  woodDark:new THREE.MeshStandardMaterial({color:0x365314,map:detailTex(),roughness:.95,flatShading:true}),
+  rock:new THREE.MeshStandardMaterial({color:0x57534e,map:detailTex(),roughness:.95,flatShading:true}),
+  ore:new THREE.MeshPhysicalMaterial({color:0xfacc15,roughness:.25,metalness:.7,emissive:0xb45309,emissiveIntensity:.5,envMapIntensity:1.2,flatShading:true}),
+  crystal:new THREE.MeshPhysicalMaterial({color:0x67e8f9,roughness:.1,transparent:true,opacity:.88,emissive:0x0e7490,emissiveIntensity:.8,envMapIntensity:1.5,clearcoat:1,flatShading:true})
+ };
+ function domeHouse18(rng){
+  const g=new THREE.Group();
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.9,2.6,18),M18.dome);
+  base.position.y=1.3;g.add(base);
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(3.7,20,12,0,Math.PI*2,0,Math.PI/2),M18.domeRoof);
+  dome.position.y=2.6;dome.scale.y=.78;g.add(dome);
+  const spire=new THREE.Mesh(new THREE.ConeGeometry(.5,1.6,10),M18.domeRoof);
+  spire.position.y=6;g.add(spire);
+  const door=new THREE.Mesh(new THREE.BoxGeometry(1.3,2.2,.24),M18.woodDark);
+  door.position.set(0,1.1,3.78);g.add(door);
+  [-2.1,2.1].forEach(x=>{
+   const win=new THREE.Mesh(new THREE.CircleGeometry(.62,16),M18.warm);
+   win.position.set(x,1.75,3.32);win.rotation.y=x>0?.55:-.55;g.add(win);});
+  const chimney=new THREE.Mesh(new THREE.CylinderGeometry(.3,.38,1.6,9),M18.rock);
+  chimney.position.set(2.2,4.6,-1.4);g.add(chimney);
+  return g;
+ }
+ function addIdentity18(p,c,rng){
+  const g=new THREE.Group();surfGroup.add(g);sway18=[];mineGlow18=[];
+  const isVerdia=p.name==='VERDIA';
+  if(isVerdia){
+   // pueblo cupula junto a la ciudad (-46,-38) y en islas cercanas
+   let domes=0;
+   const spots=[[-46,-62],[-66,-30],[-28,-22],[-58,-52],[-34,-56],[52,-66],[70,-40],[-96,44],[-78,66],[88,52],[108,76],[6,-150],[-24,-176]];
+   spots.forEach((s,i)=>{
+    const y=surfHeight(s[0],s[1]);if(y<c.water+.2)return;
+    const h=domeHouse18(rng);h.position.set(s[0],y,s[1]);h.rotation.y=rng()*6.28;
+    h.scale.setScalar(rand(.95,1.45));g.add(h);domes++;
+    const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,205,130,.9)','rgba(255,140,0,0)'),
+     transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+    glow.position.set(s[0],y+3,s[1]);glow.scale.set(5,5,1);g.add(glow);
+   });
+   V18.domes=domes;
+   // arboles azules de copa esferica (instanciados, se mecen)
+   const trunks=[],canopies=[];
+   for(let i=0;i<(LOWEND?130:280);i++){
+    const a=rng()*6.283,r=16+rng()*215,x=Math.cos(a)*r,z=Math.sin(a)*r,h=surfHeight(x,z);
+    if(h<c.water+.45||surfSlope(x,z)>.75)continue;
+    if(Math.hypot(x+46,z+38)<17)continue;
+    const sc=rand(.9,1.9);
+    trunks.push({x,y:h+1.9*sc,z,ry:rng()*3,s:sc});
+    canopies.push({x,y:h+5.4*sc,z,ry:rng()*3,s:sc*rand(.8,1.25)});
+   }
+   instanced(new THREE.CylinderGeometry(.3,.55,4,7),
+    new THREE.MeshStandardMaterial({color:0x365314,roughness:.95,flatShading:true}),trunks);
+   const canopyMesh=instanced(new THREE.IcosahedronGeometry(2.7,1),
+    new THREE.MeshStandardMaterial({color:0xdbeafe,map:detailTex(),roughness:.85,flatShading:true,envMapIntensity:.35}),
+    canopies,[0x2563eb,0x38bdf8,0x1d4ed8,0x60a5fa]);
+   if(canopyMesh&&typeof surfSway!=='undefined')surfSway.push({mesh:canopyMesh,items:canopies,amp:.05,wind:1.15,step:2});
+   V18.blueTrees=trunks.length;
+   // nenufares y puentes entre islas cercanas al spawn
+   const pads=[];
+   for(let i=0;i<(LOWEND?70:150);i++){
+    const a=rng()*6.283,r=25+rng()*200,x=Math.cos(a)*r,z=Math.sin(a)*r,h=surfHeight(x,z);
+    if(h>c.water-.1)continue;
+    pads.push({x,y:c.water+.09,z,ry:rng()*3,s:rand(.7,1.8)});
+   }
+   instanced(new THREE.CircleGeometry(1.15,10),
+    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.7,side:THREE.DoubleSide}),pads,[0x22c55e,0x4ade80,0x16a34a]);
+  }
+  // --- Mineria en TODOS los planetas: vetas de oro/cristal minables con RECOGER ---
+  let mines=0;
+  const nodes=window.__NEON_BUILD__?window.__NEON_BUILD__.nodes:null;
+  for(let i=0;i<16;i++){
+   const a=rng()*6.283,r=55+rng()*175,x=Math.cos(a)*r,z=Math.sin(a)*r,h=surfHeight(x,z);
+   if(h<c.water+.3||surfSlope(x,z)>1)continue;
+   const vein=new THREE.Group();vein.position.set(x,h,z);vein.rotation.y=rng()*6.28;
+   const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(rand(1.6,2.6),0),M18.rock);
+   rock.position.y=1;rock.scale.y=.8;vein.add(rock);
+   const isCrystal=i%3===0;
+   for(let j=0;j<5;j++){
+    const gem=new THREE.Mesh(new THREE.OctahedronGeometry(rand(.32,.62),0),isCrystal?M18.crystal:M18.ore);
+    gem.position.set(rand(-1.4,1.4),rand(.7,2.1),rand(-1.4,1.4));
+    gem.rotation.set(rng()*3,rng()*3,rng()*3);vein.add(gem);
+    sway18.push({mesh:gem,phase:rng()*9,spin:true});
+   }
+   const glow=new THREE.Sprite(new THREE.SpriteMaterial({
+    map:glowTex(isCrystal?'rgba(103,232,249,.85)':'rgba(250,204,21,.85)','rgba(0,0,0,0)'),
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.7}));
+   glow.position.y=1.7;glow.scale.set(4.6,4.6,1);vein.add(glow);mineGlow18.push(glow);
+   g.add(vein);mines++;
+   if(nodes)nodes.push({kind:isCrystal?'cristal':'roca',x,z,y:h,mesh:vein,cd:0,baseScale:1});
+  }
+  V18.mines=mines;
+  // --- Zona salvaje: manada grande + depredadores lejos de la ciudad ---
+  const faunaCol={VEYRA:[0x9a6a3b,0xfacc15],BRASA:[0x44403c,0xff6a00],GLACIAR:[0xf8fafc,0x7dd3fc],
+   VIOLETA:[0x7e22ce,0xec4899],KARSA:[0xd97706,0xfed7aa],VERDIA:[0x16a34a,0xfacc15]}[p.name]||[0x9a6a3b,0xfacc15];
+  let wild=0;
+  const wa=rng()*6.283,wx=Math.cos(wa)*155,wz=Math.sin(wa)*155;
+  for(let i=0;i<12;i++){
+   const x=wx+rand(-26,26),z=wz+rand(-26,26),h=surfHeight(x,z);
+   if(h<c.water+.4)continue;
+   const mesh=makeAnimal(p.name==='VIOLETA'?'hexapodo':'ciervo',faunaCol[0],faunaCol[1],rand(.95,1.45));
+   mesh.position.set(x,h,z);g.add(mesh);
+   surfAnimals.push({mesh,kind:'tierra',surface:true,tx:wx,tz:wz,speed:rand(2,3.6),phase:rng()*9,graze:rng()*3});
+   wild++;
+  }
+  for(let i=0;i<3;i++){
+   const x=wx+rand(-40,40),z=wz+rand(-40,40),h=surfHeight(x,z);
+   if(h<c.water+.4)continue;
+   const mesh=makeAnimal('ciervo',0x292524,0xef4444,rand(1.25,1.55));
+   mesh.position.set(x,h,z);g.add(mesh);
+   surfAnimals.push({mesh,kind:'tierra',surface:true,predator:true,tx:x,tz:z,speed:rand(3.4,4.4),phase:rng()*9,graze:0});
+   wild++;
+  }
+  V18.wild=wild;
+  // materiales de construccion repartidos: troncos caidos y cantera
+  for(let i=0;i<10;i++){
+   const a=rng()*6.283,r=40+rng()*150,x=Math.cos(a)*r,z=Math.sin(a)*r,h=surfHeight(x,z);
+   if(h<c.water+.3)continue;
+   const log=new THREE.Mesh(new THREE.CylinderGeometry(.42,.5,rand(4,7),8),M18.woodDark);
+   log.rotation.z=Math.PI/2;log.rotation.y=rng()*3;log.position.set(x,h+.45,z);g.add(log);
+   if(nodes)nodes.push({kind:'arbol',x,z,y:h,mesh:log,cd:0,baseScale:1});
+  }
+  g.traverse(n=>{if(n.isMesh)n.castShadow=false;});
+ }
+ const _v18Build=buildSurface;
+ buildSurface=function(p){
+  _v18Build(p);
+  try{addIdentity18(p,surfCfg(),seededRand(surfCfg().seed+1800));}
+  catch(e){console.warn('v18 surface',e);}
+ };
+
+ const _v18Animate=animate;
+ animate=function(){
+  _v18Animate();
+  try{
+   if(mode==='planet'){
+    sway18.forEach(o=>{if(o.spin){o.mesh.rotation.y+=.012;
+      o.mesh.position.y+=Math.sin(time*2.4+o.phase)*.0016;}});
+    mineGlow18.forEach((gl,i)=>{gl.material.opacity=.45+Math.sin(time*3+i*1.7)*.3;});
+   }
+  }catch(e){}
+ };
+}catch(e){console.warn('v18',e);}
 
 animate();
 
