@@ -10309,6 +10309,120 @@ try{
 }catch(e){console.warn('v32',e);}
 
 
+
+// ===== v33 calidad/rendimiento presupuesto 500MB =====
+try{
+ const V33=window.V33={version:'33.0',budgetMB:500,usedMB:0,heapMB:0,fps:0,frameMs:16.7,p95Ms:16.7,pixelRatio:1,quality:'maxima-500MB',drawCalls:0,triangles:0,materials:0,textures:0,geometries:0,detailMB:0,poolMB:0};
+ // Pools grandes reutilizables (particulas/efectos/colisiones): memoria util, cero GC en caliente.
+ const pool33={pos:new Float32Array(240000),col:new Float32Array(240000),vel:new Float32Array(180000),idx:new Uint32Array(120000),tmp:new Float32Array(60000)};
+ V33.poolMB=Math.round(Object.values(pool33).reduce((a,b)=>a+b.byteLength,0)/1048576*10)/10;
+ window.__neonPool33=pool33;
+ if(renderer){
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.62;
+  if('outputColorSpace' in renderer)renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+  renderer.sortObjects=true;
+  if(renderer.info)renderer.info.autoReset=true;
+ }
+ const maxAniso33=renderer&&renderer.capabilities?renderer.capabilities.getMaxAnisotropy():8;
+ // Detalle procedural 1024 (ruido fractal) cacheado: relieve real en materiales planos.
+ function detailTex33(seed,base,amp){
+  const S=1024,c=document.createElement('canvas');c.width=c.height=S;
+  const x=c.getContext('2d'),img=x.createImageData(S,S),d=img.data;
+  const oct=[4,8,16,32,64,128],grid={};
+  oct.forEach(n=>{const g=new Float32Array((n+1)*(n+1));let s=seed+n*7919;
+   for(let i=0;i<g.length;i++){s=(s*1103515245+12345)&0x7fffffff;g[i]=s/0x7fffffff;}grid[n]=g;});
+  const sm=t=>t*t*(3-2*t);
+  for(let j=0;j<S;j++)for(let i=0;i<S;i++){
+   let v=0,w=1,tot=0;
+   for(const n of oct){const gx=i/S*n,gy=j/S*n,x0=Math.floor(gx),y0=Math.floor(gy),
+    fx=sm(gx-x0),fy=sm(gy-y0),g=grid[n],st=n+1;
+    const a=g[y0*st+x0],b=g[y0*st+x0+1],cc=g[(y0+1)*st+x0],e=g[(y0+1)*st+x0+1];
+    v+=w*((a+(b-a)*fx)+((cc+(e-cc)*fx)-(a+(b-a)*fx))*fy);tot+=w;w*=.55;}
+   v/=tot;const p=(j*S+i)*4,val=Math.max(0,Math.min(255,base+(v-.5)*amp));
+   d[p]=d[p+1]=d[p+2]=val;d[p+3]=255;}
+  x.putImageData(img,0,0);
+  const t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,6);
+  t.anisotropy=maxAniso33;t.generateMipmaps=true;t.needsUpdate=true;
+  return t;
+ }
+ let bump33=null,rough33=null;
+ try{bump33=detailTex33(1337,128,190);rough33=detailTex33(4242,165,120);
+  V33.detailMB=Math.round(2*1024*1024*4*1.33/1048576*10)/10;}catch(e){}
+ const seenM33=new Set(),seenT33=new Set(),seenG33=new Set();
+ function upgrade33(root){
+  if(!root||!root.traverse)return;
+  root.traverse(o=>{
+   if(o.geometry&&!seenG33.has(o.geometry.uuid)){seenG33.add(o.geometry.uuid);
+    try{if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
+        if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();}catch(e){}
+    o.frustumCulled=true;
+    const pos=o.geometry.attributes&&o.geometry.attributes.position;
+    if(pos&&pos.setUsage)pos.setUsage(THREE.StaticDrawUsage);}
+   const mats=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
+   mats.forEach(m=>{if(!m||seenM33.has(m.uuid))return;seenM33.add(m.uuid);
+    if('envMapIntensity' in m)m.envMapIntensity=Math.max(m.envMapIntensity||1,1.65);
+    if('clearcoat' in m)m.clearcoat=Math.max(m.clearcoat||0,.5);
+    if('clearcoatRoughness' in m)m.clearcoatRoughness=Math.min(m.clearcoatRoughness??.4,.24);
+    if('ior' in m)m.ior=1.5;
+    if('specularIntensity' in m)m.specularIntensity=Math.max(m.specularIntensity||1,1.2);
+    if('emissiveIntensity' in m&&m.emissive&&m.emissive.getHex&&m.emissive.getHex()!==0)
+     m.emissiveIntensity=Math.max(m.emissiveIntensity||1,1.25);
+    // relieve procedural solo donde no hay mapa propio (no pisa texturas de Adri/Tripo)
+    if(bump33&&'bumpMap' in m&&!m.bumpMap&&!m.normalMap&&m.isMeshStandardMaterial){
+     m.bumpMap=bump33;m.bumpScale=.55;m.needsUpdate=true;}
+    if(rough33&&'roughnessMap' in m&&!m.roughnessMap&&m.isMeshStandardMaterial&&(m.roughness??.8)>.35){
+     m.roughnessMap=rough33;m.needsUpdate=true;}
+    ['map','emissiveMap','roughnessMap','metalnessMap','normalMap','bumpMap','aoMap'].forEach(k=>{
+     const t=m[k];if(t&&!seenT33.has(t.uuid)){seenT33.add(t.uuid);
+      t.anisotropy=maxAniso33;t.generateMipmaps=true;
+      if(k==='map'||k==='emissiveMap')t.colorSpace=THREE.SRGBColorSpace;
+      t.needsUpdate=true;}});});
+   if(o.isDirectionalLight&&o.castShadow&&o.shadow){
+    const sz=(typeof LOWEND!=='undefined'&&LOWEND)?2048:4096;
+    if(o.shadow.mapSize&&o.shadow.mapSize.x<sz){o.shadow.mapSize.set(sz,sz);
+     if(o.shadow.map){o.shadow.map.dispose();o.shadow.map=null;}}
+    o.shadow.bias=-0.0002;o.shadow.normalBias=.014;o.shadow.radius=9;}
+  });
+  V33.materials=seenM33.size;V33.geometries=seenG33.size;V33.textures=seenT33.size;
+ }
+ upgrade33(scene);
+ let frame33=0,ema33=16.7,last33=performance.now(),adj33=0,up33=0,warmKey33='',warmAt33=0;
+ const hist33=new Float32Array(120).fill(16.7);let histI33=0;
+ const _a33=animate;
+ animate=function(){
+  _a33();
+  const now=performance.now(),dt=Math.min(now-last33,100);last33=now;frame33++;
+  ema33=ema33*.9+dt*.1;hist33[histI33++%120]=dt;
+  V33.frameMs=+ema33.toFixed(1);V33.fps=Math.round(1000/Math.max(ema33,1));
+  if(frame33%30===0){const s=[...hist33].sort((a,b)=>a-b);V33.p95Ms=+s[113].toFixed(1);}
+  if(renderer&&renderer.info){V33.drawCalls=renderer.info.render.calls;V33.triangles=renderer.info.render.triangles;
+   if(renderer.info.memory){V33.textures=renderer.info.memory.textures;V33.geometries=renderer.info.memory.geometries;}}
+  if(performance&&performance.memory)V33.heapMB=Math.round(performance.memory.usedJSHeapSize/1048576);
+  V33.usedMB=Math.min(500,Math.round(V33.heapMB+V33.poolMB+V33.detailMB+V33.textures*2.6+V33.geometries*.42+76));
+  adj33-=dt;
+  if(adj33<=0&&renderer){adj33=550;
+   let pr=renderer.getPixelRatio();
+   const maxPR=(typeof LOWEND!=='undefined'&&LOWEND)?2.1:3.0;
+   // gobernador por p95: sube calidad solo si no hay tirones, baja antes de perder fluidez
+   if(ema33<15&&V33.p95Ms<19&&pr<maxPR)pr=Math.min(maxPR,pr+.14);
+   else if((ema33>23.5||V33.p95Ms>30)&&pr>1)pr=Math.max(1,pr-.2);
+   if(Math.abs(pr-renderer.getPixelRatio())>.01){renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight);}
+   V33.pixelRatio=+renderer.getPixelRatio().toFixed(2);
+   V33.quality=ema33<17?'maxima-500MB':(ema33<25?'alta-adaptativa':'fluida-adaptativa');}
+  if(renderer&&renderer.shadowMap)renderer.shadowMap.needsUpdate=(frame33%(ema33>25?3:2)===0);
+  up33-=dt/1000;if(up33<=0){up33=3.6;upgrade33(scene);}
+  const key=(typeof mode!=='undefined'?mode:'')+'|'+(typeof currentPlanet!=='undefined'?currentPlanet:'');
+  if(key!==warmKey33&&warmAt33<now){warmKey33=key;warmAt33=now+5000;
+   const run=()=>{try{renderer.compile(scene,cam);}catch(e){}};
+   if(window.requestIdleCallback)requestIdleCallback(run,{timeout:900});else setTimeout(run,40);}
+ };
+ document.addEventListener('visibilitychange',()=>{last33=performance.now();ema33=16.7;});
+}catch(e){console.warn('v33',e);}
+
 animate();
 
 </script></body></html>
