@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>NEÓN SUPERVIVIENTE v12 — 3D realista, planeta vivo y animaciones suaves</title><style>
+<title>NEÓN SUPERVIVIENTE v13 — HUD limpio, entrada por contacto y 3D realista</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#05030d;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;touch-action:none;user-select:none}
 #gl{position:fixed;inset:0}
@@ -136,6 +136,18 @@ body.onfoot #btnTakeoff,body.onfoot #btnPlanetBase{display:none!important}
 #blockRes{align-self:center;font-weight:800;font-size:12px;white-space:nowrap;padding:0 4px}
 @media (max-width:600px){#missionChip{top:calc(env(safe-area-inset-top,0px) + 84px);font-size:12px}#blockBar{bottom:calc(env(safe-area-inset-bottom,0px) + 126px);max-width:94vw}#btnExitShip{right:calc(env(safe-area-inset-right,0px) + 110px);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:60px;height:60px}#btnJump{bottom:calc(env(safe-area-inset-bottom,0px) + 112px);width:60px;height:60px}}
 @media (max-height:500px){#missionChip{top:calc(env(safe-area-inset-top,0px) + 80px);font-size:12px}#btnExitShip{bottom:calc(env(safe-area-inset-bottom,0px) + 88px);width:56px;height:56px}#btnJump{bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:56px;height:56px}}
+/* v13 HUD ultra limpio: solo minimapa, velocímetro y botones */
+#topC,#tut,#restChip,#btnLand,#btnBase{display:none!important}
+#msg{top:calc(env(safe-area-inset-top,0px) + 118px);font-size:clamp(14px,2.6vw,20px);letter-spacing:.5px;text-shadow:0 0 12px rgba(255,46,166,.75),0 2px 6px #000}
+#missionChip{top:calc(env(safe-area-inset-top,0px) + 12px);font-size:12px;padding:5px 11px;opacity:.92}
+#planetChip{font-size:12px;padding:5px 11px}
+#bossWrap{top:calc(env(safe-area-inset-top,0px) + 46px)}
+.btn{opacity:.92}
+body.inplanet #btnFast,body.inplanet #btnSlow{display:block!important;width:62px;height:62px;border-radius:50%;font-size:10px}
+body.inplanet #btnFast{left:calc(env(safe-area-inset-left,0px) + 132px);bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
+body.inplanet #btnSlow{left:calc(env(safe-area-inset-left,0px) + 132px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+body.onfoot #btnFast,body.onfoot #btnSlow{display:none!important}
+@media(max-height:500px){#msg{top:calc(env(safe-area-inset-top,0px) + 88px)}body.inplanet #btnFast{left:calc(env(safe-area-inset-left,0px) + 112px);bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}body.inplanet #btnSlow{left:calc(env(safe-area-inset-left,0px) + 112px)}}
 </style></head><body>
 <div id="gl"></div><div id="vig"></div><div id="atmo"></div><div id="restChip">🕊 ZONA DE DESCANSO · reparando</div><div id="planetChip"></div><div id="hit"></div><div id="cross"><i></i></div><div id="reticle"></div><div id="tut" class="hidden"></div>
 <div class="hud" id="mapWrap"><canvas id="map" width="208" height="208"></canvas></div>
@@ -147,12 +159,9 @@ body.onfoot #btnTakeoff,body.onfoot #btnPlanetBase{display:none!important}
 <button class="btn act" id="btnFire">FUEGO</button>
 <button class="btn act" id="btnMis">MISIL<br><span id="misN">8</span></button>
 <button class="btn act" id="btnDrift">DRIFT</button>
-<button class="btn" id="btnBase">🪐 BASE</button>
-<button class="btn" id="btnLand">🛬 ATERRIZAR</button>
 <button class="btn" id="btnSlow">FRENO</button><button class="btn" id="btnFast">TURBO</button>
 <button class="btn" id="btnPause" aria-label="Pausa">❚❚</button>
 <button class="btn" id="btnBuild">🔨<br>CONSTRUIR</button>
-<button class="btn" id="btnTakeoff">🚀<br>DESPEGAR</button>
 <button class="btn" id="btnPlanetBase">🪐 BASE</button>
 <div id="missionChip"></div>
 <button class="btn" id="btnExitShip">🧑‍🚀<br>SALIR</button>
@@ -161,7 +170,7 @@ body.onfoot #btnTakeoff,body.onfoot #btnPlanetBase{display:none!important}
 <div id="blockBar"><span id="blockRes"></span></div>
 <div class="screen" id="login"><div class="panel">
 <h1>NEÓN<br>SUPERVIVIENTE</h1>
-<p><b>v12</b> · 3D más realista: materiales PBR, luz y sombras suaves, agua con reflejo del sol, nubes en capas, vegetación y fauna animadas, astronauta que camina, corre, salta y construye. Aterriza en cualquier planeta, <b>sal de la nave a pie</b> y construye con bloques o módulos. Dentro de un planeta nadie ataca: descanso y reparación.</p>
+<p><b>v13</b> · Toca un planeta para entrar. Dentro descansas, sales a pie y construyes.</p>
 <input class="field" id="loginUser" placeholder="Nombre de usuario" autocomplete="username" maxlength="24">
 <input class="field" id="loginPass" type="password" placeholder="Contraseña" autocomplete="current-password" maxlength="64">
 <div id="loginErr"></div>
@@ -172,8 +181,8 @@ body.onfoot #btnTakeoff,body.onfoot #btnPlanetBase{display:none!important}
 </div></div>
 <div class="screen hidden" id="menu">
 <h1>NEÓN<br>SUPERVIVIENTE</h1>
-<p id="menuUser"></p><p>Vuelo libre y combate real en el espacio.<br>🕹 Joystick / WASD / arrastrar ratón para pilotar · <b>FUEGO</b> o Espacio (la mira ayuda sola) · <b>MISIL</b> o X con fijación verde · <b>DRIFT</b> o Shift para esquivar · FRENO/TURBO para la velocidad.<br>En plena pelea acércate a un planeta y pulsa <b>ENTRAR</b> o E: dentro es <b>zona de descanso</b> (sin ataques, reparación lenta) y al despegar la oleada continúa. Planetas: <b>Veyra</b> (tipo Tierra), <b>Karsa</b> (tipo Marte), <b>Brasa</b> (tipo Venus), <b>Glaciar</b> (tipo Europa) o <b>Violeta</b> (tipo Titán): vida, lagos, montañas y fauna. Los gigantes gaseosos no son aterrizables.<br>En superficie pulsa <b>SALIR</b> (o F) para bajar a pie: camina con joystick/WASD, salta con SALTO/Espacio, construye bloques con CONSTRUIR y vuelve con ENTRAR junto a tu nave.</p>
-<button class="big" id="btnStart">▶ DESPEGAR</button>
+<p id="menuUser"></p><p>Joystick para pilotar · FUEGO para disparar.<br>Toca un planeta para entrar · sube alto para salir.</p>
+<button class="big" id="btnStart">▶ JUGAR</button>
 <button class="big ghost" id="btnMenuBase">🪐 MI BASE EN VEYRA</button>
 <button class="big ghost" id="btnMenuHangar">🚀 HANGAR · CAMBIAR NAVE</button>
 <button class="big ghost" id="btnLogout">⎋ CERRAR SESIÓN</button>
@@ -186,7 +195,7 @@ body.onfoot #btnTakeoff,body.onfoot #btnPlanetBase{display:none!important}
 <div id="baseHint">Toca una parcela del diorama y luego un módulo. La base produce recursos y se guarda sola.</div>
 <div class="rowBtns" style="margin-top:10px"><button class="big" id="btnBaseHangar" style="padding:11px 22px;font-size:15px">🚀 HANGAR</button>
 <button class="big ghost" id="btnExploreVeyra" style="padding:11px 22px;font-size:15px">🌿 EXPLORAR VEYRA</button>
-<button class="big" id="btnBack" style="padding:11px 30px;font-size:15px">🚀 DESPEGAR DE VEYRA</button></div>
+<button class="big" id="btnBack" style="padding:11px 30px;font-size:15px">🚀 SALIR</button></div>
 </div></div>
 <div class="screen hidden" id="hangar"><div class="panel">
 <h1>HANGAR</h1><p id="hangarRes"></p><div id="shipList"></div>
@@ -251,7 +260,7 @@ loadProfile('Invitado');
 // renderer
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,LOWEND?1.5:2));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
 if('useLegacyLights' in renderer)renderer.useLegacyLights=false; // v12 luz física: intensidades reales en point lights
 const SHADOWS_OK=!((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2));
 if(SHADOWS_OK){renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=true;}
@@ -335,7 +344,7 @@ function orbitalRingTex(){if(orbitalRingTex._t)return orbitalRingTex._t;const c=
  for(let x=0;x<256;x++){const t=x/256,a=Math.sin(t*Math.PI)*(.25+.75*Math.abs(Math.sin(t*40))*(.5+.5*Math.sin(t*13+2)));
   const v=Math.round(clamp(a,0,1)*255);g.fillStyle='rgb('+v+','+v+','+v+')';g.fillRect(x,0,1,16);} // alphaMap lee el canal verde
  const t=new THREE.CanvasTexture(c);orbitalRingTex._t=t;return t;}
-function makePlanet(name,pos,r,tex,atmo,opts={}){const m=new THREE.Mesh(new THREE.SphereGeometry(r,72,48),new THREE.MeshPhysicalMaterial({map:tex,bumpMap:tex,bumpScale:r*.011,roughness:.58,metalness:.02,envMapIntensity:.55,clearcoat:.32,clearcoatRoughness:.5}));
+function makePlanet(name,pos,r,tex,atmo,opts={}){const m=new THREE.Mesh(new THREE.SphereGeometry(r,96,64),new THREE.MeshPhysicalMaterial({map:tex,bumpMap:tex,bumpScale:r*.018,roughness:.46,metalness:.03,envMapIntensity:.85,clearcoat:.55,clearcoatRoughness:.32,sheen:.25,sheenColor:new THREE.Color(0x88ccff)}));
  m.position.copy(pos);scene.add(m);
  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(atmo,'rgba(0,0,0,0)'),transparent:true,depthWrite:false,opacity:.85}));
  glow.position.copy(pos);glow.scale.set(r*2.9,r*2.9,1);glow.material.opacity=.5;scene.add(glow);
@@ -382,7 +391,7 @@ planets.forEach((p,pi)=>{
  const mk=(rad,op,seed)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(p.r*rad,48,32),
    new THREE.MeshStandardMaterial({map:cloudTex(seed),transparent:true,opacity:op,depthWrite:false,roughness:1,emissive:0x8899bb,emissiveIntensity:.12,envMapIntensity:.2}));
   m.position.copy(p.pos);scene.add(m);return m;};
- p.cloud=mk(1.018,.58,120+pi*13);p.cloud2=mk(1.038,.34,220+pi*13);});
+ p.cloud=mk(1.018,.66,120+pi*13);p.cloud2=mk(1.04,.42,220+pi*13);});
 // v9: estrella y órbitas reales (lentas, jugables): cada planeta gira alrededor de la
 // estrella; su rotación propia marca el horario local día/noche en superficie y base.
 const STAR_POS=V3(0,120,-3400);
@@ -505,14 +514,14 @@ applyShip();
 // estado
 let mode='login',landing=null,restZone=false,restT=0,score=0,combo=0,comboT=0,wave=0,kills=0,time=0,lock=null,msgT=0,throttle=.55,invulnT=0,lastHurtT=-99,planetHitT=0,tutStep=0,tutT=0,paused=false,smoothIx=0,smoothIy=0,hitFlashT=0;
 const enemies=[],bullets=[],ebullets=[],missilesArr=[],parts=[];
-function msg(t,sec=2.4){$('msg').textContent=t;$('msg').style.opacity=1;msgT=sec;}
+function msg(t,sec=1.6){$('msg').textContent=t;$('msg').style.opacity=1;msgT=Math.min(sec,1.8);}
 // entrada
 const keys={},joy={x:0,y:0,on:false},mouseSteer={x:0,y:0,on:false};let firing=false,driftHeld=false,brakeHeld=false,turboHeld=false;
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'){if(e.code==='Enter')$('btnLogin').click();return;}keys[e.code]=true;if(e.code==='Space'){firing=true;e.preventDefault();}
  if(e.code==='KeyX')fireMissile();
  if(e.code==='KeyF'&&mode==='planet'){onFoot?enterShip():exitShip();}
  if(e.code==='Space'&&mode==='planet'&&onFoot){jumpFoot();e.preventDefault();}
- if(e.code==='KeyE'){if(mode==='planet'&&!onFoot)$('btnTakeoff').click();else if(mode==='planet'&&onFoot)enterShip();else tryLand();}
+ if(e.code==='KeyE'&&mode==='planet'&&onFoot)enterShip();
  if(e.code==='KeyC'&&mode==='planet')toggleBuild();
  if(mode==='planet'&&onFoot&&['Digit1','Digit2','Digit3','Digit4'].includes(e.code)){
   blockSel=Object.keys(BLOCKS)[+e.code.slice(-1)-1];refreshBlockBar();updateBlockGhost();}
@@ -526,7 +535,7 @@ function bindBtn(id,down,up){const el=$(id);const d=e=>{e.preventDefault();down(
 bindBtn('btnFire',()=>firing=true,()=>firing=false);
 bindBtn('btnMis',()=>fireMissile());bindBtn('btnDrift',()=>driftHeld=true,()=>driftHeld=false);
 bindBtn('btnSlow',()=>brakeHeld=true,()=>brakeHeld=false);bindBtn('btnFast',()=>turboHeld=true,()=>turboHeld=false);
-bindBtn('btnBase',()=>openBase());bindBtn('btnLand',()=>tryLand());
+
 let driftOn=false;
 function togglePause(){if(mode!=='fly')return;paused=!paused;msg(paused?'❚❚ PAUSA':'▶ SIGUE',1.2);}
 $('btnPause').onclick=togglePause;
@@ -785,23 +794,22 @@ function takeoffFrom(p){hideScreens();mode='fly';paused=false;restZone=false;lan
    e.vel.copy(player.mesh.position).sub(e.mesh.position).normalize().multiplyScalar(e.boss?58:92);
    e.arriving=true;e.arriveSpd=e.boss?60:rand(88,104);e.charge=0;e.burst=0;e.shootCd=Math.max(e.shootCd,2.4);});
   waveWarned=false;
-  msg('DESPEGANDO DE '+p.name+' · ⚠ contactos regresando desde lejos',2.8);}
- else msg('DESPEGANDO DE '+p.name);}
+  msg('⚠ Contactos regresando',1.6);}
+ else msg(p.name,1.2);}
 function closeBase(){takeoffFrom(veyra);}
 function distToPlanet(p){return player.mesh.position.distanceTo(p.pos)-p.r;}
 function distToVeyra(){return distToPlanet(veyra);}
 function nearestPlanet(){let best=veyra,bd=1e9;planets.filter(p=>p.landable).forEach(p=>{const d=distToPlanet(p);if(d<bd){bd=d;best=p;}});return{p:best,d:bd};}
-function tryLand(){if(mode!=='fly'||landing)return;const n=nearestPlanet();
- if(n.d<300){ // v8: entrar en plena pelea, sin cortar la oleada
+function tryLand(forceP){if(mode!=='fly'||landing)return;const n=forceP?{p:forceP,d:distToPlanet(forceP)}:nearestPlanet();
+ if(n.d<42){ // v13: tocar la tierra entra directo, también en plena pelea
   currentPlanet=n.p;mode='landing';firing=false;lock=null;
   [...bullets,...ebullets].forEach(b=>{scene.remove(b.mesh);b.mesh.material.dispose();});bullets.length=ebullets.length=0;
   missilesArr.forEach(m=>{scene.remove(m.mesh);m.mesh.geometry.dispose();m.mesh.material.dispose();});missilesArr.length=0;
   enemies.forEach(e=>{e.charge=0;e.burst=0;e.shootCd=Math.max(e.shootCd,2);}); // dejan de atacar ya
   const dir=player.mesh.position.clone().sub(n.p.pos).normalize();
-  landing={p:n.p,t:0,dur:2.9,dir:dir.clone(),from:player.mesh.position.clone(),fromQ:player.mesh.quaternion.clone(),
+  landing={p:n.p,t:0,dur:1.7,dir:dir.clone(),from:player.mesh.position.clone(),fromQ:player.mesh.quaternion.clone(),
    to:n.p.pos.clone().addScaledVector(dir,n.p.r+14),enemies:enemies.length,wave};
-  msg(enemies.length?'🕊 ENTRANDO EN '+n.p.name+' · zona de descanso':'🛬 ENTRANDO EN '+n.p.name,2.4);SFX.lock();}
- else msg('Acércate a un planeta para entrar: '+n.p.name+' a '+Math.round(n.d)+'m');}
+  SFX.lock();}}
 function tickLanding(dt){if(!landing)return;landing.to.copy(landing.p.pos).addScaledVector(landing.dir,landing.p.r+14);landing.t+=dt;const k=clamp(landing.t/landing.dur,0,1),e=k*k*(3-2*k);
  const p=landing.p;
  // trayectoria curva: se acerca y baja hacia la superficie sin corte
@@ -1293,18 +1301,18 @@ function tickBaseLife(dt){
    if(a.mesh.userData.limbs)a.mesh.userData.limbs.forEach((l,i)=>l.rotation.x=Math.sin(time*6+a.phase)*(i%2?1:-1)*(i>1?.8:1));}});}
 let planetChipT=0,buildMode=false,buildSel='reactor',buildGhost=null;
 function planetChip(txt,sec=3.5){const c=$('planetChip');c.textContent=txt;c.style.display='block';c.style.opacity=1;planetChipT=sec;}
-function openPlanet(p){currentPlanet=p;mode='planet';restZone=true;firing=false;buildMode=false;onFoot=false;blockMode=false;document.body.classList.remove('onfoot');$('blockBar').classList.remove('open');if(avatarGroup)avatarGroup.visible=false;$('buildBar').classList.remove('open');hideScreens();document.body.classList.add('inplanet');
+function openPlanet(p){surfAlt=0;currentPlanet=p;mode='planet';restZone=true;firing=false;buildMode=false;onFoot=false;blockMode=false;document.body.classList.remove('onfoot');$('blockBar').classList.remove('open');if(avatarGroup)avatarGroup.visible=false;$('buildBar').classList.remove('open');hideScreens();document.body.classList.add('inplanet');
  $('tut').classList.add('hidden');buildSurface(p);
  player.mesh.position.set(0,-6000+surfHeight(0,34)+6.5,34);player.mesh.quaternion.identity();player.vel.set(0,0,0);cam.position.set(0,-5978,74);cam.up.set(0,1,0);
  save.landed[p.name]=true;persist();missionProgress('visit',1,p.name);
  $('btnPlanetBase').style.setProperty('display',p===veyra?'block':'none','important');
- planetChip('🕊 '+p.name+' · descanso · 🕐 '+planetClock(p),4);}
+ planetChip(p.name+' · '+planetClock(p),2.2);}
 function refreshPlanet(){$('buildRes').textContent='💰'+save.credits+' ⛏'+save.minerals;
  document.querySelectorAll('#buildBar button[data-mod]').forEach(b=>{const m=MODS[b.dataset.mod];
   b.classList.toggle('sel',b.dataset.mod===buildSel);b.disabled=!(save.credits>=m.c&&save.minerals>=m.m);});}
 
 // ===== v11 salir de la nave a pie + construir bloques =====
-let onFoot=false,avatarGroup=null,avatarParts=null,blockMode=false,blockSel='bloque',blockGhost=null,blockMeshes=[];
+let surfAlt=0,onFoot=false,avatarGroup=null,avatarParts=null,blockMode=false,blockSel='bloque',blockGhost=null,blockMeshes=[];
 let foot={x:0,z:0,y:0,vy:0,heading:0,camYaw:0,phase:0,grounded:true};
 const BLOCKS={bloque:{n:'🧱 Piedra',col:0x9aa3b2},madera:{n:'🪵 Madera',col:0xa9743f},
  metal:{n:'🔩 Metal',col:0x7dd3fc},cristal:{n:'💎 Cristal',col:0x67e8f9}};
@@ -1602,7 +1610,7 @@ function toggleBuild(force){if(onFoot){toggleBlockBar(force);return;}buildMode=f
  if(buildMode){refreshPlanet();msg('🔨 Mueve la nave y coloca donde quieras',2);}
  updateBuildGhost();}
 $('btnBuild').onclick=()=>toggleBuild();
-$('btnTakeoff').onclick=()=>{if(onFoot){msg('🧑‍🚀 Entra primero en tu nave',2);return;}buildMode=false;$('buildBar').classList.remove('open');takeoffFrom(currentPlanet);};
+
 $('btnPlanetBase').onclick=()=>{buildMode=false;$('buildBar').classList.remove('open');openBase();};
 $('btnBack').onclick=closeBase;$('btnMenuBase').onclick=openBase;$('btnOverBase').onclick=openBase;
 $('btnExploreVeyra').onclick=()=>openPlanet(veyra);
@@ -1612,7 +1620,7 @@ function reset(){enemies.forEach(e=>scene.remove(e.mesh));enemies.length=0;
  score=0;combo=0;wave=0;kills=0;lock=null;landing=null;restZone=false;$('atmo').style.opacity=0;$('restChip').style.display='none';applyShip();player.shield=player.maxShield;player.hull=player.maxHull;player.missiles=player.maxMis;player.alive=true;throttle=.55;invulnT=1.2;paused=false;tutStep=save.tutDone?4:0;tutT=0;smoothIx=smoothIy=0;camPos.set(0,66,136);
  player.mesh.visible=true;player.mesh.position.set(0,60,120);player.mesh.quaternion.identity();player.vel.set(0,0,-26);
  $('bossWrap').style.display='none';}
-$('btnStart').onclick=()=>{$('menu').classList.add('hidden');reset();mode='fly';spawnWave();msg('¡A por ellos, '+currentUser+'!',2);};
+$('btnStart').onclick=()=>{$('menu').classList.add('hidden');reset();mode='fly';spawnWave();;};
 $('btnRetry').onclick=()=>{$('over').classList.add('hidden');reset();mode='fly';spawnWave();};
 
 // v6 hangar
@@ -1679,7 +1687,7 @@ function drawHUD(){document.body.classList.toggle('flying',mode==='fly'||mode===
  $('restChip').style.display='none';if(planetChipT>0){planetChipT-=1/60;if(planetChipT<=0)$('planetChip').style.opacity=0;} $('score').textContent=score;$('cross').style.display=mode==='fly'?'block':'none';
  $('combo').textContent=combo>1?('x'+combo+' COMBO'):'';
  $('comboFill').style.width=clamp(comboT/3*100,0,100)+'%';
- $('misN').textContent=player.missiles;
+ $('misN').textContent=player.missiles; $('btnFast').textContent=mode==='planet'?'⬆ SUBIR':'TURBO'; $('btnSlow').textContent=mode==='planet'?'⬇ BAJAR':'FRENO';
  // minimapa circular: planetas y enemigos relativos
  const g=mapC;g.clearRect(0,0,208,208);g.fillStyle='rgba(5,15,25,.55)';g.beginPath();g.arc(104,104,102,0,7);g.fill();
  g.strokeStyle='rgba(255,255,255,.25)';[34,68,100].forEach(r=>{g.beginPath();g.arc(104,104,r,0,7);g.stroke();});
@@ -1700,10 +1708,6 @@ function drawHUD(){document.body.classList.toggle('flying',mode==='fly'||mode===
  s.strokeStyle=player.hull>35?'#2ee6a8':'#ff4444';s.beginPath();s.arc(104,104,54,Math.PI*.75,Math.PI*.75+Math.PI*1.5*clamp(player.hull/(player.maxHull||100),0,1));s.stroke();
  s.fillStyle='#fff';s.textAlign='center';s.font='800 40px system-ui';s.fillText(Math.round(spd*3.6),104,112);
  s.font='700 15px system-ui';s.fillStyle='#cfe8ff';s.fillText('km/h · 🛡'+Math.round(player.shield)+'/'+(player.maxShield||100),104,136);
- // marcador planeta / aterrizaje
-  const near=nearestPlanet();
-  $('btnLand').style.display=(mode==='fly'&&near.d<520)?'block':'none';
-  $('btnLand').textContent=near.d<300?(enemies.length?'🕊 ENTRAR EN '+near.p.name+' · DESCANSO':'🛬 ENTRAR EN '+near.p.name):'🪐 '+near.p.name+' '+Math.max(0,Math.round(near.d))+'m';
  // retícula fijación
  const ret=$('reticle');
  if(lock&&mode==='fly'){const p=lock.mesh.position.clone().project(cam);
@@ -1719,20 +1723,17 @@ function drawHUD(){document.body.classList.toggle('flying',mode==='fly'||mode===
   d.style.display='block';d.style.left=((pp.x*.5+.5)*innerWidth)+'px';d.style.top=((-pp.y*.5+.5)*innerHeight)+'px';
   d.classList.toggle('warn',e.charge>0);
   d.style.borderColor=e.boss?'#ff2ea6':e.type==='interceptor'?'#ffe600':'rgba(255,70,90,.95)';});
- // BASE solo cerca de Veyra o en pausa (HUD CarX limpio)
- $('btnBase').style.display=(mode==='fly'&&(paused||distToVeyra()<520))?'block':'none';
  // v11 chip objetivo breve unico (mision o contexto), sin paneles grandes
  const chip=$('missionChip');let txt='';
  if(mode==='fly'||mode==='landing'||mode==='planet'){
   if(save.mission&&!save.mission.done)txt='🎯 '+save.mission.label+' · '+save.mission.prog+'/'+save.mission.target;
-  else if(save.mission&&save.mission.done)txt='🎯 Misión lista · cobra en la base de Veyra';
-  else if(mode==='planet')txt=onFoot?'🧑‍🚀 Explora y construye bloques'
-                                     :'🕊 SALIR para bajar a pie';
-  else if(enemies.length&&enemies.every(e=>e.arriving))txt='⚠ Oleada '+wave+' entrando desde lejos…';
-  else if(enemies.length)txt='⚔ Oleada '+wave+' · '+enemies.length+' enemigo'+(enemies.length>1?'s':'');
-  else txt='🪐 Vuelo libre · aterriza en un planeta';}
- if(txt){chip.style.display='block';if(chip._t!==txt){chip._t=txt;chip.textContent=txt;}}
- else chip.style.display='none';
+  else if(save.mission&&save.mission.done)txt='🎯 Misión lista';
+  else if(mode==='planet')txt='';
+  else if(enemies.length&&enemies.every(e=>e.arriving))txt='⚠ Oleada '+wave;
+  else if(enemies.length)txt='⚔ Oleada '+wave+' · '+enemies.length;
+  else txt='';}
+ if(txt&&chip._t!==txt){chip._t=txt;chip.textContent=txt;chip.style.display='block';chip._until=performance.now()+3200;}
+ if(!txt||performance.now()>(chip._until||0))chip.style.display='none';
  if(mode==='planet'){const eb=$('btnExitShip');
   const label=onFoot?('🚀<br>ENTRAR'+(Math.hypot(foot.x-player.mesh.position.x,foot.z-player.mesh.position.z)>15
     ?' '+Math.round(Math.hypot(foot.x-player.mesh.position.x,foot.z-player.mesh.position.z))+'m':'')):'🧑‍🚀<br>SALIR';
@@ -1778,12 +1779,14 @@ function animate(){requestAnimationFrame(animate);const rawDt=Math.min(clock.get
   player.mesh.position.addScaledVector(player.vel,dt);
   if(tutStep===0&&(Math.abs(smoothIx)>.2||Math.abs(smoothIy)>.2))tutStep=1;
   // colisión suave planetas con enfriamiento (antes dañaba cada frame = muerte instantánea)
+  let touchedPlanet=null;
   planets.forEach(p=>{const d=player.mesh.position.distanceTo(p.pos);
-   if(d<p.r+16){const n=player.mesh.position.clone().sub(p.pos).normalize();
-    player.mesh.position.copy(p.pos).addScaledVector(n,p.r+16);
+   if(d<p.r+20){if(p.landable){touchedPlanet=p;return;}
+    const n=player.mesh.position.clone().sub(p.pos).normalize();
+    player.mesh.position.copy(p.pos).addScaledVector(n,p.r+20);
     const vn=player.vel.dot(n);if(vn<0)player.vel.addScaledVector(n,-vn*1.4);
-    if(planetHitT<=0&&!p.landable){planetHitT=1.2;damagePlayer(4);msg('¡Cuidado con '+p.name+'!',1.2);}
-     else if(planetHitT<=0){planetHitT=2;msg('🕊 Pulsa ENTRAR: '+p.name+' es zona de descanso',1.6);}}});
+    if(planetHitT<=0){planetHitT=1.2;damagePlayer(4);}}});
+  if(touchedPlanet)tryLand(touchedPlanet);
   tickEngine(player.mesh,.35+throttle*.75+player.vel.length()/160+(driftOn?.25:0),time);
   engineLight.intensity=20+throttle*26+Math.sin(time*43)*4;
   // cámara tercera persona estable: más lejos, sigue el "arriba" de la nave suavizado, FOV según velocidad
@@ -1930,8 +1933,11 @@ function animate(){requestAnimationFrame(animate);const rawDt=Math.min(clock.get
   let nx=player.mesh.position.x+ix*sp*dt,nz=player.mesh.position.z+iy*sp*dt;
   const rr=Math.hypot(nx,nz);if(rr>76){nx*=76/rr;nz*=76/rr;}
   player.mesh.position.x=nx;player.mesh.position.z=nz;
-  const groundY=-6000+surfHeight(nx,nz)+(buildMode?4.2:6.5);if(buildMode)updateBuildGhost();
-  player.mesh.position.y=lerp(player.mesh.position.y,groundY,1-Math.exp(-dt*4))+Math.sin(time*2)*.12;
+  if(!buildMode){if(turboHeld||keys.KeyR)surfAlt=Math.min(70,surfAlt+dt*24);
+   if(brakeHeld||keys.KeyF)surfAlt=Math.max(0,surfAlt-dt*24);
+   if(surfAlt>=62){takeoffFrom(currentPlanet);return;}}
+  const groundY=-6000+surfHeight(nx,nz)+(buildMode?4.2:6.5)+surfAlt;if(buildMode)updateBuildGhost();
+  player.mesh.position.y=lerp(player.mesh.position.y,groundY,1-Math.exp(-dt*(surfAlt>0?2.2:4)))+Math.sin(time*2)*.12;
   if(Math.abs(ix)+Math.abs(iy)>.15){let targetYaw=Math.atan2(-ix,-iy),dy=targetYaw-player.mesh.rotation.y;
    while(dy>Math.PI)dy-=6.283;while(dy<-Math.PI)dy+=6.283;
    player.mesh.rotation.y+=dy*Math.min(1,dt*5);}
@@ -1951,24 +1957,178 @@ function animate(){requestAnimationFrame(animate);const rawDt=Math.min(clock.get
     const s2=scatterPos(Math.random,10,52,{maxSlope:1});if(s2)node.position.set(s2.x,s2.h+2.4,s2.z);}});
   cam.up.set(0,1,0);
   const camBack=cam.aspect<1?52:42,camUp=cam.aspect<1?30:23;
-  cam.position.lerp(V3(player.mesh.position.x*.68,-6000+camUp,player.mesh.position.z*.68+camBack),1-Math.exp(-dt*4));
+  cam.position.lerp(V3(player.mesh.position.x*.68,-6000+camUp+surfAlt*.55,player.mesh.position.z*.68+camBack+surfAlt*.35),1-Math.exp(-dt*4));
   cam.lookAt(player.mesh.position.x,-6000+4,player.mesh.position.z-10);}}
  if(mode==='menu'||mode==='over'||mode==='login'||mode==='hangar'){const t=time*.07;cam.up.set(0,1,0);
   cam.position.copy(player.mesh.position).add(V3(Math.sin(t)*17,5+Math.sin(time*.6)*.7,Math.cos(t)*17));
   cam.lookAt(player.mesh.position);tickEngine(player.mesh,.32+Math.sin(time*1.4)*.08,time);
   if(mode!=='over')player.mesh.rotation.y=Math.sin(time*.32)*.45;}
- // tutorial breve contextual
- const tut=$('tut');
- if(mode==='fly'&&player.alive&&tutStep<4&&!save.tutDone){tutT+=dt;tut.classList.remove('hidden');
-  tut.innerHTML=['🕹 Pilota con el joystick, WASD o arrastrando el ratón','🎯 Apunta a un enemigo hasta ver el círculo verde y mantén FUEGO','💨 DRIFT (Shift) para esquivar · MISIL (X) con fijación · FRENO/TURBO velocidad','🪐 Sigue un punto verde: aterriza en cualquier planeta, recolecta y usa tu base en Veyra'][tutStep];
-  if(tutT>26||tutStep>=4){tutStep=4;if(!save.tutDone){save.tutDone=true;persist();}}}
- else tut.classList.add('hidden');
+ $('tut').classList.add('hidden'); if(!save.tutDone){save.tutDone=true;persist();}
  drawHUD();
  if(boomLight.intensity>0)boomLight.intensity=Math.max(0,boomLight.intensity-rawDt*5200);
  const rollQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitchVis,0,bank));
  player.mesh.quaternion.multiply(rollQ);renderer.render(scene,cam);
  player.mesh.quaternion.multiply(rollQ.clone().invert());
 }
+// v13 realismo: anisotropía, polvo espacial con parallax y destellos de motor
+try{const maxAniso=renderer.capabilities.getMaxAnisotropy();
+ scene.traverse(o=>{if(o.material&&o.material.map)o.material.map.anisotropy=Math.min(8,maxAniso);});
+ const dustGeo=new THREE.BufferGeometry(),dustPos=new Float32Array(900*3);
+ for(let i=0;i<900;i++){dustPos[i*3]=(Math.random()-.5)*900;dustPos[i*3+1]=(Math.random()-.5)*700;dustPos[i*3+2]=(Math.random()-.5)*900;}
+ dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));
+ const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xcfe8ff,size:1.15,transparent:true,opacity:.55,depthWrite:false}));
+ scene.add(dust);
+ setInterval(()=>{if(mode==='fly'||mode==='landing'){dust.visible=true;
+   dust.position.copy(player.mesh.position);dust.rotation.y+=.0007;
+   dust.material.opacity=.38+Math.min(.35,player.vel.length()/260);}
+  else dust.visible=false;},50);
+}catch(e){}
+
+// V13_PASADA
+// ===== v13 pasada realismo/animación (capa sobre v12, sin tocar guardado ni HUD) =====
+// Suelo con detalle cercano, fauna que reacciona, trazadoras, escombros con
+// rotación, pulso de impacto, estela de motor, humo de daño y polvo al
+// aterrizar / salir a pie / construir. Enemigos siguen llegando volando.
+const V13={version:'13.0',pebbles:0,tufts:0,logs:0,debris:0,tracers:0,faunaAlerts:0,landDust:0,blockFx:0,trail:0};
+window.__NEON_V13__=V13;
+const _v13fx=[]; // {obj,vel,rot,life,maxLife,kind}
+let _v13last=performance.now(),_v13trailT=0,_v13smokeT=0;
+function _v13debris(pos,col,n,pow){
+ for(let i=0;i<n;i++){
+  const m=new THREE.Mesh(new THREE.TetrahedronGeometry(rand(.28,.85)),
+   new THREE.MeshStandardMaterial({color:i%3?0x3a3f4a:col,roughness:.55,metalness:.65,
+    emissive:col,emissiveIntensity:i%3?.12:.8,flatShading:true}));
+  m.position.copy(pos);scene.add(m);
+  _v13fx.push({obj:m,kind:'debris',life:rand(.9,1.6),maxLife:1.6,
+   vel:V3(rand(-1,1),rand(-1,1),rand(-1,1)).normalize().multiplyScalar(rand(pow*.35,pow)),
+   rot:V3(rand(-6,6),rand(-6,6),rand(-6,6))});}
+ V13.debris+=n;
+ while(_v13fx.length>140){const f=_v13fx.shift();scene.remove(f.obj);
+  if(f.obj.geometry)f.obj.geometry.dispose();if(f.obj.material)f.obj.material.dispose();}
+}
+// --- superficie: detalle cercano que se nota a pie ---
+const _v13buildSurface=buildSurface;
+buildSurface=function(p){_v13buildSurface(p);try{
+ const c=surfCfg(),rng=seededRand(c.seed+777),low=LOWEND;
+ const pebbles=[],tufts=[],logs=[];
+ for(let i=0;i<(low?130:300);i++){const s=scatterPos(rng,6,76,{maxSlope:1.6});if(!s)continue;
+  pebbles.push({x:s.x,y:s.h+.08,z:s.z,ry:rng()*3,rz:rng()*.6,sx:.25+rng()*.9,sy:.16+rng()*.4,sz:.25+rng()*.9});}
+ instanced(new THREE.DodecahedronGeometry(.55,0),
+  new THREE.MeshStandardMaterial({color:0xffffff,map:detailTex(),bumpMap:detailTex(),bumpScale:.3,roughness:.94,flatShading:true,envMapIntensity:.25}),
+  pebbles,[c.rock,c.pal[3],c.pal[2]]);V13.pebbles=pebbles.length;
+ for(let i=0;i<(low?110:260);i++){const s=scatterPos(rng,7,72,{maxSlope:.95});if(!s)continue;
+  tufts.push({x:s.x,y:s.h+.55,z:s.z,ry:rng()*3,s:.7+rng()*1.1});}
+ const tuftMesh=instanced(new THREE.ConeGeometry(.3,1.35,5),
+  new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,flatShading:true,
+   emissive:p.name==='VIOLETA'?0xec4899:0x000000,emissiveIntensity:.28}),
+  tufts,[c.grass,c.tree2,c.tree]);
+ if(tuftMesh)surfSway.push({mesh:tuftMesh,items:tufts,amp:.16,wind:2.6,step:2}); // viento más vivo
+ V13.tufts=tufts.length;
+ if(p.name==='VEYRA'||p.name==='VIOLETA'||p.name==='KARSA'){
+  for(let i=0;i<(low?8:18);i++){const s=scatterPos(rng,13,66,{maxSlope:.8});if(!s)continue;
+   logs.push({x:s.x,y:s.h+.42,z:s.z,ry:rng()*3,rz:Math.PI/2,s:.8+rng()*.9});}
+  instanced(new THREE.CylinderGeometry(.34,.46,3.6,7),
+   new THREE.MeshStandardMaterial({color:c.trunk,map:detailTex(),bumpMap:detailTex(),bumpScale:.35,roughness:.95,flatShading:true}),logs);
+  V13.logs=logs.length;}
+ // plataforma de aterrizaje legible: anillo y balizas, sin HUD nuevo
+ const padY=surfHeight(0,34);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(7.5,.14,8,48),
+  new THREE.MeshStandardMaterial({color:0x0e7490,emissive:0x00e5ff,emissiveIntensity:.85,roughness:.35,metalness:.5}));
+ ring.rotation.x=Math.PI/2;ring.position.set(0,padY+.12,34);surfGroup.add(ring);
+ for(let i=0;i<4;i++){const a=i/4*6.283+.78;
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.3,10,8),
+   new THREE.MeshBasicMaterial({color:0x7dd3fc}));
+  b.position.set(Math.cos(a)*7.5,padY+.45,34+Math.sin(a)*7.5);surfGroup.add(b);
+  surfFloaters.push({obj:b,beacon:true,base:padY+.45,phase:i});}
+}catch(e){}};
+// --- fauna: alerta, huida con acelerón y aves que se apartan ---
+const _v13tickLife=tickSurfaceLife;
+tickSurfaceLife=function(dt){
+ const px=onFoot?foot.x:player.mesh.position.x,pz=onFoot?foot.z:player.mesh.position.z;
+ surfAnimals.forEach(a=>{
+  if(a.kind==='tierra'&&a.surface){
+   if(a._baseSpeed===undefined)a._baseSpeed=a.speed;
+   const pd=Math.hypot(px-a.mesh.position.x,pz-a.mesh.position.z);
+   const alert=pd<24;
+   a.speed=a._baseSpeed*(pd<13?2.15:alert?1.4:1);
+   if(alert&&!a._alert){a._alert=true;V13.faunaAlerts++;}
+   if(!alert)a._alert=false;a._pd=pd;}
+  if(a.kind==='ave'){
+   if(a._hBase===undefined)a._hBase=a.h;
+   const pd=Math.hypot(px-a.mesh.position.x,pz-a.mesh.position.z);
+   a.h=a._hBase+(pd<20?7:0);}}); // suben si te acercas por debajo
+ _v13tickLife(dt);
+ surfAnimals.forEach(a=>{ // cabeza alta y mirando al jugador cuando está cerca
+  if(a.kind==='tierra'&&a._pd!==undefined&&a._pd<24&&a.mesh.userData.head){
+   a.mesh.userData.head.rotation.x=-.18+Math.sin(time*3+a.phase)*.05;}});};
+// --- combate: trazadoras, escombros, pulso de impacto ---
+const _v13shoot=shoot;
+shoot=function(from,dir,speed,col,arr,dmg){_v13shoot(from,dir,speed,col,arr,dmg);try{
+ if(_v13fx.length>120)return;
+ const g=new THREE.BufferGeometry().setFromPoints([from.clone(),
+  from.clone().addScaledVector(dir,-(arr===bullets?13:10))]);
+ const line=new THREE.Line(g,new THREE.LineBasicMaterial({color:col,transparent:true,
+  opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));
+ scene.add(line);_v13fx.push({obj:line,kind:'tracer',life:.16,maxLife:.16});
+ V13.tracers++;}catch(e){}};
+const _v13explode=explode;
+explode=function(pos,col,n=42,pow=26){_v13explode(pos,col,n,pow);
+ if(n>=30)_v13debris(pos,col,n>70?16:10,pow*.85);};
+const _v13hitFX=hitFX;
+hitFX=function(e){_v13hitFX(e);e._v13pulse=1;
+ if(e._v13baseScale===undefined)e._v13baseScale=e.mesh.scale.x;};
+const _v13kill=killEnemy;
+killEnemy=function(e){const pos=e.mesh.position.clone(),boss=e.boss;_v13kill(e);
+ _v13debris(pos,boss?0xff2ea6:0xffb347,boss?22:13,boss?40:30);
+ flashAt(pos,boss?26:15,0xffe9c4,.5);};
+// --- aterrizar → salir a pie → construir: polvo y respuesta visual ---
+const _v13openPlanet=openPlanet;
+openPlanet=function(p){_v13openPlanet(p);try{
+ const gy=-6000+surfHeight(0,34);
+ for(let i=0;i<16;i++){const a=i/16*6.283;
+  puff(V3(Math.cos(a)*rand(4,8),gy+rand(.4,1.4),34+Math.sin(a)*rand(4,8)),
+   rand(3,5.5),rand(.9,1.5),0xd6d3d1,.3,1.1);}
+ V13.landDust++;}catch(e){}};
+const _v13exitShip=exitShip;
+exitShip=function(){const was=onFoot;_v13exitShip();
+ if(!was&&onFoot)for(let i=0;i<7;i++){const a=i/7*6.283;
+  puff(V3(foot.x+Math.cos(a)*1.6,-6000+foot.y+.35,foot.z+Math.sin(a)*1.6),
+   rand(1.4,2.4),.7,0xe7e5e4,.26,.7);}};
+const _v13place=placeBlock;
+placeBlock=function(){const n0=currentPlanet?planetBlocks(currentPlanet).length:0;_v13place();
+ if(currentPlanet&&planetBlocks(currentPlanet).length>n0){V13.blockFx++;
+  const c=blockCell();
+  flashAt(V3(c.x,-6000+c.y,c.z),5,0xffe9c4,.28);
+  for(let i=0;i<5;i++)puff(V3(c.x+rand(-1,1),-6000+c.y+rand(-.5,1),c.z+rand(-1,1)),
+   rand(1.2,2),.55,0xe7e5e4,.3,.9);}};
+const _v13remove=removeBlock;
+removeBlock=function(){const n0=currentPlanet?planetBlocks(currentPlanet).length:0;_v13remove();
+ if(currentPlanet&&planetBlocks(currentPlanet).length<n0)V13.blockFx++;};
+// --- tick v13 dentro del bucle principal ---
+const _v13animate=animate;
+animate=function(){_v13animate();
+ const now=performance.now(),dt=Math.min((now-_v13last)/1000,.05);_v13last=now;
+ for(let i=_v13fx.length-1;i>=0;i--){const f=_v13fx[i];f.life-=dt;
+  if(f.kind==='debris'){f.vel.multiplyScalar(Math.pow(.92,dt*60));f.vel.y-=5.5*dt;
+   f.obj.position.addScaledVector(f.vel,dt);
+   f.obj.rotation.x+=f.rot.x*dt;f.obj.rotation.y+=f.rot.y*dt;f.obj.rotation.z+=f.rot.z*dt;
+   const s=Math.max(.01,Math.min(1,f.life/.45));f.obj.scale.setScalar(s);}
+  else if(f.kind==='tracer')f.obj.material.opacity=.75*Math.max(0,f.life/f.maxLife);
+  if(f.life<=0){scene.remove(f.obj);
+   if(f.obj.geometry)f.obj.geometry.dispose();if(f.obj.material)f.obj.material.dispose();
+   _v13fx.splice(i,1);}}
+ enemies.forEach(e=>{if(e._v13pulse>0){e._v13pulse=Math.max(0,e._v13pulse-dt*7);
+  const b=e._v13baseScale||1;e.mesh.scale.setScalar(b*(1+.13*e._v13pulse));}});
+ if(mode==='fly'&&player.alive&&!paused){
+  _v13trailT-=dt;
+  if(_v13trailT<=0&&throttle>.62){_v13trailT=.06;V13.trail++;
+   const back=V3(0,0,3.4).applyQuaternion(player.mesh.quaternion);
+   puff(player.mesh.position.clone().add(back),rand(1.6,2.6),.65,0x7dd3fc,.2,0);}
+  _v13smokeT-=dt;
+  if(_v13smokeT<=0&&player.hull<(player.maxHull||100)*.35){_v13smokeT=.14;
+   puff(player.mesh.position.clone(),rand(2,3.2),1.1,0x4b5563,.36,1.6);}}
+};
+
 animate();
 
 </script></body></html>
