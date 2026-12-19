@@ -10008,6 +10008,59 @@ try{
  };
 }catch(e){console.warn('v28',e);}
 
+
+/* v29: calidad/rendimiento — memoria amplia, realismo, FPS ciudad/construccion */
+try{
+ window.V29={fps:0,pixelRatio:0,drawCalls:0,quality:'maxima',materials:0,textures:0};
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.45;
+ if('outputColorSpace' in renderer)renderer.outputColorSpace=THREE.SRGBColorSpace;
+ const maxAniso29=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():8;
+ const seenM29=new Set(),seenT29=new Set();
+ function upgrade29(root){
+  if(!root||!root.traverse)return;
+  root.traverse(o=>{
+   if(o.isMesh){o.frustumCulled=true;
+    const mats=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
+    mats.forEach(m=>{if(!m||seenM29.has(m.uuid))return;seenM29.add(m.uuid);
+     if('envMapIntensity' in m)m.envMapIntensity=Math.max(m.envMapIntensity||0,1.4);
+     if(m.isMeshPhysicalMaterial){m.clearcoat=Math.max(m.clearcoat||0,.35);m.clearcoatRoughness=Math.min(m.clearcoatRoughness??.4,.4);}
+     ['map','emissiveMap','roughnessMap','metalnessMap','normalMap','bumpMap'].forEach(k=>{
+      const t=m[k];if(t&&!seenT29.has(t.uuid)){seenT29.add(t.uuid);t.anisotropy=maxAniso29;
+       if(k==='map'||k==='emissiveMap')t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;}});
+    });}
+   if(o.isDirectionalLight&&o.castShadow&&o.shadow){
+    const sz=(typeof LOWEND!=='undefined'&&LOWEND)?2048:4096;
+    if(o.shadow.mapSize&&o.shadow.mapSize.x<sz){o.shadow.mapSize.set(sz,sz);
+     if(o.shadow.map){o.shadow.map.dispose();o.shadow.map=null;}}
+    o.shadow.bias=-0.00035;o.shadow.normalBias=.025;o.shadow.radius=5;}
+  });
+  V29.materials=seenM29.size;V29.textures=seenT29.size;
+ }
+ upgrade29(scene);
+ let frame29=0,fpsN29=0,fpsT29=0,last29=performance.now(),up29=0,lastMode29='',compile29=0;
+ const _a29=animate;
+ animate=function(){
+  _a29();
+  const now=performance.now(),dt=Math.min((now-last29)/1000,.1);last29=now;frame29++;
+  fpsN29++;fpsT29+=dt;
+  if(fpsT29>=1){V29.fps=Math.round(fpsN29/fpsT29);fpsN29=0;fpsT29=0;
+   V29.drawCalls=renderer.info.render.calls;
+   let pr=renderer.getPixelRatio();const maxPR=(typeof LOWEND!=='undefined'&&LOWEND)?1.8:2.5;
+   if(V29.fps>=57&&pr<maxPR)pr=Math.min(maxPR,pr+.15);
+   else if(V29.fps<42&&pr>1)pr=Math.max(1,pr-.2);
+   if(Math.abs(pr-renderer.getPixelRatio())>.01){renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight);}
+   V29.pixelRatio=+renderer.getPixelRatio().toFixed(2);
+   V29.quality=V29.fps>=55?'maxima':(V29.fps>=40?'alta-adaptativa':'fluida-adaptativa');}
+  if(renderer.shadowMap){renderer.shadowMap.autoUpdate=false;
+   renderer.shadowMap.needsUpdate=(frame29%(V29.fps&&V29.fps<42?3:2)===0);}
+  up29-=dt;if(up29<=0){up29=3;upgrade29(scene);}
+  const mk29=mode+'|'+(typeof currentPlanet!=='undefined'?currentPlanet:'');
+  if(mk29!==lastMode29){lastMode29=mk29;
+   if(compile29<now){compile29=now+5000;try{renderer.compile(scene,cam);}catch(e){}}}
+ };
+}catch(e){console.warn('v29',e);}
+
 animate();
 
 </script></body></html>
