@@ -704,6 +704,28 @@
   @media (prefers-reduced-motion:reduce){.missionCard .medal.ready{animation:none}}
 
 
+
+  /* ===== v9.0: invernadero, última página y cuaderno ===== */
+  .epilogueGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:11px;margin:4px 0 12px}
+  .epilogueCard{display:flex;flex-direction:column;gap:7px;padding:13px 14px;
+    border-radius:16px 20px 15px 21px;color:#eaf6ec;
+    background:linear-gradient(160deg,rgba(26,52,34,.92),rgba(8,20,14,.95));
+    border:1px solid rgba(125,255,158,.3)}
+  .epilogueCard.chosen{border-color:rgba(255,201,77,.75);
+    background:linear-gradient(160deg,rgba(58,48,20,.94),rgba(22,18,8,.96));color:#fdf3da}
+  .epilogueCard p{margin:0;line-height:1.55;font-family:Georgia,"Times New Roman",serif;
+    font-style:italic}
+  .epilogueCard small{color:#b7dfc2;line-height:1.5}
+  .epilogueCard.chosen small{color:#ffe9ad}
+  .epilogueCard .miniBtn{margin-top:auto}
+  .cuadernoCard{padding:13px 15px;border-radius:16px 20px 15px 21px;color:#e8f4ff;
+    background:linear-gradient(160deg,rgba(30,40,72,.92),rgba(10,14,34,.95));
+    border:1px solid rgba(140,200,255,.32);line-height:1.6;margin:0 0 12px}
+  @media (orientation:portrait){
+    .epilogueGrid{grid-template-columns:1fr}
+  }
+
   /* ===== v8.0: defensa, tripulación, mercado e interior ===== */
   .defenseCard,.moraleCard,.endingCard{padding:14px 16px;border-radius:16px 20px 15px 21px;
     background:linear-gradient(160deg,rgba(52,38,20,.92),rgba(20,14,8,.95));
@@ -1148,7 +1170,7 @@
   <h1>NEÓN SUPERVIVIENTE</h1>
   <div id="loadBar"><i></i></div>
   <p id="loadTip">Cargando la arena…</p>
-  <small>v8.0 · DEFIENDE TU CASA · TRIPULACIÓN · MERCADO · TOCA PARA ENTRAR</small>
+  <small>v9.0 · INVERNADERO · ÚLTIMA PÁGINA · TORMENTA DE IONES · TOCA PARA ENTRAR</small>
 </div>
 
 <script>
@@ -7823,7 +7845,7 @@ function makeRecordImage(mode) {
     c.fillStyle = "#8fb8d8"; c.font = "700 24px system-ui"; c.fillText(label, x, y + 28);
   });
   c.fillStyle = "#7d94b8"; c.font = "600 27px system-ui";
-  c.fillText(`Piloto ${pilotInfo().rank} · v8.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
+  c.fillText(`Piloto ${pilotInfo().rank} · v9.0 · ${rec.date || new Date().toISOString().slice(0, 10)}`, 540, 1296);
   return cv;
 }
 async function shareRecordImage(mode) {
@@ -12025,6 +12047,743 @@ importProgress = function (code) {
 initV8Ui();
 
 
+
+/* ================================================================
+   v9.0 — La Peregrina echa raíces (o no: tú decides).
+   Invernadero con las semillas de la bodega tres, Kairo se suma a
+   la tripulación, capítulos 17-20, la última página como decisión
+   con efectos reales, dos armas nuevas (escarcha y cañón orbital),
+   dos enemigos nuevos (pica y centinela), tormenta de iones y un
+   repaso de luz: planetas con atmósfera y naves con casco vivido.
+   Todo aditivo sobre la v8: las 29 naves ni se tocan.
+   ================================================================ */
+function ensureV9() {
+  if (!meta.v9 || typeof meta.v9 !== "object") meta.v9 = {};
+  const m = meta.v9;
+  if (!["", "plantar", "puerto", "volar"].includes(m.epilogue)) m.epilogue = "";
+  for (const k of ["storms", "picas", "centinelas", "orbitalStrikes", "frostHits"])
+    m[k] = Math.max(0, Math.floor(+m[k] || 0));
+  return m;
+}
+ensureV9();
+
+/* ---------- La última página: decisión con efectos de verdad ----------
+   Plantar: el invernadero alimenta la mina (+12% mineral).
+   Puerto franco: la cocina y los contratos rinden (+12% energía).
+   Seguir volando: las torretas de Iker pegan +18% en defensa. */
+const EPILOGUES9 = [
+  { id: "plantar", ico: "🌱", name: "Plantar las semillas",
+    desc: "El invernadero deja de ser un experimento: raíces, tierra de verdad y la mina rinde un 12% más. Roque ya ha bautizado la primera maceta.",
+    fx: "⬢ producción de mineral +12%" },
+  { id: "puerto", ico: "⚓", name: "Puerto franco",
+    desc: "La Peregrina abre sus muelles a quien pague en café o en créditos. El reactor trabaja para la casa y para los invitados: energía +12%.",
+    fx: "◎ producción de energía +12%" },
+  { id: "volar", ico: "🚀", name: "Seguir volando",
+    desc: "Nada de raíces: rutas nuevas y las torretas de Iker afinadas hasta el último tornillo. En defensa pegan un 18% más.",
+    fx: "🗼 torretas de la defensa +18% de daño" },
+];
+function chooseEpilogue9(id) {
+  if (!EPILOGUES9.some(e => e.id === id)) return false;
+  ensureV9();
+  const first = !meta.v9.epilogue;
+  if (meta.v9.epilogue === id) return true;
+  meta.v9.epilogue = id;
+  saveMeta();
+  if (first) addMorale8(4, "La tripulación por fin sabe hacia dónde va la Peregrina.");
+  const ep = EPILOGUES9.find(e => e.id === id);
+  announce(`La última página dice: ${ep.name}. ${ep.fx}.`);
+  sfx.level(); haptic([30, 40, 60]);
+  checkChapters7(true);
+  renderBase7();
+  return true;
+}
+const _production9 = production7;
+production7 = function () {
+  const p = _production9();
+  ensureV9();
+  if (meta.v9.epilogue === "plantar")
+    p.mineralPerHour = Math.round(p.mineralPerHour * 1.12);
+  if (meta.v9.epilogue === "puerto")
+    p.energiaPerHour = Math.round(p.energiaPerHour * 1.12);
+  return p;
+};
+const _freighterStats9 = freighterStats8;
+freighterStats8 = function () {
+  const st = _freighterStats9();
+  ensureV9();
+  if (meta.v9.epilogue === "volar") st.turretDmg = Math.round(st.turretDmg * 1.18);
+  return st;
+};
+
+/* ---------- Kairo, el de las notas, por fin con tarjeta propia ---------- */
+if (!CREW8.some(c => c.id === "kairo")) CREW8.push({
+  id: "kairo", name: "Kairo", role: "navegante y notas", color: "#c8a2ff", room: "puente",
+  mission: "«Llevo años dejándoos notas. Ahora quiero verlo en persona: sobrevive a 1 tormenta de iones y te dibujo la ruta de vuelta a casa.»",
+  goal: () => [meta.v9 ? meta.v9.storms : 0, 1],
+  reward: { creditos: 320, morale: 6 },
+  lines: ["La nota de Nova no era burla. Era cariño con mala letra.",
+          "Cada ruta que dibujo tiene una salida. La de la Peregrina la dibujé dos veces.",
+          "Si el vacío se pone feo, seguid mis notas. Y si no hay nota, seguid a Vega."],
+});
+
+/* ---------- Invernadero: la sala nueva de la Peregrina ---------- */
+if (!ROOMS8.some(r => r.id === "invernadero")) ROOMS8.push({
+  id: "invernadero", name: "Invernadero", who: "roque", color: "#7dff9e",
+  desc: "La bodega tres, reconvertida: macetas con nombres de pueblos, una manguera que gotea y Roque hablando bajito a las semillas, «para que se acostumbren a la casa».",
+});
+
+/* ---------- Diario, capítulos 17-20 ---------- */
+const CHAPTERS9 = [
+  { id: "c17", title: "Kairo firma el rol", need: "Sobrevive a 1 tormenta de iones",
+    test: () => meta.v9 && meta.v9.storms >= 1,
+    text: "La tormenta nos dejó sin pantallas media hora y Kairo navegó de memoria, cantando bajito las coordenadas. Al salir, Vega le puso la tarjeta de tripulación sobre la mesa sin decir nada. Él la firmó con su letra de siempre. La misma de las notas." },
+  { id: "c18", title: "La pica y el centinela", need: "Derriba 6 picas y 3 centinelas",
+    test: () => meta.v9 && meta.v9.picas >= 6 && meta.v9.centinelas >= 3,
+    text: "Han aprendido a cazarnos: la pica espera quieta y embiste en línea recta, el centinela se envuelve en su burbuja y llama refuerzos. Iker los ha bautizado a los dos y ya les tiene manía personal. «Que vengan», dice. «Tengo el dedo caliente y la lista hecha»." },
+  { id: "c19", title: "Tierra bajo las uñas", need: "Elige el destino de la Peregrina en la última página",
+    test: () => !!(meta.v9 && meta.v9.epilogue),
+    text: "Se votó en el comedor, como todo lo importante. Roque llevó guiso, Vega llevó el diario y Luna llevó la nota de la enfermería. Lo que salió de aquella noche no fue un plan: fue una promesa. La Peregrina ya sabe hacia dónde va, y eso, en el vacío, es casi tener casa." },
+  { id: "c20", title: "Lo que crece", need: "Moral al 90 y 30 niveles de módulos",
+    test: () => meta.v8.morale >= 90 && totalBuildingLevels7() >= 30,
+    text: "De lejos se ven las ventanillas, las torretas dormidas y el verde del invernadero tras el cristal. Los pilotos de paso ya no preguntan qué carguero es ese. Preguntan si queda sitio en la mesa. Queda. Siempre queda una silla más, por si viene alguien." },
+];
+for (const ch of CHAPTERS9)
+  if (!FREIGHTER_CHAPTERS7.some(x => x.id === ch.id)) FREIGHTER_CHAPTERS7.push(ch);
+
+/* ---------- Enemigos nuevos: pica y centinela ---------- */
+ENEMY_TYPES.pica = { hp: 44, speed: 96, dmg: 15, xp: 4, r: 17, score: 65, color: "#e8f2ff" };
+ENEMY_TYPES.centinela = { hp: 150, speed: 54, dmg: 12, xp: 7, r: 26, score: 130, color: "#57c8ff" };
+const _killEnemy9 = killEnemy;
+killEnemy = function (e) {
+  const wasAlive = e && !e.dead && e.hp <= 0;
+  _killEnemy9(e);
+  if (wasAlive && (e.type === "pica" || e.type === "centinela")) {
+    ensureV9();
+    if (e.type === "pica") meta.v9.picas++; else meta.v9.centinelas++;
+    saveMeta(); checkChapters7(true);
+  }
+};
+/* El centinela, con la burbuja cerrada, casi no siente los tiros:
+   hay que esperar a que la abra para llamar refuerzos. */
+const _damageEnemy9 = damageEnemy;
+damageEnemy = function (e, raw, angle, knock, opts) {
+  if (e && e.type === "centinela" && e.shield9 > 0 && !e.dead) {
+    burst(e.x, e.y, "#57c8ff", 3, 120, .3, 2.2);
+    return _damageEnemy9(e, raw * .18, angle, knock * .2, opts);
+  }
+  return _damageEnemy9(e, raw, angle, knock, opts);
+};
+
+/* ---------- Armas nuevas en la ruleta de nivel ---------- */
+if (!UPGRADES.some(u => u.id === "frost9")) UPGRADES.push(
+  { id: "frost9", ico: "❄️", name: "Escarcha de la bodega",
+    desc: "Cada pocos segundos un fragmento de hielo busca al enemigo más cercano: daña y congela en área (máx. 3).",
+    rare: true, max: p => (p.frost9 || 0) >= 3,
+    apply: p => p.frost9 = (p.frost9 || 0) + 1 },
+  { id: "orbital9", ico: "🛰️", name: "Cañón orbital",
+    desc: "La Peregrina marca el grupo más denso y deja caer un disparo orbital telegrafiado (máx. 3).",
+    rare: true, max: p => (p.orbital9 || 0) >= 3,
+    apply: p => p.orbital9 = (p.orbital9 || 0) + 1 },
+);
+
+/* ---------- Estado de partida v9 ---------- */
+var v9run = null;
+function resetV9Run() {
+  v9run = { frostTimer: 1.6, orbitalTimer: 4.5, strike: null,
+            storm: null, stormTimer: rand(70, 105), spawnTimer: 9 };
+  return v9run;
+}
+resetV9Run();
+const _resetRun9 = resetRun;
+resetRun = function () { _resetRun9(); resetV9Run(); };
+
+/* ---------- Tormenta de iones: el cielo también dispara ---------- */
+function triggerStorm9() {
+  if (state !== "playing" || !v9run || v9run.storm) return false;
+  if (v8run && v8run.defense && !v8run.defense.ended) return false;
+  v9run.storm = { t: 26, strikeTimer: 1.2, marks: [] };
+  showBanner("TORMENTA DE IONES<small>EL CIELO DISPARA · SAL DE LOS CÍRCULOS Y APROVECHA LOS IMPACTOS</small>", 3);
+  announce("Tormenta de iones: los rayos caen sobre círculos marcados. Dañan a todos, también a tus enemigos.");
+  sfx.event(); haptic([50, 40, 50]);
+  return true;
+}
+function updateStorm9(dt) {
+  const st = v9run.storm;
+  if (!st) {
+    if (run.wave >= 3 && !(boss && !boss.dead) &&
+        !(v8run && v8run.defense && !v8run.defense.ended)) {
+      v9run.stormTimer -= dt;
+      if (v9run.stormTimer <= 0) { v9run.stormTimer = rand(85, 125); triggerStorm9(); }
+    }
+    return;
+  }
+  st.t -= dt;
+  st.strikeTimer -= dt;
+  if (st.strikeTimer <= 0 && st.t > 1) {
+    st.strikeTimer = rand(.85, 1.35);
+    const nearPlayer = Math.random() < .45;
+    const a = rand(0, TAU), d = nearPlayer ? rand(40, 190) : rand(120, 460);
+    st.marks.push({ x: clamp(player.x + Math.cos(a) * d, 60, WORLD - 60),
+                    y: clamp(player.y + Math.sin(a) * d, 60, WORLD - 60),
+                    t: .95, r: rand(78, 108) });
+  }
+  for (const mk of st.marks) {
+    mk.t -= dt;
+    if (mk.t <= 0 && !mk.done) {
+      mk.done = true;
+      explode(mk.x, mk.y, "#aee9ff", 1.5);
+      burst(mk.x, mk.y, "#ffffff", 16, 320, .4, 3);
+      tone(190, .3, "sawtooth", .06, 60);
+      shake(3);
+      for (const e of enemies.slice()) {
+        if (e.dead) continue;
+        if (Math.hypot(e.x - mk.x, e.y - mk.y) < mk.r + e.r)
+          damageEnemy(e, 55 + run.wave * 6, Math.atan2(e.y - mk.y, e.x - mk.x), 320);
+      }
+      enemies = enemies.filter(e => !e.dead);
+      if (Math.hypot(player.x - mk.x, player.y - mk.y) < mk.r * .82)
+        damagePlayer(13 + run.wave * .7, Math.atan2(player.y - mk.y, player.x - mk.x));
+    }
+  }
+  st.marks = st.marks.filter(mk => !mk.done);
+  if (st.t <= 0) {
+    v9run.storm = null;
+    ensureV9(); meta.v9.storms++; saveMeta(); checkChapters7(true);
+    earnCredits(120 + run.wave * 12, player.x, player.y - 60, "tormenta sobrevivida");
+    addMorale8(2, "Tormenta de iones superada. Kairo ni parpadeó.");
+    showBanner("CIELO LIMPIO<small>KAIRO LO APUNTA EN EL DIARIO CON SU LETRA DE SIEMPRE</small>", 2.6);
+  }
+}
+
+/* ---------- Comportamiento y armas en combate ---------- */
+function updateV9(dt) {
+  if (!v9run || !player || !run) return;
+  /* Aparición de picas y centinelas según la oleada */
+  if (!(v8run && v8run.defense && !v8run.defense.ended) && run.wave >= 4 &&
+      !(boss && !boss.dead) && enemies.length < 46) {
+    v9run.spawnTimer -= dt;
+    if (v9run.spawnTimer <= 0) {
+      v9run.spawnTimer = Math.max(7, 17 - run.wave * .8);
+      const kind = run.wave >= 6 && Math.random() < .38 ? "centinela" : "pica";
+      const e = spawnEnemy(kind);
+      if (e) floater(e.x, e.y - e.r - 16,
+        kind === "pica" ? "🗡️ PICA" : "🛡️ CENTINELA",
+        kind === "pica" ? "#e8f2ff" : "#57c8ff", true);
+    }
+  }
+  for (const e of enemies) {
+    if (e.dead) continue;
+    if (e.slow9 > 0) {           /* escarcha: frenazo con cristales */
+      e.slow9 -= dt;
+      e.vx *= Math.max(0, 1 - dt * 3.4); e.vy *= Math.max(0, 1 - dt * 3.4);
+      if (Math.random() < dt * 9)
+        burst(e.x, e.y, "#bfeaff", 1, 46, .5, 2);
+    }
+    if (e.type === "pica") {
+      e.picaTimer = (e.picaTimer === undefined ? rand(1.2, 2.2) : e.picaTimer) - dt;
+      const d = Math.hypot(player.x - e.x, player.y - e.y);
+      if (e.picaState === "aim") {
+        e.vx *= Math.max(0, 1 - dt * 6); e.vy *= Math.max(0, 1 - dt * 6);
+        e.picaAngle = Math.atan2(player.y - e.y, player.x - e.x);
+        if (e.picaTimer <= 0) {
+          e.picaState = "dash"; e.picaTimer = .52;
+          e.vx = Math.cos(e.picaAngle) * 560; e.vy = Math.sin(e.picaAngle) * 560;
+          burst(e.x, e.y, "#e8f2ff", 8, 180, .35, 2.4);
+          tone(1150, .16, "square", .035, 420);
+        }
+      } else if (e.picaState === "dash") {
+        if (Math.random() < dt * 30)
+          burst(e.x, e.y, "#cfe4ff", 1, 30, .3, 2.2);
+        if (e.picaTimer <= 0) { e.picaState = "stalk"; e.picaTimer = rand(1.6, 2.6); }
+      } else if (e.picaTimer <= 0 && d < 520 && d > 130) {
+        e.picaState = "aim"; e.picaTimer = .62;
+        tone(880, .2, "sine", .03, 1320);
+      }
+    }
+    if (e.type === "centinela") {
+      e.centTimer = (e.centTimer === undefined ? rand(2.4, 3.6) : e.centTimer) - dt;
+      e.shield9 = Math.max(0, (e.shield9 || 0) - dt);
+      if (e.centTimer <= 0) {
+        if (e.shield9 > 0) {           /* abre la burbuja y llama refuerzos */
+          e.shield9 = 0; e.centTimer = rand(2.6, 3.6);
+          const n = enemies.length < 44 ? 2 : 0;
+          for (let i = 0; i < n; i++) {
+            const a = rand(0, TAU);
+            spawnEnemy(i ? "dart" : "mini",
+              { x: clamp(e.x + Math.cos(a) * 64, 40, WORLD - 40),
+                y: clamp(e.y + Math.sin(a) * 64, 40, WORLD - 40) });
+          }
+          burst(e.x, e.y, "#57c8ff", 14, 200, .45, 2.6);
+          floater(e.x, e.y - e.r - 18, "¡BURBUJA ABIERTA!", "#aee9ff", true);
+        } else {                        /* cierra la burbuja */
+          e.shield9 = rand(3.2, 4.4); e.centTimer = e.shield9;
+          tone(520, .25, "sine", .04, 780);
+        }
+      }
+    }
+  }
+  /* Escarcha de la bodega */
+  if (player.frost9 > 0) {
+    v9run.frostTimer -= dt;
+    if (v9run.frostTimer <= 0) {
+      const target = nearestEnemy(560);
+      v9run.frostTimer = Math.max(1.7, 3.4 - player.frost9 * .55);
+      if (target) {
+        const dmg = player.damage * (1.1 + player.frost9 * .55);
+        const R = 96 + player.frost9 * 22;
+        explode(target.x, target.y, "#bfeaff", R / 70);
+        rings.push({ x: target.x, y: target.y, r: 10, maxR: R, life: .5,
+                     maxLife: .5, color: "#bfeaff", width: 4 });
+        tone(1450, .3, "sine", .045, 620);
+        ensureV9();
+        for (const e of enemies.slice()) {
+          if (e.dead) continue;
+          if (Math.hypot(e.x - target.x, e.y - target.y) < R + e.r) {
+            e.slow9 = Math.max(e.slow9 || 0, 1.5 + player.frost9 * .4);
+            meta.v9.frostHits++;
+            damageEnemy(e, dmg, Math.atan2(e.y - target.y, e.x - target.x), 140);
+          }
+        }
+        enemies = enemies.filter(e => !e.dead);
+        saveMeta();
+      }
+    }
+  }
+  /* Cañón orbital: marca, espera y cae */
+  if (player.orbital9 > 0 && !v9run.strike) {
+    v9run.orbitalTimer -= dt;
+    if (v9run.orbitalTimer <= 0 && enemies.length) {
+      v9run.orbitalTimer = Math.max(4.2, 8.5 - player.orbital9 * 1.3);
+      let best = null, bestScore = -1;
+      for (const e of enemies) {
+        if (e.dead) continue;
+        let n = 0;
+        for (const o of enemies)
+          if (!o.dead && dist2(e.x, e.y, o.x, o.y) < 150 * 150) n++;
+        if (n > bestScore) { bestScore = n; best = e; }
+      }
+      if (best) {
+        v9run.strike = { x: best.x, y: best.y, t: .95,
+                         r: 118 + player.orbital9 * 24 };
+        tone(660, .4, "sine", .04, 990);
+        floater(best.x, best.y - 70, "🛰️ MARCADO", "#ffe9ad", true);
+      }
+    }
+  }
+  if (v9run.strike) {
+    const s = v9run.strike;
+    s.t -= dt;
+    if (s.t <= 0) {
+      v9run.strike = null;
+      ensureV9(); meta.v9.orbitalStrikes++; saveMeta();
+      explodeAoE(s.x, s.y, s.r, player.damage * (3.2 + player.orbital9 * 1.5), "#ffe9ad");
+      burst(s.x, s.y, "#ffffff", 22, 380, .5, 3.2);
+      tone(150, .45, "sawtooth", .07, 45);
+      shake(6); haptic(35);
+    }
+  }
+  updateStorm9(dt);
+}
+const _update9 = update;
+update = function (dt) {
+  _update9(dt);
+  if (state === "playing" && v9run && run && !run.ended) updateV9(dt);
+};
+
+/* ---------- Dibujo v9 ---------- */
+function drawEnemy9(e) {
+  const born = clamp(e.spawnAge / .35, 0, 1);
+  const alpha = born < 1 ? .35 + born * .65 : 1;
+  const face = Math.atan2(player.y - e.y, player.x - e.x);
+  const velA = Math.hypot(e.vx, e.vy) > 24 ? Math.atan2(e.vy, e.vx) : face;
+  const rot = e.type === "pica" && e.picaState === "aim" ? e.picaAngle : velA;
+  const flash = e.flash > 0;
+  ctx.save(); ctx.translate(e.x + 8, e.y + 11); ctx.rotate(rot);
+  ctx.globalAlpha = .32 * alpha; ctx.fillStyle = "#000";
+  ctx.beginPath(); ctx.ellipse(0, 0, e.r * 1.25, e.r * .8, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+  /* Línea de aviso de la pica */
+  if (e.type === "pica" && e.picaState === "aim") {
+    ctx.save();
+    ctx.strokeStyle = "rgba(232,242,255,.55)"; ctx.lineWidth = 2;
+    ctx.setLineDash([9, 8]); ctx.lineDashOffset = -bgTime * 60;
+    ctx.beginPath(); ctx.moveTo(e.x, e.y);
+    ctx.lineTo(e.x + Math.cos(e.picaAngle) * 340, e.y + Math.sin(e.picaAngle) * 340);
+    ctx.stroke(); ctx.restore();
+  }
+  ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+  const flame = 16 + Math.sin(run.time * 26 + e.wobble * 4) * 4;
+  const fg = ctx.createLinearGradient(-e.r * .7, 0, -e.r * .7 - flame, 0);
+  fg.addColorStop(0, "rgba(255,255,255,.95)");
+  fg.addColorStop(.35, e.color); fg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = fg;
+  ctx.beginPath();
+  ctx.moveTo(-e.r * .72, e.r * .2); ctx.lineTo(-e.r * .72 - flame, 0);
+  ctx.lineTo(-e.r * .72, -e.r * .2); ctx.closePath(); ctx.fill();
+  const hull = ctx.createLinearGradient(-e.r, -e.r, e.r * 1.4, e.r);
+  hull.addColorStop(0, "#14171d"); hull.addColorStop(.4, "#4a5566");
+  hull.addColorStop(.62, e.color); hull.addColorStop(.85, "#c3d2e4");
+  hull.addColorStop(1, "#f6fbff");
+  ctx.fillStyle = flash ? "#fff" : hull;
+  ctx.strokeStyle = e.color; ctx.lineWidth = 3; ctx.lineJoin = "round";
+  ctx.beginPath();
+  if (e.type === "pica") {          /* lanza larga con aletas barridas */
+    const P = [[2.15, 0], [.7, -.22], [.1, -.5], [-.55, -1.15], [-.95, -.5],
+               [-.7, 0], [-.95, .5], [-.55, 1.15], [.1, .5], [.7, .22]];
+    P.forEach(([x, y], i) => i ? ctx.lineTo(x * e.r, y * e.r) : ctx.moveTo(x * e.r, y * e.r));
+  } else {                          /* centinela: anillo con núcleo */
+    const P = [[1.05, 0], [.72, -.72], [0, -1.12], [-.8, -.8], [-1.05, 0],
+               [-.8, .8], [0, 1.12], [.72, .72]];
+    P.forEach(([x, y], i) => i ? ctx.lineTo(x * e.r, y * e.r) : ctx.moveTo(x * e.r, y * e.r));
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  /* Luz de panza, paneles y ventanillas */
+  const shade = ctx.createLinearGradient(0, -e.r, 0, e.r);
+  shade.addColorStop(0, "rgba(255,255,255,.4)"); shade.addColorStop(.45, "rgba(255,255,255,.03)");
+  shade.addColorStop(1, "rgba(0,0,0,.5)");
+  ctx.fillStyle = shade; ctx.fill();
+  ctx.strokeStyle = "rgba(8,10,16,.55)"; ctx.lineWidth = Math.max(.8, e.r * .045);
+  ctx.beginPath();
+  for (const px of [-.45, -.1, .28]) {
+    ctx.moveTo(e.r * px, -e.r * .8); ctx.lineTo(e.r * px + e.r * .1, e.r * .8);
+  }
+  ctx.stroke();
+  ctx.fillStyle = "#ffe9ad";
+  for (const sgn of [-1, 1]) for (let i = 0; i < 2; i++) {
+    ctx.beginPath();
+    ctx.arc(e.r * (.35 - i * .34), sgn * e.r * (.3 + i * .12), Math.max(1, e.r * .055), 0, TAU);
+    ctx.fill();
+  }
+  if (e.type === "centinela") {
+    ctx.strokeStyle = "rgba(87,200,255,.85)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, e.r * .58, bgTime * 1.4, bgTime * 1.4 + TAU * .78); ctx.stroke();
+    const core = ctx.createRadialGradient(0, 0, 1, 0, 0, e.r * .34);
+    core.addColorStop(0, "#ffffff"); core.addColorStop(.5, "#57c8ff");
+    core.addColorStop(1, "rgba(20,60,110,.9)");
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(0, 0, e.r * .32, 0, TAU); ctx.fill();
+  } else {
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    ctx.beginPath(); ctx.ellipse(e.r * .62, 0, e.r * .3, e.r * .13, 0, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+  /* Burbuja del centinela y cristales de escarcha */
+  if (e.type === "centinela" && e.shield9 > 0) {
+    ctx.save(); ctx.translate(e.x, e.y);
+    const pulse = 1 + Math.sin(bgTime * 5 + e.wobble) * .03;
+    const bg = ctx.createRadialGradient(-e.r * .4, -e.r * .5, 4, 0, 0, e.r * 1.5 * pulse);
+    bg.addColorStop(0, "rgba(190,235,255,.34)"); bg.addColorStop(.75, "rgba(87,200,255,.13)");
+    bg.addColorStop(1, "rgba(87,200,255,.4)");
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(0, 0, e.r * 1.5 * pulse, 0, TAU); ctx.fill();
+    ctx.strokeStyle = "rgba(170,225,255,.8)"; ctx.lineWidth = 2.4;
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0, 0, e.r * 1.42 * pulse, -2.4, -1.55); ctx.stroke();
+    ctx.restore();
+  }
+  if (e.slow9 > 0) {
+    ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(bgTime * .7 + e.wobble);
+    ctx.strokeStyle = "rgba(191,234,255,.85)"; ctx.lineWidth = 2; ctx.lineCap = "round";
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * TAU;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * e.r * .7, Math.sin(a) * e.r * .7);
+      ctx.lineTo(Math.cos(a) * e.r * 1.25, Math.sin(a) * e.r * 1.25);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  if (e.elite) {
+    ctx.save(); ctx.translate(e.x, e.y - e.r - 16);
+    ctx.font = "15px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("⭐", 0, 0); ctx.restore();
+  }
+}
+const _drawEnemy9 = drawEnemy;
+drawEnemy = function (e) {
+  if (e.type === "pica" || e.type === "centinela") return drawEnemy9(e);
+  return _drawEnemy9(e);
+};
+/* Planetas con atmósfera: borde de luz, terminador suave y nubes
+   que derivan despacio. La foto de fondo ya pone el realismo; esto
+   pone el aire. */
+const _drawPlanet9 = drawPlanet;
+drawPlanet = function (pl, left, top) {
+  _drawPlanet9(pl, left, top);
+  if (settings.quality === "baja") return;
+  const px = pl.x + (cam.x - WORLD / 2) * .72;
+  const py = pl.y + (cam.y - WORLD / 2) * .72;
+  if (px + pl.r * 2 < left || px - pl.r * 2 > left + view.w ||
+      py + pl.r * 2 < top || py - pl.r * 2 > top + view.h) return;
+  ctx.save(); ctx.translate(px, py);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(0, 0, pl.r, 0, TAU); ctx.clip();
+  /* Nubes a la deriva, dos capas a distinta velocidad */
+  let seed = Math.floor(pl.x * 7 + pl.y * 13) >>> 0;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed % 10000) / 10000; };
+  for (let layer = 0; layer < 2; layer++) {
+    ctx.globalAlpha = layer ? .16 : .24;
+    ctx.fillStyle = "#ffffff";
+    for (let i = 0; i < 7; i++) {
+      const drift = ((bgTime * (layer ? 3.2 : 5.5) + rnd() * pl.r * 2.4) % (pl.r * 2.4)) - pl.r * 1.2;
+      const cy = (rnd() - .5) * pl.r * 1.5;
+      ctx.beginPath();
+      ctx.ellipse(drift, cy, pl.r * (.22 + rnd() * .3), pl.r * (.05 + rnd() * .06),
+                  -.06, 0, TAU);
+      ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+  /* Terminador: la noche entra con curva, no con tijera */
+  const term = ctx.createRadialGradient(-pl.r * .55, -pl.r * .5, pl.r * .2,
+                                        pl.r * .25, pl.r * .3, pl.r * 1.55);
+  term.addColorStop(0, "rgba(0,0,0,0)"); term.addColorStop(.62, "rgba(2,4,18,.12)");
+  term.addColorStop(1, "rgba(1,2,12,.78)");
+  ctx.fillStyle = term; ctx.fillRect(-pl.r, -pl.r, pl.r * 2, pl.r * 2);
+  /* Brillo especular donde pega el sol */
+  const spec = ctx.createRadialGradient(-pl.r * .48, -pl.r * .52, 1,
+                                        -pl.r * .48, -pl.r * .52, pl.r * .55);
+  spec.addColorStop(0, "rgba(255,255,255,.5)"); spec.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = spec; ctx.fillRect(-pl.r, -pl.r, pl.r * 2, pl.r * 2);
+  ctx.restore();
+  /* Atmósfera: halo fino que respira muy despacio */
+  const breathe = 1 + Math.sin(bgTime * .35 + pl.x * .01) * .012;
+  ctx.strokeStyle = `hsla(${pl.hue},95%,80%,.5)`; ctx.lineWidth = Math.max(2, pl.r * .035);
+  ctx.beginPath(); ctx.arc(0, 0, pl.r * 1.015 * breathe, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = `hsla(${pl.hue},95%,72%,.16)`; ctx.lineWidth = Math.max(5, pl.r * .11);
+  ctx.beginPath(); ctx.arc(0, 0, pl.r * 1.05 * breathe, 0, TAU); ctx.stroke();
+  ctx.restore();
+};
+/* Naves con casco vivido: paneles, calor en toberas y luz de cabina */
+const _drawShipSkin9 = drawShipSkin;
+drawShipSkin = function (c, skin, r, time = 0, opts = {}) {
+  _drawShipSkin9(c, skin, r, time, opts);
+  if (opts.simple || settings.quality === "baja" || r < 15) return;
+  let seed = 0; for (const ch of skin.id) seed = (seed * 53 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed % 1000) / 1000; };
+  c.save(); shipOutline(c, skin.shape, r); c.clip();
+  /* Juntas de panel que no salen de una plantilla */
+  c.strokeStyle = "rgba(10,14,24,.4)"; c.lineWidth = Math.max(.8, r * .032);
+  for (let i = 0; i < 4; i++) {
+    const x = r * (rnd() * 1.7 - .95);
+    c.beginPath(); c.moveTo(x, -r * 1.15);
+    c.quadraticCurveTo(x + r * (rnd() - .5) * .3, 0, x + r * (rnd() - .5) * .2, r * 1.15);
+    c.stroke();
+  }
+  /* Calor azulado junto a las toberas, como metal que ha trabajado */
+  for (const sgn of [-1, 1]) {
+    const hg = c.createRadialGradient(-r * .82, sgn * r * .4, 1, -r * .82, sgn * r * .4, r * .4);
+    hg.addColorStop(0, "rgba(120,170,255,.34)"); hg.addColorStop(.55, "rgba(150,110,255,.14)");
+    hg.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = hg;
+    c.beginPath(); c.ellipse(-r * .82, sgn * r * .4, r * .4, r * .24, .3 * sgn, 0, TAU); c.fill();
+  }
+  /* Luz cálida de cabina: dentro hay alguien */
+  const cg = c.createRadialGradient(r * .3, 0, 1, r * .3, 0, r * .42);
+  cg.addColorStop(0, "rgba(255,225,170,.55)"); cg.addColorStop(1, "rgba(255,225,170,0)");
+  c.fillStyle = cg;
+  c.beginPath(); c.ellipse(r * .3, 0, r * .42, r * .26, 0, 0, TAU); c.fill();
+  c.restore();
+};
+/* Invernadero por dentro: macetas, manguera y cristal empañado */
+const _drawInterior9 = drawInterior8;
+drawInterior8 = function () {
+  _drawInterior9();
+  if (room8 !== "invernadero") return;
+  const cv = $("interiorCanvas");
+  if (!cv || !$("baseScr").classList.contains("open")) return;
+  const w = cv.clientWidth || 760, h = cv.clientHeight || 300;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const c = cv.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const gy = h * .78;
+  /* El núcleo heredado se queda como lámpara de cultivo; fuera tuberías */
+  const wallFix = c.createLinearGradient(0, 0, 0, gy);
+  wallFix.addColorStop(0, "#1b2742"); wallFix.addColorStop(1, "#111a30");
+  c.fillStyle = wallFix; c.fillRect(w * .52, 0, w * .17, gy);
+  c.strokeStyle = "rgba(140,180,230,.16)"; c.lineWidth = 1.4;
+  c.beginPath(); c.moveTo(w * .6, 0); c.lineTo(w * .6, gy); c.stroke();
+  c.beginPath(); c.moveTo(w * .52, h * .3); c.lineTo(w * .69, h * .3); c.stroke();
+  c.save(); c.translate(w * .335, gy - 118); c.rotate(-.015);
+  c.font = "italic 700 13px Georgia, serif"; c.textAlign = "center";
+  c.fillStyle = "rgba(255,233,173,.92)"; c.shadowColor = "#000"; c.shadowBlur = 6;
+  c.fillText("lámpara de cultivo · no mirar fijamente", 0, 0);
+  c.restore();
+  /* Estantería con macetas etiquetadas a mano */
+  for (let shelf = 0; shelf < 2; shelf++) {
+    const sy = gy - 26 - shelf * 62;
+    c.fillStyle = "#3a2c1c"; c.fillRect(w * .06, sy, w * .5, 7);
+    for (let i = 0; i < 6; i++) {
+      const x = w * .09 + i * w * .082, sway = Math.sin(bgTime * 1.3 + i * 1.7 + shelf) * 2;
+      c.fillStyle = i % 2 ? "#8a5a34" : "#6e4526";
+      c.beginPath();
+      c.moveTo(x - 11, sy); c.lineTo(x + 11, sy); c.lineTo(x + 8, sy + 17); c.lineTo(x - 8, sy + 17);
+      c.closePath(); c.fill();
+      c.fillStyle = "#f2e8d5"; c.fillRect(x - 7, sy + 5, 14, 7);
+      c.strokeStyle = "#3fae5f"; c.lineWidth = 2.4; c.lineCap = "round";
+      for (let leaf = -1; leaf <= 1; leaf++) {
+        c.beginPath(); c.moveTo(x, sy);
+        c.quadraticCurveTo(x + leaf * 9 + sway, sy - 15,
+                           x + leaf * 15 + sway * 1.6, sy - 24 - Math.abs(leaf) * -4);
+        c.stroke();
+      }
+      c.fillStyle = "#7dff9e";
+      c.beginPath(); c.arc(x + sway * 1.6, sy - 26, 3.4, 0, TAU); c.fill();
+    }
+  }
+  /* Manguera que gotea y charquito con reflejo */
+  c.strokeStyle = "#2e7d5b"; c.lineWidth = 5; c.lineCap = "round";
+  c.beginPath(); c.moveTo(w * .6, gy - 120);
+  c.quadraticCurveTo(w * .66, gy - 40, w * .6, gy - 6); c.stroke();
+  const drip = (bgTime * .7) % 1;
+  c.fillStyle = "rgba(170,225,255,.9)";
+  c.beginPath(); c.arc(w * .6, gy - 6 + drip * 4, 2.6, 0, TAU); c.fill();
+  c.fillStyle = "rgba(120,200,255,.28)";
+  c.beginPath(); c.ellipse(w * .6, gy + 4, 30 + Math.sin(bgTime * 2) * 3, 6, 0, 0, TAU); c.fill();
+  /* Letrero torcido de Roque */
+  c.save(); c.translate(w * .34, h * .16); c.rotate(-.02);
+  c.fillStyle = "rgba(20,34,22,.92)"; c.strokeStyle = "rgba(125,255,158,.6)"; c.lineWidth = 2;
+  if (c.roundRect) { c.beginPath(); c.roundRect(-118, -20, 236, 40, 9); c.fill(); c.stroke(); }
+  else { c.fillRect(-118, -20, 236, 40); c.strokeRect(-118, -20, 236, 40); }
+  c.font = "italic 700 16px Georgia, serif"; c.textAlign = "center";
+  c.fillStyle = "#d8f5df";
+  c.fillText("«se habla bajito, están creciendo»", 0, 6);
+  c.restore();
+};
+/* Marcas de tormenta y del cañón orbital, en primer plano */
+const _drawFront9 = window.__drawV7Front;
+window.__drawV7Front = function () {
+  if (_drawFront9) _drawFront9();
+  if (!v9run || state !== "playing") return;
+  if (v9run.strike) {
+    const s = v9run.strike, p = 1 - s.t / .95;
+    ctx.save(); ctx.translate(s.x, s.y);
+    ctx.strokeStyle = "rgba(255,215,106,.9)"; ctx.lineWidth = 3;
+    ctx.setLineDash([12, 9]); ctx.lineDashOffset = -bgTime * 70;
+    ctx.beginPath(); ctx.arc(0, 0, s.r, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(0, 0, s.r * (1 - p * .82), 0, TAU); ctx.stroke();
+    for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * (s.r + 14), Math.sin(a) * (s.r + 14));
+      ctx.lineTo(Math.cos(a) * (s.r - 12), Math.sin(a) * (s.r - 12));
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  const st = v9run.storm;
+  if (st) {
+    for (const mk of st.marks) {
+      const p = 1 - mk.t / .95;
+      ctx.save(); ctx.translate(mk.x, mk.y);
+      ctx.fillStyle = `rgba(120,200,255,${.08 + p * .16})`;
+      ctx.beginPath(); ctx.arc(0, 0, mk.r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = "rgba(170,225,255,.9)"; ctx.lineWidth = 2.6;
+      ctx.setLineDash([10, 8]); ctx.lineDashOffset = bgTime * 55;
+      ctx.beginPath(); ctx.arc(0, 0, mk.r, 0, TAU); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(255,255,255,.9)";
+      ctx.beginPath(); ctx.arc(0, 0, mk.r * (1 - p * .85), 0, TAU); ctx.stroke();
+      ctx.font = "900 15px system-ui"; ctx.textAlign = "center";
+      ctx.fillStyle = "#dff2ff"; ctx.shadowColor = "#000"; ctx.shadowBlur = 6;
+      ctx.fillText("⚡", 0, 5);
+      ctx.restore();
+    }
+  }
+};
+const _drawScreen9 = window.__drawV7Screen;
+window.__drawV7Screen = function () {
+  if (_drawScreen9) _drawScreen9();
+  if (!v9run || !v9run.storm || state !== "playing") return;
+  ctx.save();
+  ctx.font = "900 12px system-ui"; ctx.textAlign = "center";
+  ctx.fillStyle = "#aee9ff"; ctx.shadowColor = "#000"; ctx.shadowBlur = 7;
+  ctx.fillText(`⚡ TORMENTA DE IONES · ${Math.ceil(v9run.storm.t)}s`, view.w / 2, 74);
+  ctx.restore();
+};
+
+/* ---------- Interfaz v9 en la Peregrina y el menú ---------- */
+function renderV9() {
+  ensureV9();
+  const body = $("epilogueBody");
+  if (!body) return;
+  body.innerHTML = "";
+  for (const ep of EPILOGUES9) {
+    const chosen = meta.v9.epilogue === ep.id;
+    const card = document.createElement("div");
+    card.className = "epilogueCard" + (chosen ? " chosen" : "");
+    card.innerHTML = `<b>${ep.ico} ${ep.name}${chosen ? " · elegido" : ""}</b>` +
+      `<p>${ep.desc}</p><small>${ep.fx}</small>`;
+    const btn = document.createElement("button");
+    btn.className = "hangarBtn miniBtn" + (chosen ? " claimBtn" : "");
+    btn.textContent = chosen ? "Así queda escrito" : "Escribirlo así";
+    btn.disabled = chosen;
+    btn.addEventListener("click", () => { ensureAudio(); chooseEpilogue9(ep.id); });
+    card.appendChild(btn);
+    body.appendChild(card);
+  }
+  const note = $("cuaderno9");
+  if (note) note.innerHTML =
+    `Cuaderno de a bordo · tormentas sobrevividas <b>${meta.v9.storms}</b> · ` +
+    `picas derribadas <b>${meta.v9.picas}</b> · centinelas <b>${meta.v9.centinelas}</b> · ` +
+    `disparos orbitales <b>${meta.v9.orbitalStrikes}</b> · enemigos congelados <b>${meta.v9.frostHits}</b>` +
+    `<br><span class="sub">La pica avisa con una línea antes de embestir. El centinela solo es vulnerable ` +
+    `con la burbuja abierta, cuando llama refuerzos. Y si el cielo se pone eléctrico, que los rayos trabajen para ti.</span>`;
+}
+function initV9Ui() {
+  ensureV9();
+  const defense = $("defensePanel");
+  if (defense && !$("epiloguePanel")) {
+    const panel = document.createElement("div");
+    panel.id = "epiloguePanel";
+    panel.innerHTML =
+      `<p class="upTitle">La última página · el destino de la Peregrina</p>` +
+      `<p class="sub">Se votó en el comedor, como todo lo importante. Elige hacia dónde va tu casa: ` +
+      `se nota en la producción y en sus torretas, y puedes cambiarlo si la tripulación te convence.</p>` +
+      `<div id="epilogueBody" class="epilogueGrid"></div>` +
+      `<div id="cuaderno9" class="cuadernoCard"></div>`;
+    defense.after(panel);
+  }
+  const roomBtns = $("roomBtns");
+  if (roomBtns && !roomBtns.querySelector('[data-room="invernadero"]')) {
+    const b = document.createElement("button");
+    b.className = "hangarBtn miniBtn roomBtn";
+    b.dataset.room = "invernadero";
+    b.textContent = "Invernadero";
+    b.addEventListener("click", () => { ensureAudio(); sfx.click(); setRoom8("invernadero"); });
+    roomBtns.appendChild(b);
+  }
+  const how = document.querySelector("#menuScr .how");
+  if (how && !$("howV9")) {
+    const d = document.createElement("div"); d.id = "howV9";
+    d.innerHTML = "<b>Raíces o rutas</b><span>La Peregrina tiene invernadero, un navegante nuevo " +
+      "llamado Kairo y una última página por escribir: plantar, abrir puerto franco o seguir volando, " +
+      "con efectos de verdad. Ahí fuera te esperan la pica que embiste en línea recta, el centinela " +
+      "de la burbuja y tormentas de iones que disparan a todos. Y en la ruleta de nivel, escarcha y cañón orbital.</span>";
+    how.appendChild(d);
+  }
+}
+const _renderBase9 = renderBase7;
+renderBase7 = function () {
+  _renderBase9();
+  renderV9();
+};
+const _exportProgress9 = exportProgress;
+exportProgress = function () {
+  return _exportProgress9().replace(/^NEON8\./, "NEON9.");
+};
+const _importProgress9 = importProgress;
+importProgress = function (code) {
+  const raw = String(code || "").trim();
+  const ok = _importProgress9(raw.replace(/^NEON9\./, "NEON8."));
+  if (ok) { ensureV9(); saveMeta(); }
+  return ok;
+};
+initV9Ui();
+
+
 /* API mínima de verificación (consola / pruebas automáticas). */
 window.__NEON__ = {
   get state() { return state; },
@@ -12042,7 +12801,7 @@ window.__NEON__ = {
   get meta() { return meta; }, get credits() { return meta.credits; },
   earnCredits, selectShip, buyUpgrade, openHangar, renderHangar, applyLoadout,
   shipById: skinById, baseUpgrades: BASE_UPGRADES, shipUpgrades: SHIP_UPGRADES,
-  baseLvl, shipLvl, upCost, skinUnlocked, version: "8.0",
+  baseLvl, shipLvl, upCost, skinUnlocked, version: "9.0",
   get missiles() { return missiles; }, get mines() { return minesArr; },
   get debris() { return debris; }, get bolts() { return bolts; },
   fireMissile, chainLightning, updateWeapons, dailyMissions,
@@ -12081,6 +12840,8 @@ window.__NEON__ = {
   contracts8: refreshContracts8, acceptContract8, deliverContract8,
   chapters8: CHAPTERS8, ending8, freighterStats8, startDefense8,
   triggerEvent8, rooms8: ROOMS8, setRoom8, renderV8, drawInterior8,
+  get v9() { return v9run; }, epilogues9: EPILOGUES9, chooseEpilogue9,
+  chapters9: CHAPTERS9, triggerStorm9, renderV9,
 };
 </script>
 </body>
